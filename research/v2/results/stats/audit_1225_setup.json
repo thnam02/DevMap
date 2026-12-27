@@ -1,0 +1,257 @@
+{
+ "written": "2026-12-25T14:13:54Z",
+ "projects": {
+  "dask": {
+   "rows": 50,
+   "maps": 50,
+   "scenarios": 100,
+   "full_suite": 18,
+   "share_mean": 0.0,
+   "share_max": 0.0,
+   "share_max_at": "8639b6e7edbb S",
+   "share_median": 0.0,
+   "share_mean_non_full": 0.0,
+   "scenarios_with_any": 82,
+   "unrecorded_per_map_mean": 35,
+   "unrecorded_per_map_max": 35,
+   "selected_unrecorded_per_scenario_mean": 35,
+   "distinct_tests_selected": 35,
+   "decode_failures": 0,
+   "top_groups_mean_share": []
+  },
+  "datasette": {
+   "rows": 52,
+   "maps": 52,
+   "scenarios": 104,
+   "full_suite": 10,
+   "share_mean": 4.624670241964073e-05,
+   "share_max": 0.0003314997338208995,
+   "share_max_at": "c435a8003069 S",
+   "share_median": 0.0,
+   "share_mean_non_full": 5.116656437917698e-05,
+   "scenarios_with_any": 31,
+   "unrecorded_per_map_mean": 0.3269230769230769,
+   "unrecorded_per_map_max": 1,
+   "selected_unrecorded_per_scenario_mean": 0.32978723404255317,
+   "distinct_tests_selected": 1,
+   "decode_failures": 0,
+   "top_groups_mean_share": [
+    [
+     "tests/test_cli_serve_server.py::test_serve_localhost_http",
+     4.624670241964073e-05
+    ]
+   ]
+  },
+  "loguru": {
+   "rows": 50,
+   "maps": 50,
+   "scenarios": 100,
+   "full_suite": 18,
+   "share_mean": 0.0,
+   "share_max": 0.0,
+   "share_max_at": "940b7cfea0be S",
+   "share_median": 0.0,
+   "share_mean_non_full": 0.0,
+   "scenarios_with_any": 0,
+   "unrecorded_per_map_mean": 0,
+   "unrecorded_per_map_max": 0,
+   "selected_unrecorded_per_scenario_mean": 0,
+   "distinct_tests_selected": 0,
+   "decode_failures": 0,
+   "top_groups_mean_share": []
+  },
+  "pvlib": {
+   "rows": 50,
+   "maps": 50,
+   "scenarios": 100,
+   "full_suite": 4,
+   "share_mean": 0.0,
+   "share_max": 0.0,
+   "share_max_at": "b4916e11dd9a S",
+   "share_median": 0.0,
+   "share_mean_non_full": 0.0,
+   "scenarios_with_any": 0,
+   "unrecorded_per_map_mean": 0,
+   "unrecorded_per_map_max": 0,
+   "selected_unrecorded_per_scenario_mean": 0,
+   "distinct_tests_selected": 0,
+   "decode_failures": 0,
+   "top_groups_mean_share": []
+  },
+  "pygments": {
+   "rows": 52,
+   "maps": 52,
+   "scenarios": 104,
+   "full_suite": 5,
+   "share_mean": 0.0001684043894034912,
+   "share_max": 0.00028810810533795036,
+   "share_max_at": "760627e5455f S",
+   "share_median": 0.00014961532580987837,
+   "share_mean_non_full": 0.00017690966159558672,
+   "scenarios_with_any": 99,
+   "unrecorded_per_map_mean": 3,
+   "unrecorded_per_map_max": 3,
+   "selected_unrecorded_per_scenario_mean": 3,
+   "distinct_tests_selected": 3,
+   "decode_failures": 0,
+   "top_groups_mean_share": [
+    [
+     "tests/examplefiles/python/switch_case.py::",
+     8.090454749280392e-05
+    ],
+    [
+     "tests/examplefiles/python/linecontinuation.py::",
+     6.154670658910668e-05
+    ],
+    [
+     "tests/examplefiles/python/unicodedoc.py::",
+     2.5953135321580588e-05
+    ]
+   ]
+  },
+  "pylint": {
+   "rows": 50,
+   "maps": 50,
+   "scenarios": 100,
+   "full_suite": 10,
+   "share_mean": 0.006923830846498276,
+   "share_max": 0.015209237404024557,
+   "share_max_at": "c23674554a7f S",
+   "share_median": 0.009360004109037898,
+   "share_mean_non_full": 0.007693145384998084,
+   "scenarios_with_any": 60,
+   "unrecorded_per_map_mean": 22.8,
+   "unrecorded_per_map_max": 30,
+   "selected_unrecorded_per_scenario_mean": 20,
+   "distinct_tests_selected": 30,
+   "decode_failures": 0,
+   "top_groups_mean_share": [
+    [
+     "tests/config/test_functional_config_loading.py::test_functional_config_loading",
+     0.0069238308464982645
+    ]
+   ]
+  },
+  "seaborn": {
+   "rows": 50,
+   "maps": 50,
+   "scenarios": 100,
+   "full_suite": 6,
+   "share_mean": 0.0,
+   "share_max": 0.0,
+   "share_max_at": "238603658164 S",
+   "share_median": 0.0,
+   "share_mean_non_full": 0.0,
+   "scenarios_with_any": 0,
+   "unrecorded_per_map_mean": 0,
+   "unrecorded_per_map_max": 0,
+   "selected_unrecorded_per_scenario_mean": 0,
+   "distinct_tests_selected": 0,
+   "decode_failures": 0,
+   "top_groups_mean_share": []
+  },
+  "sphinx": {
+   "rows": 50,
+   "maps": 50,
+   "scenarios": 100,
+   "full_suite": 6,
+   "share_mean": 0.0,
+   "share_max": 0.0,
+   "share_max_at": "342b30e1de39 S",
+   "share_median": 0.0,
+   "share_mean_non_full": 0.0,
+   "scenarios_with_any": 0,
+   "unrecorded_per_map_mean": 0,
+   "unrecorded_per_map_max": 0,
+   "selected_unrecorded_per_scenario_mean": 0,
+   "distinct_tests_selected": 0,
+   "decode_failures": 0,
+   "top_groups_mean_share": []
+  },
+  "sqlalchemy": {
+   "rows": 52,
+   "maps": 52,
+   "scenarios": 104,
+   "full_suite": 18,
+   "share_mean": 0.0002345259994459209,
+   "share_max": 0.0018906267147665965,
+   "share_max_at": "fe060eb8c4d4 S",
+   "share_median": 3.7890094643349e-05,
+   "share_mean_non_full": 0.00028361283653925316,
+   "scenarios_with_any": 86,
+   "unrecorded_per_map_mean": 401.13461538461536,
+   "unrecorded_per_map_max": 1742,
+   "selected_unrecorded_per_scenario_mean": 355.48837209302326,
+   "distinct_tests_selected": 1746,
+   "decode_failures": 0,
+   "top_groups_mean_share": [
+    [
+     "test/dialect/test_suite.py::ComponentReflectionTest_sqlite+pysqlite_3_54_1::test_get_multi_unique_constraints",
+     1.9643722104157514e-05
+    ],
+    [
+     "test/dialect/test_suite.py::ComponentReflectionTest_sqlite+pysqlite_3_54_1::test_get_multi_pk_constraint",
+     1.3566256771924683e-05
+    ],
+    [
+     "test/dialect/test_suite.py::ComponentReflectionTest_sqlite+pysqlite_3_54_1::test_get_multi_foreign_keys",
+     1.3244441509859831e-05
+    ]
+   ]
+  },
+  "sqlglot": {
+   "rows": 52,
+   "maps": 52,
+   "scenarios": 104,
+   "full_suite": 20,
+   "share_mean": 0.0,
+   "share_max": 0.0,
+   "share_max_at": "7f1cf60c8848 S",
+   "share_median": 0.0,
+   "share_mean_non_full": 0.0,
+   "scenarios_with_any": 0,
+   "unrecorded_per_map_mean": 0,
+   "unrecorded_per_map_max": 0,
+   "selected_unrecorded_per_scenario_mean": 0,
+   "distinct_tests_selected": 0,
+   "decode_failures": 0,
+   "top_groups_mean_share": []
+  },
+  "sympy": {
+   "rows": 50,
+   "maps": 50,
+   "scenarios": 100,
+   "full_suite": 0,
+   "share_mean": 0.0,
+   "share_max": 0.0,
+   "share_max_at": "d854b099d01c S",
+   "share_median": 0.0,
+   "share_mean_non_full": 0.0,
+   "scenarios_with_any": 0,
+   "unrecorded_per_map_mean": 0,
+   "unrecorded_per_map_max": 0,
+   "selected_unrecorded_per_scenario_mean": 0,
+   "distinct_tests_selected": 0,
+   "decode_failures": 0,
+   "top_groups_mean_share": []
+  },
+  "xarray": {
+   "rows": 50,
+   "maps": 50,
+   "scenarios": 100,
+   "full_suite": 16,
+   "share_mean": 0.0,
+   "share_max": 0.0,
+   "share_max_at": null,
+   "share_median": 0.0,
+   "share_mean_non_full": 0.0,
+   "scenarios_with_any": 0,
+   "unrecorded_per_map_mean": 0,
+   "unrecorded_per_map_max": 0,
+   "selected_unrecorded_per_scenario_mean": 0,
+   "distinct_tests_selected": 0,
+   "decode_failures": 0,
+   "top_groups_mean_share": []
+  }
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "project": "loguru",
+ "tool": "impacted no-dep-files",
+ "settings": {
+  "module": "loguru",
+  "tests_dir": "tests",
+  "layout": "loguru/ package at the root, tests/ at the root (pyproject.toml [tool.pytest.ini_options] sets no testpaths)"
+ },
+ "pairs": 5,
+ "checks": [
+  {
+   "id": "06e0d3adfed771a1c87fd0ca42f4b302dcdd5d5c",
+   "sc": "S",
+   "dependency_files_changed": [
+    "pyproject.toml"
+   ],
+   "default_files": 144,
+   "nodep_files": 139,
+   "ok": true,
+   "verdict": "dependency file changed: subset",
+   "errors": {}
+  },
+  {
+   "id": "06e0d3adfed771a1c87fd0ca42f4b302dcdd5d5c",
+   "sc": "F",
+   "dependency_files_changed": [
+    "pyproject.toml"
+   ],
+   "default_files": 144,
+   "nodep_files": 144,
+   "ok": true,
+   "verdict": "dependency file changed: subset",
+   "errors": {}
+  },
+  {
+   "id": "08e7ccc8c77b2c537b2999268b646b4616b19f6e",
+   "sc": "S",
+   "dependency_files_changed": [
+    "pyproject.toml"
+   ],
+   "default_files": 140,
+   "nodep_files": 135,
+   "ok": true,
+   "verdict": "dependency file changed: subset",
+   "errors": {}
+  },
+  {
+   "id": "08e7ccc8c77b2c537b2999268b646b4616b19f6e",
+   "sc": "F",
+   "dependency_files_changed": [
+    "pyproject.toml"
+   ],
+   "default_files": 140,
+   "nodep_files": 135,
+   "ok": true,
+   "verdict": "dependency file changed: subset",
+   "errors": {}
+  },
+  {
+   "id": "11cc211966bbdd8c8a98b541c5ed841574753c6d",
+   "sc": "S",
+   "dependency_files_changed": [
+    "pyproject.toml"
+   ],
+   "default_files": 140,
+   "nodep_files": 0,
+   "ok": true,
+   "verdict": "dependency file changed: subset",
+   "errors": {}
+  },
+  {
+   "id": "11cc211966bbdd8c8a98b541c5ed841574753c6d",
+   "sc": "F",
+   "dependency_files_changed": [
+    "pyproject.toml"
+   ],
+   "default_files": 140,
+   "nodep_files": 140,
+   "ok": true,
+   "verdict": "dependency file changed: subset",
+   "errors": {}
+  },
+  {
+   "id": "148da56181a16c21cb37fc8bf5342f5b14ded845",
+   "sc": "S",
+   "dependency_files_changed": [],
+   "default_files": 0,
+   "nodep_files": 0,
+   "ok": true,
+   "verdict": "no dependency file changed: equal",
+   "errors": {}
+  },
+  {
+   "id": "148da56181a16c21cb37fc8bf5342f5b14ded845",
+   "sc": "F",
+   "dependency_files_changed": [],
+   "default_files": 144,
+   "nodep_files": 144,
+   "ok": true,
+   "verdict": "no dependency file changed: equal",
+   "errors": {}
+  },
+  {
+   "id": "24c551305fbe7bc240460c5eb08bc2bdacf79f62",
+   "sc": "S",
+   "dependency_files_changed": [
+    "pyproject.toml"
+   ],
+   "default_files": 144,
+   "nodep_files": 0,
+   "ok": true,
+   "verdict": "dependency file changed: subset",
+   "errors": {}
+  },
+  {
+   "id": "24c551305fbe7bc240460c5eb08bc2bdacf79f62",
+   "sc": "F",
+   "dependency_files_changed": [
+    "pyproject.toml"
+   ],
+   "default_files": 144,
+   "nodep_files": 0,
+   "ok": true,
+   "verdict": "dependency file changed: subset",
+   "errors": {}
+  }
+ ],
+ "all_ok": true,
+ "rule": "no dependency file changed: equal to default; changed: subset of default",
+ "tag": "proviso-v2.6.2",
+ "machine": "cloud",
+ "at": "2026-12-22T16:14:29Z"
+}

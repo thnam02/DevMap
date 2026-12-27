@@ -1,0 +1,6538 @@
+{
+ "written": "2026-12-25T14:13:53Z",
+ "totals": {
+  "frame": 130,
+  "run": 130,
+  "classified": 130,
+  "errors": [],
+  "stored_skipped_func_sum": 119146,
+  "match_stored": 130,
+  "mismatch": [],
+  "pairs_all_unchanged": 130,
+  "pairs_some_differ": [],
+  "tests": 119146,
+  "tests_all_unchanged": 119146,
+  "tests_some_differ": 0,
+  "failing_skipped": [],
+  "pairs_with_failing": 25,
+  "valuerts_vs_independent_disagree": [],
+  "per_project": {
+   "dask": {
+    "pairs": 10,
+    "skipped": 20802,
+    "stored": 20802,
+    "unchanged": 20802,
+    "with_failing": 0
+   },
+   "datasette": {
+    "pairs": 10,
+    "skipped": 643,
+    "stored": 643,
+    "unchanged": 643,
+    "with_failing": 2
+   },
+   "loguru": {
+    "pairs": 21,
+    "skipped": 14939,
+    "stored": 14939,
+    "unchanged": 14939,
+    "with_failing": 1
+   },
+   "pvlib": {
+    "pairs": 20,
+    "skipped": 1019,
+    "stored": 1019,
+    "unchanged": 1019,
+    "with_failing": 6
+   },
+   "pygments": {
+    "pairs": 2,
+    "skipped": 342,
+    "stored": 342,
+    "unchanged": 342,
+    "with_failing": 0
+   },
+   "pylint": {
+    "pairs": 11,
+    "skipped": 565,
+    "stored": 565,
+    "unchanged": 565,
+    "with_failing": 1
+   },
+   "seaborn": {
+    "pairs": 14,
+    "skipped": 2682,
+    "stored": 2682,
+    "unchanged": 2682,
+    "with_failing": 4
+   },
+   "sphinx": {
+    "pairs": 9,
+    "skipped": 3871,
+    "stored": 3871,
+    "unchanged": 3871,
+    "with_failing": 1
+   },
+   "sqlalchemy": {
+    "pairs": 7,
+    "skipped": 48601,
+    "stored": 48601,
+    "unchanged": 48601,
+    "with_failing": 1
+   },
+   "sqlglot": {
+    "pairs": 6,
+    "skipped": 2640,
+    "stored": 2640,
+    "unchanged": 2640,
+    "with_failing": 1
+   },
+   "sympy": {
+    "pairs": 15,
+    "skipped": 2421,
+    "stored": 2421,
+    "unchanged": 2421,
+    "with_failing": 8
+   },
+   "xarray": {
+    "pairs": 5,
+    "skipped": 20621,
+    "stored": 20621,
+    "unchanged": 20621,
+    "with_failing": 0
+   }
+  },
+  "impact_module": "/home/thnam/proviso-dev/src/dc_engine/impact.py",
+  "cases_without_v26_row": {},
+  "earlier": {
+   "written": "2026-12-17T15:23:23Z",
+   "totals": {
+    "frame": 131,
+    "classified": 131,
+    "match_stored": 129,
+    "mismatch": [
+     "pylint 21cf77eb4e4c F: 107 against stored 106",
+     "pylint 21cf77eb4e4c S: 107 against stored 106"
+    ],
+    "tests": 119151,
+    "tests_all_unchanged": 119151,
+    "pairs_all_unchanged": 131,
+    "pairs_with_failing": 25
+   },
+   "per_project": {
+    "dask": {
+     "pairs": 10,
+     "skipped": 20802
+    },
+    "datasette": {
+     "pairs": 10,
+     "skipped": 643
+    },
+    "loguru": {
+     "pairs": 21,
+     "skipped": 14939
+    },
+    "pvlib": {
+     "pairs": 20,
+     "skipped": 1019
+    },
+    "pygments": {
+     "pairs": 2,
+     "skipped": 342
+    },
+    "pylint": {
+     "pairs": 11,
+     "skipped": 565
+    },
+    "seaborn": {
+     "pairs": 14,
+     "skipped": 2685
+    },
+    "sphinx": {
+     "pairs": 10,
+     "skipped": 3872
+    },
+    "sqlalchemy": {
+     "pairs": 7,
+     "skipped": 48601
+    },
+    "sqlglot": {
+     "pairs": 6,
+     "skipped": 2640
+    },
+    "sympy": {
+     "pairs": 15,
+     "skipped": 2421
+    },
+    "xarray": {
+     "pairs": 5,
+     "skipped": 20622
+    }
+   },
+   "only_earlier": [
+    "sphinx f3e8999a5336 S"
+   ],
+   "only_now": []
+  }
+ },
+ "entries": [
+  {
+   "pair": "dask 14f5a90e5628 F",
+   "map": "dask/b1/14f5a90e5628/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 131,
+   "stored_skipped_func": 44,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 44,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 44
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "dask/_expr.py:528": {
+      "qualname": "Expr.__dask_annotations__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 44,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/dask/14f5a90e5628510f9554a3f1f6572bf4f073f9f6/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "dask 14f5a90e5628 S",
+   "map": "dask/b1/14f5a90e5628/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 131,
+   "stored_skipped_func": 44,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 44,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 44
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "dask/_expr.py:528": {
+      "qualname": "Expr.__dask_annotations__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 44,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/dask/14f5a90e5628510f9554a3f1f6572bf4f073f9f6/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "dask 500bdadfba82 F",
+   "map": "dask/b1/500bdadfba82/covmap.json",
+   "changed_funcs": 18,
+   "doc_format_only_funcs": 17,
+   "ref": 12280,
+   "stored_skipped_func": 10266,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 10266,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 10266
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "dask/_expr.py:296": {
+      "qualname": "Expr.rewrite",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/_expr.py:465": {
+      "qualname": "Expr.lower_once",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/_task_spec.py:279": {
+      "qualname": "resolve_aliases",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/_task_spec.py:442": {
+      "qualname": "GraphNode.fuse",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/_task_spec.py:1051": {
+      "qualname": "execute_graph",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/array/_shuffle.py:95": {
+      "qualname": "_calculate_new_chunksizes",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/_collection.py:1281": {
+      "qualname": "FrameBase.repartition",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/_collection.py:3329": {
+      "qualname": "DataFrame.set_index",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/_collection.py:4716": {
+      "qualname": "Index.map",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/_expr.py:3097": {
+      "qualname": "DelayedsExpr._layer",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/_expr.py:3879": {
+      "qualname": "plain_column_projection",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/io/_delayed.py:77": {
+      "qualname": "from_delayed",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/io/parquet.py:881": {
+      "qualname": "ReadParquetPyarrowFS.approx_statistics",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/io/parquet.py:1000": {
+      "qualname": "ReadParquetPyarrowFS._dataset_info",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/order.py:81": {
+      "qualname": "order",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 10266,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/dask/500bdadfba825b80da24c0060333dc9fb2fdaa82/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "dask 500bdadfba82 S",
+   "map": "dask/b1/500bdadfba82/covmap.json",
+   "changed_funcs": 18,
+   "doc_format_only_funcs": 17,
+   "ref": 12282,
+   "stored_skipped_func": 10268,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 10268,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 10268
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "dask/_expr.py:296": {
+      "qualname": "Expr.rewrite",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/_expr.py:465": {
+      "qualname": "Expr.lower_once",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/_task_spec.py:279": {
+      "qualname": "resolve_aliases",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/_task_spec.py:442": {
+      "qualname": "GraphNode.fuse",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/_task_spec.py:1051": {
+      "qualname": "execute_graph",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/array/_shuffle.py:95": {
+      "qualname": "_calculate_new_chunksizes",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/_collection.py:1281": {
+      "qualname": "FrameBase.repartition",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/_collection.py:3329": {
+      "qualname": "DataFrame.set_index",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/_collection.py:4716": {
+      "qualname": "Index.map",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/_expr.py:3097": {
+      "qualname": "DelayedsExpr._layer",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/_expr.py:3879": {
+      "qualname": "plain_column_projection",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/io/_delayed.py:77": {
+      "qualname": "from_delayed",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/io/parquet.py:881": {
+      "qualname": "ReadParquetPyarrowFS.approx_statistics",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/dataframe/dask_expr/io/parquet.py:1000": {
+      "qualname": "ReadParquetPyarrowFS._dataset_info",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "dask/order.py:81": {
+      "qualname": "order",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 10268,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/dask/500bdadfba825b80da24c0060333dc9fb2fdaa82/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "dask 9606e8806110 F",
+   "map": "dask/b1/9606e8806110/covmap.json",
+   "changed_funcs": 8,
+   "doc_format_only_funcs": 1,
+   "ref": 200,
+   "stored_skipped_func": 16,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 16,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 16
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "dask/array/percentile.py:69": {
+      "qualname": "percentile",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 16,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/dask/9606e880611017c0c73b4dfabf8421fbf39a7ece/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "dask 9606e8806110 S",
+   "map": "dask/b1/9606e8806110/covmap.json",
+   "changed_funcs": 8,
+   "doc_format_only_funcs": 1,
+   "ref": 218,
+   "stored_skipped_func": 16,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 16,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 16
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "dask/array/percentile.py:69": {
+      "qualname": "percentile",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 16,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/dask/9606e880611017c0c73b4dfabf8421fbf39a7ece/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "dask ef1c0131b62f F",
+   "map": "dask/b1/ef1c0131b62f/covmap.json",
+   "changed_funcs": 7,
+   "doc_format_only_funcs": 2,
+   "ref": 4598,
+   "stored_skipped_func": 59,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 59,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 59
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "dask/blockwise.py:586": {
+      "qualname": "Blockwise.dims",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 59,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/dask/ef1c0131b62f5150a9d31e689990927b97d222a1/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "dask ef1c0131b62f S",
+   "map": "dask/b1/ef1c0131b62f/covmap.json",
+   "changed_funcs": 7,
+   "doc_format_only_funcs": 2,
+   "ref": 4598,
+   "stored_skipped_func": 59,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 59,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 59
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "dask/blockwise.py:586": {
+      "qualname": "Blockwise.dims",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 59,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/dask/ef1c0131b62f5150a9d31e689990927b97d222a1/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "dask f1595e9338bd F",
+   "map": "dask/b1/f1595e9338bd/covmap.json",
+   "changed_funcs": 9,
+   "doc_format_only_funcs": 2,
+   "ref": 2342,
+   "stored_skipped_func": 15,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 15,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 15
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "dask/_task_spec.py:957": {
+      "qualname": "Dict.__getitem__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 15,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/dask/f1595e9338bdd38ce694ea7bb12ca54c07e01a11/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "dask f1595e9338bd S",
+   "map": "dask/b1/f1595e9338bd/covmap.json",
+   "changed_funcs": 9,
+   "doc_format_only_funcs": 2,
+   "ref": 2344,
+   "stored_skipped_func": 15,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 15,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 15
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "dask/_task_spec.py:957": {
+      "qualname": "Dict.__getitem__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 15,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/dask/f1595e9338bdd38ce694ea7bb12ca54c07e01a11/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "datasette 9bce2eec7c2b S",
+   "map": "datasette/b1/9bce2eec7c2b/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 6,
+   "doc_format_only_funcs": 2,
+   "ref": 1959,
+   "stored_skipped_func": 1,
+   "failing": 3,
+   "failing_in_ref": 2,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "datasette/telemetry.py:97": {
+      "qualname": "sql_operation_name",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/datasette/9bce2eec7c2b68dec545dcdd1810a5dcebf98d30/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "datasette b338c6f5f6b3 F",
+   "map": "datasette/b1/b338c6f5f6b3/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 1449,
+   "stored_skipped_func": 1,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "datasette/app.py:2989": {
+      "qualname": "Datasette._startup_sequence",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/datasette/b338c6f5f6b39dd3e0a341431f071d8cecb0d12b/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "datasette b338c6f5f6b3 S",
+   "map": "datasette/b1/b338c6f5f6b3/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 1493,
+   "stored_skipped_func": 7,
+   "failing": 22,
+   "failing_in_ref": 22,
+   "proviso": {
+    "skipped": 7,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 7
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "datasette/app.py:2989": {
+      "qualname": "Datasette._startup_sequence",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 7,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/datasette/b338c6f5f6b39dd3e0a341431f071d8cecb0d12b/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "datasette b80535c48a21 S",
+   "map": "datasette/b1/b80535c48a21/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 1,
+   "stored_skipped_func": 1,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "datasette/telemetry_testing.py:381": {
+      "qualname": "assert_package_never_imports_sdk",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/datasette/b80535c48a2160e455d50e17b95fa6474acab792/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "datasette d9457d782e0f F",
+   "map": "datasette/b1/d9457d782e0f/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 3,
+   "ref": 2,
+   "stored_skipped_func": 2,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 2,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 2
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "datasette/telemetry_registry.py:98": {
+      "qualname": "SpanName.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "datasette/telemetry_registry.py:120": {
+      "qualname": "MetricName.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 2,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/datasette/d9457d782e0f3cc2623796eae6eba655065710ad/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "datasette d9457d782e0f S",
+   "map": "datasette/b1/d9457d782e0f/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 3,
+   "ref": 2,
+   "stored_skipped_func": 2,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 2,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 2
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "datasette/telemetry_registry.py:98": {
+      "qualname": "SpanName.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "datasette/telemetry_registry.py:120": {
+      "qualname": "MetricName.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 2,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/datasette/d9457d782e0f3cc2623796eae6eba655065710ad/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "datasette e036907fc38f F",
+   "map": "datasette/b1/e036907fc38f/valuerts-v2.5/covmap.json",
+   "changed_funcs": 5,
+   "doc_format_only_funcs": 1,
+   "ref": 330,
+   "stored_skipped_func": 311,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 311,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 311
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "datasette/utils/sqlite.py:124": {
+      "qualname": "sqlite_hidden_table_names",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 311,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/datasette/e036907fc38f1040bb5f968278a330b608f20ded/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "datasette e036907fc38f S",
+   "map": "datasette/b1/e036907fc38f/valuerts-v2.5/covmap.json",
+   "changed_funcs": 5,
+   "doc_format_only_funcs": 1,
+   "ref": 457,
+   "stored_skipped_func": 316,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 316,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 316
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "datasette/utils/sqlite.py:124": {
+      "qualname": "sqlite_hidden_table_names",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 316,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/datasette/e036907fc38f1040bb5f968278a330b608f20ded/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "datasette faff4c8820b2 F",
+   "map": "datasette/b1/faff4c8820b2/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 76,
+   "stored_skipped_func": 1,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "datasette/views/base.py:23": {
+      "qualname": "DatasetteError.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/datasette/faff4c8820b231bfd771592cbe588e09834f5577/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "datasette faff4c8820b2 S",
+   "map": "datasette/b1/faff4c8820b2/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 76,
+   "stored_skipped_func": 1,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "datasette/views/base.py:23": {
+      "qualname": "DatasetteError.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/datasette/faff4c8820b231bfd771592cbe588e09834f5577/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 2e789f7a4bc8 F",
+   "map": "loguru/b1/2e789f7a4bc8/valuerts-v2.5/covmap.json",
+   "changed_funcs": 43,
+   "doc_format_only_funcs": 32,
+   "ref": 1230,
+   "stored_skipped_func": 1021,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1021,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1021
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_recattrs.py:8": {
+      "qualname": "RecordLevel.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:13": {
+      "qualname": "RecordLevel.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:16": {
+      "qualname": "RecordLevel.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:23": {
+      "qualname": "RecordFile.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:27": {
+      "qualname": "RecordFile.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:30": {
+      "qualname": "RecordFile.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:37": {
+      "qualname": "RecordThread.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:41": {
+      "qualname": "RecordThread.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:44": {
+      "qualname": "RecordThread.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:51": {
+      "qualname": "RecordProcess.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:55": {
+      "qualname": "RecordProcess.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:58": {
+      "qualname": "RecordProcess.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:65": {
+      "qualname": "RecordException.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:68": {
+      "qualname": "RecordException.__reduce__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:83": {
+      "qualname": "RecordException._from_pickled_value",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:9": {
+      "qualname": "StreamSink.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:15": {
+      "qualname": "StreamSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:20": {
+      "qualname": "StreamSink.stop",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:24": {
+      "qualname": "StreamSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:31": {
+      "qualname": "StandardSink.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:34": {
+      "qualname": "StandardSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:61": {
+      "qualname": "StandardSink.stop",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:64": {
+      "qualname": "StandardSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:69": {
+      "qualname": "AsyncSink.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:75": {
+      "qualname": "AsyncSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:94": {
+      "qualname": "AsyncSink.stop",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:98": {
+      "qualname": "AsyncSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:106": {
+      "qualname": "AsyncSink._complete_task",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:126": {
+      "qualname": "CallableSink.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:129": {
+      "qualname": "CallableSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:132": {
+      "qualname": "CallableSink.stop",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:135": {
+      "qualname": "CallableSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1021,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/2e789f7a4bc8deb3e2e5e16cdc877dd31f83e0d4/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 2e789f7a4bc8 S",
+   "map": "loguru/b1/2e789f7a4bc8/valuerts-v2.5/covmap.json",
+   "changed_funcs": 43,
+   "doc_format_only_funcs": 32,
+   "ref": 1230,
+   "stored_skipped_func": 1021,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1021,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1021
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_recattrs.py:8": {
+      "qualname": "RecordLevel.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:13": {
+      "qualname": "RecordLevel.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:16": {
+      "qualname": "RecordLevel.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:23": {
+      "qualname": "RecordFile.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:27": {
+      "qualname": "RecordFile.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:30": {
+      "qualname": "RecordFile.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:37": {
+      "qualname": "RecordThread.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:41": {
+      "qualname": "RecordThread.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:44": {
+      "qualname": "RecordThread.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:51": {
+      "qualname": "RecordProcess.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:55": {
+      "qualname": "RecordProcess.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:58": {
+      "qualname": "RecordProcess.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:65": {
+      "qualname": "RecordException.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:68": {
+      "qualname": "RecordException.__reduce__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:83": {
+      "qualname": "RecordException._from_pickled_value",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:9": {
+      "qualname": "StreamSink.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:15": {
+      "qualname": "StreamSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:20": {
+      "qualname": "StreamSink.stop",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:24": {
+      "qualname": "StreamSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:31": {
+      "qualname": "StandardSink.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:34": {
+      "qualname": "StandardSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:61": {
+      "qualname": "StandardSink.stop",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:64": {
+      "qualname": "StandardSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:69": {
+      "qualname": "AsyncSink.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:75": {
+      "qualname": "AsyncSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:94": {
+      "qualname": "AsyncSink.stop",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:98": {
+      "qualname": "AsyncSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:106": {
+      "qualname": "AsyncSink._complete_task",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:126": {
+      "qualname": "CallableSink.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:129": {
+      "qualname": "CallableSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:132": {
+      "qualname": "CallableSink.stop",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:135": {
+      "qualname": "CallableSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1021,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/2e789f7a4bc8deb3e2e5e16cdc877dd31f83e0d4/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 2f7007afcba2 F",
+   "map": "loguru/b1/2f7007afcba2/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 138,
+   "stored_skipped_func": 30,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 30,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 30
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_simple_sinks.py:34": {
+      "qualname": "StandardSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 30,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/2f7007afcba2f1093ffb0f87045e95be76689d66/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 2f7007afcba2 S",
+   "map": "loguru/b1/2f7007afcba2/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 138,
+   "stored_skipped_func": 30,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 30,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 30
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_simple_sinks.py:34": {
+      "qualname": "StandardSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 30,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/2f7007afcba2f1093ffb0f87045e95be76689d66/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 31d02f046d45 F",
+   "map": "loguru/b1/31d02f046d45/valuerts-v2.5/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 4,
+   "ref": 1004,
+   "stored_skipped_func": 1004,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1004,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1004
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_logger.py:1516": {
+      "qualname": "Logger.level",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_logger.py:2067": {
+      "qualname": "Logger.exception",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_logger.py:2076": {
+      "qualname": "Logger.start",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_logger.py:2092": {
+      "qualname": "Logger.stop",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1004,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/31d02f046d45777953c467d3527bddb5164b6f03/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 31d02f046d45 S",
+   "map": "loguru/b1/31d02f046d45/valuerts-v2.5/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 4,
+   "ref": 1012,
+   "stored_skipped_func": 1012,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1012,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1012
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_logger.py:1516": {
+      "qualname": "Logger.level",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_logger.py:2067": {
+      "qualname": "Logger.exception",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_logger.py:2076": {
+      "qualname": "Logger.start",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_logger.py:2092": {
+      "qualname": "Logger.stop",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1012,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/31d02f046d45777953c467d3527bddb5164b6f03/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 7608a014df0f S",
+   "map": "loguru/b1/7608a014df0f/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 2,
+   "ref": 1118,
+   "stored_skipped_func": 1118,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1118,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1118
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_logger.py:259": {
+      "qualname": "Logger.add",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_logger.py:1828": {
+      "qualname": "Logger.reinstall",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1118,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/7608a014df0fa5c3322dec032345482aa5305a56/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 8854a12c8a61 F",
+   "map": "loguru/b1/8854a12c8a61/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 1094,
+   "stored_skipped_func": 1092,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1092,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1092
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_logger.py:250": {
+      "qualname": "Logger.add",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1092,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/8854a12c8a61ec1a5cadbd83e59be1553db0874f/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 8854a12c8a61 S",
+   "map": "loguru/b1/8854a12c8a61/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 1112,
+   "stored_skipped_func": 1110,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1110,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1110
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_logger.py:250": {
+      "qualname": "Logger.add",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1110,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/8854a12c8a61ec1a5cadbd83e59be1553db0874f/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 8a4e85993a64 F",
+   "map": "loguru/b1/8a4e85993a64/valuerts-v2.5/covmap.json",
+   "changed_funcs": 36,
+   "doc_format_only_funcs": 35,
+   "ref": 765,
+   "stored_skipped_func": 728,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 728,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 728
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_recattrs.py:17": {
+      "qualname": "RecordLevel.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:29": {
+      "qualname": "RecordLevel.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:38": {
+      "qualname": "RecordLevel.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:62": {
+      "qualname": "RecordFile.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:72": {
+      "qualname": "RecordFile.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:81": {
+      "qualname": "RecordFile.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:105": {
+      "qualname": "RecordThread.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:115": {
+      "qualname": "RecordThread.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:124": {
+      "qualname": "RecordThread.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:148": {
+      "qualname": "RecordProcess.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:158": {
+      "qualname": "RecordProcess.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:167": {
+      "qualname": "RecordProcess.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:192": {
+      "qualname": "RecordException.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:201": {
+      "qualname": "RecordException.__reduce__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:225": {
+      "qualname": "RecordException._from_pickled_value",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:21": {
+      "qualname": "StreamSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:36": {
+      "qualname": "StreamSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:58": {
+      "qualname": "StandardSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:94": {
+      "qualname": "StandardSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:119": {
+      "qualname": "AsyncSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:148": {
+      "qualname": "AsyncSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:162": {
+      "qualname": "AsyncSink._complete_task",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:196": {
+      "qualname": "CallableSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:208": {
+      "qualname": "CallableSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:13": {
+      "qualname": "Frequencies.hourly",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:27": {
+      "qualname": "Frequencies.daily",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:41": {
+      "qualname": "Frequencies.weekly",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:55": {
+      "qualname": "Frequencies.monthly",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:73": {
+      "qualname": "Frequencies.yearly",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:89": {
+      "qualname": "parse_size",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:126": {
+      "qualname": "parse_duration",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:179": {
+      "qualname": "parse_frequency",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:202": {
+      "qualname": "parse_day",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:240": {
+      "qualname": "parse_time",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:284": {
+      "qualname": "parse_daytime",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 728,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/8a4e85993a641c4f3749d65fb41c6d89e565cdbf/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 8a4e85993a64 S",
+   "map": "loguru/b1/8a4e85993a64/valuerts-v2.5/covmap.json",
+   "changed_funcs": 36,
+   "doc_format_only_funcs": 35,
+   "ref": 952,
+   "stored_skipped_func": 915,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 915,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 915
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_recattrs.py:17": {
+      "qualname": "RecordLevel.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:29": {
+      "qualname": "RecordLevel.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:38": {
+      "qualname": "RecordLevel.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:62": {
+      "qualname": "RecordFile.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:72": {
+      "qualname": "RecordFile.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:81": {
+      "qualname": "RecordFile.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:105": {
+      "qualname": "RecordThread.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:115": {
+      "qualname": "RecordThread.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:124": {
+      "qualname": "RecordThread.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:148": {
+      "qualname": "RecordProcess.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:158": {
+      "qualname": "RecordProcess.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:167": {
+      "qualname": "RecordProcess.__format__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:192": {
+      "qualname": "RecordException.__repr__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:201": {
+      "qualname": "RecordException.__reduce__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_recattrs.py:225": {
+      "qualname": "RecordException._from_pickled_value",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:21": {
+      "qualname": "StreamSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:36": {
+      "qualname": "StreamSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:58": {
+      "qualname": "StandardSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:94": {
+      "qualname": "StandardSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:119": {
+      "qualname": "AsyncSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:148": {
+      "qualname": "AsyncSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:162": {
+      "qualname": "AsyncSink._complete_task",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:196": {
+      "qualname": "CallableSink.write",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_simple_sinks.py:208": {
+      "qualname": "CallableSink.tasks_to_complete",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:13": {
+      "qualname": "Frequencies.hourly",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:27": {
+      "qualname": "Frequencies.daily",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:41": {
+      "qualname": "Frequencies.weekly",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:55": {
+      "qualname": "Frequencies.monthly",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:73": {
+      "qualname": "Frequencies.yearly",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:89": {
+      "qualname": "parse_size",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:126": {
+      "qualname": "parse_duration",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:179": {
+      "qualname": "parse_frequency",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:202": {
+      "qualname": "parse_day",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:240": {
+      "qualname": "parse_time",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "loguru/_string_parsers.py:284": {
+      "qualname": "parse_daytime",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 915,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/8a4e85993a641c4f3749d65fb41c6d89e565cdbf/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 92952b912c6e F",
+   "map": "loguru/b1/92952b912c6e/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 1118,
+   "stored_skipped_func": 1033,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1033,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1033
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_logger.py:259": {
+      "qualname": "Logger.add",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1033,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/92952b912c6e32866f2ec3dd6bee2aa5403d418b/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 92952b912c6e S",
+   "map": "loguru/b1/92952b912c6e/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 1171,
+   "stored_skipped_func": 1033,
+   "failing": 2,
+   "failing_in_ref": 2,
+   "proviso": {
+    "skipped": 1033,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1033
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_logger.py:259": {
+      "qualname": "Logger.add",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1033,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/92952b912c6e32866f2ec3dd6bee2aa5403d418b/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 940b7cfea0be F",
+   "map": "loguru/b1/940b7cfea0be/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 4,
+   "stored_skipped_func": 4,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 4,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 4
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_string_parsers.py:59": {
+      "qualname": "parse_duration",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 4,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/940b7cfea0be455a3f060aaccd216871b41becd0/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru 940b7cfea0be S",
+   "map": "loguru/b1/940b7cfea0be/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 88,
+   "stored_skipped_func": 88,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 88,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 88
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_string_parsers.py:59": {
+      "qualname": "parse_duration",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 88,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/940b7cfea0be455a3f060aaccd216871b41becd0/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru ab794fe877ae F",
+   "map": "loguru/b1/ab794fe877ae/valuerts-v2.5/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 35,
+   "stored_skipped_func": 35,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 35,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 35
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_logger.py:1815": {
+      "qualname": "Logger._change_activation",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 35,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/ab794fe877aec731a6ef7d6e59acee35f1dd4530/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru ab794fe877ae S",
+   "map": "loguru/b1/ab794fe877ae/valuerts-v2.5/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 35,
+   "stored_skipped_func": 35,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 35,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 35
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_logger.py:1815": {
+      "qualname": "Logger._change_activation",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 35,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/ab794fe877aec731a6ef7d6e59acee35f1dd4530/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru b64e1d537ffb F",
+   "map": "loguru/b1/b64e1d537ffb/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 968,
+   "stored_skipped_func": 776,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 776,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 776
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_logger.py:243": {
+      "qualname": "Logger.add",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 776,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/b64e1d537ffb367e419eaab784920f7d1a809409/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru b64e1d537ffb S",
+   "map": "loguru/b1/b64e1d537ffb/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 1104,
+   "stored_skipped_func": 776,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 776,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 776
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_logger.py:243": {
+      "qualname": "Logger.add",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 776,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/b64e1d537ffb367e419eaab784920f7d1a809409/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru ef12cbbaf54f F",
+   "map": "loguru/b1/ef12cbbaf54f/valuerts-v2.5/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 1039,
+   "stored_skipped_func": 1039,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1039,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1039
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_logger.py:1535": {
+      "qualname": "Logger.level",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1039,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/ef12cbbaf54fb2e64ca66b0a90675cdf9e8a522f/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "loguru ef12cbbaf54f S",
+   "map": "loguru/b1/ef12cbbaf54f/valuerts-v2.5/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 1039,
+   "stored_skipped_func": 1039,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1039,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1039
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "loguru/_logger.py:1535": {
+      "qualname": "Logger.level",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1039,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/loguru/ef12cbbaf54fb2e64ca66b0a90675cdf9e8a522f/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 2093264f6f5e F",
+   "map": "pvlib/b1/2093264f6f5e/valuerts-v2.5/covmap.json",
+   "changed_funcs": 7,
+   "doc_format_only_funcs": 1,
+   "ref": 2,
+   "stored_skipped_func": 2,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 2,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 2
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/tools.py:537": {
+      "qualname": "normalize_max2one",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 2,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/2093264f6f5e0460a4231eb0e917d0894d76df8e/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 2093264f6f5e S",
+   "map": "pvlib/b1/2093264f6f5e/valuerts-v2.5/covmap.json",
+   "changed_funcs": 7,
+   "doc_format_only_funcs": 1,
+   "ref": 12,
+   "stored_skipped_func": 9,
+   "failing": 1,
+   "failing_in_ref": 1,
+   "proviso": {
+    "skipped": 9,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 9
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/tools.py:537": {
+      "qualname": "normalize_max2one",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 9,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/2093264f6f5e0460a4231eb0e917d0894d76df8e/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 258f78f61c3c F",
+   "map": "pvlib/b1/258f78f61c3c/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 3,
+   "stored_skipped_func": 3,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 3,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 3
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/iotools/psm4.py:626": {
+      "qualname": "read_nsrdb_psm4",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 3,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/258f78f61c3c47dbf2ed8b12d997f0c08d3fedb6/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 258f78f61c3c S",
+   "map": "pvlib/b1/258f78f61c3c/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 7,
+   "stored_skipped_func": 3,
+   "failing": 1,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 3,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 3
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/iotools/psm4.py:626": {
+      "qualname": "read_nsrdb_psm4",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 3,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/258f78f61c3c47dbf2ed8b12d997f0c08d3fedb6/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 2aa17b4f0bfd F",
+   "map": "pvlib/b1/2aa17b4f0bfd/valuerts-v2.5/covmap.json",
+   "changed_funcs": 12,
+   "doc_format_only_funcs": 10,
+   "ref": 134,
+   "stored_skipped_func": 101,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 101,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 101
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/inverter.py:53": {
+      "qualname": "sandia",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/inverter.py:140": {
+      "qualname": "sandia_multi",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/inverter.py:202": {
+      "qualname": "adr",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/inverter.py:445": {
+      "qualname": "fit_sandia",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/ivtools/sdm/cec.py:2": {
+      "qualname": "fit_cec_sam",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/ivtools/sdm/desoto.py:16": {
+      "qualname": "fit_desoto",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/ivtools/sdm/desoto.py:220": {
+      "qualname": "fit_desoto_sandia",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/ivtools/sdm/pvsyst.py:24": {
+      "qualname": "fit_pvsyst_sandia",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/ivtools/sdm/pvsyst.py:224": {
+      "qualname": "pvsyst_temperature_coeff",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/ivtools/sdm/pvsyst.py:313": {
+      "qualname": "fit_pvsyst_iec61853_sandia_2025",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 101,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/2aa17b4f0bfdd454e7edd1166f6825d14758219f/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 2aa17b4f0bfd S",
+   "map": "pvlib/b1/2aa17b4f0bfd/valuerts-v2.5/covmap.json",
+   "changed_funcs": 12,
+   "doc_format_only_funcs": 10,
+   "ref": 141,
+   "stored_skipped_func": 101,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 101,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 101
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/inverter.py:53": {
+      "qualname": "sandia",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/inverter.py:140": {
+      "qualname": "sandia_multi",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/inverter.py:202": {
+      "qualname": "adr",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/inverter.py:445": {
+      "qualname": "fit_sandia",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/ivtools/sdm/cec.py:2": {
+      "qualname": "fit_cec_sam",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/ivtools/sdm/desoto.py:16": {
+      "qualname": "fit_desoto",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/ivtools/sdm/desoto.py:220": {
+      "qualname": "fit_desoto_sandia",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/ivtools/sdm/pvsyst.py:24": {
+      "qualname": "fit_pvsyst_sandia",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/ivtools/sdm/pvsyst.py:224": {
+      "qualname": "pvsyst_temperature_coeff",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/ivtools/sdm/pvsyst.py:313": {
+      "qualname": "fit_pvsyst_iec61853_sandia_2025",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 101,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/2aa17b4f0bfdd454e7edd1166f6825d14758219f/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 47b8df2ad5fc F",
+   "map": "pvlib/b1/47b8df2ad5fc/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 93,
+   "stored_skipped_func": 93,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 93,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 93
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/irradiance.py:33": {
+      "qualname": "get_extra_radiation",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 93,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/47b8df2ad5fc2e54c1e5d6bc6e667a30deb2eabd/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 47b8df2ad5fc S",
+   "map": "pvlib/b1/47b8df2ad5fc/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 246,
+   "stored_skipped_func": 99,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 99,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 99
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/irradiance.py:33": {
+      "qualname": "get_extra_radiation",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 99,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/47b8df2ad5fc2e54c1e5d6bc6e667a30deb2eabd/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 5953f82f30df F",
+   "map": "pvlib/b1/5953f82f30df/valuerts-v2.5/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 3,
+   "ref": 71,
+   "stored_skipped_func": 60,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 60,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 60
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/singlediode.py:59": {
+      "qualname": "bishop88",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 60,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/5953f82f30df3d33d536fff2b16ca3674fe53a54/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 5953f82f30df S",
+   "map": "pvlib/b1/5953f82f30df/valuerts-v2.5/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 3,
+   "ref": 130,
+   "stored_skipped_func": 95,
+   "failing": 2,
+   "failing_in_ref": 2,
+   "proviso": {
+    "skipped": 95,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 95
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/pvsystem.py:2446": {
+      "qualname": "singlediode",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/singlediode.py:59": {
+      "qualname": "bishop88",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 95,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/5953f82f30df3d33d536fff2b16ca3674fe53a54/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 665a076ca7a9 S",
+   "map": "pvlib/b1/665a076ca7a9/valuerts-v2.5/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 1,
+   "stored_skipped_func": 1,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/ivtools/sdm/pvsyst.py:221": {
+      "qualname": "pvsyst_temperature_coeff",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/665a076ca7a9e854aa519d5edf8e7d915dae44da/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 74ded020440f F",
+   "map": "pvlib/b1/74ded020440f/valuerts-v2.5/covmap.json",
+   "changed_funcs": 12,
+   "doc_format_only_funcs": 8,
+   "ref": 132,
+   "stored_skipped_func": 130,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 130,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 130
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/irradiance.py:470": {
+      "qualname": "poa_components",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/irradiance.py:734": {
+      "qualname": "haydavies",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/irradiance.py:986": {
+      "qualname": "king",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/irradiance.py:1718": {
+      "qualname": "clearness_index_zenith_independent",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/pvsystem.py:2446": {
+      "qualname": "singlediode",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/pvsystem.py:2662": {
+      "qualname": "v_from_i",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/pvsystem.py:2744": {
+      "qualname": "i_from_v",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 130,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/74ded020440f0dca38648d95132a7389e1f6a2ab/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 74ded020440f S",
+   "map": "pvlib/b1/74ded020440f/valuerts-v2.5/covmap.json",
+   "changed_funcs": 12,
+   "doc_format_only_funcs": 8,
+   "ref": 250,
+   "stored_skipped_func": 176,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 176,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 176
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/irradiance.py:470": {
+      "qualname": "poa_components",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/irradiance.py:734": {
+      "qualname": "haydavies",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/irradiance.py:986": {
+      "qualname": "king",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/irradiance.py:1718": {
+      "qualname": "clearness_index_zenith_independent",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/pvsystem.py:2446": {
+      "qualname": "singlediode",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/pvsystem.py:2662": {
+      "qualname": "v_from_i",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/pvsystem.py:2744": {
+      "qualname": "i_from_v",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 176,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/74ded020440f0dca38648d95132a7389e1f6a2ab/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 7b7e3c7b25c9 S",
+   "map": "pvlib/b1/7b7e3c7b25c9/valuerts-v2.5/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 2,
+   "ref": 13,
+   "stored_skipped_func": 3,
+   "failing": 8,
+   "failing_in_ref": 8,
+   "proviso": {
+    "skipped": 3,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 3
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/iotools/pvgis.py:46": {
+      "qualname": "get_pvgis_hourly",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/iotools/pvgis.py:305": {
+      "qualname": "read_pvgis_hourly",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 3,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/7b7e3c7b25c96121bdca74bf2e61fc2e11ed9b4e/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 7e34a320c450 F",
+   "map": "pvlib/b1/7e34a320c450/valuerts-v2.5/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 52,
+   "stored_skipped_func": 8,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 8,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 8
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/pvsystem.py:1995": {
+      "qualname": "retrieve_sam",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 8,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/7e34a320c4504e69b47499cc72a022559ada0b3a/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 7e34a320c450 S",
+   "map": "pvlib/b1/7e34a320c450/valuerts-v2.5/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 52,
+   "stored_skipped_func": 8,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 8,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 8
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/pvsystem.py:1995": {
+      "qualname": "retrieve_sam",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 8,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/7e34a320c4504e69b47499cc72a022559ada0b3a/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib 90af1f286f6e S",
+   "map": "pvlib/b1/90af1f286f6e/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 3,
+   "ref": 4,
+   "stored_skipped_func": 4,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 4,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 4
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/ivtools/sdm/desoto.py:388": {
+      "qualname": "_fit_desoto_sandia_diode",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "pvlib/pvarray.py:275": {
+      "qualname": "huld",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 4,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/90af1f286f6ece75e391e01a1673923c39cb6d54/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib a994fb7e633e S",
+   "map": "pvlib/b1/a994fb7e633e/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 4,
+   "stored_skipped_func": 3,
+   "failing": 1,
+   "failing_in_ref": 1,
+   "proviso": {
+    "skipped": 3,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 3
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/pvarray.py:16": {
+      "qualname": "pvefficiency_adr",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 3,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/a994fb7e633ee225be7a844bdae7e5b2649dd554/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib cb8be876664c F",
+   "map": "pvlib/b1/cb8be876664c/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 60,
+   "stored_skipped_func": 60,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 60,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 60
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/pvsystem.py:2196": {
+      "qualname": "sapm",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 60,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/cb8be876664c40bdb7365da767a4c92ec0535621/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pvlib cb8be876664c S",
+   "map": "pvlib/b1/cb8be876664c/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 66,
+   "stored_skipped_func": 60,
+   "failing": 1,
+   "failing_in_ref": 1,
+   "proviso": {
+    "skipped": 60,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 60
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pvlib/pvsystem.py:2196": {
+      "qualname": "sapm",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 60,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pvlib/cb8be876664c40bdb7365da767a4c92ec0535621/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pygments 1d0e749f63a3 F",
+   "map": "pygments/b1/1d0e749f63a3/valuerts-v2.5/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 171,
+   "stored_skipped_func": 171,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 171,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 171
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pygments/util.py:327": {
+      "qualname": "html_escape",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 171,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pygments/1d0e749f63a3262dc985b6978446f472bcbd557e/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pygments 1d0e749f63a3 S",
+   "map": "pygments/b1/1d0e749f63a3/valuerts-v2.5/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 171,
+   "stored_skipped_func": 171,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 171,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 171
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pygments/util.py:327": {
+      "qualname": "html_escape",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 171,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pygments/1d0e749f63a3262dc985b6978446f472bcbd557e/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pylint 21cf77eb4e4c F",
+   "map": "pylint/b1/21cf77eb4e4c/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 2,
+   "ref": 110,
+   "stored_skipped_func": 107,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 107,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 107
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pylint/reporters/ureports/nodes.py:31": {
+      "qualname": "VNode.accept",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 107,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pylint/21cf77eb4e4cb7a8a761ce5b01eec5b6d4d265a1/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pylint 21cf77eb4e4c S",
+   "map": "pylint/b1/21cf77eb4e4c/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 2,
+   "ref": 110,
+   "stored_skipped_func": 107,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 107,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 107
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pylint/reporters/ureports/nodes.py:31": {
+      "qualname": "VNode.accept",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 107,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pylint/21cf77eb4e4cb7a8a761ce5b01eec5b6d4d265a1/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pylint 7d6f3f230e03 S",
+   "map": "pylint/b1/7d6f3f230e03/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 18,
+   "stored_skipped_func": 3,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 3,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 3
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pylint/checkers/refactoring/implicit_booleaness_checker.py:344": {
+      "qualname": "ImplicitBooleanessChecker._in_boolean_context",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 3,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pylint/7d6f3f230e038eabee2efc75628329fe74aa943e/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pylint 85c8f50f7803 F",
+   "map": "pylint/b1/85c8f50f7803/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 1215,
+   "stored_skipped_func": 92,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 92,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 92
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pylint/lint/pylinter.py:534": {
+      "qualname": "PyLinter.disable_reporters",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 92,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pylint/85c8f50f7803e237619b506811cb467b9e77ea93/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pylint 85c8f50f7803 S",
+   "map": "pylint/b1/85c8f50f7803/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 1215,
+   "stored_skipped_func": 92,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 92,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 92
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pylint/lint/pylinter.py:534": {
+      "qualname": "PyLinter.disable_reporters",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 92,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pylint/85c8f50f7803e237619b506811cb467b9e77ea93/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pylint 8d4c687fc411 F",
+   "map": "pylint/b1/8d4c687fc411/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 758,
+   "stored_skipped_func": 11,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 11,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 11
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pylint/checkers/deprecated.py:108": {
+      "qualname": "DeprecatedMixin.visit_import",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 11,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pylint/8d4c687fc411adecd6876130ae9cd1c653e6ace4/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pylint 8d4c687fc411 S",
+   "map": "pylint/b1/8d4c687fc411/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 758,
+   "stored_skipped_func": 79,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 79,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 79
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pylint/checkers/deprecated.py:108": {
+      "qualname": "DeprecatedMixin.visit_import",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 79,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pylint/8d4c687fc411adecd6876130ae9cd1c653e6ace4/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pylint 9e72867c1ac4 F",
+   "map": "pylint/b1/9e72867c1ac4/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 1079,
+   "stored_skipped_func": 1,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pylint/checkers/variables.py:2924": {
+      "qualname": "VariablesChecker._check_late_binding_closure",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pylint/9e72867c1ac46cb0a2f88abf6f596530c2fa1708/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pylint 9e72867c1ac4 S",
+   "map": "pylint/b1/9e72867c1ac4/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 1079,
+   "stored_skipped_func": 1,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pylint/checkers/variables.py:2924": {
+      "qualname": "VariablesChecker._check_late_binding_closure",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pylint/9e72867c1ac46cb0a2f88abf6f596530c2fa1708/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pylint c66868215665 F",
+   "map": "pylint/b1/c66868215665/valuerts-v2.5/covmap.json",
+   "changed_funcs": 5,
+   "doc_format_only_funcs": 2,
+   "ref": 839,
+   "stored_skipped_func": 36,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 36,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 36
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pylint/checkers/base/name_checker/checker.py:504": {
+      "qualname": "NameChecker._recursive_check_names",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "pylint/checkers/utils.py:1868": {
+      "qualname": "is_reassigned_after_current",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 36,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pylint/c66868215665ec107b16a7a6a0b4bd52eaaaec16/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "pylint c66868215665 S",
+   "map": "pylint/b1/c66868215665/valuerts-v2.5/covmap.json",
+   "changed_funcs": 5,
+   "doc_format_only_funcs": 2,
+   "ref": 839,
+   "stored_skipped_func": 36,
+   "failing": 28,
+   "failing_in_ref": 28,
+   "proviso": {
+    "skipped": 36,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 36
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "pylint/checkers/base/name_checker/checker.py:504": {
+      "qualname": "NameChecker._recursive_check_names",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "pylint/checkers/utils.py:1868": {
+      "qualname": "is_reassigned_after_current",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 36,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/pylint/c66868215665ec107b16a7a6a0b4bd52eaaaec16/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn 2a469a2f5f3b F",
+   "map": "seaborn/b1/2a469a2f5f3b/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 2,
+   "stored_skipped_func": 2,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 2,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 2
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/categorical.py:411": {
+      "qualname": "_CategoricalPlotter._configure_legend",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 2,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/2a469a2f5f3b7884536a7acca4c02a61e28628c3/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn 2a469a2f5f3b S",
+   "map": "seaborn/b1/2a469a2f5f3b/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 593,
+   "stored_skipped_func": 447,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 447,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 447
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/categorical.py:411": {
+      "qualname": "_CategoricalPlotter._configure_legend",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 447,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/2a469a2f5f3b7884536a7acca4c02a61e28628c3/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn 2bb945c01ad0 F",
+   "map": "seaborn/b1/2bb945c01ad0/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 220,
+   "stored_skipped_func": 220,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 220,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 220
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/_statistics.py:482": {
+      "qualname": "EstimateAggregator.__call__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 220,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/2bb945c01ad0c18f4c9faa516f0a75e7b89043ec/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn 2bb945c01ad0 S",
+   "map": "seaborn/b1/2bb945c01ad0/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 234,
+   "stored_skipped_func": 229,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 229,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 229
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/_statistics.py:482": {
+      "qualname": "EstimateAggregator.__call__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 229,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/2bb945c01ad0c18f4c9faa516f0a75e7b89043ec/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn 3d3d715989d1 F",
+   "map": "seaborn/b1/3d3d715989d1/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 38,
+   "doc_format_only_funcs": 4,
+   "ref": 1133,
+   "stored_skipped_func": 23,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 23,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 23
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/axisgrid.py:940": {
+      "qualname": "FacetGrid.set_titles",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 23,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/3d3d715989d1a9cecc2b08fb23c695b6bb686754/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn 3d3d715989d1 S",
+   "map": "seaborn/b1/3d3d715989d1/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 38,
+   "doc_format_only_funcs": 4,
+   "ref": 1296,
+   "stored_skipped_func": 23,
+   "failing": 10,
+   "failing_in_ref": 9,
+   "proviso": {
+    "skipped": 23,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 23
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/axisgrid.py:940": {
+      "qualname": "FacetGrid.set_titles",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 23,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/3d3d715989d1a9cecc2b08fb23c695b6bb686754/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn 5023f2ee885a F",
+   "map": "seaborn/b1/5023f2ee885a/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 37,
+   "stored_skipped_func": 37,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 37,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 37
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/_compat.py:120": {
+      "qualname": "groupby_apply_include_groups",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 37,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/5023f2ee885a45200f5b63156a158ddf7272c29e/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn 5023f2ee885a S",
+   "map": "seaborn/b1/5023f2ee885a/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 291,
+   "stored_skipped_func": 226,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 226,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 226
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/_compat.py:120": {
+      "qualname": "groupby_apply_include_groups",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 226,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/5023f2ee885a45200f5b63156a158ddf7272c29e/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn cfa74b4c1ab0 F",
+   "map": "seaborn/b1/cfa74b4c1ab0/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 5,
+   "doc_format_only_funcs": 3,
+   "ref": 309,
+   "stored_skipped_func": 280,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 280,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 280
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/_statistics.py:458": {
+      "qualname": "EstimateAggregator.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "seaborn/rcmod.py:335": {
+      "qualname": "plotting_context",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "seaborn/rcmod.py:436": {
+      "qualname": "set_context",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 280,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/cfa74b4c1ab0e17b074c21604073d3152a4a0018/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn cfa74b4c1ab0 S",
+   "map": "seaborn/b1/cfa74b4c1ab0/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 5,
+   "doc_format_only_funcs": 3,
+   "ref": 386,
+   "stored_skipped_func": 280,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 280,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 280
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/_statistics.py:458": {
+      "qualname": "EstimateAggregator.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "seaborn/rcmod.py:335": {
+      "qualname": "plotting_context",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "seaborn/rcmod.py:436": {
+      "qualname": "set_context",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 280,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/cfa74b4c1ab0e17b074c21604073d3152a4a0018/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn d00a27df7501 F",
+   "map": "seaborn/b1/d00a27df7501/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 42,
+   "doc_format_only_funcs": 4,
+   "ref": 272,
+   "stored_skipped_func": 15,
+   "failing": 2,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 15,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 15
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/rcmod.py:335": {
+      "qualname": "plotting_context",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "seaborn/rcmod.py:436": {
+      "qualname": "set_context",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 15,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/d00a27df750130e28e4801caaedc782433863a37/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn d00a27df7501 S",
+   "map": "seaborn/b1/d00a27df7501/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 42,
+   "doc_format_only_funcs": 4,
+   "ref": 1805,
+   "stored_skipped_func": 24,
+   "failing": 2,
+   "failing_in_ref": 1,
+   "proviso": {
+    "skipped": 24,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 24
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/_statistics.py:458": {
+      "qualname": "EstimateAggregator.__init__",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "seaborn/rcmod.py:335": {
+      "qualname": "plotting_context",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "seaborn/rcmod.py:436": {
+      "qualname": "set_context",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 24,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/d00a27df750130e28e4801caaedc782433863a37/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn fbc44d57b34d F",
+   "map": "seaborn/b1/fbc44d57b34d/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 18,
+   "doc_format_only_funcs": 3,
+   "ref": 443,
+   "stored_skipped_func": 431,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 431,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 431
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/utils.py:901": {
+      "qualname": "_version_predates",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 431,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/fbc44d57b34dadbea765da3ae3d52cf4fa6effbf/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "seaborn fbc44d57b34d S",
+   "map": "seaborn/b1/fbc44d57b34d/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 18,
+   "doc_format_only_funcs": 3,
+   "ref": 1146,
+   "stored_skipped_func": 445,
+   "failing": 19,
+   "failing_in_ref": 19,
+   "proviso": {
+    "skipped": 445,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 445
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "seaborn/utils.py:901": {
+      "qualname": "_version_predates",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 445,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/seaborn/fbc44d57b34dadbea765da3ae3d52cf4fa6effbf/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sphinx 2b5c693c86cf F",
+   "map": "sphinx/b1/2b5c693c86cf/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 1522,
+   "stored_skipped_func": 802,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 802,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 802
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sphinx/util/docutils.py:899": {
+      "qualname": "_get_settings",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 802,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sphinx/2b5c693c86cfa5beb35b924d8530e8b48eb16df4/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sphinx 2b5c693c86cf S",
+   "map": "sphinx/b1/2b5c693c86cf/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 1522,
+   "stored_skipped_func": 802,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 802,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 802
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sphinx/util/docutils.py:899": {
+      "qualname": "_get_settings",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 802,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sphinx/2b5c693c86cfa5beb35b924d8530e8b48eb16df4/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sphinx 342b30e1de39 F",
+   "map": "sphinx/b1/342b30e1de39/covmap.json",
+   "changed_funcs": 20,
+   "doc_format_only_funcs": 9,
+   "ref": 1535,
+   "stored_skipped_func": 908,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 908,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 908
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sphinx/builders/latex/transforms.py:524": {
+      "qualname": "BibliographyTransform.run",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "sphinx/transforms/__init__.py:90": {
+      "qualname": "SphinxTransformer.apply_transforms",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "sphinx/util/docutils.py:677": {
+      "qualname": "SphinxRole.get_source_info",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "sphinx/util/docutils.py:899": {
+      "qualname": "_get_settings",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 908,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sphinx/342b30e1de39074496f870803e7aceeab580be98/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sphinx 342b30e1de39 S",
+   "map": "sphinx/b1/342b30e1de39/covmap.json",
+   "changed_funcs": 20,
+   "doc_format_only_funcs": 9,
+   "ref": 1535,
+   "stored_skipped_func": 908,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 908,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 908
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sphinx/builders/latex/transforms.py:524": {
+      "qualname": "BibliographyTransform.run",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "sphinx/transforms/__init__.py:90": {
+      "qualname": "SphinxTransformer.apply_transforms",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "sphinx/util/docutils.py:677": {
+      "qualname": "SphinxRole.get_source_info",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "sphinx/util/docutils.py:899": {
+      "qualname": "_get_settings",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 908,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sphinx/342b30e1de39074496f870803e7aceeab580be98/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sphinx 54e80f70ae29 S",
+   "map": "sphinx/b1/54e80f70ae29/covmap.json",
+   "changed_funcs": 14,
+   "doc_format_only_funcs": 1,
+   "ref": 254,
+   "stored_skipped_func": 1,
+   "failing": 3,
+   "failing_in_ref": 3,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sphinx/ext/autosummary/__init__.py:597": {
+      "qualname": "limited_join",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sphinx/54e80f70ae29fa8a9c72aab0c6b708636295d82a/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sphinx 8dd7a23feceb F",
+   "map": "sphinx/b1/8dd7a23feceb/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 253,
+   "stored_skipped_func": 223,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 223,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 223
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sphinx/ext/autodoc/_documenters.py:197": {
+      "qualname": "Documenter._load_object_by_name",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 223,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sphinx/8dd7a23feceb7d3d0496fa41c99d4f15958c4cdf/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sphinx 8dd7a23feceb S",
+   "map": "sphinx/b1/8dd7a23feceb/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 261,
+   "stored_skipped_func": 223,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 223,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 223
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sphinx/ext/autodoc/_documenters.py:197": {
+      "qualname": "Documenter._load_object_by_name",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 223,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sphinx/8dd7a23feceb7d3d0496fa41c99d4f15958c4cdf/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sphinx fd32eb54dc6c F",
+   "map": "sphinx/b1/fd32eb54dc6c/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 244,
+   "stored_skipped_func": 2,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 2,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 2
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sphinx/ext/autodoc/_docstrings.py:31": {
+      "qualname": "_get_docstring_lines",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 2,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sphinx/fd32eb54dc6c893c1f6212ffb20866520162bd7e/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sphinx fd32eb54dc6c S",
+   "map": "sphinx/b1/fd32eb54dc6c/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 244,
+   "stored_skipped_func": 2,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 2,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 2
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sphinx/ext/autodoc/_docstrings.py:31": {
+      "qualname": "_get_docstring_lines",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 2,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sphinx/fd32eb54dc6c893c1f6212ffb20866520162bd7e/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sqlalchemy 35d6f4a44537 F",
+   "map": "sqlalchemy/b1/35d6f4a44537/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 2,
+   "ref": 24206,
+   "stored_skipped_func": 24161,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 24161,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 24161
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "lib/sqlalchemy/sql/type_api.py:1151": {
+      "qualname": "TypeEngine._default_dialect",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "lib/sqlalchemy/util/langhelpers.py:419": {
+      "qualname": "exec_code_in_env",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 24161,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sqlalchemy/35d6f4a44537daf8053f6466c24f15c82c4fce72/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sqlalchemy 35d6f4a44537 S",
+   "map": "sqlalchemy/b1/35d6f4a44537/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 2,
+   "ref": 24206,
+   "stored_skipped_func": 24161,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 24161,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 24161
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "lib/sqlalchemy/sql/type_api.py:1151": {
+      "qualname": "TypeEngine._default_dialect",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "lib/sqlalchemy/util/langhelpers.py:419": {
+      "qualname": "exec_code_in_env",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 24161,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sqlalchemy/35d6f4a44537daf8053f6466c24f15c82c4fce72/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sqlalchemy 8b7ea7057608 S",
+   "map": "sqlalchemy/b1/8b7ea7057608/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 4,
+   "stored_skipped_func": 4,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 4,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 4
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "lib/sqlalchemy/ext/mutable.py:952": {
+      "qualname": "MutableList.insert",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 4,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sqlalchemy/8b7ea70576088aa991f23ed31450fc3ce86748d5/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sqlalchemy a38c6af9ca88 F",
+   "map": "sqlalchemy/b1/a38c6af9ca88/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 2499,
+   "stored_skipped_func": 49,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 49,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 49
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "lib/sqlalchemy/sql/compiler.py:1923": {
+      "qualname": "SQLCompiler.is_subquery",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 49,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sqlalchemy/a38c6af9ca88a78c2cab42a15403e7cae694d6cf/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sqlalchemy a38c6af9ca88 S",
+   "map": "sqlalchemy/b1/a38c6af9ca88/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 2569,
+   "stored_skipped_func": 49,
+   "failing": 3,
+   "failing_in_ref": 3,
+   "proviso": {
+    "skipped": 49,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 49
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "lib/sqlalchemy/sql/compiler.py:1923": {
+      "qualname": "SQLCompiler.is_subquery",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 49,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sqlalchemy/a38c6af9ca88a78c2cab42a15403e7cae694d6cf/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sqlalchemy cab7d900f624 F",
+   "map": "sqlalchemy/b1/cab7d900f624/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 61,
+   "stored_skipped_func": 57,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 57,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 57
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "lib/sqlalchemy/dialects/mysql/base.py:2389": {
+      "qualname": "MySQLTypeCompiler._extend_numeric",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 57,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sqlalchemy/cab7d900f624ce8fa8b1784060e53ef039142252/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sqlalchemy cab7d900f624 S",
+   "map": "sqlalchemy/b1/cab7d900f624/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 125,
+   "stored_skipped_func": 120,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 120,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 120
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "lib/sqlalchemy/dialects/mysql/base.py:2389": {
+      "qualname": "MySQLTypeCompiler._extend_numeric",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 120,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sqlalchemy/cab7d900f624ce8fa8b1784060e53ef039142252/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sqlglot 06fdfb4d20b0 F",
+   "map": "sqlglot/b1/06fdfb4d20b0/valuerts-v2.5/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 4,
+   "ref": 1209,
+   "stored_skipped_func": 1209,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1209,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1209
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sqlglot/__init__.py:92": {
+      "qualname": "parse",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "sqlglot/__init__.py:134": {
+      "qualname": "parse_one",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "sqlglot/__init__.py:168": {
+      "qualname": "transpile",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1209,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sqlglot/06fdfb4d20b0c670b61f93d68a0f9f373871f8e2/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sqlglot 06fdfb4d20b0 S",
+   "map": "sqlglot/b1/06fdfb4d20b0/valuerts-v2.5/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 4,
+   "ref": 1209,
+   "stored_skipped_func": 1209,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1209,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1209
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sqlglot/__init__.py:92": {
+      "qualname": "parse",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "sqlglot/__init__.py:134": {
+      "qualname": "parse_one",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "sqlglot/__init__.py:168": {
+      "qualname": "transpile",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1209,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sqlglot/06fdfb4d20b0c670b61f93d68a0f9f373871f8e2/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sqlglot 5e6887adc805 F",
+   "map": "sqlglot/b1/5e6887adc805/valuerts-v2.5/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 13,
+   "stored_skipped_func": 1,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sqlglot/parsers/tsql.py:726": {
+      "qualname": "TSQLParser._parse_table_parts",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sqlglot/5e6887adc805ee13b359e25b1d17e062b0a60342/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sqlglot 5e6887adc805 S",
+   "map": "sqlglot/b1/5e6887adc805/valuerts-v2.5/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 49,
+   "stored_skipped_func": 1,
+   "failing": 1,
+   "failing_in_ref": 1,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sqlglot/parsers/tsql.py:726": {
+      "qualname": "TSQLParser._parse_table_parts",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sqlglot/5e6887adc805ee13b359e25b1d17e062b0a60342/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sqlglot 8a713b6e4969 F",
+   "map": "sqlglot/b1/8a713b6e4969/valuerts-v2.5/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 110,
+   "stored_skipped_func": 110,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 110,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 110
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sqlglot/parsers/clickhouse.py:59": {
+      "qualname": "_build_without_extra_args",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 110,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sqlglot/8a713b6e496986456c6c2153c3910b7634e33dc1/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sqlglot 8a713b6e4969 S",
+   "map": "sqlglot/b1/8a713b6e4969/valuerts-v2.5/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 110,
+   "stored_skipped_func": 110,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 110,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 110
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sqlglot/parsers/clickhouse.py:59": {
+      "qualname": "_build_without_extra_args",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 110,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sqlglot/8a713b6e496986456c6c2153c3910b7634e33dc1/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy 13bb6ab638b2 F",
+   "map": "sympy/b1/13bb6ab638b2/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 7,
+   "doc_format_only_funcs": 3,
+   "ref": 1453,
+   "stored_skipped_func": 1,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/physics/wigner.py:1005": {
+      "qualname": "wigner_d_small",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/13bb6ab638b2c81a47c3f588130993730d54dd2b/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy 13bb6ab638b2 S",
+   "map": "sympy/b1/13bb6ab638b2/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 7,
+   "doc_format_only_funcs": 3,
+   "ref": 1589,
+   "stored_skipped_func": 1,
+   "failing": 2,
+   "failing_in_ref": 2,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/physics/wigner.py:1005": {
+      "qualname": "wigner_d_small",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/13bb6ab638b2c81a47c3f588130993730d54dd2b/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy 2149e26627df S",
+   "map": "sympy/b1/2149e26627df/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 921,
+   "stored_skipped_func": 1,
+   "failing": 1,
+   "failing_in_ref": 1,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/algebras/quaternion.py:1069": {
+      "qualname": "Quaternion.integrate",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/2149e26627dfc25d883616a9b7b4a9dd30e6dc3d/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy 4a092029634b F",
+   "map": "sympy/b1/4a092029634b/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 592,
+   "stored_skipped_func": 589,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 589,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 589
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/parsing/sympy_parser.py:911": {
+      "qualname": "parse_expr",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 589,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/4a092029634b882725d2a796318e549cdf70a642/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy 4a092029634b S",
+   "map": "sympy/b1/4a092029634b/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 596,
+   "stored_skipped_func": 589,
+   "failing": 1,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 589,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 589
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/parsing/sympy_parser.py:911": {
+      "qualname": "parse_expr",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 589,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/4a092029634b882725d2a796318e549cdf70a642/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy 8fcd3ac17435 F",
+   "map": "sympy/b1/8fcd3ac17435/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 18,
+   "stored_skipped_func": 1,
+   "failing": 4,
+   "failing_in_ref": 3,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/physics/wigner.py:1005": {
+      "qualname": "wigner_d_small",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/8fcd3ac17435863ffe007ee62e7e8aca997e082b/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy 8fcd3ac17435 S",
+   "map": "sympy/b1/8fcd3ac17435/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 18,
+   "stored_skipped_func": 1,
+   "failing": 4,
+   "failing_in_ref": 3,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/physics/wigner.py:1005": {
+      "qualname": "wigner_d_small",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/8fcd3ac17435863ffe007ee62e7e8aca997e082b/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy a72317f519ff S",
+   "map": "sympy/b1/a72317f519ff/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 3,
+   "stored_skipped_func": 3,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 3,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 3
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/polys/ring_series.py:1624": {
+      "qualname": "rs_sinh",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 3,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/a72317f519ffc20d12dee915219abe0f41e8b654/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy a9129a848fa7 S",
+   "map": "sympy/b1/a9129a848fa7/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 924,
+   "stored_skipped_func": 1,
+   "failing": 1,
+   "failing_in_ref": 1,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/algebras/quaternion.py:1069": {
+      "qualname": "Quaternion.integrate",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/a9129a848fa7a1520467305b23c13c88386d875a/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy c9ae67e4219e S",
+   "map": "sympy/b1/c9ae67e4219e/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 3,
+   "stored_skipped_func": 3,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 3,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 3
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/polys/ring_series.py:1624": {
+      "qualname": "rs_sinh",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 3,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/c9ae67e4219ecbd93fb5120d9c621fb784ff0ab8/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy d5d4d8e4ddf2 F",
+   "map": "sympy/b1/d5d4d8e4ddf2/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 587,
+   "stored_skipped_func": 584,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 584,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 584
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/parsing/sympy_parser.py:911": {
+      "qualname": "parse_expr",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 584,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/d5d4d8e4ddf28c42075a3e124752862e229e651a/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy d5d4d8e4ddf2 S",
+   "map": "sympy/b1/d5d4d8e4ddf2/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 591,
+   "stored_skipped_func": 584,
+   "failing": 1,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 584,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 584
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/parsing/sympy_parser.py:911": {
+      "qualname": "parse_expr",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 584,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/d5d4d8e4ddf28c42075a3e124752862e229e651a/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy ec45be7510a4 F",
+   "map": "sympy/b1/ec45be7510a4/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 37,
+   "stored_skipped_func": 31,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 31,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 31
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/assumptions/handlers/common.py:150": {
+      "qualname": "test_closed_group",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 31,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/ec45be7510a4f87105a48931f6f51353484aeedf/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy ec45be7510a4 S",
+   "map": "sympy/b1/ec45be7510a4/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 37,
+   "stored_skipped_func": 31,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 31,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 31
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/assumptions/handlers/common.py:150": {
+      "qualname": "test_closed_group",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 31,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/ec45be7510a4f87105a48931f6f51353484aeedf/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "sympy f08d10cd2d88 S",
+   "map": "sympy/b1/f08d10cd2d88/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 923,
+   "stored_skipped_func": 1,
+   "failing": 1,
+   "failing_in_ref": 1,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "sympy/algebras/quaternion.py:1069": {
+      "qualname": "Quaternion.integrate",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 1,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/sympy/f08d10cd2d8810851c9db2f3a866bd2716684daf/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "xarray 293297d23abf F",
+   "map": "xarray/b1/293297d23abf/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 3,
+   "ref": 9976,
+   "stored_skipped_func": 9863,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 9863,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 9863
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "xarray/coding/strings.py:117": {
+      "qualname": "validate_char_dim_name",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "xarray/core/duck_array_ops.py:148": {
+      "qualname": "isna",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "xarray/core/duck_array_ops.py:163": {
+      "qualname": "isnull",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 9863,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/xarray/293297d23abf0c383b87d18cac9b4d5e65877f36/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "xarray 293297d23abf S",
+   "map": "xarray/b1/293297d23abf/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 3,
+   "ref": 10709,
+   "stored_skipped_func": 10594,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 10594,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 10594
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "xarray/coding/strings.py:117": {
+      "qualname": "validate_char_dim_name",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "xarray/core/duck_array_ops.py:148": {
+      "qualname": "isna",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     },
+     "xarray/core/duck_array_ops.py:163": {
+      "qualname": "isnull",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 10594,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/xarray/293297d23abf0c383b87d18cac9b4d5e65877f36/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "xarray 30743945538c S",
+   "map": "xarray/b1/30743945538c/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 2,
+   "ref": 2970,
+   "stored_skipped_func": 119,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 119,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 119
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "xarray/core/dataarray.py:6800": {
+      "qualname": "DataArray.groupby",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     },
+     "xarray/core/dataset.py:9872": {
+      "qualname": "Dataset.groupby",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": true,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 119,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/xarray/30743945538ca2d276fc28eb221afa7bcb03978a/S_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "xarray f95bd2d3bc55 F",
+   "map": "xarray/b1/f95bd2d3bc55/covmap.json",
+   "changed_funcs": 5,
+   "doc_format_only_funcs": 2,
+   "ref": 2257,
+   "stored_skipped_func": 22,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 22,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 22
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "xarray/core/duck_array_ops.py:799": {
+      "qualname": "cumprod",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 22,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/xarray/f95bd2d3bc5584761e0683b04e74a8ea6712c5fc/F_selections.json [v2.6.0]"
+  },
+  {
+   "pair": "xarray f95bd2d3bc55 S",
+   "map": "xarray/b1/f95bd2d3bc55/covmap.json",
+   "changed_funcs": 5,
+   "doc_format_only_funcs": 2,
+   "ref": 2263,
+   "stored_skipped_func": 23,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 23,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 23
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "functions": {
+     "xarray/core/duck_array_ops.py:799": {
+      "qualname": "cumprod",
+      "verdict": "unchanged",
+      "ast_same": true,
+      "bytecode_same": true,
+      "doc_changed": false,
+      "valuerts_doc_or_format_only": true
+     }
+    },
+    "tests_all_unchanged": 23,
+    "tests_some_differ": [],
+    "failing_skipped_list": [],
+    "other_examples": []
+   },
+   "selection": "v26rerun/b1/xarray/f95bd2d3bc5584761e0683b04e74a8ea6712c5fc/S_selections.json [v2.6.0]"
+  }
+ ]
+}

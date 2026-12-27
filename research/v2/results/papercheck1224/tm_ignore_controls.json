@@ -1,0 +1,274 @@
+{
+ "generated": "2026-12-24T04:57:56Z",
+ "script": "research/v2/tm_cwdguard_1224.py control",
+ "label": {
+  "cwdguard": true,
+  "date": "2026-12-24",
+  "tag": "cwdguard-20261224",
+  "proviso": {
+   "version": "2.3",
+   "commit": "a36ffe0eb513",
+   "tag": "proviso-v2.3.2",
+   "src_dirty": false
+  },
+  "harness_commit": "6815bea18",
+  "testmon": "pytest-testmon 2.2.0 (the environment's own)",
+  "plugin": "research/v2/plug/cwdguard.py",
+  "why": "testmon 2.2.0 crashes at a batch boundary when a test removes or changes the working directory and keeps a partial database (results/PAPER_CHECKS_1224_RUNS.md; TOOL_ADJUSTMENTS.md, user 2026-12-24)"
+ },
+ "a_datasette": {
+  "id": "05ca128c028627c2c43261832377b14ed2b23898",
+  "parent": "8614bb7779924d41148a676ea8f71ac77f3e72fc",
+  "collected_incl_skipped": 2853,
+  "recorded": 2853,
+  "plain_tests": 2798,
+  "plain_recorded": 2798,
+  "collected_not_recorded": 0,
+  "collected_not_recorded_examples": [],
+  "recorded_not_collected": 0,
+  "collected_minus_plain": 55,
+  "pytest_summary": {
+   "failed": 3,
+   "passed": 2774,
+   "skipped": 55,
+   "xfailed": 6,
+   "xpassed": 15
+  },
+  "exit": 1,
+  "internalerror": false,
+  "restores": {
+   "tests": 2853,
+   "restored_gone": 108,
+   "restored_changed": 49,
+   "first_gone": [
+    [
+     "tests/test_api.py::test_config_force_https_urls",
+     "call"
+    ],
+    [
+     "tests/test_cli.py::test_serve_with_inspect_file_prepopulates_table_counts_cache",
+     "call"
+    ],
+    [
+     "tests/test_facets.py::test_other_types_of_facet_in_metadata",
+     "call"
+    ],
+    [
+     "tests/test_facets.py::test_metadata_facet_ordering",
+     "call"
+    ],
+    [
+     "tests/test_html.py::test_static_mounts",
+     "call"
+    ]
+   ],
+   "first_changed": [
+    [
+     "tests/test_package.py::test_package_with_port",
+     "teardown",
+     "/dev/shm/pc1224tm/w0/tmp/pytest-of-thnam/pytest-0/runner0"
+    ],
+    [
+     "tests/test_package.py::test_package",
+     "teardown",
+     "/dev/shm/pc1224tm/w0/tmp/pytest-of-thnam/pytest-0/runner1"
+    ],
+    [
+     "tests/test_cli.py::test_inspect_cli_writes_to_file",
+     "teardown",
+     "/dev/shm/pc1224tm/w0/tmp/tmp2qumkz3s"
+    ],
+    [
+     "tests/test_api.py::test_database_page_for_database_with_dot_in_name",
+     "teardown",
+     "/dev/shm/pc1224tm/w0/tmp/tmpl2ifa5js"
+    ],
+    [
+     "tests/test_api.py::test_sql_time_limit",
+     "teardown",
+     "/dev/shm/pc1224tm/w0/tmp/tmperk3ckvp"
+    ]
+   ]
+  },
+  "ignored_files": [],
+  "not_recorded_in_ignored_files": 0,
+  "pass": true,
+  "record_s": 121.4,
+  "as_is_checks": {
+   "S": {
+    "result": "equal",
+    "rerun": 2846,
+    "stored": 2846,
+    "only_rerun": 0,
+    "only_stored": 0,
+    "examples": []
+   },
+   "F": {
+    "result": "equal",
+    "rerun": 2859,
+    "stored": 2859,
+    "only_rerun": 0,
+    "only_stored": 0,
+    "examples": []
+   }
+  },
+  "selected_old_new": {
+   "S": [
+    2791,
+    2122
+   ],
+   "F": [
+    2792,
+    2136
+   ]
+  }
+ },
+ "a_sphinx": {
+  "id": "sphinx-doc__sphinx-10021",
+  "version": "4.4",
+  "collected_incl_skipped": 1753,
+  "recorded": 1753,
+  "plain_tests": 1742,
+  "plain_recorded": 1732,
+  "collected_not_recorded": 0,
+  "collected_not_recorded_examples": [],
+  "recorded_not_collected": 0,
+  "collected_minus_plain": 11,
+  "pytest_summary": {
+   "failed": 17,
+   "passed": 1713,
+   "skipped": 23,
+   "warnings": 1275
+  },
+  "exit": 1,
+  "internalerror": false,
+  "restores": {
+   "tests": 1753,
+   "restored_gone": 0,
+   "restored_changed": 0,
+   "first_gone": [],
+   "first_changed": []
+  },
+  "ignored_files": [
+   "tests/test_quickstart.py"
+  ],
+  "not_recorded_in_ignored_files": 0,
+  "pass": true,
+  "record_s": 85.4,
+  "env_deps": {
+   "copy": "e38bdfbe52effa0c",
+   "row": "e38bdfbe52effa0c",
+   "same": true
+  },
+  "recording": {
+   "record_s": 85.4,
+   "exit": 1,
+   "summary_line": "17 failed, 1713 passed, 23 skipped, 1275 warnings in 84.39s (0:01:24)",
+   "summary": {
+    "failed": 17,
+    "passed": 1713,
+    "skipped": 23,
+    "warnings": 1275
+   },
+   "cwdguard": true,
+   "internalerror": false,
+   "restores": {
+    "tests": 1753,
+    "restored_gone": 0,
+    "restored_changed": 0,
+    "first_gone": [],
+    "first_changed": []
+   }
+  },
+  "tree": "fetched from b1b-sphinx-doc__sphinx/trees/mc",
+  "as_is_checks": {
+   "R": {
+    "result": "not checkable",
+    "why": "RuntimeError('testmon not valid: package list differs from its database: {\"result\": \"differs\", \"packages\": 32, \"in_env_not_db\": [\"Sphinx 4.4.dev20261224\"], \"in_db_not_env\": [\"Sphinx 4.4.dev20261128\"], \"python\": [\"3.12.16\", \"3.12.16\"]}')"
+   }
+  },
+  "selected_old_new": {
+   "R": [
+    1467,
+    1306
+   ]
+  }
+ },
+ "b_pvlib": {
+  "id": "0b6e1690a6007313a56f2963c03a615d97a9627e",
+  "parent": "c18c79670528172194608ca60f84e517350fb94e",
+  "stored_database": "pvlib/b1/0b6e1690a600/testmondata",
+  "recorded_new": 1433,
+  "recorded_stored": 1433,
+  "test_set_equal": true,
+  "only_new": [],
+  "only_stored": [],
+  "recording": {
+   "record_s": 54.6,
+   "exit": 1,
+   "summary_line": "5 failed, 1367 passed, 59 skipped, 2 xfailed, 35 warnings in 52.95s",
+   "summary": {
+    "failed": 5,
+    "passed": 1367,
+    "skipped": 59,
+    "xfailed": 2,
+    "warnings": 35
+   },
+   "cwdguard": true,
+   "internalerror": false,
+   "restores": {
+    "tests": 1433,
+    "restored_gone": 0,
+    "restored_changed": 0,
+    "first_gone": [],
+    "first_changed": []
+   }
+  },
+  "selections": {
+   "S": {
+    "new": 264,
+    "stored": 264,
+    "as_is_rerun": 264,
+    "new_equals_stored": true,
+    "new_equals_as_is_rerun": true,
+    "only_new": [],
+    "only_stored": [],
+    "entry_old_new": [
+     {
+      "selected": 259,
+      "files": 7,
+      "missed": []
+     },
+     {
+      "selected": 259,
+      "files": 7,
+      "missed": []
+     }
+    ]
+   },
+   "F": {
+    "new": 264,
+    "stored": 264,
+    "as_is_rerun": 264,
+    "new_equals_stored": true,
+    "new_equals_as_is_rerun": true,
+    "only_new": [],
+    "only_stored": [],
+    "entry_old_new": [
+     {
+      "selected": 259,
+      "files": 7,
+      "missed": []
+     },
+     {
+      "selected": 259,
+      "files": 7,
+      "missed": []
+     }
+    ]
+   }
+  },
+  "pass": true
+ },
+ "all_pass": true
+}

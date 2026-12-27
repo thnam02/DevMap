@@ -69,7 +69,7 @@ def _bench(engine: Engine, targets: list[str], depth: int, max_tokens: int) -> s
 
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="dc-engine", description="Symbol-level code context for agents.")
-    p.add_argument("--root", default=os.environ.get("DC_ROOT", os.getcwd()))
+    p.add_argument("--root", default=os.environ.get("DC_ROOT"))
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")
     m = sub.add_parser("map"); m.add_argument("--prefix", default=""); m.add_argument("--max-tokens", type=int, default=800)
@@ -91,12 +91,10 @@ def main(argv: list[str] | None = None) -> None:
     cp = sub.add_parser("checkpoints"); cp.add_argument("id")
     rs = sub.add_parser("restore"); rs.add_argument("id"); rs.add_argument("n", type=int)
     hk = sub.add_parser("hook")
-    hk.add_argument("event", choices=[
-        "pre-edit", "post-edit", "stop",
-        "proviso-context", "proviso-capture", "proviso-verify", "proviso-pretool",
-        "proviso-brief-1", "proviso-brief-2", "proviso-brief-3", "proviso-brief-4", "proviso-brief-5",
-        "preToolUse", "beforeShellExecution", "beforeMCPExecution", "afterFileEdit",
-    ])
+    # no argparse `choices`: an unknown event would exit 2, which Claude Code treats as a Stop-hook BLOCK and feeds the
+    # usage text back to the agent (the first finish-check pilot: 'proviso-gate' was missing here, 9-115 blocks per run).
+    # run_cli answers an event it does not know with {} and exit 0.
+    hk.add_argument("event")
     hk.add_argument("--format", choices=["claude", "cursor"], default="claude",
                     dest="hook_format")
     ins = sub.add_parser("install")
@@ -112,8 +110,13 @@ def main(argv: list[str] | None = None) -> None:
     a = p.parse_args(argv)
 
     if a.cmd == "hook":
+        # no --root: the hook finds the project from Claude Code's payload (the repository top above the shell's
+        # current directory). Defaulting to os.getcwd() here made every hook use the agent's subdirectory after a
+        # `cd`, so Proviso found no settings or map there (a skipped finish check; an unrewritten pytest).
         from .hooks import run_cli
         return run_cli(a.event, a.root, a.hook_format)
+    if a.root is None:
+        a.root = os.getcwd()
     if a.cmd == "install":
         from . import install as inst
         do_cursor = bool(a.cursor)

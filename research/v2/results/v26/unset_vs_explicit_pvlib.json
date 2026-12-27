@@ -1,0 +1,11 @@
+{
+ "written": "2026-12-18T17:25:16Z",
+ "bench": "b1",
+ "project": "pvlib",
+ "unset": "Track E (release.json v2.6.0: PROVISO_FIX null)",
+ "explicit": "PROVISO_FIX=F1,F3,F5,F6",
+ "items": 50,
+ "compared": 100,
+ "identical": 100,
+ "different": []
+}

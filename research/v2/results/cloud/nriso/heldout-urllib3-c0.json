@@ -1,0 +1,1132 @@
+{
+ "pool": "2",
+ "pairs": {
+  "HO/urllib3/d9f9b0ad5b99": {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "d9f9b0ad5b99247e06aa9a50b7a5747aa5c2e35d",
+   "rank": 0,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "urllib3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 59.5,
+    "universe": 2461,
+    "S": {
+     "selected": 1337,
+     "files": 14,
+     "time_share": 0.73,
+     "test_s": 20.12,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1337,
+     "files": 14,
+     "time_share": 0.73,
+     "test_s": 20.12,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "as_is_check": {
+    "init_s": 72.9,
+    "did_not_run": null,
+    "universe": 2461,
+    "S": {
+     "selected": 1337,
+     "files": 14,
+     "time_share": 0.73,
+     "test_s": 20.12,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/contrib/test_socks.py",
+      "test/test_compatibility.py",
+      "test/test_connectionpool.py",
+      "test/test_exceptions.py",
+      "test/test_proxymanager.py",
+      "test/test_response.py",
+      "test/test_retry.py",
+      "test/with_dummyserver/test_chunked_transfer.py",
+      "test/with_dummyserver/test_connection.py",
+      "test/with_dummyserver/test_connectionpool.py",
+      "test/with_dummyserver/test_https.py",
+      "test/with_dummyserver/test_poolmanager.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    },
+    "F": {
+     "selected": 1337,
+     "files": 14,
+     "time_share": 0.73,
+     "test_s": 20.12,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/contrib/test_socks.py",
+      "test/test_compatibility.py",
+      "test/test_connectionpool.py",
+      "test/test_exceptions.py",
+      "test/test_proxymanager.py",
+      "test/test_response.py",
+      "test/test_retry.py",
+      "test/with_dummyserver/test_chunked_transfer.py",
+      "test/with_dummyserver/test_connection.py",
+      "test/with_dummyserver/test_connectionpool.py",
+      "test/with_dummyserver/test_https.py",
+      "test/with_dummyserver/test_poolmanager.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 94.4,
+    "did_not_run": null,
+    "universe": 2461,
+    "S": {
+     "selected": 1337,
+     "files": 14,
+     "time_share": 0.73,
+     "test_s": 20.12,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/contrib/test_socks.py",
+      "test/test_compatibility.py",
+      "test/test_connectionpool.py",
+      "test/test_exceptions.py",
+      "test/test_proxymanager.py",
+      "test/test_response.py",
+      "test/test_retry.py",
+      "test/with_dummyserver/test_chunked_transfer.py",
+      "test/with_dummyserver/test_connection.py",
+      "test/with_dummyserver/test_connectionpool.py",
+      "test/with_dummyserver/test_https.py",
+      "test/with_dummyserver/test_poolmanager.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    },
+    "F": {
+     "selected": 1337,
+     "files": 14,
+     "time_share": 0.73,
+     "test_s": 20.12,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/contrib/test_socks.py",
+      "test/test_compatibility.py",
+      "test/test_connectionpool.py",
+      "test/test_exceptions.py",
+      "test/test_proxymanager.py",
+      "test/test_response.py",
+      "test/test_retry.py",
+      "test/with_dummyserver/test_chunked_transfer.py",
+      "test/with_dummyserver/test_connection.py",
+      "test/with_dummyserver/test_connectionpool.py",
+      "test/with_dummyserver/test_https.py",
+      "test/with_dummyserver/test_poolmanager.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 178.8,
+   "at": "2026-12-24T13:02:22Z",
+   "machine": "cloud"
+  },
+  "HO/urllib3/fdbc9b7007b6": {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "fdbc9b7007b69458439df1d374839cd96308568a",
+   "rank": 4,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "urllib3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 56.3,
+    "universe": 2279,
+    "S": {
+     "selected": 557,
+     "files": 4,
+     "time_share": 0.247,
+     "test_s": 4.72,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 557,
+     "files": 4,
+     "time_share": 0.247,
+     "test_s": 4.72,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 91.1,
+    "did_not_run": null,
+    "universe": 2279,
+    "S": {
+     "selected": 557,
+     "files": 4,
+     "time_share": 0.247,
+     "test_s": 4.72,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_response.py",
+      "test/with_dummyserver/test_connectionpool.py",
+      "test/with_dummyserver/test_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    },
+    "F": {
+     "selected": 557,
+     "files": 4,
+     "time_share": 0.247,
+     "test_s": 4.72,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_response.py",
+      "test/with_dummyserver/test_connectionpool.py",
+      "test/with_dummyserver/test_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 96.5,
+   "at": "2026-12-24T13:03:58Z",
+   "machine": "cloud"
+  },
+  "HO/urllib3/8883fd900057": {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "8883fd900057ee65f553586389ecd70269f05e04",
+   "rank": 8,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "urllib3/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 57.5,
+    "universe": 2252,
+    "S": {
+     "selected": 1497,
+     "files": 16,
+     "time_share": 0.6319,
+     "test_s": 13.24,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1497,
+     "files": 16,
+     "time_share": 0.6319,
+     "test_s": 13.24,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 93.2,
+    "did_not_run": null,
+    "universe": 2252,
+    "S": {
+     "selected": 1497,
+     "files": 16,
+     "time_share": 0.6319,
+     "test_s": 13.24,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/contrib/emscripten/test_emscripten.py",
+      "test/contrib/test_socks.py",
+      "test/test_connectionpool.py",
+      "test/test_exceptions.py",
+      "test/test_poolmanager.py",
+      "test/test_proxymanager.py",
+      "test/test_queue_monkeypatch.py",
+      "test/test_util.py",
+      "test/with_dummyserver/test_chunked_transfer.py",
+      "test/with_dummyserver/test_connection.py",
+      "test/with_dummyserver/test_connectionpool.py",
+      "test/with_dummyserver/test_https.py",
+      "test/with_dummyserver/test_no_ssl.py",
+      "test/with_dummyserver/test_poolmanager.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    },
+    "F": {
+     "selected": 1497,
+     "files": 16,
+     "time_share": 0.6319,
+     "test_s": 13.24,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/contrib/emscripten/test_emscripten.py",
+      "test/contrib/test_socks.py",
+      "test/test_connectionpool.py",
+      "test/test_exceptions.py",
+      "test/test_poolmanager.py",
+      "test/test_proxymanager.py",
+      "test/test_queue_monkeypatch.py",
+      "test/test_util.py",
+      "test/with_dummyserver/test_chunked_transfer.py",
+      "test/with_dummyserver/test_connection.py",
+      "test/with_dummyserver/test_connectionpool.py",
+      "test/with_dummyserver/test_https.py",
+      "test/with_dummyserver/test_no_ssl.py",
+      "test/with_dummyserver/test_poolmanager.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 100.2,
+   "at": "2026-12-24T13:05:38Z",
+   "machine": "cloud"
+  },
+  "HO/urllib3/ef8b211bc9cc": {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "ef8b211bc9cc688a7d68242fbfb583f545793293",
+   "rank": 12,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "urllib3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 54.2,
+    "universe": 2239,
+    "S": {
+     "selected": 212,
+     "files": 3,
+     "time_share": 0.2801,
+     "test_s": 5.66,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 212,
+     "files": 3,
+     "time_share": 0.2801,
+     "test_s": 5.66,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 88.5,
+    "did_not_run": null,
+    "universe": 2239,
+    "S": {
+     "selected": 212,
+     "files": 3,
+     "time_share": 0.2801,
+     "test_s": 5.66,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_retry.py",
+      "test/with_dummyserver/test_chunked_transfer.py",
+      "test/with_dummyserver/test_connectionpool.py"
+     ]
+    },
+    "F": {
+     "selected": 212,
+     "files": 3,
+     "time_share": 0.2801,
+     "test_s": 5.66,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_retry.py",
+      "test/with_dummyserver/test_chunked_transfer.py",
+      "test/with_dummyserver/test_connectionpool.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 93.6,
+   "at": "2026-12-24T13:07:12Z",
+   "machine": "cloud"
+  },
+  "HO/urllib3/5ebe9bf9f691": {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "5ebe9bf9f691646dcabdb259ffabfc6108ded5e8",
+   "rank": 16,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "urllib3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 927.2,
+    "universe": 2235,
+    "S": {
+     "selected": 396,
+     "files": 3,
+     "time_share": 0.2739,
+     "test_s": 5.71,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 396,
+     "files": 3,
+     "time_share": 0.2739,
+     "test_s": 5.71,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1014.0,
+    "did_not_run": null,
+    "universe": 2235,
+    "S": {
+     "selected": 396,
+     "files": 3,
+     "time_share": 0.2739,
+     "test_s": 5.71,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_response.py",
+      "test/with_dummyserver/test_connectionpool.py",
+      "test/with_dummyserver/test_poolmanager.py"
+     ]
+    },
+    "F": {
+     "selected": 396,
+     "files": 3,
+     "time_share": 0.2739,
+     "test_s": 5.71,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_response.py",
+      "test/with_dummyserver/test_connectionpool.py",
+      "test/with_dummyserver/test_poolmanager.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1018.7,
+   "at": "2026-12-24T15:19:35Z",
+   "machine": "cloud"
+  },
+  "HO/urllib3/8a26020bc5a0": {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "8a26020bc5a06282e8e5f030e22ce12f49bf3ccb",
+   "rank": 20,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "urllib3/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 924.3,
+    "universe": 2231,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1018.9,
+    "did_not_run": null,
+    "universe": 2231,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1027.0,
+   "at": "2026-12-24T15:36:42Z",
+   "machine": "cloud"
+  },
+  "HO/urllib3/56b546f495d1": {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "56b546f495d1bde32258d0d6fc2f4c534700732e",
+   "rank": 24,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "urllib3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 924.6,
+    "universe": 2135,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1020.6,
+    "did_not_run": null,
+    "universe": 2135,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1024.7,
+   "at": "2026-12-24T15:53:47Z",
+   "machine": "cloud"
+  },
+  "HO/urllib3/ea2ad7b21a80": {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "ea2ad7b21a80da3632f80016526a18864586077f",
+   "rank": 28,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "urllib3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 912.3,
+    "universe": 2122,
+    "S": {
+     "selected": 318,
+     "files": 2,
+     "time_share": 0.246,
+     "test_s": 5.04,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 318,
+     "files": 2,
+     "time_share": 0.246,
+     "test_s": 5.04,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1013.6,
+    "did_not_run": null,
+    "universe": 2122,
+    "S": {
+     "selected": 318,
+     "files": 2,
+     "time_share": 0.246,
+     "test_s": 5.04,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_response.py",
+      "test/with_dummyserver/test_connectionpool.py"
+     ]
+    },
+    "F": {
+     "selected": 318,
+     "files": 2,
+     "time_share": 0.246,
+     "test_s": 5.04,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_response.py",
+      "test/with_dummyserver/test_connectionpool.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1019.5,
+   "at": "2026-12-24T16:10:46Z",
+   "machine": "cloud"
+  },
+  "HO/urllib3/10794eabe13e": {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "10794eabe13e9141e180d528e1e8d79b535c0ee8",
+   "rank": 32,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "urllib3/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 914.1,
+    "universe": 2103,
+    "S": {
+     "selected": 1670,
+     "files": 15,
+     "time_share": 0.3733,
+     "test_s": 7.79,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1670,
+     "files": 15,
+     "time_share": 0.3733,
+     "test_s": 7.79,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1020.2,
+    "did_not_run": null,
+    "universe": 2103,
+    "S": {
+     "selected": 1670,
+     "files": 15,
+     "time_share": 0.3733,
+     "test_s": 7.79,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/contrib/test_pyopenssl.py",
+      "test/contrib/test_socks.py",
+      "test/test_connection.py",
+      "test/test_connectionpool.py",
+      "test/test_http2_connection.py",
+      "test/test_no_ssl.py",
+      "test/test_poolmanager.py",
+      "test/test_response.py",
+      "test/test_ssl.py",
+      "test/test_ssltransport.py",
+      "test/test_util.py",
+      "test/with_dummyserver/test_https.py",
+      "test/with_dummyserver/test_no_ssl.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    },
+    "F": {
+     "selected": 1670,
+     "files": 15,
+     "time_share": 0.3733,
+     "test_s": 7.79,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/contrib/test_pyopenssl.py",
+      "test/contrib/test_socks.py",
+      "test/test_connection.py",
+      "test/test_connectionpool.py",
+      "test/test_http2_connection.py",
+      "test/test_no_ssl.py",
+      "test/test_poolmanager.py",
+      "test/test_response.py",
+      "test/test_ssl.py",
+      "test/test_ssltransport.py",
+      "test/test_util.py",
+      "test/with_dummyserver/test_https.py",
+      "test/with_dummyserver/test_no_ssl.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1025.1,
+   "at": "2026-12-24T16:27:52Z",
+   "machine": "cloud"
+  },
+  "HO/urllib3/278d98d7bf6c": {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "278d98d7bf6cbafbccc924e7aa73dbbe06474dc2",
+   "rank": 36,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "urllib3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 910.9,
+    "universe": 2073,
+    "S": {
+     "selected": 692,
+     "files": 2,
+     "time_share": 0.1534,
+     "test_s": 2.77,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 793,
+     "files": 3,
+     "time_share": 0.1547,
+     "test_s": 2.79,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1011.2,
+    "did_not_run": null,
+    "universe": 2073,
+    "S": {
+     "selected": 692,
+     "files": 2,
+     "time_share": 0.1534,
+     "test_s": 2.77,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_util.py",
+      "test/with_dummyserver/test_connectionpool.py"
+     ]
+    },
+    "F": {
+     "selected": 793,
+     "files": 3,
+     "time_share": 0.1547,
+     "test_s": 2.79,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_connectionpool.py",
+      "test/test_util.py",
+      "test/with_dummyserver/test_connectionpool.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1016.1,
+   "at": "2026-12-24T16:44:48Z",
+   "machine": "cloud"
+  },
+  "HO/urllib3/52dfb19e055b": {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "52dfb19e055baacc4ebc432a2e6012b6d489e4b6",
+   "rank": 40,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "urllib3/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 910.0,
+    "universe": 2068,
+    "S": {
+     "selected": 736,
+     "files": 12,
+     "time_share": 0.5185,
+     "test_s": 9.57,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 736,
+     "files": 12,
+     "time_share": 0.5185,
+     "test_s": 9.57,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1010.8,
+    "did_not_run": null,
+    "universe": 2068,
+    "S": {
+     "selected": 736,
+     "files": 12,
+     "time_share": 0.5185,
+     "test_s": 9.57,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_connectionpool.py",
+      "test/test_exceptions.py",
+      "test/test_poolmanager.py",
+      "test/test_proxymanager.py",
+      "test/test_queue_monkeypatch.py",
+      "test/with_dummyserver/test_connection.py",
+      "test/with_dummyserver/test_connectionpool.py",
+      "test/with_dummyserver/test_https.py",
+      "test/with_dummyserver/test_no_ssl.py",
+      "test/with_dummyserver/test_poolmanager.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    },
+    "F": {
+     "selected": 736,
+     "files": 12,
+     "time_share": 0.5185,
+     "test_s": 9.57,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_connectionpool.py",
+      "test/test_exceptions.py",
+      "test/test_poolmanager.py",
+      "test/test_proxymanager.py",
+      "test/test_queue_monkeypatch.py",
+      "test/with_dummyserver/test_connection.py",
+      "test/with_dummyserver/test_connectionpool.py",
+      "test/with_dummyserver/test_https.py",
+      "test/with_dummyserver/test_no_ssl.py",
+      "test/with_dummyserver/test_poolmanager.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1015.9,
+   "at": "2026-12-24T17:01:44Z",
+   "machine": "cloud"
+  },
+  "HO/urllib3/627636551e0e": {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "627636551e0e0159996b0f28dd21a60372cc5b10",
+   "rank": 44,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "urllib3/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 962.1,
+    "universe": 2055,
+    "S": {
+     "selected": 1630,
+     "files": 15,
+     "time_share": 0.3731,
+     "test_s": 7.51,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1630,
+     "files": 15,
+     "time_share": 0.3731,
+     "test_s": 7.51,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1006.3,
+    "did_not_run": null,
+    "universe": 2055,
+    "S": {
+     "selected": 1630,
+     "files": 15,
+     "time_share": 0.3731,
+     "test_s": 7.51,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/contrib/test_pyopenssl.py",
+      "test/contrib/test_socks.py",
+      "test/test_connection.py",
+      "test/test_connectionpool.py",
+      "test/test_http2_connection.py",
+      "test/test_no_ssl.py",
+      "test/test_poolmanager.py",
+      "test/test_response.py",
+      "test/test_ssl.py",
+      "test/test_ssltransport.py",
+      "test/test_util.py",
+      "test/with_dummyserver/test_https.py",
+      "test/with_dummyserver/test_no_ssl.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    },
+    "F": {
+     "selected": 1630,
+     "files": 15,
+     "time_share": 0.3731,
+     "test_s": 7.51,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/contrib/test_pyopenssl.py",
+      "test/contrib/test_socks.py",
+      "test/test_connection.py",
+      "test/test_connectionpool.py",
+      "test/test_http2_connection.py",
+      "test/test_no_ssl.py",
+      "test/test_poolmanager.py",
+      "test/test_response.py",
+      "test/test_ssl.py",
+      "test/test_ssltransport.py",
+      "test/test_util.py",
+      "test/with_dummyserver/test_https.py",
+      "test/with_dummyserver/test_no_ssl.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py",
+      "test/with_dummyserver/test_socketlevel.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1011.1,
+   "at": "2026-12-24T17:18:35Z",
+   "machine": "cloud"
+  },
+  "HO/urllib3/8f5c1b46387b": {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "8f5c1b46387b4d86aa54c2c526e4930ae58200a7",
+   "rank": 48,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "urllib3/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 906.5,
+    "universe": 2038,
+    "S": {
+     "selected": 182,
+     "files": 4,
+     "time_share": 0.2011,
+     "test_s": 4.16,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 182,
+     "files": 4,
+     "time_share": 0.2011,
+     "test_s": 4.16,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1004.8,
+    "did_not_run": null,
+    "universe": 2038,
+    "S": {
+     "selected": 182,
+     "files": 4,
+     "time_share": 0.2011,
+     "test_s": 4.16,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_poolmanager.py",
+      "test/test_proxymanager.py",
+      "test/with_dummyserver/test_poolmanager.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py"
+     ]
+    },
+    "F": {
+     "selected": 182,
+     "files": 4,
+     "time_share": 0.2011,
+     "test_s": 4.16,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "test/test_poolmanager.py",
+      "test/test_proxymanager.py",
+      "test/with_dummyserver/test_poolmanager.py",
+      "test/with_dummyserver/test_proxy_poolmanager.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1009.4,
+   "at": "2026-12-24T17:35:24Z",
+   "machine": "cloud"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "key": "da-b1-sqlalchemy-c1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T03:33:48Z",
+ "end": "2026-12-21T04:47:09Z",
+ "hours": 1.22,
+ "peak_gib": 7.55,
+ "cmd": "/usr/bin/env DA_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/design_audit/b1-sqlalchemy-c1 TRACE10_IDS=0649a731b14f,10f4d1e2d706,2f1c80e3cde1,3c5e31f76855,529fa3520bcc,6dfabf42c6de,744da52d0432,8301becbe64b,8b7ea7057608,a38c6af9ca88,ac3deaea1e2f,b4e04dc28f8e,bc8982869d88,ca87553c6aa3,cf951a246eab,ebce1a5165cd,f46ead8007f8, DA_TREE=dac1 V26E_TEST_OUT=/home/thnam/proviso-work/v2/design_audit/te-test-out-b1-sqlalchemy-c1 RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/design_audit.py b1 sqlalchemy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

@@ -1,0 +1,53 @@
+{
+ "written": "2026-12-19T17:18:11Z",
+ "mark": "partly isolated; seaborn and pygments pending; sympy, dask, xarray, sqlalchemy in one process",
+ "isolated_projects": [
+  "datasette",
+  "loguru",
+  "pvlib",
+  "sphinx",
+  "sqlglot"
+ ],
+ "isolated_rows": 508,
+ "scenario S (breaking pairs, as the main A1)": {
+  "breaking": 116,
+  "namerts_complete": 96,
+  "namerts_complete_original": 96,
+  "namerts_rows_with_miss": 20,
+  "ValueRTS v2.6.0": {
+   "n": 116,
+   "valuerts_complete": 113,
+   "valuerts_only": 17,
+   "namerts_only": 0,
+   "mcnemar_p": 1.52587890625e-05
+  },
+  "ValueRTS v2.5.1": {
+   "n": 116,
+   "valuerts_complete": 113,
+   "valuerts_only": 17,
+   "namerts_only": 0,
+   "mcnemar_p": 1.52587890625e-05
+  }
+ },
+ "scenarios S and F (breaking scenario rows)": {
+  "breaking": 134,
+  "namerts_complete": 108,
+  "namerts_complete_original": 108,
+  "namerts_rows_with_miss": 26,
+  "ValueRTS v2.6.0": {
+   "n": 134,
+   "valuerts_complete": 131,
+   "valuerts_only": 23,
+   "namerts_only": 0,
+   "mcnemar_p": 2.384185791015625e-07
+  },
+  "ValueRTS v2.5.1": {
+   "n": 134,
+   "valuerts_complete": 131,
+   "valuerts_only": 23,
+   "namerts_only": 0,
+   "mcnemar_p": 2.384185791015625e-07
+  }
+ },
+ "rows_with_miss_all_scenarios": 26
+}

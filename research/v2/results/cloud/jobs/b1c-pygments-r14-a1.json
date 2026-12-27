@@ -1,0 +1,12 @@
+{
+ "key": "b1c-pygments-r14-a1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-22T00:49:28Z",
+ "end": "2026-12-22T00:51:13Z",
+ "hours": 0.03,
+ "peak_gib": 0.25,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_CPUS=8,9,10,11,24,25,26,27 /home/thnam/proviso-work/venv-b1c-86/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c.py pair pygments 14",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

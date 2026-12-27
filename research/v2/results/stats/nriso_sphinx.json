@@ -1,0 +1,1278 @@
+{
+ "written": "2026-12-19T15:53:53Z",
+ "project": "sphinx",
+ "pairs": 50,
+ "isolated_pairs": 50,
+ "pool": "30",
+ "scenario_rows": 100,
+ "not_compared": [],
+ "changed_selection": [
+  {
+   "pair": "342b30e1de39",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 727,
+   "sel_after": 753,
+   "files_before": 16,
+   "files_after": 21,
+   "share_before": 0.5805,
+   "share_after": 0.6116,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_html_image.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py",
+    "tests/test_extensions/test_ext_coverage.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "342b30e1de39",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 733,
+   "sel_after": 759,
+   "files_before": 17,
+   "files_after": 22,
+   "share_before": 0.5806,
+   "share_after": 0.6117,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_html_image.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py",
+    "tests/test_extensions/test_ext_coverage.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "8dd7a23feceb",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 366,
+   "sel_after": 388,
+   "files_before": 10,
+   "files_after": 14,
+   "share_before": 0.4944,
+   "share_after": 0.5225,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "8dd7a23feceb",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 373,
+   "sel_after": 395,
+   "files_before": 12,
+   "files_after": 16,
+   "share_before": 0.4945,
+   "share_after": 0.5225,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "f578eedb106f",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 837,
+   "sel_after": 859,
+   "files_before": 31,
+   "files_after": 35,
+   "share_before": 0.6739,
+   "share_after": 0.7027,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "f578eedb106f",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 837,
+   "sel_after": 859,
+   "files_before": 31,
+   "files_after": 35,
+   "share_before": 0.6739,
+   "share_after": 0.7027,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "2b5c693c86cf",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 653,
+   "sel_after": 714,
+   "files_before": 19,
+   "files_after": 24,
+   "share_before": 0.6636,
+   "share_after": 0.7022,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_directives/test_directive_code.py",
+    "tests/test_environment/test_environment.py",
+    "tests/test_extensions/test_ext_coverage.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "2b5c693c86cf",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 653,
+   "sel_after": 714,
+   "files_before": 19,
+   "files_after": 24,
+   "share_before": 0.6636,
+   "share_after": 0.7022,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_directives/test_directive_code.py",
+    "tests/test_environment/test_environment.py",
+    "tests/test_extensions/test_ext_coverage.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "f3e8999a5336",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 696,
+   "sel_after": 718,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.5848,
+   "share_after": 0.6098,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "f3e8999a5336",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 696,
+   "sel_after": 718,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.5848,
+   "share_after": 0.6098,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "99e5ccb22f60",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 696,
+   "sel_after": 718,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6122,
+   "share_after": 0.6379,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "99e5ccb22f60",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 696,
+   "sel_after": 718,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6122,
+   "share_after": 0.6379,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "8923f086769e",
+   "sc": "S",
+   "breaking": true,
+   "sel_before": 777,
+   "sel_after": 799,
+   "files_before": 31,
+   "files_after": 35,
+   "share_before": 0.6019,
+   "share_after": 0.6269,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "8923f086769e",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 777,
+   "sel_after": 799,
+   "files_before": 31,
+   "files_after": 35,
+   "share_before": 0.6019,
+   "share_after": 0.6269,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "10a7a6c56919",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6192,
+   "share_after": 0.6442,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "10a7a6c56919",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6192,
+   "share_after": 0.6442,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "f224e043bc42",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 778,
+   "sel_after": 800,
+   "files_before": 31,
+   "files_after": 35,
+   "share_before": 0.6085,
+   "share_after": 0.6324,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "f224e043bc42",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 778,
+   "sel_after": 800,
+   "files_before": 31,
+   "files_after": 35,
+   "share_before": 0.6085,
+   "share_after": 0.6324,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "4c89a82c1db1",
+   "sc": "S",
+   "breaking": true,
+   "sel_before": 778,
+   "sel_after": 800,
+   "files_before": 31,
+   "files_after": 35,
+   "share_before": 0.6096,
+   "share_after": 0.6339,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "4c89a82c1db1",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 778,
+   "sel_after": 800,
+   "files_before": 31,
+   "files_after": 35,
+   "share_before": 0.6096,
+   "share_after": 0.6339,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "c58caeffd71a",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6037,
+   "share_after": 0.6298,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "c58caeffd71a",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6037,
+   "share_after": 0.6298,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "dcfaa98e8072",
+   "sc": "S",
+   "breaking": true,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6203,
+   "share_after": 0.6463,
+   "mv_before": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "mv_after": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "mo_before": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "mo_after": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "dcfaa98e8072",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6203,
+   "share_after": 0.6463,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "1156555fcc63",
+   "sc": "S",
+   "breaking": true,
+   "sel_before": 1866,
+   "sel_after": 1881,
+   "files_before": 96,
+   "files_after": 98,
+   "share_before": 0.957,
+   "share_after": 0.9712,
+   "mv_before": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "mv_after": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "mo_before": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "mo_after": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "1156555fcc63",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 1866,
+   "sel_after": 1881,
+   "files_before": 96,
+   "files_after": 98,
+   "share_before": 0.957,
+   "share_after": 0.9712,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "b5870e6904d4",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6056,
+   "share_after": 0.6319,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "b5870e6904d4",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6056,
+   "share_after": 0.6319,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "7121e990e418",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6262,
+   "share_after": 0.6491,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "7121e990e418",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6262,
+   "share_after": 0.6491,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "9203f2ff3e2e",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6011,
+   "share_after": 0.629,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "9203f2ff3e2e",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6011,
+   "share_after": 0.629,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "fd32eb54dc6c",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6052,
+   "share_after": 0.6292,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "fd32eb54dc6c",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6052,
+   "share_after": 0.6292,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "90192fc7635d",
+   "sc": "S",
+   "breaking": true,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6161,
+   "share_after": 0.64,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "90192fc7635d",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6161,
+   "share_after": 0.64,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "6083b5a550d0",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6052,
+   "share_after": 0.6332,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "6083b5a550d0",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6052,
+   "share_after": 0.6332,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "fdf5411c1c32",
+   "sc": "S",
+   "breaking": true,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6079,
+   "share_after": 0.6323,
+   "mv_before": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "mv_after": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "mo_before": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "mo_after": [
+    "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+   ],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "fdf5411c1c32",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6079,
+   "share_after": 0.6323,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "54e80f70ae29",
+   "sc": "S",
+   "breaking": true,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6366,
+   "share_after": 0.66,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "54e80f70ae29",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6366,
+   "share_after": 0.66,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "bb6b79b67160",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.5905,
+   "share_after": 0.6166,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "bb6b79b67160",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.5905,
+   "share_after": 0.6166,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "08c7ee36cf56",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6049,
+   "share_after": 0.6296,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "08c7ee36cf56",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6049,
+   "share_after": 0.6296,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "8c86bad0ef0f",
+   "sc": "S",
+   "breaking": true,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6069,
+   "share_after": 0.631,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "8c86bad0ef0f",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 697,
+   "sel_after": 719,
+   "files_before": 30,
+   "files_after": 34,
+   "share_before": 0.6069,
+   "share_after": 0.631,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "245dea0911d5",
+   "sc": "S",
+   "breaking": false,
+   "sel_before": 695,
+   "sel_after": 798,
+   "files_before": 29,
+   "files_after": 34,
+   "share_before": 0.5551,
+   "share_after": 0.6356,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_latex.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  },
+  {
+   "pair": "245dea0911d5",
+   "sc": "F",
+   "breaking": false,
+   "sel_before": 695,
+   "sel_after": 798,
+   "files_before": 29,
+   "files_after": 34,
+   "share_before": 0.5551,
+   "share_after": 0.6356,
+   "mv_before": [],
+   "mv_after": [],
+   "mo_before": [],
+   "mo_after": [],
+   "only_one_process": [],
+   "only_isolated": [
+    "tests/test_builders/test_build_html_download.py",
+    "tests/test_builders/test_build_latex.py",
+    "tests/test_builders/test_build_manpage.py",
+    "tests/test_builders/test_build_texinfo.py",
+    "tests/test_environment/test_environment.py"
+   ],
+   "changed_selection": true
+  }
+ ],
+ "changed_verdict": [],
+ "incomplete_breaking_before": [
+  [
+   "dcfaa98e8072",
+   "S",
+   1
+  ],
+  [
+   "1156555fcc63",
+   "S",
+   1
+  ],
+  [
+   "fdf5411c1c32",
+   "S",
+   1
+  ]
+ ],
+ "incomplete_breaking_after": [
+  [
+   "dcfaa98e8072",
+   "S",
+   1
+  ],
+  [
+   "1156555fcc63",
+   "S",
+   1
+  ],
+  [
+   "fdf5411c1c32",
+   "S",
+   1
+  ]
+ ],
+ "breaking_rows": 16,
+ "share": {
+  "before": {
+   "mean": 0.6858,
+   "median": 0.6192,
+   "n": 100
+  },
+  "after": {
+   "mean": 0.6998,
+   "median": 0.6442,
+   "n": 100
+  }
+ },
+ "r1": {
+  "commits": 50,
+  "one_process": [
+   25,
+   50
+  ],
+  "isolated": [
+   47,
+   50
+  ],
+  "unsafe_one_process": [
+   "342b30e1de39",
+   "c76c2ad63c17",
+   "f578eedb106f",
+   "99e5ccb22f60",
+   "10a7a6c56919",
+   "b5870e6904d4",
+   "fd32eb54dc6c",
+   "fdf5411c1c32",
+   "08c7ee36cf56",
+   "8923f086769e",
+   "f224e043bc42",
+   "dcfaa98e8072",
+   "7121e990e418",
+   "90192fc7635d",
+   "54e80f70ae29",
+   "8c86bad0ef0f",
+   "8dd7a23feceb",
+   "2b5c693c86cf",
+   "f3e8999a5336",
+   "4c89a82c1db1",
+   "c58caeffd71a",
+   "1156555fcc63",
+   "9203f2ff3e2e",
+   "6083b5a550d0",
+   "bb6b79b67160"
+  ],
+  "unsafe_isolated": [
+   "342b30e1de39",
+   "c76c2ad63c17",
+   "f578eedb106f"
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "alone": {
+  "scope": "alone",
+  "rc": 1,
+  "secs": 70.8,
+  "outcomes": 1676,
+  "tail": [
+   "26 failed, 1647 passed, 22 skipped, 1313 warnings, 1 error in 69.40s (0:01:09)"
+  ]
+ },
+ "touched": {
+  "scope": "touched",
+  "rc": 1,
+  "secs": 108.6,
+  "outcomes": 1676,
+  "tail": [
+   "22 failed, 1651 passed, 22 skipped, 1312 warnings, 1 error in 107.08s (0:01:47)"
+  ]
+ },
+ "profile": null,
+ "record_scan_seconds": 15.34,
+ "case": "sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16",
+ "base_commit": "1084d19e084f54b5fee6537f0a77ef48e0cffe08",
+ "at": "2026-12-21T02:48:03Z",
+ "machine": "pc",
+ "note": "indicative only; not for any timing table (PLAN.md 12a D)"
+}

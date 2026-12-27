@@ -1,0 +1,12 @@
+{
+ "key": "da-b1-xarray-c1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T04:05:41Z",
+ "end": "2026-12-21T05:12:16Z",
+ "hours": 1.11,
+ "peak_gib": 4.99,
+ "cmd": "/usr/bin/env DA_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/design_audit/b1-xarray-c1 TRACE10_IDS=0a4b378b70ab,129d9af573e9,24e83ac253d2,293297d23abf,30743945538c,3679a5df71cc,4d0300e00c5f,516ec07ef222,57b3c175452e,5ce69b2b9938,5e4e18f15477,63b0742c4fc8,7a654ad54af9,8796d55a8506,94a79577d7af,99a1ad2144cf,ad258338eaf9,c1928469e177,c43a3749b3ae,d85185bc8cf2,e243e2bee8d8,e71bb1234a74,f1738a0d276b,f95bd2d3bc55,fb49a3b0a832, DA_TREE=dac1 V26E_TEST_OUT=/home/thnam/proviso-work/v2/design_audit/te-test-out-b1-xarray-c1 RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/design_audit.py b1 xarray",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

@@ -1,0 +1,45 @@
+{
+ "bench": "b1",
+ "project": "sympy",
+ "machine": "cloud",
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "python": "/home/thnam/proviso-work/v2/nrbench-venvs/sympy/bin/python",
+ "offline_namespace": false,
+ "tmpdir": null,
+ "pairs": [
+  {
+   "id": "09f466791138546881871bdeee2c352d03f7abba",
+   "parent": "8e48eb8dfb4dcaccc42c93e98dfd1ebcf5d8eb4a",
+   "tests_pc": 13362,
+   "tests_cloud": 13362,
+   "failing_pc": 2,
+   "failing_cloud": 2,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 2382.5,
+   "note": "time not for any timing table (machine cloud)"
+  },
+  {
+   "id": "0fce2fcd7b95bde1a84f2390f7620e59c12cfd9b",
+   "parent": "9173d613a048493c1a4bfb07e69a419b1c73aa3d",
+   "tests_pc": 13378,
+   "tests_cloud": 13378,
+   "failing_pc": 2,
+   "failing_cloud": 2,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 2275.2,
+   "note": "time not for any timing table (machine cloud)"
+  }
+ ],
+ "at": "2026-12-20T12:00:26Z",
+ "equal": true
+}

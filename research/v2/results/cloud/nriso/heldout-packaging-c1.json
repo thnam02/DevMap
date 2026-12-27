@@ -1,0 +1,1097 @@
+{
+ "pool": "2",
+ "pairs": {
+  "HO/packaging/8fb1b46edad1": {
+   "bench": "held-out",
+   "project": "packaging",
+   "id": "8fb1b46edad14e6fa2f0af581d65d7567f70e3b0",
+   "rank": 1,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "packaging/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 44.4,
+    "universe": 64206,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1286.9,
+    "did_not_run": null,
+    "universe": 64206,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1294.8,
+   "at": "2026-12-24T05:14:42Z",
+   "machine": "cloud"
+  },
+  "HO/packaging/efc0071b27d2": {
+   "bench": "held-out",
+   "project": "packaging",
+   "id": "efc0071b27d206d1b41f5a490ddaa60ea1c4001f",
+   "rank": 5,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "packaging/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 45.5,
+    "universe": 64199,
+    "S": {
+     "selected": 63782,
+     "files": 27,
+     "time_share": 0.9941,
+     "test_s": 6.67,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 63782,
+     "files": 27,
+     "time_share": 0.9941,
+     "test_s": 6.67,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1124.6,
+    "did_not_run": null,
+    "universe": 64199,
+    "S": {
+     "selected": 63782,
+     "files": 27,
+     "time_share": 0.9941,
+     "test_s": 6.67,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/property/test_ranges_cross_epoch.py",
+      "tests/property/test_ranges_overlapping_literals.py",
+      "tests/property/test_ranges_pep440_extended.py",
+      "tests/property/test_ranges_pubgrub.py",
+      "tests/property/test_ranges_set_algebra.py",
+      "tests/property/test_ranges_set_relations.py",
+      "tests/property/test_ranges_to_specifier_set.py",
+      "tests/property/test_specifier_comparison.py",
+      "tests/property/test_specifier_extended.py",
+      "tests/property/test_specifier_fast_match.py",
+      "tests/property/test_specifier_implied.py",
+      "tests/property/test_specifier_matching.py",
+      "tests/property/test_version_format.py",
+      "tests/property/test_version_normalization.py",
+      "tests/property/test_version_ordering.py",
+      "tests/property/test_version_releases.py",
+      "tests/test_dependency_groups.py",
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_ranges.py",
+      "tests/test_requirements.py",
+      "tests/test_specifiers.py",
+      "tests/test_tokenizer.py",
+      "tests/test_utils.py",
+      "tests/test_version.py"
+     ]
+    },
+    "F": {
+     "selected": 63782,
+     "files": 27,
+     "time_share": 0.9941,
+     "test_s": 6.67,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/property/test_ranges_cross_epoch.py",
+      "tests/property/test_ranges_overlapping_literals.py",
+      "tests/property/test_ranges_pep440_extended.py",
+      "tests/property/test_ranges_pubgrub.py",
+      "tests/property/test_ranges_set_algebra.py",
+      "tests/property/test_ranges_set_relations.py",
+      "tests/property/test_ranges_to_specifier_set.py",
+      "tests/property/test_specifier_comparison.py",
+      "tests/property/test_specifier_extended.py",
+      "tests/property/test_specifier_fast_match.py",
+      "tests/property/test_specifier_implied.py",
+      "tests/property/test_specifier_matching.py",
+      "tests/property/test_version_format.py",
+      "tests/property/test_version_normalization.py",
+      "tests/property/test_version_ordering.py",
+      "tests/property/test_version_releases.py",
+      "tests/test_dependency_groups.py",
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_ranges.py",
+      "tests/test_requirements.py",
+      "tests/test_specifiers.py",
+      "tests/test_tokenizer.py",
+      "tests/test_utils.py",
+      "tests/test_version.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1139.5,
+   "at": "2026-12-24T05:33:42Z",
+   "machine": "cloud"
+  },
+  "HO/packaging/dbddf5b01212": {
+   "bench": "held-out",
+   "project": "packaging",
+   "id": "dbddf5b01212e6aa431554f22320832bf3e48d2b",
+   "rank": 9,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "packaging/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 46.8,
+    "universe": 64198,
+    "S": {
+     "selected": 11682,
+     "files": 6,
+     "time_share": 0.3461,
+     "test_s": 1.83,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 11682,
+     "files": 6,
+     "time_share": 0.3461,
+     "test_s": 1.83,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1121.9,
+    "did_not_run": null,
+    "universe": 64198,
+    "S": {
+     "selected": 11682,
+     "files": 6,
+     "time_share": 0.3461,
+     "test_s": 1.83,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/property/test_ranges_set_algebra.py",
+      "tests/test_markers.py",
+      "tests/test_pylock_select.py",
+      "tests/test_ranges.py",
+      "tests/test_requirements.py",
+      "tests/test_specifiers.py"
+     ]
+    },
+    "F": {
+     "selected": 11682,
+     "files": 6,
+     "time_share": 0.3461,
+     "test_s": 1.83,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/property/test_ranges_set_algebra.py",
+      "tests/test_markers.py",
+      "tests/test_pylock_select.py",
+      "tests/test_ranges.py",
+      "tests/test_requirements.py",
+      "tests/test_specifiers.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1134.5,
+   "at": "2026-12-24T06:22:21Z",
+   "machine": "cloud"
+  },
+  "HO/packaging/f91ea7931fa5": {
+   "bench": "held-out",
+   "project": "packaging",
+   "id": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+   "rank": 13,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "packaging/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 44.8,
+    "universe": 64191,
+    "S": {
+     "selected": 8435,
+     "files": 6,
+     "time_share": 0.2034,
+     "test_s": 1.07,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 8435,
+     "files": 6,
+     "time_share": 0.2034,
+     "test_s": 1.07,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 960.9,
+    "did_not_run": null,
+    "universe": 64191,
+    "S": {
+     "selected": 8435,
+     "files": 6,
+     "time_share": 0.2034,
+     "test_s": 1.07,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_dependency_groups.py",
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_requirements.py"
+     ]
+    },
+    "F": {
+     "selected": 8435,
+     "files": 6,
+     "time_share": 0.2034,
+     "test_s": 1.07,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_dependency_groups.py",
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_requirements.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 970.7,
+   "at": "2026-12-24T06:38:32Z",
+   "machine": "cloud"
+  },
+  "HO/packaging/0efe21aa398d": {
+   "bench": "held-out",
+   "project": "packaging",
+   "id": "0efe21aa398df645c259ee31e54a8a4400b1fc6b",
+   "rank": 17,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "packaging/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 45.7,
+    "universe": 64175,
+    "S": {
+     "selected": 8427,
+     "files": 6,
+     "time_share": 0.211,
+     "test_s": 1.1,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 8427,
+     "files": 6,
+     "time_share": 0.211,
+     "test_s": 1.1,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1015.6,
+    "did_not_run": null,
+    "universe": 64175,
+    "S": {
+     "selected": 8427,
+     "files": 6,
+     "time_share": 0.211,
+     "test_s": 1.1,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_dependency_groups.py",
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_requirements.py"
+     ]
+    },
+    "F": {
+     "selected": 8427,
+     "files": 6,
+     "time_share": 0.211,
+     "test_s": 1.1,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_dependency_groups.py",
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_requirements.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1025.6,
+   "at": "2026-12-24T06:55:38Z",
+   "machine": "cloud"
+  },
+  "HO/packaging/72475e5f85c9": {
+   "bench": "held-out",
+   "project": "packaging",
+   "id": "72475e5f85c951804ac3273f13e0541edb1ec512",
+   "rank": 21,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "packaging/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 43.4,
+    "universe": 63808,
+    "S": {
+     "selected": 63401,
+     "files": 27,
+     "time_share": 0.9937,
+     "test_s": 5.19,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 63401,
+     "files": 27,
+     "time_share": 0.9937,
+     "test_s": 5.19,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1035.1,
+    "did_not_run": null,
+    "universe": 63808,
+    "S": {
+     "selected": 63401,
+     "files": 27,
+     "time_share": 0.9937,
+     "test_s": 5.19,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/property/test_ranges_cross_epoch.py",
+      "tests/property/test_ranges_overlapping_literals.py",
+      "tests/property/test_ranges_pep440_extended.py",
+      "tests/property/test_ranges_pubgrub.py",
+      "tests/property/test_ranges_set_algebra.py",
+      "tests/property/test_ranges_set_relations.py",
+      "tests/property/test_ranges_to_specifier_set.py",
+      "tests/property/test_specifier_comparison.py",
+      "tests/property/test_specifier_extended.py",
+      "tests/property/test_specifier_fast_match.py",
+      "tests/property/test_specifier_implied.py",
+      "tests/property/test_specifier_matching.py",
+      "tests/property/test_version_format.py",
+      "tests/property/test_version_normalization.py",
+      "tests/property/test_version_ordering.py",
+      "tests/property/test_version_releases.py",
+      "tests/test_dependency_groups.py",
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_ranges.py",
+      "tests/test_requirements.py",
+      "tests/test_specifiers.py",
+      "tests/test_tokenizer.py",
+      "tests/test_utils.py",
+      "tests/test_version.py"
+     ]
+    },
+    "F": {
+     "selected": 63401,
+     "files": 27,
+     "time_share": 0.9937,
+     "test_s": 5.19,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/property/test_ranges_cross_epoch.py",
+      "tests/property/test_ranges_overlapping_literals.py",
+      "tests/property/test_ranges_pep440_extended.py",
+      "tests/property/test_ranges_pubgrub.py",
+      "tests/property/test_ranges_set_algebra.py",
+      "tests/property/test_ranges_set_relations.py",
+      "tests/property/test_ranges_to_specifier_set.py",
+      "tests/property/test_specifier_comparison.py",
+      "tests/property/test_specifier_extended.py",
+      "tests/property/test_specifier_fast_match.py",
+      "tests/property/test_specifier_implied.py",
+      "tests/property/test_specifier_matching.py",
+      "tests/property/test_version_format.py",
+      "tests/property/test_version_normalization.py",
+      "tests/property/test_version_ordering.py",
+      "tests/property/test_version_releases.py",
+      "tests/test_dependency_groups.py",
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_ranges.py",
+      "tests/test_requirements.py",
+      "tests/test_specifiers.py",
+      "tests/test_tokenizer.py",
+      "tests/test_utils.py",
+      "tests/test_version.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1043.3,
+   "at": "2026-12-24T07:13:01Z",
+   "machine": "cloud"
+  },
+  "HO/packaging/1a62128470d7": {
+   "bench": "held-out",
+   "project": "packaging",
+   "id": "1a62128470d7489b8ad7c643d3a3e6ba02f90711",
+   "rank": 25,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "packaging/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 45.9,
+    "universe": 63807,
+    "S": {
+     "selected": 11733,
+     "files": 8,
+     "time_share": 0.3342,
+     "test_s": 1.85,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 11733,
+     "files": 8,
+     "time_share": 0.3342,
+     "test_s": 1.85,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1016.1,
+    "did_not_run": null,
+    "universe": 63807,
+    "S": {
+     "selected": 11733,
+     "files": 8,
+     "time_share": 0.3342,
+     "test_s": 1.85,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/property/test_ranges_set_algebra.py",
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_ranges.py",
+      "tests/test_requirements.py",
+      "tests/test_specifiers.py"
+     ]
+    },
+    "F": {
+     "selected": 11733,
+     "files": 8,
+     "time_share": 0.3342,
+     "test_s": 1.85,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/property/test_ranges_set_algebra.py",
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_ranges.py",
+      "tests/test_requirements.py",
+      "tests/test_specifiers.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1030.8,
+   "at": "2026-12-24T07:30:12Z",
+   "machine": "cloud"
+  },
+  "HO/packaging/4d7875f85e64": {
+   "bench": "held-out",
+   "project": "packaging",
+   "id": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+   "rank": 29,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "packaging/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 61.9,
+    "universe": 63787,
+    "S": {
+     "selected": 8381,
+     "files": 6,
+     "time_share": 0.193,
+     "test_s": 1.1,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 8381,
+     "files": 6,
+     "time_share": 0.193,
+     "test_s": 1.1,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 985.6,
+    "did_not_run": null,
+    "universe": 63787,
+    "S": {
+     "selected": 8381,
+     "files": 6,
+     "time_share": 0.193,
+     "test_s": 1.1,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_requirements.py",
+      "tests/test_tokenizer.py"
+     ]
+    },
+    "F": {
+     "selected": 8381,
+     "files": 6,
+     "time_share": 0.193,
+     "test_s": 1.1,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_requirements.py",
+      "tests/test_tokenizer.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 995.0,
+   "at": "2026-12-24T09:27:01Z",
+   "machine": "cloud"
+  },
+  "HO/packaging/8efde605cc26": {
+   "bench": "held-out",
+   "project": "packaging",
+   "id": "8efde605cc2666f4ab75e028b578b395ba288401",
+   "rank": 33,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "packaging/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 64.5,
+    "universe": 63744,
+    "S": {
+     "selected": 45,
+     "files": 1,
+     "time_share": 0.0013,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 45,
+     "files": 1,
+     "time_share": 0.0013,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1161.5,
+    "did_not_run": null,
+    "universe": 63744,
+    "S": {
+     "selected": 45,
+     "files": 1,
+     "time_share": 0.0013,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_dependency_groups.py"
+     ]
+    },
+    "F": {
+     "selected": 45,
+     "files": 1,
+     "time_share": 0.0013,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_dependency_groups.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1170.7,
+   "at": "2026-12-24T10:23:47Z",
+   "machine": "cloud"
+  },
+  "HO/packaging/71de7cb379c8": {
+   "bench": "held-out",
+   "project": "packaging",
+   "id": "71de7cb379c8b08efb46f099a3b0447ef914a348",
+   "rank": 37,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "packaging/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 64.0,
+    "universe": 63737,
+    "S": {
+     "selected": 111,
+     "files": 2,
+     "time_share": 0.0049,
+     "test_s": 0.03,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 111,
+     "files": 2,
+     "time_share": 0.0049,
+     "test_s": 0.03,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1005.3,
+    "did_not_run": null,
+    "universe": 63737,
+    "S": {
+     "selected": 111,
+     "files": 2,
+     "time_share": 0.0049,
+     "test_s": 0.03,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py"
+     ]
+    },
+    "F": {
+     "selected": 111,
+     "files": 2,
+     "time_share": 0.0049,
+     "test_s": 0.03,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1014.8,
+   "at": "2026-12-24T10:40:42Z",
+   "machine": "cloud"
+  },
+  "HO/packaging/20d631af92bc": {
+   "bench": "held-out",
+   "project": "packaging",
+   "id": "20d631af92bc027d4727b893f9e32d1c0fda0a6c",
+   "rank": 41,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "packaging/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 56.8,
+    "universe": 63676,
+    "S": {
+     "selected": 8358,
+     "files": 6,
+     "time_share": 0.2102,
+     "test_s": 1.42,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 8358,
+     "files": 7,
+     "time_share": 0.2102,
+     "test_s": 1.42,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 966.3,
+    "did_not_run": null,
+    "universe": 63676,
+    "S": {
+     "selected": 8358,
+     "files": 6,
+     "time_share": 0.2102,
+     "test_s": 1.42,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_dependency_groups.py",
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_requirements.py"
+     ]
+    },
+    "F": {
+     "selected": 8358,
+     "files": 7,
+     "time_share": 0.2102,
+     "test_s": 1.42,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_dependency_groups.py",
+      "tests/test_markers.py",
+      "tests/test_metadata.py",
+      "tests/test_pylock.py",
+      "tests/test_pylock_select.py",
+      "tests/test_requirements.py",
+      "tests/test_tokenizer.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 975.7,
+   "at": "2026-12-24T10:56:58Z",
+   "machine": "cloud"
+  },
+  "HO/packaging/491af5d517cd": {
+   "bench": "held-out",
+   "project": "packaging",
+   "id": "491af5d517cdf6d72c2cf754f6eafd247ab8f559",
+   "rank": 45,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "packaging/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 44.6,
+    "universe": 63613,
+    "S": {
+     "selected": 2421,
+     "files": 1,
+     "time_share": 0.0318,
+     "test_s": 0.18,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 2421,
+     "files": 1,
+     "time_share": 0.0318,
+     "test_s": 0.18,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 960.5,
+    "did_not_run": null,
+    "universe": 63613,
+    "S": {
+     "selected": 2421,
+     "files": 1,
+     "time_share": 0.0318,
+     "test_s": 0.18,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_markers.py"
+     ]
+    },
+    "F": {
+     "selected": 2421,
+     "files": 1,
+     "time_share": 0.0318,
+     "test_s": 0.18,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_markers.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 970.2,
+   "at": "2026-12-24T11:13:08Z",
+   "machine": "cloud"
+  },
+  "HO/packaging/8c37b0476f94": {
+   "bench": "held-out",
+   "project": "packaging",
+   "id": "8c37b0476f9406aa4578b853bbbcf7af1967d703",
+   "rank": 49,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "packaging/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 52.4,
+    "universe": 63583,
+    "S": {
+     "selected": 359,
+     "files": 2,
+     "time_share": 0.0063,
+     "test_s": 0.04,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 359,
+     "files": 2,
+     "time_share": 0.0063,
+     "test_s": 0.04,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 1042.9,
+    "did_not_run": null,
+    "universe": 63583,
+    "S": {
+     "selected": 359,
+     "files": 2,
+     "time_share": 0.0063,
+     "test_s": 0.04,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_licenses.py",
+      "tests/test_metadata.py"
+     ]
+    },
+    "F": {
+     "selected": 359,
+     "files": 2,
+     "time_share": 0.0063,
+     "test_s": 0.04,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_licenses.py",
+      "tests/test_metadata.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1052.5,
+   "at": "2026-12-24T11:30:41Z",
+   "machine": "cloud"
+  }
+ }
+}

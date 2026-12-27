@@ -189,6 +189,50 @@ def clone_url(url: str, eval_dir: str) -> str:
     return dest
 
 
+def _base_store(src_repo: str, full: str) -> str | None:
+    """A bare repository beside the source clone holding only the history up to `full` (built once per commit)."""
+    store = os.path.abspath(src_repo).rstrip(os.sep) + f".base-{full[:12]}.git"
+    if os.path.isdir(os.path.join(store, "objects")):
+        return store
+    tmp = f"{store}.tmp-{os.getpid()}"
+    shutil.rmtree(tmp, ignore_errors=True)
+    ref = f"refs/dc-eval/base-{full[:12]}"
+    git(["update-ref", ref, full], cwd=src_repo, check=False)
+    try:
+        ok = git(["init", "-q", "--bare", tmp], cwd=os.path.dirname(store), check=False).returncode == 0
+        ok = ok and git(["fetch", "-q", "--no-tags", os.path.abspath(src_repo), f"{ref}:refs/heads/base"],
+                        cwd=tmp, check=False, timeout=900).returncode == 0
+    finally:
+        git(["update-ref", "-d", ref], cwd=src_repo, check=False)
+    if not ok:
+        shutil.rmtree(tmp, ignore_errors=True)
+        return None
+    try:
+        os.rename(tmp, store)
+    except OSError:  # built meanwhile by another process
+        shutil.rmtree(tmp, ignore_errors=True)
+    return store if os.path.isdir(os.path.join(store, "objects")) else None
+
+
+def _copy_from_base_store(src_repo: str, full: str, dest: str) -> bool:
+    """The run copy borrows its objects from the base store (git alternates), so each run stores only its working
+    tree instead of the whole history; the store has nothing after `full`, so later commits stay out of reach."""
+    store = _base_store(src_repo, full)
+    if not store:
+        return False
+    os.makedirs(dest, exist_ok=True)
+    ok = git(["init", "-q"], cwd=dest, check=False).returncode == 0
+    if ok:
+        info = os.path.join(dest, ".git", "objects", "info")
+        os.makedirs(info, exist_ok=True)
+        with open(os.path.join(info, "alternates"), "w", encoding="utf-8") as fh:
+            fh.write(os.path.join(store, "objects") + "\n")
+        ok = git(["checkout", "-q", "--detach", full], cwd=dest, check=False, timeout=300).returncode == 0
+    if not ok:
+        shutil.rmtree(dest, ignore_errors=True)
+    return ok
+
+
 def _fresh_copy(src_repo: str, commit: str, dest: str) -> None:
     """Isolated checkout of `commit` whose history stops at `commit`.
 
@@ -207,6 +251,8 @@ def _fresh_copy(src_repo: str, commit: str, dest: str) -> None:
         full = git(
             ["rev-parse", "--verify", f"{commit}^{{commit}}"], cwd=src_repo, check=False,
         ).stdout.strip()
+        if full and _copy_from_base_store(src_repo, full, dest):
+            return
         if full:
             ref = f"refs/dc-eval/base-{full[:12]}"
             git(["update-ref", ref, full], cwd=src_repo, check=False)
@@ -245,7 +291,7 @@ def run_setup(
 ) -> None:
     if not setup or not setup.strip():
         return
-    if _offline.is_offline() and env and env.get("VIRTUAL_ENV"):
+    if (_offline.is_offline(env) or _offline.is_offline()) and env and env.get("VIRTUAL_ENV"):
         if _offline.offline_setup(setup, repo, venv_python(env["VIRTUAL_ENV"]), env):
             return
     r = subprocess.run(
@@ -439,13 +485,17 @@ def venv_env(venv: str, base: dict[str, str] | None = None) -> dict[str, str]:
     return env
 
 
-def create_run_venv(slot: str) -> str:
+def create_run_venv(slot: str, base_python: str = "") -> str:
+    """The run's venv: from the harness interpreter, or (a task with `python`) from that prepared interpreter,
+    inheriting its packages."""
     dest = os.path.join(slot, "venv")
     if os.path.exists(dest):
         shutil.rmtree(dest)
     os.makedirs(slot, exist_ok=True)
-    venv_argv = [sys.executable, "-m", "venv", dest]
-    if _offline.is_offline():
+    if base_python and not os.path.isfile(base_python):
+        raise RuntimeError(f"the task's interpreter does not exist: {base_python}")
+    venv_argv = [base_python or sys.executable, "-m", "venv", dest]
+    if _offline.is_offline() and not base_python:
         venv_argv.insert(3, "--system-site-packages")
     r = subprocess.run(
         venv_argv,
@@ -455,7 +505,50 @@ def create_run_venv(slot: str) -> str:
         raise RuntimeError(
             f"python -m venv failed ({r.returncode}): {dest}\n{r.stderr or r.stdout}"
         )
+    if base_python:
+        _inherit_site(dest, base_python)
     return dest
+
+
+def apply_start_patch(repo_dir: str, patch: str) -> None:
+    """A replay task's starting state: the patch, applied with `git apply` and left uncommitted (the agent sees it
+    in `git diff`). The task builder normalised it so that it applies exactly; failing to apply is an error."""
+    if not patch or not patch.strip():
+        return
+    r = subprocess.run(["git", "apply", "--whitespace=nowarn", "-"], cwd=repo_dir, input=patch if patch.endswith("\n")
+                       else patch + "\n", capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"the task's start_patch does not apply: {(r.stderr or r.stdout)[-400:]}")
+
+
+def write_task_files(repo_dir: str, files: dict[str, str]) -> None:
+    """Write a task's generated files into the run's copy (relative paths inside the copy only)."""
+    root = os.path.realpath(repo_dir)
+    for rel, content in (files or {}).items():
+        dest = os.path.realpath(os.path.join(root, rel))
+        if os.path.isabs(rel) or not dest.startswith(root + os.sep):
+            raise RuntimeError(f"task file outside the repository copy: {rel}")
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, "w", encoding="utf-8") as fh:
+            fh.write(content)
+
+
+def _inherit_site(venv: str, base_python: str) -> None:
+    """Make the prepared environment's packages visible in the run venv. A venv made from a venv's interpreter
+    inherits only the underlying installation (sys.base_prefix), not that environment's site-packages, so they are
+    added explicitly, with site.addsitedir (their own .pth files, e.g. editable installs, are processed too). The file
+    sorts after the project link written by setup, so the run's own copy of the project comes first on sys.path."""
+    r = subprocess.run([base_python, "-c", "import sysconfig, json; p = sysconfig.get_paths(); "
+                        "print(json.dumps(sorted({p['purelib'], p['platlib']})))"],
+                       capture_output=True, text=True, timeout=60)
+    if r.returncode != 0:
+        raise RuntimeError(f"cannot locate site-packages for {base_python}: {r.stderr[-300:]}")
+    dirs = json.loads(r.stdout)
+    site = subprocess.run([venv_python(venv), "-c", "import sysconfig; print(sysconfig.get_paths()['purelib'])"],
+                          capture_output=True, text=True, timeout=60).stdout.strip()
+    with open(os.path.join(site, "zz_dc_eval_base_env.pth"), "w", encoding="utf-8") as fh:
+        for d in dirs:
+            fh.write(f"import site; site.addsitedir({d!r})\n")
 
 
 def _hook_payload(command: str) -> str | None:
@@ -761,6 +854,21 @@ def _mark_contaminated(row: dict[str, Any]) -> dict[str, Any]:
     return row
 
 
+def spent_usd(results_path: str) -> float:
+    """What the runs recorded in results.jsonl cost (each run counted once: its last row)."""
+    last: dict[tuple[str, str, str], float] = {}
+    if os.path.isfile(results_path):
+        with open(results_path, encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(r, dict):
+                    last[(str(r.get("task")), str(r.get("arm")), str(r.get("rep")))] = float(r.get("cost_usd") or 0)
+    return sum(last.values())
+
+
 def plan_runs(
     tasks: list[Task],
     arms: tuple[str, ...] = ARMS,
@@ -987,7 +1095,10 @@ def agent_finished(slot: str) -> bool:
     if st == "grading_error":
         return True
     if st == "agent_error":
-        return True
+        # an agent that never reached the model (an invalid API key, a network failure) did no work: run it again
+        spent = (metrics.get("cost_usd") or 0) > 0 or (metrics.get("model_requests") or 0) > 0 \
+            or (metrics.get("output_tokens") or 0) > 0
+        return spent
     rc = metrics.get("returncode")
     if stream_n == 0 and rc not in (0, None):
         return False
@@ -1102,6 +1213,8 @@ def regrade_slot(
 ) -> dict[str, Any]:
     """Re-run grading on a saved run copy. Never launches an agent."""
     repo_dir = os.path.join(slot, "repo")
+    if not os.path.isdir(repo_dir) and os.path.isfile(os.path.join(slot, FINAL_DIFF)):
+        rebuild_slot(task, slot, src_repo)
     if not os.path.isdir(repo_dir):
         raise RuntimeError(f"no saved repo copy at {repo_dir}")
     row = _load_metrics(slot) or {
@@ -1120,7 +1233,11 @@ def regrade_slot(
         py = venv_python(venv)
     try:
         if py and os.path.isdir(venv):
-            install_test_env(py, repo_dir, env=venv_env(venv))
+            env = venv_env(venv)
+            if task.python:
+                # a prepared environment, as in the run itself: install nothing, link the project
+                env["DC_EVAL_OFFLINE"] = "1"
+            install_test_env(py, repo_dir, env=env)
         grade = grade_repo(
             task, repo_dir, python=py, src_repo=src_repo, run_dir=slot,
         )
@@ -1132,6 +1249,7 @@ def regrade_slot(
     row = _mark_contaminated(row)
     row["run_dir"] = slot
     _write_metrics(slot, row)
+    compact_slot(slot)
     return row
 
 
@@ -1184,9 +1302,15 @@ def execute_run(
             )
         refuse_run_copy(repo_dir)
         refuse_engine_inside_runs(eval_dir, engine_path)
+        write_task_files(repo_dir, task.files)
+        apply_start_patch(repo_dir, task.start_patch)
         if do_grade:
-            venv = create_run_venv(slot)
+            venv = create_run_venv(slot, task.python)
             run_env = venv_env(venv)
+            if task.python:
+                # the prepared environment has the dependencies at the task's versions: install nothing, link the
+                # project (offline mode's path for `pip install -e .`)
+                run_env["DC_EVAL_OFFLINE"] = "1"
             py = venv_python(venv)
             install_test_env(py, repo_dir, env=run_env)
             run_setup(repo_dir, task.setup, env=run_env)
@@ -1219,7 +1343,7 @@ def execute_run(
                 settings_path = write_proviso_files(
                     slot, repo_dir, probe_py, cfg["proviso"],
                     brief=os.path.join(eval_dir, "briefs", task.id + ".md"),
-                    assets=os.path.join(eval_dir, "impact", task.id))
+                    assets=os.path.join(eval_dir, "impact", task.assets or task.id))
             if cfg["mcp"]:
                 mcp_path, settings_path = write_layer_files(
                     slot, probe_python=probe_py,
@@ -1401,6 +1525,10 @@ def execute_run(
         _write_metrics(slot, row)
         return row
     try:
+        save_final_diff(repo_dir, slot)
+    except Exception as exc:  # noqa: BLE001  (only needed to regrade a compacted run)
+        row["final_diff_error"] = repr(exc)[:300]
+    try:
         grade = grade_repo(
             task, repo_dir, python=py,
             src_repo=src_repo, run_dir=slot,
@@ -1412,7 +1540,65 @@ def execute_run(
         row = _grade_error_row(row, exc, arm)
     row = _mark_contaminated(row)
     _write_metrics(slot, row)
+    compact_slot(slot)
     return row
+
+
+FINAL_DIFF = "final.diff"
+
+
+def save_final_diff(repo_dir: str, slot: str) -> str:
+    """The run copy as the agent left it, as one binary git diff against the base commit (new files included), taken
+    before grading changes anything. With it a compacted run can be regraded. The copy's own index is not touched."""
+    idx = os.path.join(slot, ".final-index")
+    env = {**os.environ, "GIT_INDEX_FILE": idx}
+    try:
+        for args in (["read-tree", "HEAD"], ["add", "-A"]):
+            r = subprocess.run(["git", *args], cwd=repo_dir, env=env, capture_output=True, text=True)
+            if r.returncode:
+                raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip()[-300:]}")
+        r = subprocess.run(["git", "diff", "--cached", "--binary", "--no-color", "--no-ext-diff", "HEAD"],
+                           cwd=repo_dir, env=env, capture_output=True)
+        if r.returncode:
+            raise RuntimeError(f"git diff: {r.stderr.decode(errors='replace').strip()[-300:]}")
+    finally:
+        if os.path.exists(idx):
+            os.remove(idx)
+    path = os.path.join(slot, FINAL_DIFF)
+    with open(path, "wb") as fh:
+        fh.write(r.stdout)
+    return path
+
+
+def compact_slot(slot: str) -> None:
+    """DC_EVAL_COMPACT=1: once a run is graded, delete its repository copy and venv (keeping final.diff, the logs and
+    the metrics), so that hundreds of runs fit on one disk. regrade_slot rebuilds the copy from final.diff."""
+    if os.environ.get("DC_EVAL_COMPACT") != "1" or not os.path.isfile(os.path.join(slot, FINAL_DIFF)):
+        return
+    log = os.path.join(slot, "repo", ".dc-engine", "proviso.log")  # what the hooks did: kept for inspect_runs
+    if os.path.isfile(log):
+        shutil.copyfile(log, os.path.join(slot, "proviso.log"))
+    for name in ("repo", "venv"):
+        shutil.rmtree(os.path.join(slot, name), ignore_errors=True)
+
+
+def rebuild_slot(task: Task, slot: str, src_repo: str) -> None:
+    """A compacted run's copy again: the base commit, the task's generated files, the agent's final diff, a run venv."""
+    repo_dir = os.path.join(slot, "repo")
+    _fresh_copy(src_repo, task.commit, repo_dir)
+    write_task_files(repo_dir, task.files)
+    diff = os.path.join(slot, FINAL_DIFF)
+    if os.path.getsize(diff):
+        r = subprocess.run(["git", "apply", "--binary", "--whitespace=nowarn", diff], cwd=repo_dir,
+                           capture_output=True, text=True)
+        if r.returncode:
+            raise RuntimeError(f"final.diff does not apply: {(r.stderr or r.stdout)[-300:]}")
+    venv = create_run_venv(slot, task.python)
+    env = venv_env(venv)
+    if task.python:
+        env["DC_EVAL_OFFLINE"] = "1"
+    install_test_env(venv_python(venv), repo_dir, env=env)
+    run_setup(repo_dir, task.setup, env=env)
 
 
 def run_eval(
@@ -1432,6 +1618,7 @@ def run_eval(
     fresh: bool = False,
     agent_bin: str = "agent",
     seed: int = DEFAULT_ARM_SEED,
+    max_total_usd: float | None = None,
 ) -> int:
     print_safety_warning()
     eval_dir = os.path.abspath(eval_dir)
@@ -1535,6 +1722,12 @@ def run_eval(
                 print(f"\nskip {task.id} {arm} rep {rep} (already complete)", flush=True)
                 skipped += 1
             continue
+        if max_total_usd is not None:
+            spent = spent_usd(results_path)
+            if spent + budget_usd > max_total_usd + 1e-9:
+                print(f"\nstopping: ${spent:.2f} spent; another run (up to ${budget_usd:.2f}) could pass the total "
+                      f"limit of ${max_total_usd:.2f}", flush=True)
+                return 5
         print(f"\n→ {task.id} {arm} rep {rep}", flush=True)
         ensure_engine_pin(pin)
         try:
@@ -1642,7 +1835,7 @@ def grade_runs(
             for name in sorted(os.listdir(arm_dir)):
                 slot = os.path.join(arm_dir, name)
                 repo_dir = os.path.join(slot, "repo")
-                if not os.path.isdir(repo_dir):
+                if not os.path.isdir(repo_dir) and not os.path.isfile(os.path.join(slot, FINAL_DIFF)):
                     continue
                 print(f"grade {task.id} {arm} {name}", flush=True)
                 try:

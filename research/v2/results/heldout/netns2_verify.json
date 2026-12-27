@@ -1,0 +1,604 @@
+{
+ "current": {
+  "urllib3": {
+   "run": {
+    "rc": 0,
+    "secs": 58.2,
+    "tail": [
+     "",
+     "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+     "2433 passed, 612 skipped, 2 xfailed, 227 warnings in 56.34s"
+    ],
+    "commit": "d9f9b0ad5b99247e06aa9a50b7a5747aa5c2e35d",
+    "at": "2026-12-06T05:29:08Z"
+   },
+   "counts": {
+    "passed": 2433,
+    "failure": 0,
+    "error": 0,
+    "skipped": 614
+   },
+   "differ_from_online": [],
+   "differ_from_first_offline": [
+    [
+     "test.test_poolmanager.TestPoolManager::test_same_url",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_https.TestHTTPS_TLSv1_2::test_dotted_fqdn",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_https.TestHTTPS_TLSv1_2::test_enhanced_timeout",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_https.TestHTTPS_TLSv1_2::test_https_timeout",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_https.TestHTTPS_TLSv1_3::test_dotted_fqdn",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_https.TestHTTPS_TLSv1_3::test_enhanced_timeout",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_https.TestHTTPS_TLSv1_3::test_https_timeout",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_non_https_proxy_ssl_context_fallback",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_connect_timeout[http-http-False]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_connect_timeout[https-http-False]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_connect_timeout[https-https-True]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_request_timeout[http-http-False]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_request_timeout[https-http-False]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_request_timeout[https-https-True]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_ssl_context_fallback",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_ssl_context_precedence",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_tls_error_with_fallback",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_forwarding_for_https_with_custom_context[proxy_ssl_context_kw0]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_forwarding_for_https_with_custom_context[proxy_ssl_context_kw1]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_forwarding_for_https_with_custom_context[proxy_ssl_context_kw2]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_tls_error[http-False]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_tls_error[https-False]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_tls_error[https-True]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_to_http_target_ssl_context_fallback",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_proxy_https_fqdn",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_proxy_https_target_tls_error[http]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_proxy_https_target_tls_error[https]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_tunneling_proxy_connect_timeout[http-https]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_tunneling_proxy_connect_timeout[https-https]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_tunneling_proxy_request_timeout[http-https]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_tunneling_proxy_request_timeout[https-https]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_socketlevel.TestHeaders::test_request_host_header_ignores_fqdn_dot",
+     "skipped",
+     "passed",
+     ""
+    ]
+   ]
+  },
+  "packaging": {
+   "run": {
+    "rc": 0,
+    "secs": 41.1,
+    "tail": [
+     "SKIPPED [1] tests/test_specifiers.py:89: copy.replace requires Python 3.13",
+     "SKIPPED [1] tests/test_specifiers.py:1495: copy.replace requires Python 3.13",
+     "64204 passed, 3 skipped, 446 deselected in 39.81s"
+    ],
+    "commit": "38b09627c236ace5fa663d59254d67374900e562",
+    "at": "2026-12-06T05:29:50Z"
+   },
+   "counts": {
+    "passed": 64204,
+    "failure": 0,
+    "error": 0,
+    "skipped": 3
+   },
+   "differ_from_online": [],
+   "differ_from_first_offline": []
+  },
+  "s3transfer": {
+   "run": {
+    "rc": 1,
+    "secs": 34.3,
+    "tail": [
+     "ERROR tests/integration/test_upload.py::TestUploadNonSeekableStream::test_upload_above_threshold",
+     "ERROR tests/integration/test_upload.py::TestUploadNonSeekableStream::test_upload_below_threshold",
+     "682 passed, 81 skipped, 42 warnings, 57 errors, 16 subtests passed in 32.69s"
+    ],
+    "commit": "3f46a178efdf0db6821ee5ef749b174833c8ca1a",
+    "at": "2026-12-06T05:30:25Z"
+   },
+   "counts": {
+    "passed": 682,
+    "failure": 0,
+    "error": 57,
+    "skipped": 81
+   },
+   "differ_from_online": [],
+   "differ_from_first_offline": []
+  },
+  "fsspec": {
+   "run": {
+    "rc": 1,
+    "secs": 66.0,
+    "tail": [
+     "=========================== short test summary info ============================",
+     "FAILED fsspec/implementations/tests/test_reference.py::test_async_cat_file_ranges",
+     "1 failed, 3509 passed, 241 skipped, 2 xfailed, 11 warnings in 64.93s (0:01:04)"
+    ],
+    "commit": "06f0a251c1c4b1fe57b609f73dafa10782eaca13",
+    "at": "2026-12-06T05:31:32Z"
+   },
+   "counts": {
+    "passed": 3509,
+    "failure": 1,
+    "error": 0,
+    "skipped": 243
+   },
+   "differ_from_online": [
+    [
+     "fsspec.implementations.tests.test_reference::test_async_cat_file_ranges",
+     "passed",
+     "failure",
+     "fsspec.implementations.reference.ReferenceNotReachable: Reference \"reference_time/0\" failed to fetch target https://noaa-nwm-retro-v2-0-pds.s3.amazonaws.com/full_physics/2017/201704010000.CHRTOUT_DOMA"
+    ]
+   ],
+   "differ_from_first_offline": []
+  },
+  "boto3": {
+   "run": {
+    "rc": -9,
+    "secs": 404.4,
+    "tail": [
+     "........................................................................ [ 13%]",
+     "........................................................................ [ 17%]",
+     "......................................................."
+    ],
+    "commit": "8367ea93808b83c4a3b7fcebfb6ede8e5c7ba691",
+    "at": "2026-12-06T05:38:17Z"
+   },
+   "finished": false,
+   "why": "killed (rc -9) by the side unit's 2 GB memory limit (OOM killer, journal)"
+  }
+ },
+ "default_route": {
+  "urllib3": {
+   "run": {
+    "rc": 0,
+    "secs": 57.8,
+    "tail": [
+     "",
+     "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+     "2433 passed, 612 skipped, 2 xfailed, 227 warnings in 56.29s"
+    ],
+    "commit": "d9f9b0ad5b99247e06aa9a50b7a5747aa5c2e35d",
+    "at": "2026-12-06T04:51:51Z"
+   },
+   "counts": {
+    "passed": 2433,
+    "failure": 0,
+    "error": 0,
+    "skipped": 614
+   },
+   "differ_from_online": [],
+   "differ_from_first_offline": [
+    [
+     "test.test_poolmanager.TestPoolManager::test_same_url",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_https.TestHTTPS_TLSv1_2::test_dotted_fqdn",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_https.TestHTTPS_TLSv1_2::test_enhanced_timeout",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_https.TestHTTPS_TLSv1_2::test_https_timeout",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_https.TestHTTPS_TLSv1_3::test_dotted_fqdn",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_https.TestHTTPS_TLSv1_3::test_enhanced_timeout",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_https.TestHTTPS_TLSv1_3::test_https_timeout",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_non_https_proxy_ssl_context_fallback",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_connect_timeout[http-http-False]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_connect_timeout[https-http-False]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_connect_timeout[https-https-True]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_request_timeout[http-http-False]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_request_timeout[https-http-False]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_request_timeout[https-https-True]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_ssl_context_fallback",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_ssl_context_precedence",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_forwarding_proxy_tls_error_with_fallback",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_forwarding_for_https_with_custom_context[proxy_ssl_context_kw0]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_forwarding_for_https_with_custom_context[proxy_ssl_context_kw1]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_forwarding_for_https_with_custom_context[proxy_ssl_context_kw2]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_tls_error[http-False]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_tls_error[https-False]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_tls_error[https-True]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_https_proxy_to_http_target_ssl_context_fallback",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_proxy_https_fqdn",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_proxy_https_target_tls_error[http]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_proxy_https_target_tls_error[https]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_tunneling_proxy_connect_timeout[http-https]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_tunneling_proxy_connect_timeout[https-https]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_tunneling_proxy_request_timeout[http-https]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_proxy_poolmanager.TestHTTPProxyManager::test_tunneling_proxy_request_timeout[https-https]",
+     "skipped",
+     "passed",
+     ""
+    ],
+    [
+     "test.with_dummyserver.test_socketlevel.TestHeaders::test_request_host_header_ignores_fqdn_dot",
+     "skipped",
+     "passed",
+     ""
+    ]
+   ]
+  },
+  "packaging": {
+   "run": {
+    "rc": 0,
+    "secs": 39.8,
+    "tail": [
+     "SKIPPED [1] tests/test_specifiers.py:89: copy.replace requires Python 3.13",
+     "SKIPPED [1] tests/test_specifiers.py:1495: copy.replace requires Python 3.13",
+     "64204 passed, 3 skipped, 446 deselected in 38.45s"
+    ],
+    "commit": "38b09627c236ace5fa663d59254d67374900e562",
+    "at": "2026-12-06T04:52:31Z"
+   },
+   "counts": {
+    "passed": 64204,
+    "failure": 0,
+    "error": 0,
+    "skipped": 3
+   },
+   "differ_from_online": [],
+   "differ_from_first_offline": []
+  },
+  "s3transfer": {
+   "run": {
+    "rc": 1,
+    "secs": 63.9,
+    "tail": [
+     "ERROR tests/integration/test_upload.py::TestUploadNonSeekableStream::test_upload_above_threshold",
+     "ERROR tests/integration/test_upload.py::TestUploadNonSeekableStream::test_upload_below_threshold",
+     "682 passed, 81 skipped, 2 warnings, 57 errors, 16 subtests passed in 62.09s (0:01:02)"
+    ],
+    "commit": "3f46a178efdf0db6821ee5ef749b174833c8ca1a",
+    "at": "2026-12-06T04:53:36Z"
+   },
+   "counts": {
+    "passed": 682,
+    "failure": 0,
+    "error": 57,
+    "skipped": 81
+   },
+   "differ_from_online": [],
+   "differ_from_first_offline": []
+  },
+  "fsspec": {
+   "run": {
+    "rc": 1,
+    "secs": 67.7,
+    "tail": [
+     "=========================== short test summary info ============================",
+     "FAILED fsspec/implementations/tests/test_reference.py::test_async_cat_file_ranges",
+     "1 failed, 3509 passed, 241 skipped, 2 xfailed, 11 warnings in 66.37s (0:01:06)"
+    ],
+    "commit": "06f0a251c1c4b1fe57b609f73dafa10782eaca13",
+    "at": "2026-12-06T04:54:44Z"
+   },
+   "counts": {
+    "passed": 3509,
+    "failure": 1,
+    "error": 0,
+    "skipped": 243
+   },
+   "differ_from_online": [
+    [
+     "fsspec.implementations.tests.test_reference::test_async_cat_file_ranges",
+     "passed",
+     "failure",
+     "fsspec.implementations.reference.ReferenceNotReachable: Reference \"reference_time/0\" failed to fetch target https://noaa-nwm-retro-v2-0-pds.s3.amazonaws.com/full_physics/2017/201704010000.CHRTOUT_DOMA"
+    ]
+   ],
+   "differ_from_first_offline": []
+  },
+  "boto3": {
+   "run": {
+    "rc": -9,
+    "secs": 1877.0,
+    "tail": [
+     "........................................................................ [ 13%]",
+     "........................................................................ [ 17%]",
+     "......................................................."
+    ],
+    "commit": "8367ea93808b83c4a3b7fcebfb6ede8e5c7ba691",
+    "at": "2026-12-06T05:26:02Z"
+   },
+   "finished": false,
+   "why": "killed (rc -9) by the side unit's 2 GB memory limit (OOM killer, journal)"
+  }
+ }
+}

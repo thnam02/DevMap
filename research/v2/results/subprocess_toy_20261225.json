@@ -1,0 +1,218 @@
+{
+ "written": "2026-12-24T21:29:04Z",
+ "python": "/dev/shm/st1225/venv/bin/python",
+ "valuerts": {
+  "tag": "proviso-v2.6.2",
+  "commit": "47a4243395ab19f62e881fe64fb1a26951486ca3",
+  "src_dirty": false,
+  "record_s": 2.51,
+  "base": {
+   "commit": "7bf0cd856022a329caa5e1d7f00298842dd8aa65",
+   "dirty": false
+  },
+  "entries": {
+   "tests/test_direct.py::test_direct": {
+    "funcs": [
+     [
+      "toysub/worker.py",
+      5
+     ]
+    ],
+    "classes": [],
+    "always": false,
+    "time": 0.0002,
+    "ok": true,
+    "fx": [
+     "::event_loop_policy@[0]",
+     "<import>@tests/test_direct.py",
+     "<session>",
+     "<setup/teardown>@tests/test_direct.py"
+    ]
+   },
+   "tests/test_other.py::test_other": {
+    "funcs": [
+     [
+      "toysub/other.py",
+      1
+     ]
+    ],
+    "classes": [],
+    "always": false,
+    "time": 0.0003,
+    "ok": true,
+    "fx": [
+     "::event_loop_policy@[0]",
+     "<import>@tests/test_other.py",
+     "<session>",
+     "<setup/teardown>@tests/test_other.py"
+    ]
+   },
+   "tests/test_sub.py::test_sub_module": {
+    "funcs": [],
+    "classes": [],
+    "always": true,
+    "time": 0.0097,
+    "ok": true,
+    "fx": [
+     "::event_loop_policy@[0]",
+     "<import>@tests/test_sub.py",
+     "<session>",
+     "<setup/teardown>@tests/test_sub.py"
+    ]
+   },
+   "tests/test_sub.py::test_sub_c": {
+    "funcs": [],
+    "classes": [],
+    "always": true,
+    "time": 0.0083,
+    "ok": true,
+    "fx": [
+     "::event_loop_policy@[0]",
+     "<import>@tests/test_sub.py",
+     "<session>",
+     "<setup/teardown>@tests/test_sub.py"
+    ]
+   }
+  },
+  "fixtures_always": [],
+  "C": {
+   "selected": [
+    "tests/test_sub.py::test_sub_c",
+    "tests/test_sub.py::test_sub_module"
+   ],
+   "why": {
+    "functions": 1,
+    "files": [],
+    "changed_functions": [
+     [
+      "toysub/worker.py",
+      9
+     ]
+    ],
+    "agent_tests": []
+   }
+  },
+  "D": {
+   "selected": [
+    "tests/test_direct.py::test_direct",
+    "tests/test_sub.py::test_sub_c",
+    "tests/test_sub.py::test_sub_module"
+   ],
+   "why": {
+    "functions": 1,
+    "files": [],
+    "changed_functions": [
+     [
+      "toysub/worker.py",
+      5
+     ]
+    ],
+    "agent_tests": []
+   }
+  },
+  "F": {
+   "selected": [
+    "tests/test_other.py::test_other",
+    "tests/test_sub.py::test_sub_c",
+    "tests/test_sub.py::test_sub_module"
+   ],
+   "why": {
+    "functions": 1,
+    "files": [],
+    "changed_functions": [
+     [
+      "toysub/other.py",
+      1
+     ]
+    ],
+    "import_state_changed": [],
+    "import_state_n": 0,
+    "import_state_covered": [],
+    "agent_tests": []
+   }
+  }
+ },
+ "versions": "3.12.16 9.1.1 2.2.0 7.10.7",
+ "changes": {
+  "C": "body of compute_sub (subprocess only): x * 3 -> x * 4",
+  "D": "body of compute (in-process, control): x * 2 -> x * 5",
+  "F": "body of unrelated: 2 - 1 -> 1 + 0 (same value)"
+ },
+ "outcomes_base": {
+  "tests/test_direct.py::test_direct": "passed",
+  "tests/test_other.py::test_other": "passed",
+  "tests/test_sub.py::test_sub_module": "passed",
+  "tests/test_sub.py::test_sub_c": "passed"
+ },
+ "outcomes_C": {
+  "tests/test_direct.py::test_direct": "passed",
+  "tests/test_other.py::test_other": "passed",
+  "tests/test_sub.py::test_sub_module": "failed",
+  "tests/test_sub.py::test_sub_c": "failed"
+ },
+ "outcomes_D": {
+  "tests/test_other.py::test_other": "passed",
+  "tests/test_sub.py::test_sub_module": "passed",
+  "tests/test_sub.py::test_sub_c": "passed",
+  "tests/test_direct.py::test_direct": "failed"
+ },
+ "outcomes_F": {
+  "tests/test_direct.py::test_direct": "passed",
+  "tests/test_other.py::test_other": "passed",
+  "tests/test_sub.py::test_sub_module": "passed",
+  "tests/test_sub.py::test_sub_c": "passed"
+ },
+ "testmon": {
+  "record_rc": 0,
+  "record_tail": [
+   "4 passed in 0.12s"
+  ],
+  "recorded_files_per_test (file: number of recorded blocks)": {
+   "tests/test_other.py::test_other": {
+    "toysub/other.py": 2,
+    "tests/test_other.py": 2
+   },
+   "tests/test_sub.py::test_sub_c": {
+    "tests/test_sub.py": 3
+   },
+   "tests/test_sub.py::test_sub_module": {
+    "tests/test_sub.py": 3
+   },
+   "tests/test_direct.py::test_direct": {
+    "tests/test_direct.py": 2,
+    "toysub/worker.py": 2
+   }
+  },
+  "C": {
+   "selected": [],
+   "status": {
+    "message": "testmon: ",
+    "select": true,
+    "collect": true
+   },
+   "rc": 0
+  },
+  "D": {
+   "selected": [
+    "tests/test_direct.py::test_direct"
+   ],
+   "status": {
+    "message": "testmon: ",
+    "select": true,
+    "collect": true
+   },
+   "rc": 0
+  },
+  "F": {
+   "selected": [
+    "tests/test_other.py::test_other"
+   ],
+   "status": {
+    "message": "testmon: ",
+    "select": true,
+    "collect": true
+   },
+   "rc": 0
+  }
+ }
+}

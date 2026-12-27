@@ -1,0 +1,103 @@
+{
+ "alone": {
+  "scope": "alone",
+  "rc": 1,
+  "secs": 77.4,
+  "outcomes": 1676,
+  "tail": [
+   "27 failed, 1646 passed, 22 skipped, 1312 warnings, 1 error in 75.96s (0:01:15)"
+  ]
+ },
+ "touched": {
+  "scope": "touched",
+  "rc": 1,
+  "secs": 105.7,
+  "outcomes": 1676,
+  "tail": [
+   "27 failed, 1646 passed, 22 skipped, 1313 warnings, 1 error in 104.31s (0:01:44)"
+  ]
+ },
+ "profile": {
+  "seconds": {
+   "scan": 15.029,
+   "fingerprint": 12.787,
+   "modules_list": 2.069,
+   "classify": 3.016,
+   "start": 5.7
+  },
+  "calls": {
+   "scan": 1696,
+   "fingerprint": 112186,
+   "modules_list": 3391,
+   "classify": 29840,
+   "start": 3000335
+  },
+  "caches_s": 0.173,
+  "audit": {
+   "events": {
+    "builtins.id": 24294666,
+    "object.__getattr__": 3646075,
+    "os.putenv": 35830,
+    "sys._getframe": 16750280,
+    "import": 223,
+    "open": 39636,
+    "marshal.loads": 142,
+    "exec": 7503,
+    "os.mkdir": 8009,
+    "os.listdir": 1805,
+    "os.remove": 218,
+    "os.symlink": 62,
+    "shutil.copytree": 261,
+    "os.scandir": 5374,
+    "shutil.copyfile": 3337,
+    "shutil.copystat": 1541,
+    "os.utime": 3524,
+    "os.listxattr": 1541,
+    "os.chmod": 1625,
+    "compile": 11689,
+    "sys._getframemodulename": 1288,
+    "object.__setattr__": 21959,
+    "os.chdir": 2603,
+    "os.walk": 1433,
+    "os.unsetenv": 1700,
+    "pickle.find_class": 101509,
+    "glob.glob": 149,
+    "glob.glob/2": 149,
+    "os.rename": 141,
+    "_thread.start_new_thread": 96,
+    "subprocess.Popen": 23,
+    "os.fork": 3,
+    "os.kill": 3,
+    "socket.getaddrinfo": 56,
+    "socket.__new__": 130,
+    "socket.connect": 56,
+    "http.client.connect": 52,
+    "http.client.send": 50,
+    "socket.bind": 22,
+    "socket.gethostbyaddr": 12,
+    "shutil.copymode": 84,
+    "array.__new__": 204,
+    "shutil.rmtree": 11,
+    "os.rmdir": 31,
+    "shutil.move": 2,
+    "pdb.Pdb": 32,
+    "sys.settrace": 32,
+    "tempfile.mkdtemp": 5,
+    "tempfile.mkstemp": 1
+   },
+   "per_call_other_us": 0.042,
+   "per_call_open_us": 0.869,
+   "estimated_s": 1.917
+  },
+  "json_dump_s": 0.164,
+  "tests": 1695,
+  "names": 13556,
+  "scope": "touched"
+ },
+ "record_scan_seconds": 15.011,
+ "case": "sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16",
+ "base_commit": "1084d19e084f54b5fee6537f0a77ef48e0cffe08",
+ "at": "2026-12-21T02:51:35Z",
+ "machine": "pc",
+ "note": "indicative only; not for any timing table (PLAN.md 12a D)"
+}

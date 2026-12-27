@@ -1,0 +1,12 @@
+{
+ "key": "nriso-b1-dask-c2",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T08:33:54Z",
+ "end": "2026-12-21T09:55:44Z",
+ "hours": 1.36,
+ "peak_gib": 5.69,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-dask.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-dask-c2.json NRISO_IDS=14f5a90e5628,3a810721c0d6,02a9e8548728,4914f2f58df7,5e96d5f1b5bb,c8ef947bd38e,46751674abfc,500bdadfba82,f30bb4990206,f704b959d251,035e05a330e7,001f4d0aa614, NRISO_TREE=nriso-c2 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.13 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/nrbench-venvs/dask/bin/python -u cloud/envpass.py namerts_isolation.py b1 dask",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

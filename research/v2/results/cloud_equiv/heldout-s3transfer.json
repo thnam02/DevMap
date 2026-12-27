@@ -1,0 +1,45 @@
+{
+ "bench": "heldout",
+ "project": "s3transfer",
+ "machine": "cloud",
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "python": "/home/thnam/proviso-work/v2/heldout/s3transfer/b1-venv/bin/python",
+ "offline_namespace": true,
+ "tmpdir": null,
+ "pairs": [
+  {
+   "id": "077dddd830f7d4424c60369e9d5e4da4d6cab0a0",
+   "parent": "43e29784c05d5769bfac7bed3c2eed3d52da600a",
+   "tests_pc": 799,
+   "tests_cloud": 799,
+   "failing_pc": 57,
+   "failing_cloud": 57,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 118.9,
+   "note": "time not for any timing table (machine cloud)"
+  },
+  {
+   "id": "0adbd15052b7c6bd26a79a13da0f58f28ed491f0",
+   "parent": "7386d40e119da5b7af5d27a89fbbdd792cf6a579",
+   "tests_pc": 797,
+   "tests_cloud": 797,
+   "failing_pc": 57,
+   "failing_cloud": 57,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 102.7,
+   "note": "time not for any timing table (machine cloud)"
+  }
+ ],
+ "at": "2026-12-20T11:57:38Z",
+ "equal": true
+}

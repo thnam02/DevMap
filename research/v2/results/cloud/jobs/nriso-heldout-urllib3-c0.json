@@ -1,0 +1,12 @@
+{
+ "key": "nriso-heldout-urllib3-c0",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T15:02:36Z",
+ "end": "2026-12-24T17:35:27Z",
+ "hours": 2.55,
+ "peak_gib": 2.32,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-urllib3.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-urllib3-c0.json NRISO_IDS=d9f9b0ad5b99,fdbc9b7007b6,8883fd900057,ef8b211bc9cc,5ebe9bf9f691,8a26020bc5a0,56b546f495d1,ea2ad7b21a80,10794eabe13e,278d98d7bf6c,52dfb19e055b,627636551e0e,8f5c1b46387b, NRISO_TREE=nriso-c0 NRISO_ASIS=1 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/urllib3/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout urllib3",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

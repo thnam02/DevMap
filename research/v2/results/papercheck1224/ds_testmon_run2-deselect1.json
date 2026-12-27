@@ -1,0 +1,101 @@
+{
+ "label": "run2-deselect1",
+ "what": "testmon recording, harness command, with 1 test(s) deselected: ['tests/test_cli.py::test_serve_with_inspect_file_prepopulates_table_counts_cache']",
+ "pair": "05ca128c028627c2c43261832377b14ed2b23898",
+ "parent": "8614bb7779924d41148a676ea8f71ac77f3e72fc",
+ "tree": "/dev/shm/pc1224/ds/tree",
+ "python": "/dev/shm/pc1224/venv/bin/python",
+ "testmon": "pytest-testmon 2.2.0 (copy of ~/proviso-work/venv)",
+ "tmpdir": "/dev/shm/pc1224/ds/tmp",
+ "nofile": [
+  65536,
+  65536
+ ],
+ "cmd": [
+  "/dev/shm/pc1224/venv/bin/python",
+  "-m",
+  "pytest",
+  "--testmon",
+  "-p",
+  "no:randomly",
+  "--tb=no",
+  "-q",
+  "--continue-on-collection-errors",
+  "--deselect",
+  "tests/test_cli.py::test_serve_with_inspect_file_prepopulates_table_counts_cache",
+  "tests"
+ ],
+ "env_keys": [
+  "HOME",
+  "PATH",
+  "PROVISO_PY",
+  "PYTHONDONTWRITEBYTECODE",
+  "PYTHONPATH",
+  "TMPDIR"
+ ],
+ "rc": 3,
+ "secs": 49.706,
+ "secs_mono": 51.198,
+ "summary_line": "1 failed, 991 passed, 3 skipped, 1 deselected, 1 xfailed, 4 xpassed, 1 warning, 143 subtests passed in 49.41s",
+ "summary": {
+  "failed": 1,
+  "passed": 991,
+  "skipped": 3,
+  "deselected": 1,
+  "xfailed": 1,
+  "xpassed": 4,
+  "warning": 1
+ },
+ "internalerror": true,
+ "db": {
+  "test_execution": 2853,
+  "distinct_tests": 2853,
+  "failed": 1,
+  "environments": 1
+ },
+ "output": "results/papercheck1224/ds_testmon_run2-deselect1.txt.gz",
+ "quiet_start": {
+  "at": "2026-12-23T19:42:15Z",
+  "loadavg": [
+   0.0,
+   0.05,
+   0.65
+  ],
+  "units": [
+   "run-r193924f925f4498db24171ebf9a50bb4.scope",
+   "v262job-1-3364102.scope"
+  ],
+  "v262_waiting": true,
+  "top": [
+   "3577086  5.7    1975 python",
+   "   1015  1.0  280934 python3",
+   "    349  0.0  280970 systemd",
+   "3483715  0.0    6606 bash",
+   "3630078  0.0     310 python",
+   "  89385  0.0  277109 bash"
+  ],
+  "c_free_gib": 12.08
+ },
+ "end": {
+  "at": "2026-12-23T19:43:05Z",
+  "loadavg": [
+   0.56,
+   0.2,
+   0.67
+  ],
+  "units": [
+   "run-r193924f925f4498db24171ebf9a50bb4.scope",
+   "v262job-1-3364102.scope"
+  ],
+  "v262_waiting": true,
+  "top": [
+   "3577086  5.6    2026 python",
+   "   1015  1.0  280985 python3",
+   "    349  0.0  281021 systemd",
+   "3630078  0.0     361 python",
+   "3483715  0.0    6658 bash",
+   "  89385  0.0  277160 bash"
+  ],
+  "c_free_gib": 12.08
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "counts": {
+  "B1 agrees": 1083,
+  "B1 no figure": 29,
+  "B1b agrees": 164,
+  "B1b differs": 1,
+  "B3 agrees": 285,
+  "B3 no figure": 37
+ },
+ "differs": [
+  {
+   "bench": "B1b",
+   "row": "pylint-dev__pylint-4492",
+   "sc": "R",
+   "figure": 90.356,
+   "fires_now": true,
+   "stored_full": false,
+   "stored_reason": null,
+   "stored_selected": 1241
+  }
+ ]
+}

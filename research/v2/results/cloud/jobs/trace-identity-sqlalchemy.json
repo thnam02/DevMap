@@ -1,0 +1,12 @@
+{
+ "key": "trace-identity-sqlalchemy",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-20T19:35:23Z",
+ "end": "2026-12-20T19:39:38Z",
+ "hours": 0.07,
+ "peak_gib": 4.85,
+ "cmd": "/usr/bin/env TRACE10_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/trace10/identity-sqlalchemy TRACE10_IDS=049ed1db162a,0649a731b14f,092caa5d1b80 TRACE10_TREE=tr10id V26E_TEST_OUT=/home/thnam/proviso-work/v2/trace10/te-test-out-identity RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/trace10.py b1 sqlalchemy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

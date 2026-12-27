@@ -1,0 +1,2856 @@
+{
+ "generated": "2026-12-10T04:43:23Z",
+ "b3_rows": 331,
+ "candidates_total": 34993,
+ "candidates": {
+  "mwaskom__seaborn": {
+   "B3, reusable": 272,
+   "B3, reusable, resolved": 63,
+   "B3, other": 208,
+   "B3, other, resolved": 75,
+   "other instances": 135,
+   "other instances, resolved": 80
+  },
+  "pallets__flask": {
+   "B3, other": 290,
+   "B3, other, resolved": 161,
+   "other instances": 47,
+   "other instances, resolved": 21
+  },
+  "psf__requests": {
+   "other instances": 1343,
+   "other instances, resolved": 951
+  },
+  "pydata__xarray": {
+   "other instances": 2185,
+   "other instances, resolved": 1510,
+   "B3, other": 187,
+   "B3, other, resolved": 139,
+   "B3, reusable": 1220,
+   "B3, reusable, resolved": 637
+  },
+  "pylint-dev__pylint": {
+   "other instances": 1466,
+   "other instances, resolved": 520,
+   "B3, reusable": 178,
+   "B3, reusable, resolved": 38,
+   "B3, other": 239,
+   "B3, other, resolved": 64
+  },
+  "pytest-dev__pytest": {
+   "other instances": 3905,
+   "other instances, resolved": 2368,
+   "B3, other": 125,
+   "B3, other, resolved": 91
+  },
+  "sphinx-doc__sphinx": {
+   "B3, reusable": 2118,
+   "B3, reusable, resolved": 924,
+   "other instances": 5153,
+   "other instances, resolved": 2597,
+   "B3, other": 6,
+   "B3, other, resolved": 0
+  },
+  "sympy__sympy": {
+   "other instances": 12034,
+   "other instances, resolved": 5551,
+   "B3, reusable": 598,
+   "B3, reusable, resolved": 296,
+   "B3, other": 3284,
+   "B3, other, resolved": 2182
+  }
+ },
+ "candidate_instances": {
+  "mwaskom__seaborn | B3, reusable": 6,
+  "pallets__flask | B3, other": 6,
+  "psf__requests | other instances": 43,
+  "pydata__xarray | other instances": 58,
+  "pydata__xarray | B3, other": 7,
+  "pydata__xarray | B3, reusable": 26,
+  "pylint-dev__pylint | other instances": 43,
+  "pylint-dev__pylint | B3, reusable": 6,
+  "pytest-dev__pytest | other instances": 113,
+  "sphinx-doc__sphinx | B3, reusable": 55,
+  "sphinx-doc__sphinx | other instances": 131,
+  "sympy__sympy | other instances": 331,
+  "sympy__sympy | B3, reusable": 11,
+  "sympy__sympy | B3, other": 42,
+  "pylint-dev__pylint | B3, other": 8,
+  "mwaskom__seaborn | B3, other": 7,
+  "mwaskom__seaborn | other instances": 9,
+  "pytest-dev__pytest | B3, other": 6,
+  "pallets__flask | other instances": 5,
+  "sphinx-doc__sphinx | B3, other": 1
+ },
+ "b3_included_instances": 110,
+ "b3_reusable_instances": 104,
+ "b3_reusable_by_repo": {
+  "sphinx-doc__sphinx": 55,
+  "mwaskom__seaborn": 6,
+  "pylint-dev__pylint": 6,
+  "pydata__xarray": 26,
+  "sympy__sympy": 11
+ },
+ "b3_included_by_repo": {
+  "sphinx-doc__sphinx": 55,
+  "mwaskom__seaborn": 6,
+  "pylint-dev__pylint": 6,
+  "pydata__xarray": 26,
+  "sympy__sympy": 11,
+  "pytest-dev__pytest": 6
+ },
+ "b3_counted_by_repo": {
+  "sphinx-doc__sphinx": 82,
+  "pydata__xarray": 74,
+  "pytest-dev__pytest": 8,
+  "pylint-dev__pylint": 18,
+  "mwaskom__seaborn": 15,
+  "sympy__sympy": 18
+ },
+ "b2_cases": [
+  {
+   "id": "sphinx-doc__sphinx-9829::test/20240820_honeycomb",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 77,
+   "k": 8,
+   "nf": 4,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6889::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 3021,
+   "k": 79,
+   "nf": 20,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6889::test/20240820_honeycomb",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 2292,
+   "k": 20,
+   "nf": 18,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6889::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 3132,
+   "k": 46,
+   "nf": 22,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-6386::verified/20250629_deepswerl_r2eagent",
+   "repo": "pylint-dev__pylint",
+   "counted": false,
+   "n": 55,
+   "k": 7,
+   "nf": 11,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-2996::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pytest-dev__pytest-11160::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "repo": "pytest-dev__pytest",
+   "counted": true,
+   "n": 4,
+   "k": 3,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9459::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 5,
+   "k": 5,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9459::test/20240728_sweagent_gpt4o",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 5,
+   "k": 5,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6598::test/20240820_honeycomb",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 223,
+   "k": 151,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-4398::test/20240820_honeycomb",
+   "repo": "pylint-dev__pylint",
+   "counted": false,
+   "n": 47,
+   "k": 35,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-4398::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "pylint-dev__pylint",
+   "counted": false,
+   "n": 65,
+   "k": 50,
+   "nf": 4,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-2848::lite/20250515_codartai",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 85,
+   "k": 24,
+   "nf": 6,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-2848::lite/20241208_gru",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 19,
+   "k": 1,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "pallets__flask-5063::lite/20250911_isea_claude-3.5-sonnet-20241022",
+   "repo": "pallets__flask",
+   "counted": false,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6857::test/20240820_honeycomb",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 2567,
+   "k": 36,
+   "nf": 17,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6857::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 3838,
+   "k": 0,
+   "nf": 30,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6857::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 5034,
+   "k": 156,
+   "nf": 26,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6857::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 3893,
+   "k": 135,
+   "nf": 26,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-4970::verified/20250627_agentless_MCTS-Refine-7B",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 14,
+   "k": 14,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-4970::verified/20241120_artemis_agent",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-4970::verified/20240820_honeycomb",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 170,
+   "k": 13,
+   "nf": 10,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-2846::test/20240820_honeycomb",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 19,
+   "k": 19,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-2846::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 2,
+   "k": 1,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pallets__flask-5014::verified/20241120_artemis_agent",
+   "repo": "pallets__flask",
+   "counted": false,
+   "n": 13,
+   "k": 2,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9698::verified/20241023_emergent",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 209,
+   "k": 7,
+   "nf": 11,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-5362::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 12,
+   "k": 12,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-5362::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 126,
+   "k": 126,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3407::lite/20240925_hyperagent_lite1",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 44,
+   "k": 44,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3407::lite/20250515_codartai",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pallets__flask-4575::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "pallets__flask",
+   "counted": false,
+   "n": 113,
+   "k": 17,
+   "nf": 11,
+   "kf": 1
+  },
+  {
+   "id": "pytest-dev__pytest-8428::test/20240820_honeycomb",
+   "repo": "pytest-dev__pytest",
+   "counted": true,
+   "n": 3406,
+   "k": 18,
+   "nf": 71,
+   "kf": 1
+  },
+  {
+   "id": "pallets__flask-5063::lite/20250515_codartai",
+   "repo": "pallets__flask",
+   "counted": false,
+   "n": 142,
+   "k": 34,
+   "nf": 19,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-4970::verified/20250726_mini-v1.0.0_gemini-2.5-flash",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 1205,
+   "k": 17,
+   "nf": 62,
+   "kf": 1
+  },
+  {
+   "id": "pytest-dev__pytest-11143::lite/20250515_codartai",
+   "repo": "pytest-dev__pytest",
+   "counted": true,
+   "n": 3415,
+   "k": 104,
+   "nf": 71,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-6059::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "repo": "pylint-dev__pylint",
+   "counted": false,
+   "n": 1332,
+   "k": 1,
+   "nf": 63,
+   "kf": 1
+  },
+  {
+   "id": "pytest-dev__pytest-11178::test/20240728_sweagent_gpt4o",
+   "repo": "pytest-dev__pytest",
+   "counted": true,
+   "n": 9,
+   "k": 9,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pallets__flask-4045::lite/20250207_aegis_o3mini",
+   "repo": "pallets__flask",
+   "counted": false,
+   "n": 96,
+   "k": 2,
+   "nf": 11,
+   "kf": 2
+  },
+  {
+   "id": "sphinx-doc__sphinx-9547::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6882::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 49,
+   "k": 10,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-4492::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 1240,
+   "k": 4,
+   "nf": 58,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-4492::test/20240728_sweagent_gpt4o",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 519,
+   "k": 2,
+   "nf": 21,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-2813::test/20240820_honeycomb",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 9,
+   "k": 9,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pytest-dev__pytest-11217::test/20240820_honeycomb",
+   "repo": "pytest-dev__pytest",
+   "counted": true,
+   "n": 16,
+   "k": 7,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "pallets__flask-4992::lite/20240808_RepoGraph_gpt4o",
+   "repo": "pallets__flask",
+   "counted": false,
+   "n": 110,
+   "k": 18,
+   "nf": 11,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11311::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6461::verified/20241120_artemis_agent",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6461::verified/20240918_lingma-agent_lingma-swe-gpt-7b",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 103,
+   "k": 6,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3190::lite/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 3,
+   "k": 3,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3190::lite/20250901_entroPO_R2E_QwenCoder30BA3B",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 16,
+   "k": 11,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3190::lite/20240829_Isoform",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 22,
+   "k": 15,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3190::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 25,
+   "k": 7,
+   "nf": 7,
+   "kf": 1
+  },
+  {
+   "id": "pytest-dev__pytest-11148::lite/20241016_IBM-SWE-1.0",
+   "repo": "pytest-dev__pytest",
+   "counted": true,
+   "n": 3412,
+   "k": 129,
+   "nf": 71,
+   "kf": 2
+  },
+  {
+   "id": "pytest-dev__pytest-11148::lite/20250214_agentless_lite_o3_mini",
+   "repo": "pytest-dev__pytest",
+   "counted": true,
+   "n": 4,
+   "k": 3,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pytest-dev__pytest-11148::lite/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+   "repo": "pytest-dev__pytest",
+   "counted": true,
+   "n": 6,
+   "k": 2,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "pallets__flask-4642::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "pallets__flask",
+   "counted": false,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pallets__flask-4642::test/20240728_sweagent_gpt4o",
+   "repo": "pallets__flask",
+   "counted": false,
+   "n": 115,
+   "k": 34,
+   "nf": 11,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-4939::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 8,
+   "k": 8,
+   "nf": 2,
+   "kf": 2
+  },
+  {
+   "id": "pydata__xarray-4939::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 39,
+   "k": 0,
+   "nf": 39,
+   "kf": 2
+  },
+  {
+   "id": "pydata__xarray-4939::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 6,
+   "k": 6,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-5175::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "pylint-dev__pylint",
+   "counted": false,
+   "n": 22,
+   "k": 16,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-5175::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "pylint-dev__pylint",
+   "counted": false,
+   "n": 51,
+   "k": 38,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3069::verified/20240824_gru",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 3,
+   "k": 1,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3069::verified/20250117_wandb_programmer_o1_crosscheck5",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 7,
+   "k": 1,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3069::verified/20250206_agentscope",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 62,
+   "k": 62,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3069::verified/20250203_openhands_4x_scaled",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 35,
+   "k": 8,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3069::verified/20241002_lingma-agent_lingma-swe-gpt-7b",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 25,
+   "k": 25,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6992::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6992::verified/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 29,
+   "k": 8,
+   "nf": 6,
+   "kf": 2
+  },
+  {
+   "id": "pydata__xarray-6992::verified/20250807_mini-v1.7.0_gpt-oss-120b",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 56,
+   "k": 2,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6992::verified/20240820_honeycomb",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 620,
+   "k": 156,
+   "nf": 17,
+   "kf": 3
+  },
+  {
+   "id": "pylint-dev__pylint-4669::test/20240820_honeycomb",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 19,
+   "k": 11,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-4669::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-2946::test/20240820_honeycomb",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 8,
+   "k": 3,
+   "nf": 4,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-2946::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 2,
+   "k": 1,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-4966::verified/20250807_mini-v1.7.0_gpt-oss-120b",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 39,
+   "k": 0,
+   "nf": 39,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-4966::verified/20241007_nfactorial",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 1041,
+   "k": 4,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-4966::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 537,
+   "k": 3,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-4966::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 1059,
+   "k": 8,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-6358::test/20240728_sweagent_gpt4o",
+   "repo": "pylint-dev__pylint",
+   "counted": false,
+   "n": 51,
+   "k": 10,
+   "nf": 7,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3276::test/20240820_honeycomb",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 57,
+   "k": 57,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3276::test/20240728_sweagent_gpt4o",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 21,
+   "k": 0,
+   "nf": 21,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9673::verified/20240918_lingma-agent_lingma-swe-gpt-7b",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 3,
+   "k": 3,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9673::verified/20241016_composio_swekit",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9673::verified/20250214_agentless_lite_o3_mini",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 4,
+   "k": 4,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-5126::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 4,
+   "k": 4,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-4339::test/20240820_honeycomb",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 1183,
+   "k": 50,
+   "nf": 56,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-4339::test/20251219_sonar-foundation-agent_claude-opus-4-5",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-4339::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 4,
+   "k": 4,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-4339::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 2,
+   "k": 1,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3187::verified/20241016_epam-ai-run-gpt-4o",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 173,
+   "k": 83,
+   "nf": 7,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3187::verified/20241002_lingma-agent_lingma-swe-gpt-7b",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 32,
+   "k": 13,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3187::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 26,
+   "k": 0,
+   "nf": 26,
+   "kf": 2
+  },
+  {
+   "id": "mwaskom__seaborn-3187::test/20240820_honeycomb",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 164,
+   "k": 76,
+   "nf": 7,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3187::verified/20251210_mini-v1.17.2_kimi-k2-thinking",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 6,
+   "k": 6,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10673::verified/20241120_artemis_agent",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1343,
+   "k": 9,
+   "nf": 81,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10673::verified/20250226_swerl_llama3_70b",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 4,
+   "k": 4,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 35,
+   "k": 8,
+   "nf": 6,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10673::verified/20250410_cortexa",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 279,
+   "k": 6,
+   "nf": 16,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 17,
+   "k": 2,
+   "nf": 10,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6386::test/20240820_honeycomb",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 56,
+   "k": 32,
+   "nf": 6,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6386::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 6829,
+   "k": 77,
+   "nf": 32,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-5231::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 28,
+   "k": 15,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-5231::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 6,
+   "k": 6,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-5231::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 9,
+   "k": 8,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-5231::test/20240820_honeycomb",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 90,
+   "k": 65,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-5231::test/20240728_sweagent_gpt4o",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 4,
+   "k": 3,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3216::test/20240728_sweagent_gpt4o",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6394::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 35,
+   "k": 27,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6394::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 6830,
+   "k": 78,
+   "nf": 32,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-6412::test/20240728_sweagent_gpt4o",
+   "repo": "pylint-dev__pylint",
+   "counted": false,
+   "n": 1388,
+   "k": 1,
+   "nf": 65,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-3202::test/20240728_sweagent_gpt4o",
+   "repo": "mwaskom__seaborn",
+   "counted": true,
+   "n": 246,
+   "k": 143,
+   "nf": 7,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11445::verified/20241125_enginelabs",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11445::verified/20250520_openhands_devstral_small",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11445::verified/20250807_mini-v1.7.0_gpt-oss-120b",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1410,
+   "k": 5,
+   "nf": 84,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11445::lite/20241208_gru",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6744::verified/20241001_nfactorial",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 4,
+   "k": 4,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6744::verified/20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 6,
+   "k": 6,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6744::verified/20241002_lingma-agent_lingma-swe-gpt-7b",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 20,
+   "k": 20,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6744::verified/20251201_mini-v1.17.1_glm-4.6",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6744::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 16,
+   "k": 16,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pylint-dev__pylint-6556::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "pylint-dev__pylint",
+   "counted": false,
+   "n": 668,
+   "k": 11,
+   "nf": 20,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-2979::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-2979::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "mwaskom__seaborn-2979::test/20240728_sweagent_gpt4o",
+   "repo": "mwaskom__seaborn",
+   "counted": false,
+   "n": 67,
+   "k": 67,
+   "nf": 2,
+   "kf": 2
+  },
+  {
+   "id": "pydata__xarray-4819::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 39,
+   "k": 0,
+   "nf": 39,
+   "kf": 2
+  },
+  {
+   "id": "pylint-dev__pylint-5136::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "pylint-dev__pylint",
+   "counted": true,
+   "n": 535,
+   "k": 14,
+   "nf": 17,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7347::test/20250605_atlassian-rovo-dev",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 151,
+   "k": 13,
+   "nf": 8,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10021::test/20240820_honeycomb",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 591,
+   "k": 57,
+   "nf": 52,
+   "kf": 2
+  },
+  {
+   "id": "sphinx-doc__sphinx-10021::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 591,
+   "k": 57,
+   "nf": 52,
+   "kf": 2
+  },
+  {
+   "id": "pydata__xarray-7101::test/20240820_honeycomb",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 7,
+   "k": 4,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7101::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 355,
+   "k": 35,
+   "nf": 12,
+   "kf": 2
+  },
+  {
+   "id": "sphinx-doc__sphinx-10360::test/20240728_sweagent_gpt4o",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10360::test/20240820_honeycomb",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 14,
+   "k": 14,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7150::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 604,
+   "k": 22,
+   "nf": 4,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7150::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 11740,
+   "k": 23,
+   "nf": 45,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 49,
+   "k": 32,
+   "nf": 6,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10323::verified/20250616_Skywork-SWE-32B+TTS_Bo8",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10323::verified/20250112_ugaiforge",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 2,
+   "k": 1,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7120::test/20240820_honeycomb",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 6,
+   "k": 5,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-4879::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 11,
+   "k": 11,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-4879::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 494,
+   "k": 488,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6938::verified/20241125_enginelabs",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 3189,
+   "k": 5,
+   "nf": 29,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6938::verified/20240820_epam-ai-run-gpt-4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 11693,
+   "k": 405,
+   "nf": 45,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9997::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9997::test/20250605_atlassian-rovo-dev",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 6,
+   "k": 6,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6599::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 19,
+   "k": 2,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6599::verified/20241125_enginelabs",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 8,
+   "k": 8,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6599::verified/20250228_epam-ai-run-claude-3-5-sonnet",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 18,
+   "k": 18,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6599::verified/20240820_honeycomb",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 18,
+   "k": 18,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6599::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 4,
+   "k": 4,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7391::test/20240820_honeycomb",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 11967,
+   "k": 376,
+   "nf": 45,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7391::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 187,
+   "k": 28,
+   "nf": 8,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7393::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 11950,
+   "k": 73,
+   "nf": 45,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7393::verified/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 48,
+   "k": 4,
+   "nf": 9,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7393::verified/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 139,
+   "k": 8,
+   "nf": 14,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7393::verified/20241125_marscode-agent-dev",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 41,
+   "k": 2,
+   "nf": 8,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7393::verified/20250715_qodo_command",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 5,
+   "k": 1,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 208,
+   "k": 6,
+   "nf": 11,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9591::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 569,
+   "k": 33,
+   "nf": 50,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9591::verified/20240924_solver",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 24,
+   "k": 20,
+   "nf": 4,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-4759::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 15,
+   "k": 15,
+   "nf": 2,
+   "kf": 2
+  },
+  {
+   "id": "pydata__xarray-4759::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 10,
+   "k": 9,
+   "nf": 5,
+   "kf": 4
+  },
+  {
+   "id": "pydata__xarray-4759::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 21,
+   "k": 16,
+   "nf": 7,
+   "kf": 5
+  },
+  {
+   "id": "pydata__xarray-4759::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 190,
+   "k": 84,
+   "nf": 11,
+   "kf": 5
+  },
+  {
+   "id": "pydata__xarray-4759::test/20251027_salesforce_SAGE",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 5,
+   "k": 5,
+   "nf": 4,
+   "kf": 4
+  },
+  {
+   "id": "pydata__xarray-6721::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 13,
+   "k": 1,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6721::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 11643,
+   "k": 1390,
+   "nf": 42,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9602::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 11,
+   "k": 9,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9602::verified/20251124_mini-v1.16.0_claude-opus-4-5-20251101",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9602::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 4,
+   "k": 1,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9602::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 570,
+   "k": 34,
+   "nf": 50,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10353::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 6,
+   "k": 6,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6999::test/20240820_honeycomb",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6999::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 4,
+   "k": 3,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6999::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 18,
+   "k": 6,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6999::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 3,
+   "k": 2,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6601::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 18,
+   "k": 18,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6798::test/20251219_sonar-foundation-agent_claude-opus-4-5",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 9,
+   "k": 9,
+   "nf": 2,
+   "kf": 2
+  },
+  {
+   "id": "pydata__xarray-6798::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 11686,
+   "k": 769,
+   "nf": 44,
+   "kf": 2
+  },
+  {
+   "id": "pydata__xarray-6798::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 149,
+   "k": 29,
+   "nf": 7,
+   "kf": 2
+  },
+  {
+   "id": "pydata__xarray-6798::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-6798::test/20240820_honeycomb",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11503::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 18,
+   "k": 17,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11503::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 26,
+   "k": 24,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11503::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 29,
+   "k": 29,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10451::lite/20240811_gru",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 10,
+   "k": 6,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10451::test/20251027_salesforce_SAGE",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 3,
+   "k": 3,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 428,
+   "k": 3,
+   "nf": 54,
+   "kf": 2
+  },
+  {
+   "id": "sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 147,
+   "k": 25,
+   "nf": 12,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9931::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 590,
+   "k": 69,
+   "nf": 52,
+   "kf": 3
+  },
+  {
+   "id": "sphinx-doc__sphinx-9658::verified/20250629_deepswerl_r2eagent_tts",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 3,
+   "k": 1,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9658::verified/20250725_sweagent_devstral_small_2507",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9658::verified/20250511_sweagent_lm_32b",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 10,
+   "k": 6,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9658::verified/20241001_nfactorial",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 7,
+   "k": 1,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10325::lite/20240925_hyperagent_lite1",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 4,
+   "k": 0,
+   "nf": 2,
+   "kf": 0
+  },
+  {
+   "id": "sphinx-doc__sphinx-10325::lite/20240725_opendevin_codeact_v1.8_claude35sonnet",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 66,
+   "k": 3,
+   "nf": 7,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11510::verified/20241212_epam-ai-run-claude-3-5-sonnet",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1493,
+   "k": 7,
+   "nf": 85,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11510::verified/20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 12,
+   "k": 1,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 225,
+   "k": 3,
+   "nf": 14,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11316::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9902::test/20240820_honeycomb",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 163,
+   "k": 8,
+   "nf": 11,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9902::test/20240728_sweagent_gpt4o",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 15,
+   "k": 13,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10435::test/20240728_sweagent_gpt4o",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 12,
+   "k": 3,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10435::test/20240820_honeycomb",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 15,
+   "k": 7,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10435::verified/20251110_frogmini-14b",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 4,
+   "k": 1,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 81,
+   "k": 14,
+   "nf": 12,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9982::test/20240820_honeycomb",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sympy__sympy-21313::test/20240820_honeycomb",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 51,
+   "k": 10,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-20916::verified/20250725_sweagent_devstral_small_2507",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 9712,
+   "k": 1,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-20801::verified/20250520_openhands_devstral_small",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 6,
+   "k": 2,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-20801::verified/20250901_entroPO_R2E_QwenCoder30BA3B",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 1,
+   "k": 0,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-20801::verified/20241120_artemis_agent",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 9693,
+   "k": 116,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-23117::lite/20250207_aegis_o3mini",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 10395,
+   "k": 3,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-23117::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 43,
+   "k": 1,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-21567::test/20240728_sweagent_gpt4o",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 9906,
+   "k": 68,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-21567::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 3,
+   "k": 2,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sphinx-doc__sphinx-10449::verified/20241025_composio_swekit",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 600,
+   "k": 28,
+   "nf": 52,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10449::verified/20241120_artemis_agent",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 119,
+   "k": 22,
+   "nf": 10,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10449::verified/20240920_solver",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 6,
+   "k": 6,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10449::verified/20250112_ugaiforge",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 4,
+   "k": 4,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7233::verified/20241022_tools_claude-3-5-haiku",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7233::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 1986,
+   "k": 189,
+   "nf": 4,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7233::verified/20241002_lingma-agent_lingma-swe-gpt-7b",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 128,
+   "k": 128,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7112::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 2759,
+   "k": 183,
+   "nf": 16,
+   "kf": 3
+  },
+  {
+   "id": "pydata__xarray-7112::test/20240728_sweagent_gpt4o",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 5974,
+   "k": 823,
+   "nf": 28,
+   "kf": 5
+  },
+  {
+   "id": "pydata__xarray-7112::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 17,
+   "k": 2,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7229::verified/20240920_solver",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 2,
+   "k": 1,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7229::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 11825,
+   "k": 276,
+   "nf": 45,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7229::verified/20241212_google_jules_gemini_2.0_flash_experimental",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 7,
+   "k": 4,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7229::verified/20241105_nfactorial",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 18,
+   "k": 16,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7229::verified/20250726_mini-v1.0.0_gemini-2.5-flash",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 24,
+   "k": 24,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10137::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-4940::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 50,
+   "k": 8,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-4940::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-4940::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "pydata__xarray",
+   "counted": false,
+   "n": 50,
+   "k": 9,
+   "nf": 4,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7400::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 2,
+   "k": 1,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7400::test/20240820_honeycomb",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 15,
+   "k": 8,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7400::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 26,
+   "k": 4,
+   "nf": 5,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7400::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "pydata__xarray-7400::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "pydata__xarray",
+   "counted": true,
+   "n": 85,
+   "k": 4,
+   "nf": 7,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11109::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 2,
+   "k": 2,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11109::test/20250605_atlassian-rovo-dev",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11109::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 2,
+   "k": 1,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11109::test/20240820_honeycomb",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 7,
+   "k": 6,
+   "nf": 2,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10207::test/20240820_honeycomb",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 7,
+   "k": 7,
+   "nf": 1,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10481::test/20240728_sweagent_gpt4o",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 8,
+   "k": 0,
+   "nf": 4,
+   "kf": 0
+  },
+  {
+   "id": "sphinx-doc__sphinx-10481::test/20240820_honeycomb",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 33,
+   "k": 1,
+   "nf": 4,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10807::test/20240820_honeycomb",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 51,
+   "k": 4,
+   "nf": 8,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 286,
+   "k": 5,
+   "nf": 21,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10807::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 27,
+   "k": 3,
+   "nf": 7,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 150,
+   "k": 5,
+   "nf": 18,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9828::test/20240820_honeycomb",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 50,
+   "k": 46,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-9828::test/20240728_sweagent_gpt4o",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 50,
+   "k": 46,
+   "nf": 3,
+   "kf": 1
+  },
+  {
+   "id": "sphinx-doc__sphinx-11544::test/20240728_sweagent_gpt4o",
+   "repo": "sphinx-doc__sphinx",
+   "counted": true,
+   "n": 1410,
+   "k": 0,
+   "nf": 84,
+   "kf": 1
+  },
+  {
+   "id": "sympy__sympy-24152::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 21,
+   "k": 4,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-24152::lite/20250515_codartai",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 11,
+   "k": 1,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-24152::lite/20250214_agentless_lite_o3_mini",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 13,
+   "k": 3,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-21055::lite/20240725_opendevin_codeact_v1.8_claude35sonnet",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 4,
+   "k": 2,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-21627::lite/20250104_patched_codes_claude-3.5-sonnet-20241022",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 9916,
+   "k": 60,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-21271::test/20240820_honeycomb",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-21271::test/20250227_sweagent-claude-3-7-20250219",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 1,
+   "k": 1,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-20741::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 12,
+   "k": 3,
+   "nf": null,
+   "kf": null
+  },
+  {
+   "id": "sympy__sympy-20741::test/20240620_sweagent_claude3.5sonnet",
+   "repo": "sympy__sympy",
+   "counted": true,
+   "n": 19,
+   "k": 13,
+   "nf": null,
+   "kf": null
+  }
+ ],
+ "estimate": {
+  "all": {
+   "applied": 42074,
+   "listed_p2p_fail": 7081,
+   "b3_reproduced_share": 0.8291925465838509,
+   "rate": 0.13955203741883937,
+   "b3_cases": 267,
+   "tests": {
+    "cases": 267,
+    "f": 0.04198729120304582,
+    "R": 4.209290914255011,
+    "share": 0.6826852392221088,
+    "any_outside": 0.6779026217228464
+   },
+   "files": {
+    "cases": 249,
+    "f": 0.10257326661901359,
+    "R": 3.890462655094153,
+    "share": 0.6309759725523041,
+    "any_outside": 0.6546184738955824
+   }
+  },
+  "mwaskom__seaborn": {
+   "applied": 701,
+   "listed_p2p_fail": 86,
+   "b3_reproduced_share": 1.0,
+   "rate": 0.12268188302425106,
+   "b3_cases": 31,
+   "tests": {
+    "cases": 31,
+    "f": 0.579746835443038,
+    "R": 0.103298162777657,
+    "share": 0.014444946339639839,
+    "any_outside": 0.5483870967741935
+   },
+   "files": {
+    "cases": 31,
+    "f": 0.264,
+    "R": 1.5118151629763557,
+    "share": 0.2114082992129538,
+    "any_outside": 0.5483870967741935
+   }
+  },
+  "pallets__flask": {
+   "applied": 394,
+   "listed_p2p_fail": 57,
+   "b3_reproduced_share": 0.8888888888888888,
+   "rate": 0.12859560067681894,
+   "b3_cases": 8,
+   "tests": {
+    "cases": 8,
+    "f": 0.1858108108108108,
+    "R": 0.8028190978010422,
+    "share": 0.11847427462694991,
+    "any_outside": 0.75
+   },
+   "files": {
+    "cases": 8,
+    "f": 0.12857142857142856,
+    "R": 1.9716627219311635,
+    "share": 0.2909638191587737,
+    "any_outside": 0.75
+   }
+  },
+  "psf__requests": {
+   "applied": 1884,
+   "listed_p2p_fail": 541,
+   "b3_cases": 0
+  },
+  "pydata__xarray": {
+   "applied": 4527,
+   "listed_p2p_fail": 935,
+   "b3_reproduced_share": 0.9789473684210527,
+   "rate": 0.20219036657249487,
+   "b3_cases": 93,
+   "tests": {
+    "cases": 93,
+    "f": 0.04848914739679387,
+    "R": 2.6110113914562545,
+    "share": 0.6617134316810312,
+    "any_outside": 0.6881720430107527
+   },
+   "files": {
+    "cases": 93,
+    "f": 0.12796697626418987,
+    "R": 2.736866698461897,
+    "share": 0.69360917421455,
+    "any_outside": 0.6774193548387096
+   }
+  },
+  "pylint-dev__pylint": {
+   "applied": 2302,
+   "listed_p2p_fail": 419,
+   "b3_reproduced_share": 0.9642857142857143,
+   "rate": 0.1755150800546109,
+   "b3_cases": 27,
+   "tests": {
+    "cases": 27,
+    "f": 0.04591895304787051,
+    "R": 2.949443283710271,
+    "share": 0.6278729441057956,
+    "any_outside": 0.7777777777777778
+   },
+   "files": {
+    "cases": 27,
+    "f": 0.06323185011709602,
+    "R": 5.672731906688309,
+    "share": 1.2076024323121548,
+    "any_outside": 0.7407407407407407
+   }
+  },
+  "pytest-dev__pytest": {
+   "applied": 4785,
+   "listed_p2p_fail": 755,
+   "b3_reproduced_share": 0.8,
+   "rate": 0.12622779519331245,
+   "b3_cases": 8,
+   "tests": {
+    "cases": 8,
+    "f": 0.026771806853582554,
+    "R": 3.5690848690344765,
+    "share": 0.5156008756031629,
+    "any_outside": 0.875
+   },
+   "files": {
+    "cases": 8,
+    "f": 0.03982300884955752,
+    "R": 7.50762546858433,
+    "share": 1.0845744518117522,
+    "any_outside": 0.875
+   }
+  },
+  "sphinx-doc__sphinx": {
+   "applied": 8926,
+   "listed_p2p_fail": 1649,
+   "b3_reproduced_share": 0.640625,
+   "rate": 0.11834983475240869,
+   "b3_cases": 82,
+   "tests": {
+    "cases": 82,
+    "f": 0.06514631355239496,
+    "R": 3.4860521054461784,
+    "share": 0.46795623352713794,
+    "any_outside": 0.6097560975609756
+   },
+   "files": {
+    "cases": 82,
+    "f": 0.08664627930682976,
+    "R": 5.2119907222820805,
+    "share": 0.6996405887815453,
+    "any_outside": 0.6097560975609756
+   }
+  },
+  "sympy__sympy": {
+   "applied": 18555,
+   "listed_p2p_fail": 2639,
+   "b3_reproduced_share": 0.8571428571428571,
+   "rate": 0.12190784155214227,
+   "b3_cases": 18,
+   "tests": {
+    "cases": 18,
+    "f": 0.005842434950208802,
+    "R": 38.93654382169639,
+    "share": 5.405662684875543,
+    "any_outside": 0.8888888888888888
+   },
+   "files": null
+  }
+ },
+ "times": {
+  "mwaskom__seaborn": {
+   "ok_rows": 31,
+   "case_s_median": 293.7,
+   "case_s_not_reproduced_median": null,
+   "case_s_reproduced_median": 293.7,
+   "case_s_without_confirm_median": 198.4,
+   "confirm_s_median_reproduced": 52.7,
+   "separate_tool_runs_s_median": 418.23999999999995,
+   "instance_setup_s_median": 960.7,
+   "instances": 13,
+   "steps_keys": [
+    "EkstaP select",
+    "NameRTS select",
+    "TDAD select",
+    "ValueRTS select",
+    "apply patch",
+    "collection check (file-level failures)",
+    "full run (ground truth)",
+    "reruns (confirm, 3 after the patch and 3 at the base)",
+    "testmon select",
+    "traditional select"
+   ],
+   "unit_peak_mb_max": 4031,
+   "unit_peak_mb_median": 3778
+  },
+  "pallets__flask": {
+   "ok_rows": 8,
+   "case_s_median": 4.25,
+   "case_s_not_reproduced_median": null,
+   "case_s_reproduced_median": 4.25,
+   "case_s_without_confirm_median": 3.7,
+   "confirm_s_median_reproduced": 0.0,
+   "separate_tool_runs_s_median": 2.805,
+   "instance_setup_s_median": 41.05,
+   "instances": 6,
+   "steps_keys": [
+    "EkstaP select",
+    "NameRTS select",
+    "TDAD select",
+    "ValueRTS select",
+    "apply patch",
+    "full run (ground truth)",
+    "reruns (confirm, 3 after the patch and 3 at the base)",
+    "testmon select",
+    "traditional select"
+   ],
+   "unit_peak_mb_max": 3778,
+   "unit_peak_mb_median": 3400.0
+  },
+  "pydata__xarray": {
+   "ok_rows": 95,
+   "case_s_median": 312.3,
+   "case_s_not_reproduced_median": 139.3,
+   "case_s_reproduced_median": 315.5,
+   "case_s_without_confirm_median": 223.59999999999997,
+   "confirm_s_median_reproduced": 104.6,
+   "separate_tool_runs_s_median": 938.2499999999999,
+   "instance_setup_s_median": 1508.6,
+   "instances": 33,
+   "steps_keys": [
+    "EkstaP select",
+    "NameRTS select",
+    "TDAD select",
+    "ValueRTS select",
+    "apply patch",
+    "collection check (file-level failures)",
+    "full run (ground truth)",
+    "reruns (confirm, 3 after the patch and 3 at the base)",
+    "testmon select",
+    "traditional select"
+   ],
+   "unit_peak_mb_max": 4096,
+   "unit_peak_mb_median": 3778
+  },
+  "pylint-dev__pylint": {
+   "ok_rows": 28,
+   "case_s_median": 87.55,
+   "case_s_not_reproduced_median": 133.3,
+   "case_s_reproduced_median": 87.5,
+   "case_s_without_confirm_median": 51.599999999999994,
+   "confirm_s_median_reproduced": 31.3,
+   "separate_tool_runs_s_median": 164.97,
+   "instance_setup_s_median": 443.3,
+   "instances": 13,
+   "steps_keys": [
+    "EkstaP select",
+    "NameRTS select",
+    "TDAD select",
+    "ValueRTS select",
+    "apply patch",
+    "full run (ground truth)",
+    "reruns (confirm, 3 after the patch and 3 at the base)",
+    "testmon select",
+    "traditional select"
+   ],
+   "unit_peak_mb_max": 4031,
+   "unit_peak_mb_median": 3778.0
+  },
+  "pytest-dev__pytest": {
+   "ok_rows": 8,
+   "case_s_median": 124.10000000000001,
+   "case_s_not_reproduced_median": null,
+   "case_s_reproduced_median": 124.10000000000001,
+   "case_s_without_confirm_median": 102.4,
+   "confirm_s_median_reproduced": 17.3,
+   "separate_tool_runs_s_median": 310.08500000000004,
+   "instance_setup_s_median": 381.7,
+   "instances": 6,
+   "steps_keys": [
+    "EkstaP select",
+    "TDAD select",
+    "ValueRTS select",
+    "apply patch",
+    "full run (ground truth)",
+    "reruns (confirm, 3 after the patch and 3 at the base)",
+    "testmon select",
+    "traditional select"
+   ],
+   "unit_peak_mb_max": 3778,
+   "unit_peak_mb_median": 3589.0
+  },
+  "sphinx-doc__sphinx": {
+   "ok_rows": 123,
+   "case_s_median": 104.4,
+   "case_s_not_reproduced_median": 80.6,
+   "case_s_reproduced_median": 115.95,
+   "case_s_without_confirm_median": 78.1,
+   "confirm_s_median_reproduced": 20.1,
+   "separate_tool_runs_s_median": 261.64,
+   "instance_setup_s_median": 409.5,
+   "instances": 55,
+   "steps_keys": [
+    "EkstaP select",
+    "NameRTS select",
+    "TDAD select",
+    "ValueRTS select",
+    "apply patch",
+    "collection check (file-level failures)",
+    "full run (ground truth)",
+    "reruns (confirm, 3 after the patch and 3 at the base)",
+    "testmon select",
+    "traditional select"
+   ],
+   "unit_peak_mb_max": 4096,
+   "unit_peak_mb_median": 4096
+  },
+  "sympy__sympy": {
+   "ok_rows": 21,
+   "case_s_median": 1630.0,
+   "case_s_not_reproduced_median": 3521.8,
+   "case_s_reproduced_median": 1600.8,
+   "case_s_without_confirm_median": 1545.8999999999999,
+   "confirm_s_median_reproduced": 59.3,
+   "separate_tool_runs_s_median": 4623.08,
+   "instance_setup_s_median": 14126.9,
+   "instances": 11,
+   "steps_keys": [
+    "EkstaP select",
+    "NameRTS select",
+    "ValueRTS select",
+    "apply patch",
+    "full run (ground truth)",
+    "reruns (confirm, 3 after the patch and 3 at the base)",
+    "testmon select",
+    "traditional select"
+   ],
+   "unit_peak_mb_max": 9387,
+   "unit_peak_mb_median": 6273
+  }
+ },
+ "secs": 3.1
+}

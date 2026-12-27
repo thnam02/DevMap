@@ -1,0 +1,1169 @@
+{
+ "pool": "2",
+ "pairs": {
+  "HO/networkx/892de25b36a6": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "892de25b36a610a2b7664653138f30849f509e6d",
+   "rank": 0,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 105.9,
+    "universe": 9501,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "as_is_check": {
+    "init_s": 217.9,
+    "did_not_run": null,
+    "universe": 9501,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/drawing/tests/test_layout.py"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 1314.2,
+    "did_not_run": null,
+    "universe": 9501,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/drawing/tests/test_layout.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1588.4,
+   "at": "2026-12-23T18:03:34Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/5f9d15fb7e40": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "5f9d15fb7e40d00f75908760725fb0c7dc1f50d4",
+   "rank": 4,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 95.7,
+    "universe": 9492,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 27,
+     "files": 1,
+     "time_share": 0.0002,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 1233.4,
+    "did_not_run": null,
+    "universe": 9492,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 27,
+     "files": 1,
+     "time_share": 0.0002,
+     "test_s": 0.01,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/tests/test_swap.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1272.5,
+   "at": "2026-12-23T18:24:46Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/e59d71890e74": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "e59d71890e745effb3724dc4b5620b23f92e0ee3",
+   "rank": 8,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 107.6,
+    "universe": 9489,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 17,
+     "files": 0,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 989.8,
+    "did_not_run": null,
+    "universe": 9489,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 17,
+     "files": 0,
+     "time_share": 0.0001,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 1031.7,
+   "at": "2026-12-24T09:11:53Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/971eee9bd4e0": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "971eee9bd4e075811bc82069936bcddbd97d1330",
+   "rank": 12,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 100.4,
+    "universe": 9381,
+    "S": {
+     "selected": 22,
+     "files": 2,
+     "time_share": 0.0007,
+     "test_s": 0.03,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 22,
+     "files": 2,
+     "time_share": 0.0007,
+     "test_s": 0.03,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 923.9,
+    "did_not_run": null,
+    "universe": 9381,
+    "S": {
+     "selected": 22,
+     "files": 2,
+     "time_share": 0.0007,
+     "test_s": 0.03,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/tests/test_chordal.py",
+      "networkx/algorithms/tree/tests/test_decomposition.py"
+     ]
+    },
+    "F": {
+     "selected": 22,
+     "files": 2,
+     "time_share": 0.0007,
+     "test_s": 0.03,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/tests/test_chordal.py",
+      "networkx/algorithms/tree/tests/test_decomposition.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 954.3,
+   "at": "2026-12-24T09:27:47Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/9f6079c01204": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "9f6079c0120416599ea5d4018bbaba229ea2e456",
+   "rank": 16,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 101.8,
+    "universe": 9381,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 875.7,
+    "did_not_run": null,
+    "universe": 9381,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/tests/test_structuralholes.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 902.8,
+   "at": "2026-12-24T10:32:53Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/b69beb2c4f6e": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "b69beb2c4f6e480aaca4b0de7b4883f2b9f1030b",
+   "rank": 20,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 116.8,
+    "universe": 9381,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 902.5,
+    "did_not_run": null,
+    "universe": 9381,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 925.7,
+   "at": "2026-12-24T10:48:18Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/083e47255d70": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "083e47255d7087340e97ec13d256e9241ec25e77",
+   "rank": 24,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 155.5,
+    "universe": 9341,
+    "S": {
+     "selected": 8118,
+     "files": 143,
+     "time_share": 0.9611,
+     "test_s": 57.64,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 8118,
+     "files": 143,
+     "time_share": 0.9611,
+     "test_s": 57.64,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 859.0,
+    "did_not_run": null,
+    "universe": 9341,
+    "S": {
+     "selected": 8118,
+     "files": 143,
+     "time_share": 0.9611,
+     "test_s": 57.64,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/approximation/tests/test_clique.py",
+      "networkx/algorithms/approximation/tests/test_density.py",
+      "networkx/algorithms/approximation/tests/test_dominating_set.py",
+      "networkx/algorithms/approximation/tests/test_kcomponents.py",
+      "networkx/algorithms/approximation/tests/test_maxcut.py",
+      "networkx/algorithms/approximation/tests/test_ramsey.py",
+      "networkx/algorithms/approximation/tests/test_steinertree.py",
+      "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+      "networkx/algorithms/approximation/tests/test_treewidth.py",
+      "networkx/algorithms/approximation/tests/test_vertex_cover.py",
+      "networkx/algorithms/assortativity/tests/test_neighbor_degree.py",
+      "networkx/algorithms/bipartite/tests/test_basic.py",
+      "networkx/algorithms/bipartite/tests/test_cluster.py",
+      "networkx/algorithms/bipartite/tests/test_community.py",
+      "networkx/algorithms/bipartite/tests/test_edgelist.py",
+      "networkx/algorithms/bipartite/tests/test_generators.py",
+      "networkx/algorithms/bipartite/tests/test_matching.py",
+      "networkx/algorithms/bipartite/tests/test_project.py",
+      "networkx/algorithms/centrality/tests/test_betweenness_centrality.py",
+      "networkx/algorithms/centrality/tests/test_betweenness_centrality_subset.py",
+      "networkx/algorithms/centrality/tests/test_closeness_centrality.py",
+      "networkx/algorithms/centrality/tests/test_katz_centrality.py",
+      "networkx/algorithms/centrality/tests/test_load_centrality.py",
+      "networkx/algorithms/coloring/tests/test_coloring.py",
+      "networkx/algorithms/community/tests/test_bipartitions.py",
+      "networkx/algorithms/community/tests/test_centrality.py",
+      "networkx/algorithms/community/tests/test_leiden.py",
+      "networkx/algorithms/community/tests/test_louvain.py",
+      "networkx/algorithms/community/tests/test_modularity_max.py",
+      "networkx/algorithms/community/tests/test_quality.py",
+      "networkx/algorithms/components/tests/test_attracting.py",
+      "networkx/algorithms/components/tests/test_connected.py",
+      "networkx/algorithms/components/tests/test_strongly_connected.py",
+      "networkx/algorithms/connectivity/tests/test_connectivity.py",
+      "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+      "networkx/algorithms/connectivity/tests/test_kcomponents.py",
+      "networkx/algorithms/connectivity/tests/test_kcutsets.py",
+      "networkx/algorithms/connectivity/tests/test_stoer_wagner.py",
+      "networkx/algorithms/flow/tests/test_gomory_hu.py",
+      "networkx/algorithms/flow/tests/test_maxflow.py",
+      "networkx/algorithms/flow/tests/test_maxflow_large_graph.py",
+      "networkx/algorithms/isomorphism/tests/test_common.py",
+      "networkx/algorithms/isomorphism/tests/test_ismags.py",
+      "networkx/algorithms/isomorphism/tests/test_isomorphvf2.py",
+      "networkx/algorithms/isomorphism/tests/test_temporalisomorphvf2.py",
+      "networkx/algorithms/isomorphism/tests/test_tree_isomorphism.py",
+      "networkx/algorithms/isomorphism/tests/test_vf2pp.py",
+      "networkx/algorithms/isomorphism/tests/test_vf2pp_helpers.py",
+      "networkx/algorithms/isomorphism/tests/test_vf2userfunc.py",
+      "networkx/algorithms/minors/tests/test_contraction.py",
+      "networkx/algorithms/operators/tests/test_all.py",
+      "networkx/algorithms/operators/tests/test_binary.py",
+      "networkx/algorithms/operators/tests/test_product.py",
+      "networkx/algorithms/operators/tests/test_unary.py",
+      "networkx/algorithms/shortest_paths/tests/test_astar.py",
+      "networkx/algorithms/shortest_paths/tests/test_dense.py",
+      "networkx/algorithms/shortest_paths/tests/test_generic.py",
+      "networkx/algorithms/shortest_paths/tests/test_unweighted.py",
+      "networkx/algorithms/shortest_paths/tests/test_weighted.py",
+      "networkx/algorithms/tests/test_boundary.py",
+      "networkx/algorithms/tests/test_bridges.py",
+      "networkx/algorithms/tests/test_chains.py",
+      "networkx/algorithms/tests/test_chordal.py",
+      "networkx/algorithms/tests/test_clique.py",
+      "networkx/algorithms/tests/test_cluster.py",
+      "networkx/algorithms/tests/test_core.py",
+      "networkx/algorithms/tests/test_covering.py",
+      "networkx/algorithms/tests/test_cuts.py",
+      "networkx/algorithms/tests/test_cycles.py",
+      "networkx/algorithms/tests/test_dag.py",
+      "networkx/algorithms/tests/test_distance_measures.py",
+      "networkx/algorithms/tests/test_dominating.py",
+      "networkx/algorithms/tests/test_euler.py",
+      "networkx/algorithms/tests/test_graph_hashing.py",
+      "networkx/algorithms/tests/test_graphical.py",
+      "networkx/algorithms/tests/test_lowest_common_ancestors.py",
+      "networkx/algorithms/tests/test_matching.py",
+      "networkx/algorithms/tests/test_max_weight_clique.py",
+      "networkx/algorithms/tests/test_mis.py",
+      "networkx/algorithms/tests/test_planarity.py",
+      "networkx/algorithms/tests/test_regular.py",
+      "networkx/algorithms/tests/test_similarity.py",
+      "networkx/algorithms/tests/test_simple_paths.py",
+      "networkx/algorithms/tests/test_summarization.py",
+      "networkx/algorithms/tests/test_swap.py",
+      "networkx/algorithms/tests/test_threshold.py",
+      "networkx/algorithms/tests/test_tournament.py",
+      "networkx/algorithms/tests/test_triads.py",
+      "networkx/algorithms/tests/test_wiener.py",
+      "networkx/algorithms/traversal/tests/test_bfs.py",
+      "networkx/algorithms/traversal/tests/test_edgedfs.py",
+      "networkx/algorithms/tree/tests/test_branchings.py",
+      "networkx/algorithms/tree/tests/test_coding.py",
+      "networkx/algorithms/tree/tests/test_decomposition.py",
+      "networkx/algorithms/tree/tests/test_mst.py",
+      "networkx/algorithms/tree/tests/test_recognition.py",
+      "networkx/classes/tests/test_coreviews.py",
+      "networkx/classes/tests/test_digraph.py",
+      "networkx/classes/tests/test_digraph_historical.py",
+      "networkx/classes/tests/test_function.py",
+      "networkx/classes/tests/test_graph.py",
+      "networkx/classes/tests/test_graph_historical.py",
+      "networkx/classes/tests/test_graphviews.py",
+      "networkx/classes/tests/test_multidigraph.py",
+      "networkx/classes/tests/test_multigraph.py",
+      "networkx/classes/tests/test_reportviews.py",
+      "networkx/classes/tests/test_special.py",
+      "networkx/classes/tests/test_subgraphviews.py",
+      "networkx/drawing/tests/test_image_comparison_pylab_mpl.py",
+      "networkx/drawing/tests/test_latex.py",
+      "networkx/drawing/tests/test_pylab.py",
+      "networkx/generators/tests/test_atlas.py",
+      "networkx/generators/tests/test_classic.py",
+      "networkx/generators/tests/test_community.py",
+      "networkx/generators/tests/test_degree_seq.py",
+      "networkx/generators/tests/test_directed.py",
+      "networkx/generators/tests/test_duplication.py",
+      "networkx/generators/tests/test_ego.py",
+      "networkx/generators/tests/test_expanders.py",
+      "networkx/generators/tests/test_geometric.py",
+      "networkx/generators/tests/test_internet_as_graphs.py",
+      "networkx/generators/tests/test_joint_degree_seq.py",
+      "networkx/generators/tests/test_lattice.py",
+      "networkx/generators/tests/test_line.py",
+      "networkx/generators/tests/test_random_graphs.py",
+      "networkx/generators/tests/test_small.py",
+      "networkx/generators/tests/test_stochastic.py",
+      "networkx/readwrite/tests/test_adjlist.py",
+      "networkx/readwrite/tests/test_edgelist.py",
+      "networkx/readwrite/tests/test_gexf.py",
+      "networkx/readwrite/tests/test_gml.py",
+      "networkx/readwrite/tests/test_graph6.py",
+      "networkx/readwrite/tests/test_graphml.py",
+      "networkx/readwrite/tests/test_p2g.py",
+      "networkx/readwrite/tests/test_pajek.py",
+      "networkx/readwrite/tests/test_sparse6.py",
+      "networkx/readwrite/tests/test_text.py",
+      "networkx/tests/test_convert.py",
+      "networkx/tests/test_convert_numpy.py",
+      "networkx/tests/test_relabel.py",
+      "networkx/utils/tests/test_misc.py",
+      "networkx/utils/tests/test_rcm.py"
+     ]
+    },
+    "F": {
+     "selected": 8118,
+     "files": 143,
+     "time_share": 0.9611,
+     "test_s": 57.64,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/approximation/tests/test_clique.py",
+      "networkx/algorithms/approximation/tests/test_density.py",
+      "networkx/algorithms/approximation/tests/test_dominating_set.py",
+      "networkx/algorithms/approximation/tests/test_kcomponents.py",
+      "networkx/algorithms/approximation/tests/test_maxcut.py",
+      "networkx/algorithms/approximation/tests/test_ramsey.py",
+      "networkx/algorithms/approximation/tests/test_steinertree.py",
+      "networkx/algorithms/approximation/tests/test_traveling_salesman.py",
+      "networkx/algorithms/approximation/tests/test_treewidth.py",
+      "networkx/algorithms/approximation/tests/test_vertex_cover.py",
+      "networkx/algorithms/assortativity/tests/test_neighbor_degree.py",
+      "networkx/algorithms/bipartite/tests/test_basic.py",
+      "networkx/algorithms/bipartite/tests/test_cluster.py",
+      "networkx/algorithms/bipartite/tests/test_community.py",
+      "networkx/algorithms/bipartite/tests/test_edgelist.py",
+      "networkx/algorithms/bipartite/tests/test_generators.py",
+      "networkx/algorithms/bipartite/tests/test_matching.py",
+      "networkx/algorithms/bipartite/tests/test_project.py",
+      "networkx/algorithms/centrality/tests/test_betweenness_centrality.py",
+      "networkx/algorithms/centrality/tests/test_betweenness_centrality_subset.py",
+      "networkx/algorithms/centrality/tests/test_closeness_centrality.py",
+      "networkx/algorithms/centrality/tests/test_katz_centrality.py",
+      "networkx/algorithms/centrality/tests/test_load_centrality.py",
+      "networkx/algorithms/coloring/tests/test_coloring.py",
+      "networkx/algorithms/community/tests/test_bipartitions.py",
+      "networkx/algorithms/community/tests/test_centrality.py",
+      "networkx/algorithms/community/tests/test_leiden.py",
+      "networkx/algorithms/community/tests/test_louvain.py",
+      "networkx/algorithms/community/tests/test_modularity_max.py",
+      "networkx/algorithms/community/tests/test_quality.py",
+      "networkx/algorithms/components/tests/test_attracting.py",
+      "networkx/algorithms/components/tests/test_connected.py",
+      "networkx/algorithms/components/tests/test_strongly_connected.py",
+      "networkx/algorithms/connectivity/tests/test_connectivity.py",
+      "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      "networkx/algorithms/connectivity/tests/test_edge_kcomponents.py",
+      "networkx/algorithms/connectivity/tests/test_kcomponents.py",
+      "networkx/algorithms/connectivity/tests/test_kcutsets.py",
+      "networkx/algorithms/connectivity/tests/test_stoer_wagner.py",
+      "networkx/algorithms/flow/tests/test_gomory_hu.py",
+      "networkx/algorithms/flow/tests/test_maxflow.py",
+      "networkx/algorithms/flow/tests/test_maxflow_large_graph.py",
+      "networkx/algorithms/isomorphism/tests/test_common.py",
+      "networkx/algorithms/isomorphism/tests/test_ismags.py",
+      "networkx/algorithms/isomorphism/tests/test_isomorphvf2.py",
+      "networkx/algorithms/isomorphism/tests/test_temporalisomorphvf2.py",
+      "networkx/algorithms/isomorphism/tests/test_tree_isomorphism.py",
+      "networkx/algorithms/isomorphism/tests/test_vf2pp.py",
+      "networkx/algorithms/isomorphism/tests/test_vf2pp_helpers.py",
+      "networkx/algorithms/isomorphism/tests/test_vf2userfunc.py",
+      "networkx/algorithms/minors/tests/test_contraction.py",
+      "networkx/algorithms/operators/tests/test_all.py",
+      "networkx/algorithms/operators/tests/test_binary.py",
+      "networkx/algorithms/operators/tests/test_product.py",
+      "networkx/algorithms/operators/tests/test_unary.py",
+      "networkx/algorithms/shortest_paths/tests/test_astar.py",
+      "networkx/algorithms/shortest_paths/tests/test_dense.py",
+      "networkx/algorithms/shortest_paths/tests/test_generic.py",
+      "networkx/algorithms/shortest_paths/tests/test_unweighted.py",
+      "networkx/algorithms/shortest_paths/tests/test_weighted.py",
+      "networkx/algorithms/tests/test_boundary.py",
+      "networkx/algorithms/tests/test_bridges.py",
+      "networkx/algorithms/tests/test_chains.py",
+      "networkx/algorithms/tests/test_chordal.py",
+      "networkx/algorithms/tests/test_clique.py",
+      "networkx/algorithms/tests/test_cluster.py",
+      "networkx/algorithms/tests/test_core.py",
+      "networkx/algorithms/tests/test_covering.py",
+      "networkx/algorithms/tests/test_cuts.py",
+      "networkx/algorithms/tests/test_cycles.py",
+      "networkx/algorithms/tests/test_dag.py",
+      "networkx/algorithms/tests/test_distance_measures.py",
+      "networkx/algorithms/tests/test_dominating.py",
+      "networkx/algorithms/tests/test_euler.py",
+      "networkx/algorithms/tests/test_graph_hashing.py",
+      "networkx/algorithms/tests/test_graphical.py",
+      "networkx/algorithms/tests/test_lowest_common_ancestors.py",
+      "networkx/algorithms/tests/test_matching.py",
+      "networkx/algorithms/tests/test_max_weight_clique.py",
+      "networkx/algorithms/tests/test_mis.py",
+      "networkx/algorithms/tests/test_planarity.py",
+      "networkx/algorithms/tests/test_regular.py",
+      "networkx/algorithms/tests/test_similarity.py",
+      "networkx/algorithms/tests/test_simple_paths.py",
+      "networkx/algorithms/tests/test_summarization.py",
+      "networkx/algorithms/tests/test_swap.py",
+      "networkx/algorithms/tests/test_threshold.py",
+      "networkx/algorithms/tests/test_tournament.py",
+      "networkx/algorithms/tests/test_triads.py",
+      "networkx/algorithms/tests/test_wiener.py",
+      "networkx/algorithms/traversal/tests/test_bfs.py",
+      "networkx/algorithms/traversal/tests/test_edgedfs.py",
+      "networkx/algorithms/tree/tests/test_branchings.py",
+      "networkx/algorithms/tree/tests/test_coding.py",
+      "networkx/algorithms/tree/tests/test_decomposition.py",
+      "networkx/algorithms/tree/tests/test_mst.py",
+      "networkx/algorithms/tree/tests/test_recognition.py",
+      "networkx/classes/tests/test_coreviews.py",
+      "networkx/classes/tests/test_digraph.py",
+      "networkx/classes/tests/test_digraph_historical.py",
+      "networkx/classes/tests/test_function.py",
+      "networkx/classes/tests/test_graph.py",
+      "networkx/classes/tests/test_graph_historical.py",
+      "networkx/classes/tests/test_graphviews.py",
+      "networkx/classes/tests/test_multidigraph.py",
+      "networkx/classes/tests/test_multigraph.py",
+      "networkx/classes/tests/test_reportviews.py",
+      "networkx/classes/tests/test_special.py",
+      "networkx/classes/tests/test_subgraphviews.py",
+      "networkx/drawing/tests/test_image_comparison_pylab_mpl.py",
+      "networkx/drawing/tests/test_latex.py",
+      "networkx/drawing/tests/test_pylab.py",
+      "networkx/generators/tests/test_atlas.py",
+      "networkx/generators/tests/test_classic.py",
+      "networkx/generators/tests/test_community.py",
+      "networkx/generators/tests/test_degree_seq.py",
+      "networkx/generators/tests/test_directed.py",
+      "networkx/generators/tests/test_duplication.py",
+      "networkx/generators/tests/test_ego.py",
+      "networkx/generators/tests/test_expanders.py",
+      "networkx/generators/tests/test_geometric.py",
+      "networkx/generators/tests/test_internet_as_graphs.py",
+      "networkx/generators/tests/test_joint_degree_seq.py",
+      "networkx/generators/tests/test_lattice.py",
+      "networkx/generators/tests/test_line.py",
+      "networkx/generators/tests/test_random_graphs.py",
+      "networkx/generators/tests/test_small.py",
+      "networkx/generators/tests/test_stochastic.py",
+      "networkx/readwrite/tests/test_adjlist.py",
+      "networkx/readwrite/tests/test_edgelist.py",
+      "networkx/readwrite/tests/test_gexf.py",
+      "networkx/readwrite/tests/test_gml.py",
+      "networkx/readwrite/tests/test_graph6.py",
+      "networkx/readwrite/tests/test_graphml.py",
+      "networkx/readwrite/tests/test_p2g.py",
+      "networkx/readwrite/tests/test_pajek.py",
+      "networkx/readwrite/tests/test_sparse6.py",
+      "networkx/readwrite/tests/test_text.py",
+      "networkx/tests/test_convert.py",
+      "networkx/tests/test_convert_numpy.py",
+      "networkx/tests/test_relabel.py",
+      "networkx/utils/tests/test_misc.py",
+      "networkx/utils/tests/test_rcm.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 879.9,
+   "at": "2026-12-24T11:02:58Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/56c7b0d0b614": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "56c7b0d0b6141ec0ffa6a9ebb5494417120b7f50",
+   "rank": 28,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 113.2,
+    "universe": 9298,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1975,
+     "files": 2,
+     "time_share": 0.0808,
+     "test_s": 4.49,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 872.8,
+    "did_not_run": null,
+    "universe": 9298,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 1975,
+     "files": 2,
+     "time_share": 0.0808,
+     "test_s": 4.49,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/isomorphism/tests/test_common.py",
+      "networkx/algorithms/isomorphism/tests/test_isomorphvf2.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 889.5,
+   "at": "2026-12-24T11:17:48Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/caa3b60b526a": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "caa3b60b526afe51f0120d22b91df10f10972352",
+   "rank": 32,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 107.0,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 865.8,
+    "did_not_run": null,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 884.9,
+   "at": "2026-12-24T11:32:33Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/301b9a9381c6": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "301b9a9381c697534c37aab5c1d088d2c831c71d",
+   "rank": 36,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 113.6,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 875.2,
+    "did_not_run": null,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 901.8,
+   "at": "2026-12-24T11:47:34Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/c279073cc33d": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "c279073cc33dab38777e701370210d0a7a98849a",
+   "rank": 40,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 110.2,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 967.0,
+    "did_not_run": null,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/algorithms/centrality/tests/test_group.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 989.0,
+   "at": "2026-12-24T12:04:03Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/3abb1a9c0b5d": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "3abb1a9c0b5d0aa07392b47e536f08d4d7172ffd",
+   "rank": 44,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 106.9,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 881.4,
+    "did_not_run": null,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 903.4,
+   "at": "2026-12-24T12:19:07Z",
+   "machine": "cloud"
+  },
+  "HO/networkx/e8981d030808": {
+   "bench": "held-out",
+   "project": "networkx",
+   "id": "e8981d030808af8f7345a50ba3f0f4e289faa2ea",
+   "rank": 48,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "networkx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 107.2,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 27,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "online",
+    "why": "networkx: its held-out rows ran online (heldout_b1.ONLINE; user, 2026-12-06)"
+   },
+   "isolated": {
+    "init_s": 920.3,
+    "did_not_run": null,
+    "universe": 9290,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 27,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "networkx/generators/tests/test_directed.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 948.7,
+   "at": "2026-12-24T12:34:55Z",
+   "machine": "cloud"
+  }
+ }
+}

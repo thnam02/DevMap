@@ -1,0 +1,12 @@
+{
+ "key": "nriso-b3-sympy__sympy-c0",
+ "machine": "cloud",
+ "exit": -2,
+ "result": "stopped by memguard (deadlock rule) at 2026-12-22T12:03:04Z; requeued",
+ "start": "2026-12-22T10:53:32Z",
+ "end": "2026-12-22T12:03:06Z",
+ "hours": 1.16,
+ "peak_gib": 74.89,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b3-sympy__sympy.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b3-sympy__sympy-c0.json /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/venv/bin/python -u cloud/envpass.py namerts_isolation.py b3 sympy__sympy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

@@ -1,0 +1,12 @@
+{
+ "key": "nriso-b1-sphinx-c0",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-20T11:59:36Z",
+ "end": "2026-12-20T11:59:51Z",
+ "hours": 0.0,
+ "peak_gib": 0.0,
+ "cmd": "/usr/bin/env NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-sphinx.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-sphinx-c0.json NRISO_IDS=342b30e1de39,9664829e1baa,2b5c693c86cf,99e5ccb22f60,f224e043bc42,c58caeffd71a,a4a8accbd5c5,7121e990e418,6083b5a550d0,de745a9eaa2c,8c86bad0ef0f,6de23cd95e4b,e3175f44778c, NRISO_TREE=nriso-c0 NRISO_ASIS=1 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.13 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/nrbench-venvs/sphinx/bin/python -u namerts_isolation.py b1 sphinx",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

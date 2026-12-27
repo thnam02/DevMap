@@ -1,0 +1,12 @@
+{
+ "key": "b1ct-dask-r17-more-a1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T04:31:45Z",
+ "end": "2026-12-24T04:37:15Z",
+ "hours": 0.09,
+ "peak_gib": 1.34,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud B1C_IMPACTED_CONFIGS=default,no-dep-files PROVISO_WORKERS=11 B1C_CPUS=8,9,10,11,12,13,14,15,24,25,26,27 /home/thnam/proviso-work/v2/nrbench-venvs/dask/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c_more.py pair dask 17",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

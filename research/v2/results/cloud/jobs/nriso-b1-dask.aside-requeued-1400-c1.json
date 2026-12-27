@@ -1,0 +1,12 @@
+{
+ "key": "nriso-b1-dask-c1",
+ "machine": "cloud",
+ "exit": -2,
+ "result": "stopped by memguard (deadlock rule) at 2026-12-22T14:00:29Z; requeued",
+ "start": "2026-12-22T13:58:16Z",
+ "end": "2026-12-22T14:00:32Z",
+ "hours": 0.04,
+ "peak_gib": 1.86,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-dask.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-dask-c1.json NRISO_IDS=0194ef495f50,ef66102072b5,1e3bca3306f1,ef1c0131b62f,ba63b71b6ae6,bb3302e8ddae,a10e2acf53ad,d1bea3f3cafe,cf5bf12850c3,267272a71604,9f2d9046a29c,3801bedc7c71,f6bd58581379, NRISO_TREE=nriso-c1 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.13 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/nrbench-venvs/dask/bin/python -u cloud/envpass.py namerts_isolation.py b1 dask",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

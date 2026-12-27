@@ -1,0 +1,387 @@
+{
+ "written": "2026-12-23T18:37:06Z",
+ "python": "/dev/shm/pc1224/venv/bin/python",
+ "versions": "9.1.1 2.2.0 7.10.7",
+ "change_A": "FORMATS = {\"iso\": _iso, \"us\": _us} -> {\"iso\": _iso, \"us\": _us_v2} (module level only)",
+ "change_B": "body of _us changed (control)",
+ "outcomes_base": {
+  "tests/test_plain.py::test_plain": "passed",
+  "tests/test_render.py::test_render_iso": "passed",
+  "tests/test_render.py::test_render_us": "passed",
+  "tests/test_unrelated.py::test_arith": "passed"
+ },
+ "outcomes_A": {
+  "tests/test_plain.py::test_plain": "passed",
+  "tests/test_render.py::test_render_iso": "passed",
+  "tests/test_unrelated.py::test_arith": "passed",
+  "tests/test_render.py::test_render_us": "failed"
+ },
+ "outcomes_B": {
+  "tests/test_plain.py::test_plain": "passed",
+  "tests/test_render.py::test_render_iso": "passed",
+  "tests/test_unrelated.py::test_arith": "passed",
+  "tests/test_render.py::test_render_us": "failed"
+ },
+ "testmon": {
+  "record_rc": 0,
+  "record_tail": [
+   "4 passed in 0.03s"
+  ],
+  "recorded_files_per_test (file: number of recorded blocks)": {
+   "tests/test_plain.py::test_plain": {
+    "toyfmt/fmt.py": 2,
+    "tests/test_plain.py": 2
+   },
+   "tests/test_render.py::test_render_iso": {
+    "toyfmt/fmt.py": 3,
+    "tests/test_render.py": 2
+   },
+   "tests/test_render.py::test_render_us": {
+    "toyfmt/fmt.py": 3,
+    "tests/test_render.py": 2
+   },
+   "tests/test_unrelated.py::test_arith": {
+    "tests/test_unrelated.py": 2
+   }
+  },
+  "blocks_base": [
+   [
+    "_iso",
+    5,
+    7,
+    "0:Return(BinOp(Constant('%04d-%02d-%02d', None), Mod(), Name('d', Load())))"
+   ],
+   [
+    "_us",
+    9,
+    11,
+    "1:Return(BinOp(Constant('%02d/%02d/%04d', None), Mod(), Tuple(Subscript(Name('d', Load()), Constant(1, None), Load()), Subscript(Name('d', Load()), Constant(2, None), Load()), Subscript(Name('d', Load()), Constant(0, None), Load()), Load())))"
+   ],
+   [
+    "_us_v2",
+    13,
+    15,
+    "2:Return(BinOp(Constant('%d/%d/%04d', None), Mod(), Tuple(Subscript(Name('d', Load()), Constant(1, None), Load()), Subscript(Name('d', Load()), Constant(2, None), Load()), Subscript(Name('d', Load()), Constant(0, None), Load()), Load())))"
+   ],
+   [
+    "render",
+    20,
+    22,
+    "3:Return(Call(Subscript(Name('FORMATS', Load()), Name('style', Load()), Load()), Name('d', Load()), ))"
+   ],
+   [
+    "plain",
+    24,
+    24,
+    "4:Return(Call(Name('str', Load()), Name('x', Load()), ))"
+   ],
+   [
+    "unknown",
+    1,
+    24,
+    "5:Expr(Constant('toy formats', None)), FunctionDef('_iso', arguments(, arg('d', None, None), None, , , None, ), transformed_into_block, , None, None, ), FunctionDef('_us', arguments(, arg('d', None, None), None, , , None, ), transformed_into_block, , None, None, ), FunctionDef('_us_v2', arguments(, arg('d', None, None), None, , , None, ), transformed_into_block, , None, None, ), Assign(Name('FORMATS', Store()), Dict(Constant('iso', None), Constant('us', None), Name('_iso', Load()), Name('_us', Load())), None), FunctionDef('render', arguments(, arg('d', None, None), arg('style', None, None), None, , , None, Constant('iso', None)), transformed_into_block, , None, None, ), FunctionDef('plain', arguments(, arg('x', None, None), None, , , None, ), transformed_into_block, , None, None, )"
+   ]
+  ],
+  "blocks_changed_A": [
+   [
+    "unknown",
+    1,
+    24,
+    "5:Expr(Constant('toy formats', None)), FunctionDef('_iso', arguments(, arg('d', None, None), None, , , None, ), transformed_into_block, , None, None, ), FunctionDef('_us', arguments(, arg('d', None, None), None, , , None, ), transformed_into_block, , None, None, ), FunctionDef('_us_v2', arguments(, arg('d', None, None), None, , , None, ), transformed_into_block, , None, None, ), Assign(Name('FORMATS', Store()), Dict(Constant('iso', None), Constant('us', None), Name('_iso', Load()), Name('_us_v2', Load())), None), FunctionDef('render', arguments(, arg('d', None, None), arg('style', None, None), None, , , None, Constant('iso', None)), transformed_into_block, , None, None, ), FunctionDef('plain', arguments(, arg('x', None, None), None, , , None, ), transformed_into_block, , None, None, )"
+   ]
+  ],
+  "blocks_changed_B": [
+   [
+    "_us",
+    9,
+    11,
+    "1:Return(BinOp(Constant('%d/%d/%04d', None), Mod(), Tuple(Subscript(Name('d', Load()), Constant(1, None), Load()), Subscript(Name('d', Load()), Constant(2, None), Load()), Subscript(Name('d', Load()), Constant(0, None), Load()), Load())))"
+   ]
+  ],
+  "A": {
+   "selected": [
+    "tests/test_render.py::test_render_us",
+    "tests/test_render.py::test_render_iso",
+    "tests/test_plain.py::test_plain"
+   ],
+   "status": {
+    "message": "testmon: ",
+    "select": true,
+    "collect": true
+   },
+   "rc": 0
+  },
+  "B": {
+   "selected": [
+    "tests/test_render.py::test_render_us"
+   ],
+   "status": {
+    "message": "testmon: ",
+    "select": true,
+    "collect": true
+   },
+   "rc": 0
+  }
+ },
+ "namerts": {
+  "init_rc": 0,
+  "init_tail": [
+   "[Running name-based dependency propagation] taken: 00:00:00",
+   "[Run tests and update deps] taken: 00:00:01",
+   "{\"init_tests\": 3, \"test_time\": 1.3023128509521484}"
+  ],
+  "dependencies.json": {
+   "dep_dict": {
+    "conftest.py": [],
+    "tests/test_plain.py": [
+     [
+      "toyfmt/__init__.py",
+      null,
+      null
+     ],
+     [
+      "toyfmt/fmt.py",
+      "plain",
+      null
+     ]
+    ],
+    "toyfmt/fmt.py": [],
+    "toyfmt/__init__.py": [],
+    "tests/test_unrelated.py": [],
+    "tests/__init__.py": [],
+    "tests/test_render.py": [
+     [
+      "toyfmt/__init__.py",
+      null,
+      null
+     ],
+     [
+      "toyfmt/fmt.py",
+      "render",
+      null
+     ]
+    ]
+   },
+   "dynamic_deps": {
+    "*": {
+     "/dev/shm/pc1224/venv/lib/python3.12/site-packages/_pytest/pathlib.py": [
+      [
+       "tests/test_plain.py",
+       null,
+       null
+      ],
+      [
+       "tests/__init__.py",
+       null,
+       null
+      ],
+      [
+       "tests/test_unrelated.py",
+       null,
+       null
+      ],
+      [
+       "tests/test_render.py",
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "use_deps": {},
+   "use_critical": {
+    "tests/test_unrelated.py": {
+     "test_arith": [
+      [
+       "tests/test_unrelated.py",
+       "None"
+      ]
+     ]
+    },
+    "tests/test_render.py": {
+     "_us": [
+      [
+       "toyfmt/fmt.py",
+       "None"
+      ]
+     ],
+     "render": [
+      [
+       "toyfmt/fmt.py",
+       "None"
+      ]
+     ],
+     "test_render_us": [
+      [
+       "tests/test_render.py",
+       "None"
+      ]
+     ],
+     "test_render_iso": [
+      [
+       "tests/test_render.py",
+       "None"
+      ]
+     ],
+     "_iso": [
+      [
+       "toyfmt/fmt.py",
+       "None"
+      ]
+     ]
+    },
+    "tests/test_plain.py": {
+     "test_plain": [
+      [
+       "tests/test_plain.py",
+       "None"
+      ]
+     ],
+     "plain": [
+      [
+       "toyfmt/fmt.py",
+       "None"
+      ]
+     ]
+    }
+   },
+   "getattr_names": {},
+   "member_names": {
+    "tests/test_unrelated.py": [],
+    "tests/test_plain.py": [],
+    "tests/test_render.py": []
+   },
+   "using_wildcard_import": []
+  },
+  "A": {
+   "selected_files": [
+    "tests/test_render.py"
+   ],
+   "rc": 0,
+   "tail": null,
+   "explain": {
+    "log": "nr-logs/NameBDP_toy/NameBDP_toy_1798051030.5405688.log",
+    "modified": "{'4086989686690efd'}",
+    "dependent": [
+     "Dependent checksums for tests/test_render.py: 6/17",
+     "Dependent checksums for tests/test_plain.py: 2/17",
+     "Tests to run (1/3): ['tests/test_render.py']"
+    ],
+    "modified_names": {
+     "4086989686690efd": [
+      "toyfmt/fmt.py/<module>/0/local_variables/FORMATS"
+     ]
+    }
+   }
+  },
+  "B": {
+   "selected_files": [
+    "tests/test_render.py"
+   ],
+   "rc": 0,
+   "tail": null,
+   "explain": {
+    "log": "nr-logs/NameBDP_toy/NameBDP_toy_1798051030.996127.log",
+    "modified": "{'9ddfe16e15ebd954'}",
+    "dependent": [
+     "Dependent checksums for tests/test_plain.py: 2/17",
+     "Dependent checksums for tests/test_render.py: 6/17",
+     "Tests to run (1/3): ['tests/test_render.py']"
+    ],
+    "modified_names": {
+     "9ddfe16e15ebd954": [
+      "toyfmt/fmt.py/_us/0"
+     ]
+    }
+   }
+  }
+ },
+ "ekstap": {
+  "init_rc": 0,
+  "init_tail": [
+   "[EkstaziP] Tests to run: 3/3",
+   "[Run tests and update deps] taken: 00:00:00",
+   "{\"init_tests\": 3, \"test_time\": 0.4029228687286377}"
+  ],
+  "dependencies.json": {
+   "dep_dict": {
+    "conftest.py": [],
+    "toyfmt/__init__.py": [],
+    "tests/__init__.py": [],
+    "tests/test_plain.py": [
+     [
+      "toyfmt/fmt.py",
+      "plain",
+      null
+     ],
+     [
+      "toyfmt/__init__.py",
+      null,
+      null
+     ]
+    ],
+    "tests/test_unrelated.py": [],
+    "tests/test_render.py": [
+     [
+      "toyfmt/__init__.py",
+      null,
+      null
+     ],
+     [
+      "toyfmt/fmt.py",
+      "render",
+      null
+     ]
+    ],
+    "toyfmt/fmt.py": []
+   },
+   "dynamic_deps": {
+    "*": {
+     "/dev/shm/pc1224/venv/lib/python3.12/site-packages/_pytest/pathlib.py": [
+      [
+       "tests/__init__.py",
+       null,
+       null
+      ],
+      [
+       "tests/test_render.py",
+       null,
+       null
+      ],
+      [
+       "tests/test_plain.py",
+       null,
+       null
+      ],
+      [
+       "tests/test_unrelated.py",
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "use_deps": {},
+   "use_critical": {},
+   "getattr_names": {},
+   "member_names": {},
+   "using_wildcard_import": []
+  },
+  "A": {
+   "selected_files": [
+    "tests/test_plain.py",
+    "tests/test_render.py"
+   ],
+   "rc": 0,
+   "tail": null
+  },
+  "B": {
+   "selected_files": [
+    "tests/test_plain.py",
+    "tests/test_render.py"
+   ],
+   "rc": 0,
+   "tail": null
+  }
+ }
+}

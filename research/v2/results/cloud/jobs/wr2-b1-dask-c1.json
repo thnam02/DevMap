@@ -1,0 +1,12 @@
+{
+ "key": "wr2-b1-dask-c1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T22:16:34Z",
+ "end": "2026-12-21T22:43:05Z",
+ "hours": 0.44,
+ "peak_gib": 5.21,
+ "cmd": "/usr/bin/taskset -c 12,13,14,15,28,29,30,31 /usr/bin/env WB_ROUND=2 WB_OUT=/home/cloud_valuerts/proviso-dev/research/v2/results/cloud/warm_base2/wr2-b1-dask-c1 WB_TREE=wr2-b1-dask-c1 WARM_SRC=/home/thnam/proviso-warm2/src WARM_SRC_COMMIT=fb7ac59b99a2 V26E_TEST_OUT=/home/thnam/proviso-work/v2/warm_base2/wr2-b1-dask-c1 RESCORE_RESULTS=/home/cloud_valuerts/proviso-dev/research/v2/results WB_IDS=a10e2acf53ad,46751674abfc,7073bd348ab1,20d7d4d45e15,d1bea3f3cafe,500bdadfba82,9606e8806110,271d2ae36355,cf5bf12850c3,f30bb4990206,13d7c513b102,285c96f9f4a3,267272a71604,f704b959d251,46dcabb0eeae,7751beb21807,9f2d9046a29c,035e05a330e7,f7a40bab22e6,279448836b98,3801bedc7c71,001f4d0aa614,5008e1f3b109,5aaeb8cbed2e,f6bd58581379 /home/thnam/proviso-work/venv-v26/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/warm_replay.py b1 dask",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

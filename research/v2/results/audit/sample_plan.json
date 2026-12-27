@@ -1,0 +1,589 @@
+{
+ "rules": "(user, 2026-12-17) Audit part 2, the run plan, fixed before any part 2 run.\n\nRules (user, 2026-12-17):\n  - one pass: the baseline tools (traditional, testmon, NameRTS, EkstaP, TDAD, run-all) run once per case; ValueRTS runs\n    as v2.5.1 and as v2.6.0 in the same pass (each its own recording and selection, on the same checkout and runs);\n  - sympy: for each benchmark that has sympy cases, the first 3 sympy cases in sample order (results/audit/sample.json)\n    are kept and the rest dropped (reason: sympy cases take most of the run time); every non-sympy case stays;\n  - an entry from a later re-run whose selection is not stored (the 133 of part 3) is checked only if a kept case covers\n    it; the plan lists which;\n  - every rerun stores its selections (the harness's selection side file, one per scenario and tool version);\n  - it runs only after Track E and Track F, and nothing here goes ahead of the fix-round queues.",
+ "store_selections": true,
+ "kept": {
+  "B1": [
+   "datasette/c435a800306987ef1d034f84f685b826153b55a5",
+   "xarray/5ce69b2b993874bda88dd1670b125b964779eeb5",
+   "seaborn/acbb9cf8d447266021d873e06b6c119dae966a9b",
+   "sphinx/fdf5411c1c329c8242eef939dfc639e03f1ba42c",
+   "datasette/266eaddb7370fb9641c270daafd716f2f3402d16",
+   "pylint/d363fca110725ac58a009a01a2c505b867bed1d3",
+   "sphinx/ad3f3cc062edc6f5f5bc5efb5e9213c686f29f8d",
+   "pvlib/7e34a320c4504e69b47499cc72a022559ada0b3a",
+   "dask/a10e2acf53ada33321be1147a1005def21ed7ae6",
+   "seaborn/877ca7c0d516bafa51118aceee01b8a7a251deb1",
+   "dask/cf5bf12850c3cb033a4f6a248baf8bfbc7612994",
+   "datasette/82ed8d47f9c45c3ca3a28f58c66efdcf0e3640fd",
+   "sphinx/8923f086769e24e0ed13cf0c23a0c5083a1824ea",
+   "sqlglot/f8606fe8f97a10a3ba00f42104836add1299966f",
+   "sphinx/f7b98a03c631ea5ea970ba9ece562a2fde888e80",
+   "sympy/2149e26627dfc25d883616a9b7b4a9dd30e6dc3d",
+   "sympy/d854b099d01c90b1a7bcafcdf92516acfa89cc43",
+   "pylint/85c8f50f7803e237619b506811cb467b9e77ea93",
+   "sympy/1b4e606898d8f3e005740e61149c186b004e5544",
+   "pygments/bc57a65d6154913a8fbb071c762a35e135bccde1"
+  ],
+  "B1-H": [
+   "fsspec/1d1a786baccce802902ce2a5e4c2097eacd88159",
+   "s3transfer/077dddd830f7d4424c60369e9d5e4da4d6cab0a0",
+   "s3transfer/87f7c6a7a6d5ffe636e1391c2c6e4829f5f7aaff",
+   "boto3/1a2fc5c27d8830186f75423e25293dc5a97694bc",
+   "networkx/8e0b38e1a11335f07db13a13a6a5955eecf33408",
+   "networkx/8452f83512c72302ed21ed21fcb3fac35972ef34",
+   "fsspec/f515dd9d716197f7951ba27cfc7766bb1ecb1a18",
+   "fsspec/e05e025bed01f76291836ee75a9d6215e9236ac0",
+   "packaging/882c95dccf1228673a10d81ab4d4ed398d942ed4",
+   "urllib3/d9f9b0ad5b99247e06aa9a50b7a5747aa5c2e35d",
+   "fsspec/06f0a251c1c4b1fe57b609f73dafa10782eaca13",
+   "urllib3/adde463f32b7c52727211d10f45ae961650ffd4c",
+   "networkx/73cb92bbaed12828848f2609340442119e7e0fe8",
+   "boto3/6b03fe3f848c21c7f70bce0e47a1e3561518d47c",
+   "fsspec/14caf74fcd3cf4aaed41a403c6f2ebccb97ec7b9",
+   "networkx/6f39270c5765b258abeec42f479d69b89b744ecd",
+   "urllib3/796d200d3070ead69ec3a5d848fecf52a2249b59",
+   "urllib3/8a26020bc5a06282e8e5f030e22ce12f49bf3ccb",
+   "boto3/ed37b7307d34ec755afb45f9db9a7b5eb6c1bb4d",
+   "packaging/15d35165020680d21772aea2a552c00dab30ed11"
+  ],
+  "B1b": [
+   "sphinx-doc__sphinx-11109",
+   "mwaskom__seaborn-3202",
+   "sphinx-doc__sphinx-8658",
+   "pydata__xarray-6798",
+   "sympy__sympy-24443",
+   "sphinx-doc__sphinx-9665",
+   "sphinx-doc__sphinx-9658",
+   "sphinx-doc__sphinx-10325",
+   "sphinx-doc__sphinx-9902",
+   "sphinx-doc__sphinx-10551",
+   "sphinx-doc__sphinx-8707",
+   "pydata__xarray-6461",
+   "sphinx-doc__sphinx-11489",
+   "sphinx-doc__sphinx-11192",
+   "sphinx-doc__sphinx-8638",
+   "sympy__sympy-20639",
+   "sphinx-doc__sphinx-9828",
+   "pydata__xarray-4879",
+   "sphinx-doc__sphinx-8599",
+   "pylint-dev__pylint-4492",
+   "sympy__sympy-24102"
+  ],
+  "B3": [
+   "sphinx-doc__sphinx-9828::test/20240728_sweagent_gpt4o",
+   "sympy__sympy-22714::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+   "sphinx-doc__sphinx-10449::verified/20240920_solver",
+   "sympy__sympy-23191::test/20240820_honeycomb",
+   "sympy__sympy-21932::test/20240820_honeycomb",
+   "sphinx-doc__sphinx-9673::verified/20241016_composio_swekit",
+   "pytest-dev__pytest-11160::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "pydata__xarray-6599::verified/20240820_honeycomb",
+   "pylint-dev__pylint-4492::test/20240728_sweagent_gpt4o",
+   "sphinx-doc__sphinx-10673::verified/20241120_artemis_agent",
+   "pydata__xarray-6744::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct",
+   "pydata__xarray-6889::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "pylint-dev__pylint-4970::verified/20250726_mini-v1.0.0_gemini-2.5-flash",
+   "pydata__xarray-6744::verified/20241002_lingma-agent_lingma-swe-gpt-7b",
+   "pydata__xarray-4879::test/20240728_sweagent_gpt4o"
+  ]
+ },
+ "dropped": {
+  "B1": [],
+  "B1-H": [],
+  "B1b": [],
+  "B3": [
+   {
+    "id": "sympy__sympy-22080::verified/20251110_frogboss-32b",
+    "reason": "dropped before any part 2 run (user, 2026-12-17): only the first 3 sympy cases in sample order are kept for each benchmark; sympy cases take most of the run time"
+   },
+   {
+    "id": "sympy__sympy-23191::lite/20240908_infant_gpt4o",
+    "reason": "dropped before any part 2 run (user, 2026-12-17): only the first 3 sympy cases in sample order are kept for each benchmark; sympy cases take most of the run time"
+   },
+   {
+    "id": "sympy__sympy-21930::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct",
+    "reason": "dropped before any part 2 run (user, 2026-12-17): only the first 3 sympy cases in sample order are kept for each benchmark; sympy cases take most of the run time"
+   },
+   {
+    "id": "sympy__sympy-21432::test/20240728_sweagent_gpt4o",
+    "reason": "dropped before any part 2 run (user, 2026-12-17): only the first 3 sympy cases in sample order are kept for each benchmark; sympy cases take most of the run time"
+   },
+   {
+    "id": "sympy__sympy-24661::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+    "reason": "dropped before any part 2 run (user, 2026-12-17): only the first 3 sympy cases in sample order are kept for each benchmark; sympy cases take most of the run time"
+   }
+  ]
+ },
+ "rerun_entries_total": 133,
+ "rerun_entries_covered": [
+  {
+   "bench": "B1",
+   "id": "sphinx/8923f086769e24e0ed13cf0c23a0c5083a1824ea",
+   "scenario": "S",
+   "tool": "tdad",
+   "why": "entry from a later re-run whose selection is not stored (rescore_status: rerun static 2026-12-08 (tdad_disk_rerun.py))"
+  },
+  {
+   "bench": "B1",
+   "id": "sphinx/8923f086769e24e0ed13cf0c23a0c5083a1824ea",
+   "scenario": "F",
+   "tool": "tdad",
+   "why": "entry from a later re-run whose selection is not stored (rescore_status: rerun static 2026-12-08 (tdad_disk_rerun.py))"
+  },
+  {
+   "bench": "B1b",
+   "id": "pylint-dev__pylint-4492",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)"
+  },
+  {
+   "bench": "B1b",
+   "id": "sphinx-doc__sphinx-8599",
+   "scenario": "R",
+   "tool": "ekstap",
+   "why": "entry from a later re-run whose selection is not stored (ekstap re-run: a: failing-to-collect test files left ou)"
+  },
+  {
+   "bench": "B1b",
+   "id": "sphinx-doc__sphinx-8707",
+   "scenario": "R",
+   "tool": "ekstap",
+   "why": "entry from a later re-run whose selection is not stored (ekstap re-run: a: failing-to-collect test files left ou)"
+  },
+  {
+   "bench": "B1b",
+   "id": "sphinx-doc__sphinx-8658",
+   "scenario": "R",
+   "tool": "ekstap",
+   "why": "entry from a later re-run whose selection is not stored (ekstap re-run: a: failing-to-collect test files left ou)"
+  },
+  {
+   "bench": "B1b v2.5.1 redo",
+   "id": "pylint-dev__pylint-4492",
+   "scenario": "R",
+   "tool": "testmon",
+   "why": "entry from a later re-run whose selection is not stored (testmon re-run with an adjusted setting)"
+  }
+ ],
+ "estimate": {
+  "per_benchmark": {
+   "B1": {
+    "cases": 20,
+    "baseline_h": 17.4,
+    "v260_extra_h": 2.0,
+    "serial_h": 19.4,
+    "sympy_serial_h": 9.6
+   },
+   "B1-H": {
+    "cases": 20,
+    "baseline_h": 7.3,
+    "v260_extra_h": 0.7,
+    "serial_h": 8.0,
+    "sympy_serial_h": 0.0
+   },
+   "B1b": {
+    "cases": 21,
+    "baseline_h": 16.6,
+    "v260_extra_h": 2.1,
+    "serial_h": 18.7,
+    "sympy_serial_h": 14.0
+   },
+   "B3": {
+    "cases": 15,
+    "baseline_h": 12.9,
+    "v260_extra_h": 2.8,
+    "serial_h": 15.6,
+    "sympy_serial_h": 12.4
+   }
+  },
+  "total": {
+   "cases": 76,
+   "serial_h": 61.8,
+   "wall_h_3_workers": 20.6,
+   "longest_case_h": 5.1
+  },
+  "per_case": {
+   "B1 datasette/c435a800306987ef1d034f84f685b826153b55a5": {
+    "baseline_s": 1377,
+    "v260_extra_s": 136,
+    "sympy": false
+   },
+   "B1 xarray/5ce69b2b993874bda88dd1670b125b964779eeb5": {
+    "baseline_s": 5116,
+    "v260_extra_s": 1033,
+    "sympy": false
+   },
+   "B1 seaborn/acbb9cf8d447266021d873e06b6c119dae966a9b": {
+    "baseline_s": 1887,
+    "v260_extra_s": 109,
+    "sympy": false
+   },
+   "B1 sphinx/fdf5411c1c329c8242eef939dfc639e03f1ba42c": {
+    "baseline_s": 934,
+    "v260_extra_s": 80,
+    "sympy": false
+   },
+   "B1 datasette/266eaddb7370fb9641c270daafd716f2f3402d16": {
+    "baseline_s": 806,
+    "v260_extra_s": 98,
+    "sympy": false
+   },
+   "B1 pylint/d363fca110725ac58a009a01a2c505b867bed1d3": {
+    "baseline_s": 1109,
+    "v260_extra_s": 103,
+    "sympy": false
+   },
+   "B1 sphinx/ad3f3cc062edc6f5f5bc5efb5e9213c686f29f8d": {
+    "baseline_s": 779,
+    "v260_extra_s": 137,
+    "sympy": false
+   },
+   "B1 pvlib/7e34a320c4504e69b47499cc72a022559ada0b3a": {
+    "baseline_s": 453,
+    "v260_extra_s": 60,
+    "sympy": false
+   },
+   "B1 dask/a10e2acf53ada33321be1147a1005def21ed7ae6": {
+    "baseline_s": 7087,
+    "v260_extra_s": 496,
+    "sympy": false
+   },
+   "B1 seaborn/877ca7c0d516bafa51118aceee01b8a7a251deb1": {
+    "baseline_s": 2019,
+    "v260_extra_s": 128,
+    "sympy": false
+   },
+   "B1 dask/cf5bf12850c3cb033a4f6a248baf8bfbc7612994": {
+    "baseline_s": 5653,
+    "v260_extra_s": 436,
+    "sympy": false
+   },
+   "B1 datasette/82ed8d47f9c45c3ca3a28f58c66efdcf0e3640fd": {
+    "baseline_s": 637,
+    "v260_extra_s": 71,
+    "sympy": false
+   },
+   "B1 sphinx/8923f086769e24e0ed13cf0c23a0c5083a1824ea": {
+    "baseline_s": 811,
+    "v260_extra_s": 143,
+    "sympy": false
+   },
+   "B1 sqlglot/f8606fe8f97a10a3ba00f42104836add1299966f": {
+    "baseline_s": 625,
+    "v260_extra_s": 136,
+    "sympy": false
+   },
+   "B1 sphinx/f7b98a03c631ea5ea970ba9ece562a2fde888e80": {
+    "baseline_s": 945,
+    "v260_extra_s": 100,
+    "sympy": false
+   },
+   "B1 sympy/2149e26627dfc25d883616a9b7b4a9dd30e6dc3d": {
+    "baseline_s": 10059,
+    "v260_extra_s": 1030,
+    "sympy": true
+   },
+   "B1 sympy/d854b099d01c90b1a7bcafcdf92516acfa89cc43": {
+    "baseline_s": 10128,
+    "v260_extra_s": 1610,
+    "sympy": true
+   },
+   "B1 pylint/85c8f50f7803e237619b506811cb467b9e77ea93": {
+    "baseline_s": 1028,
+    "v260_extra_s": 94,
+    "sympy": false
+   },
+   "B1 sympy/1b4e606898d8f3e005740e61149c186b004e5544": {
+    "baseline_s": 10701,
+    "v260_extra_s": 1059,
+    "sympy": true
+   },
+   "B1 pygments/bc57a65d6154913a8fbb071c762a35e135bccde1": {
+    "baseline_s": 492,
+    "v260_extra_s": 273,
+    "sympy": false
+   },
+   "B1-H fsspec/1d1a786baccce802902ce2a5e4c2097eacd88159": {
+    "baseline_s": 430,
+    "v260_extra_s": 31,
+    "sympy": false
+   },
+   "B1-H s3transfer/077dddd830f7d4424c60369e9d5e4da4d6cab0a0": {
+    "baseline_s": 283,
+    "v260_extra_s": 34,
+    "sympy": false
+   },
+   "B1-H s3transfer/87f7c6a7a6d5ffe636e1391c2c6e4829f5f7aaff": {
+    "baseline_s": 215,
+    "v260_extra_s": 13,
+    "sympy": false
+   },
+   "B1-H boto3/1a2fc5c27d8830186f75423e25293dc5a97694bc": {
+    "baseline_s": 3843,
+    "v260_extra_s": 493,
+    "sympy": false
+   },
+   "B1-H networkx/8e0b38e1a11335f07db13a13a6a5955eecf33408": {
+    "baseline_s": 763,
+    "v260_extra_s": 97,
+    "sympy": false
+   },
+   "B1-H networkx/8452f83512c72302ed21ed21fcb3fac35972ef34": {
+    "baseline_s": 660,
+    "v260_extra_s": 84,
+    "sympy": false
+   },
+   "B1-H fsspec/f515dd9d716197f7951ba27cfc7766bb1ecb1a18": {
+    "baseline_s": 435,
+    "v260_extra_s": 30,
+    "sympy": false
+   },
+   "B1-H fsspec/e05e025bed01f76291836ee75a9d6215e9236ac0": {
+    "baseline_s": 418,
+    "v260_extra_s": 25,
+    "sympy": false
+   },
+   "B1-H packaging/882c95dccf1228673a10d81ab4d4ed398d942ed4": {
+    "baseline_s": 600,
+    "v260_extra_s": 97,
+    "sympy": false
+   },
+   "B1-H urllib3/d9f9b0ad5b99247e06aa9a50b7a5747aa5c2e35d": {
+    "baseline_s": 414,
+    "v260_extra_s": 60,
+    "sympy": false
+   },
+   "B1-H fsspec/06f0a251c1c4b1fe57b609f73dafa10782eaca13": {
+    "baseline_s": 454,
+    "v260_extra_s": 41,
+    "sympy": false
+   },
+   "B1-H urllib3/adde463f32b7c52727211d10f45ae961650ffd4c": {
+    "baseline_s": 2094,
+    "v260_extra_s": 32,
+    "sympy": false
+   },
+   "B1-H networkx/73cb92bbaed12828848f2609340442119e7e0fe8": {
+    "baseline_s": 768,
+    "v260_extra_s": 105,
+    "sympy": false
+   },
+   "B1-H boto3/6b03fe3f848c21c7f70bce0e47a1e3561518d47c": {
+    "baseline_s": 4230,
+    "v260_extra_s": 572,
+    "sympy": false
+   },
+   "B1-H fsspec/14caf74fcd3cf4aaed41a403c6f2ebccb97ec7b9": {
+    "baseline_s": 440,
+    "v260_extra_s": 28,
+    "sympy": false
+   },
+   "B1-H networkx/6f39270c5765b258abeec42f479d69b89b744ecd": {
+    "baseline_s": 760,
+    "v260_extra_s": 102,
+    "sympy": false
+   },
+   "B1-H urllib3/796d200d3070ead69ec3a5d848fecf52a2249b59": {
+    "baseline_s": 2137,
+    "v260_extra_s": 32,
+    "sympy": false
+   },
+   "B1-H urllib3/8a26020bc5a06282e8e5f030e22ce12f49bf3ccb": {
+    "baseline_s": 2115,
+    "v260_extra_s": 33,
+    "sympy": false
+   },
+   "B1-H boto3/ed37b7307d34ec755afb45f9db9a7b5eb6c1bb4d": {
+    "baseline_s": 4447,
+    "v260_extra_s": 567,
+    "sympy": false
+   },
+   "B1-H packaging/15d35165020680d21772aea2a552c00dab30ed11": {
+    "baseline_s": 680,
+    "v260_extra_s": 114,
+    "sympy": false
+   },
+   "B1b sphinx-doc__sphinx-11109": {
+    "baseline_s": 829,
+    "v260_extra_s": 59,
+    "sympy": false
+   },
+   "B1b mwaskom__seaborn-3202": {
+    "baseline_s": 2231,
+    "v260_extra_s": 257,
+    "sympy": false
+   },
+   "B1b sphinx-doc__sphinx-8658": {
+    "baseline_s": 419,
+    "v260_extra_s": 55,
+    "sympy": false
+   },
+   "B1b pydata__xarray-6798": {
+    "baseline_s": 1779,
+    "v260_extra_s": 157,
+    "sympy": false
+   },
+   "B1b sympy__sympy-24443": {
+    "baseline_s": 14014,
+    "v260_extra_s": 2135,
+    "sympy": true
+   },
+   "B1b sphinx-doc__sphinx-9665": {
+    "baseline_s": 421,
+    "v260_extra_s": 49,
+    "sympy": false
+   },
+   "B1b sphinx-doc__sphinx-9658": {
+    "baseline_s": 441,
+    "v260_extra_s": 70,
+    "sympy": false
+   },
+   "B1b sphinx-doc__sphinx-10325": {
+    "baseline_s": 640,
+    "v260_extra_s": 52,
+    "sympy": false
+   },
+   "B1b sphinx-doc__sphinx-9902": {
+    "baseline_s": 663,
+    "v260_extra_s": 62,
+    "sympy": false
+   },
+   "B1b sphinx-doc__sphinx-10551": {
+    "baseline_s": 639,
+    "v260_extra_s": 55,
+    "sympy": false
+   },
+   "B1b sphinx-doc__sphinx-8707": {
+    "baseline_s": 435,
+    "v260_extra_s": 58,
+    "sympy": false
+   },
+   "B1b pydata__xarray-6461": {
+    "baseline_s": 703,
+    "v260_extra_s": 52,
+    "sympy": false
+   },
+   "B1b sphinx-doc__sphinx-11489": {
+    "baseline_s": 939,
+    "v260_extra_s": 89,
+    "sympy": false
+   },
+   "B1b sphinx-doc__sphinx-11192": {
+    "baseline_s": 847,
+    "v260_extra_s": 62,
+    "sympy": false
+   },
+   "B1b sphinx-doc__sphinx-8638": {
+    "baseline_s": 391,
+    "v260_extra_s": 65,
+    "sympy": false
+   },
+   "B1b sympy__sympy-20639": {
+    "baseline_s": 16438,
+    "v260_extra_s": 1980,
+    "sympy": true
+   },
+   "B1b sphinx-doc__sphinx-9828": {
+    "baseline_s": 453,
+    "v260_extra_s": 78,
+    "sympy": false
+   },
+   "B1b pydata__xarray-4879": {
+    "baseline_s": 2153,
+    "v260_extra_s": 218,
+    "sympy": false
+   },
+   "B1b sphinx-doc__sphinx-8599": {
+    "baseline_s": 715,
+    "v260_extra_s": 130,
+    "sympy": false
+   },
+   "B1b pylint-dev__pylint-4492": {
+    "baseline_s": 559,
+    "v260_extra_s": 79,
+    "sympy": false
+   },
+   "B1b sympy__sympy-24102": {
+    "baseline_s": 14098,
+    "v260_extra_s": 1711,
+    "sympy": true
+   },
+   "B3 sphinx-doc__sphinx-9828::test/20240728_sweagent_gpt4o": {
+    "baseline_s": 537,
+    "v260_extra_s": 125,
+    "sympy": false
+   },
+   "B3 sympy__sympy-22714::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20": {
+    "baseline_s": 13632,
+    "v260_extra_s": 3619,
+    "sympy": true
+   },
+   "B3 sphinx-doc__sphinx-10449::verified/20240920_solver": {
+    "baseline_s": 543,
+    "v260_extra_s": 121,
+    "sympy": false
+   },
+   "B3 sympy__sympy-23191::test/20240820_honeycomb": {
+    "baseline_s": 12174,
+    "v260_extra_s": 3524,
+    "sympy": true
+   },
+   "B3 sympy__sympy-21932::test/20240820_honeycomb": {
+    "baseline_s": 10005,
+    "v260_extra_s": 1751,
+    "sympy": true
+   },
+   "B3 sphinx-doc__sphinx-9673::verified/20241016_composio_swekit": {
+    "baseline_s": 490,
+    "v260_extra_s": 72,
+    "sympy": false
+   },
+   "B3 pytest-dev__pytest-11160::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": {
+    "baseline_s": 526,
+    "v260_extra_s": 65,
+    "sympy": false
+   },
+   "B3 pydata__xarray-6599::verified/20240820_honeycomb": {
+    "baseline_s": 730,
+    "v260_extra_s": 64,
+    "sympy": false
+   },
+   "B3 pylint-dev__pylint-4492::test/20240728_sweagent_gpt4o": {
+    "baseline_s": 618,
+    "v260_extra_s": 53,
+    "sympy": false
+   },
+   "B3 sphinx-doc__sphinx-10673::verified/20241120_artemis_agent": {
+    "baseline_s": 762,
+    "v260_extra_s": 75,
+    "sympy": false
+   },
+   "B3 pydata__xarray-6744::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct": {
+    "baseline_s": 997,
+    "v260_extra_s": 171,
+    "sympy": false
+   },
+   "B3 pydata__xarray-6889::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": {
+    "baseline_s": 2417,
+    "v260_extra_s": 149,
+    "sympy": false
+   },
+   "B3 pylint-dev__pylint-4970::verified/20250726_mini-v1.0.0_gemini-2.5-flash": {
+    "baseline_s": 411,
+    "v260_extra_s": 50,
+    "sympy": false
+   },
+   "B3 pydata__xarray-6744::verified/20241002_lingma-agent_lingma-swe-gpt-7b": {
+    "baseline_s": 505,
+    "v260_extra_s": 1,
+    "sympy": false
+   },
+   "B3 pydata__xarray-4879::test/20240728_sweagent_gpt4o": {
+    "baseline_s": 1935,
+    "v260_extra_s": 149,
+    "sympy": false
+   }
+  }
+ }
+}

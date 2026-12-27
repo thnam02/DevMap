@@ -1,0 +1,2350 @@
+{
+ "pool": "2",
+ "pairs": {
+  "B1b/pydata__xarray-4879": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-4879",
+   "version": "0.12",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11747,
+    "R": {
+     "selected": 6264,
+     "files": 19,
+     "time_share": 0.7042,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 789.2,
+    "did_not_run": null,
+    "universe": 11747,
+    "R": {
+     "selected": 6264,
+     "files": 19,
+     "time_share": 0.7042,
+     "test_s": 101.39,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_file_manager.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_tutorial.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_variable.py"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 461.6,
+    "did_not_run": null,
+    "universe": 11747,
+    "R": {
+     "selected": 6264,
+     "files": 20,
+     "time_share": 0.7042,
+     "test_s": 101.39,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_file_manager.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_cupy.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_tutorial.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_variable.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 2603.5,
+   "at": "2026-12-20T12:47:20Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6386": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6386",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6830,
+    "R": {
+     "selected": 660,
+     "files": 4,
+     "time_share": 0.4209,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 307.9,
+    "did_not_run": null,
+    "universe": 6830,
+    "R": {
+     "selected": 660,
+     "files": 4,
+     "time_share": 0.4209,
+     "test_s": 12.11,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 316.4,
+   "at": "2026-12-20T12:52:37Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6394": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6394",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6831,
+    "R": {
+     "selected": 1228,
+     "files": 5,
+     "time_share": 0.2146,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 272.6,
+    "did_not_run": null,
+    "universe": 6831,
+    "R": {
+     "selected": 1228,
+     "files": 5,
+     "time_share": 0.2146,
+     "test_s": 6.14,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_ufuncs.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 279.1,
+   "at": "2026-12-20T12:57:16Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6400": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6400",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6987,
+    "R": {
+     "selected": 4484,
+     "files": 23,
+     "time_share": 0.9711,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 208.9,
+    "did_not_run": null,
+    "universe": 6987,
+    "R": {
+     "selected": 4484,
+     "files": 24,
+     "time_share": 0.9711,
+     "test_s": 35.42,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_backends_file_manager.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_cftimeindex_resample.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_cupy.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_sparse.py",
+      "xarray/tests/test_testing.py",
+      "xarray/tests/test_tutorial.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_units.py",
+      "xarray/tests/test_variable.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 214.7,
+   "at": "2026-12-20T13:00:51Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6461": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6461",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 7011,
+    "R": {
+     "selected": 330,
+     "files": 2,
+     "time_share": 0.1675,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 200.8,
+    "did_not_run": null,
+    "universe": 7011,
+    "R": {
+     "selected": 330,
+     "files": 2,
+     "time_share": 0.1675,
+     "test_s": 5.53,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_groupby.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 206.6,
+   "at": "2026-12-20T13:04:17Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6548": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6548",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6969,
+    "R": {
+     "selected": 263,
+     "files": 1,
+     "time_share": 0.1595,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 203.3,
+    "did_not_run": null,
+    "universe": 6969,
+    "R": {
+     "selected": 263,
+     "files": 1,
+     "time_share": 0.1595,
+     "test_s": 5.82,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_computation.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 209.1,
+   "at": "2026-12-20T13:07:46Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6598": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6598",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6975,
+    "R": {
+     "selected": 477,
+     "files": 2,
+     "time_share": 0.0459,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 265.1,
+    "did_not_run": null,
+    "universe": 6975,
+    "R": {
+     "selected": 477,
+     "files": 2,
+     "time_share": 0.0459,
+     "test_s": 1.91,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_times.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 275.9,
+   "at": "2026-12-20T13:12:22Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6599": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6599",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6972,
+    "R": {
+     "selected": 265,
+     "files": 1,
+     "time_share": 0.1584,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 301.6,
+    "did_not_run": null,
+    "universe": 6972,
+    "R": {
+     "selected": 265,
+     "files": 1,
+     "time_share": 0.1584,
+     "test_s": 4.31,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_computation.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 310.5,
+   "at": "2026-12-20T13:17:33Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6601": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6601",
+   "version": "2022.03",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_backends.py",
+    "xarray/tests/test_coarsen.py",
+    "xarray/tests/test_combine.py",
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_conventions.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_interp.py",
+    "xarray/tests/test_merge.py",
+    "xarray/tests/test_options.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 6972,
+    "R": {
+     "selected": 265,
+     "files": 1,
+     "time_share": 0.123,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 209.0,
+    "did_not_run": null,
+    "universe": 6972,
+    "R": {
+     "selected": 265,
+     "files": 1,
+     "time_share": 0.123,
+     "test_s": 3.72,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_computation.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 215.1,
+   "at": "2026-12-20T13:21:08Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6721": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6721",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 24.7,
+    "universe": 11644,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "xarray/tests/test_dataset.py::TestDataset::test_chunks_does_not_load_data"
+     ],
+     "missed_visible": [
+      "xarray/tests/test_dataset.py::TestDataset::test_chunks_does_not_load_data"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection (xarray/tests/test_dask.py: TypeError: descriptor '__call__' for 'type'...)"
+    }
+   },
+   "isolated": {
+    "init_s": 370.5,
+    "did_not_run": null,
+    "universe": 11644,
+    "R": {
+     "selected": 2634,
+     "files": 2,
+     "time_share": 0.5262,
+     "test_s": 67.86,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_dataset.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 377.6,
+   "at": "2026-12-20T13:27:25Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6744": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6744",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11672,
+    "R": {
+     "selected": 1826,
+     "files": 1,
+     "time_share": 0.323,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 403.1,
+    "did_not_run": null,
+    "universe": 11672,
+    "R": {
+     "selected": 1826,
+     "files": 1,
+     "time_share": 0.323,
+     "test_s": 40.02,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_rolling.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 410.2,
+   "at": "2026-12-20T13:34:15Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6798": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6798",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11688,
+    "R": {
+     "selected": 5144,
+     "files": 20,
+     "time_share": 0.4156,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 384.5,
+    "did_not_run": null,
+    "universe": 11688,
+    "R": {
+     "selected": 5144,
+     "files": 20,
+     "time_share": 0.4156,
+     "test_s": 59.04,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 392.5,
+   "at": "2026-12-20T13:40:48Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6804": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6804",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 21.9,
+    "universe": 11685,
+    "R": {
+     "selected": 11592,
+     "files": 43,
+     "time_share": 0.9941,
+     "test_s": 125.3,
+     "missed": [],
+     "missed_visible": [],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection (xarray/tests/test_dask.py: TypeError: descriptor '__call__' for 'type'...)"
+    }
+   },
+   "isolated": {
+    "init_s": 402.6,
+    "did_not_run": null,
+    "universe": 11685,
+    "R": {
+     "selected": 11592,
+     "files": 42,
+     "time_share": 0.9941,
+     "test_s": 125.3,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftime_offsets.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_cftimeindex_resample.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_strings.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dask.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_extensions.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexes.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_plot.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_sparse.py",
+      "xarray/tests/test_testing.py",
+      "xarray/tests/test_tutorial.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_units.py",
+      "xarray/tests/test_utils.py",
+      "xarray/tests/test_variable.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 410.3,
+   "at": "2026-12-20T13:47:38Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6823": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6823",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11689,
+    "R": {
+     "selected": 1081,
+     "files": 5,
+     "time_share": 0.1136,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 404.4,
+    "did_not_run": null,
+    "universe": 11689,
+    "R": {
+     "selected": 1081,
+     "files": 5,
+     "time_share": 0.1136,
+     "test_s": 14.65,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_testing.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 411.5,
+   "at": "2026-12-20T13:54:30Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6857": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6857",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11697,
+    "R": {
+     "selected": 8037,
+     "files": 23,
+     "time_share": 0.9588,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 383.8,
+    "did_not_run": null,
+    "universe": 11697,
+    "R": {
+     "selected": 8037,
+     "files": 23,
+     "time_share": 0.9588,
+     "test_s": 130.75,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 390.5,
+   "at": "2026-12-20T14:01:00Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6882": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6882",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11691,
+    "R": {
+     "selected": 1786,
+     "files": 4,
+     "time_share": 0.2464,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 396.5,
+    "did_not_run": null,
+    "universe": 11691,
+    "R": {
+     "selected": 1786,
+     "files": 4,
+     "time_share": 0.2464,
+     "test_s": 44.21,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_conventions.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 403.5,
+   "at": "2026-12-20T14:07:44Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6889": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6889",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11695,
+    "R": {
+     "selected": 4980,
+     "files": 13,
+     "time_share": 0.4538,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 406.7,
+    "did_not_run": null,
+    "universe": 11695,
+    "R": {
+     "selected": 4980,
+     "files": 13,
+     "time_share": 0.4538,
+     "test_s": 60.94,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 413.7,
+   "at": "2026-12-20T14:14:37Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6938": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6938",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11694,
+    "R": {
+     "selected": 11557,
+     "files": 40,
+     "time_share": 0.9943,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 415.8,
+    "did_not_run": null,
+    "universe": 11694,
+    "R": {
+     "selected": 11557,
+     "files": 40,
+     "time_share": 0.9943,
+     "test_s": 202.71,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftime_offsets.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_cftimeindex_resample.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_strings.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_extensions.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexes.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_plot.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_sparse.py",
+      "xarray/tests/test_testing.py",
+      "xarray/tests/test_tutorial.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_units.py",
+      "xarray/tests/test_variable.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 423.4,
+   "at": "2026-12-20T14:21:41Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6971": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6971",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11728,
+    "R": {
+     "selected": 11591,
+     "files": 40,
+     "time_share": 0.9944,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 404.3,
+    "did_not_run": null,
+    "universe": 11728,
+    "R": {
+     "selected": 11591,
+     "files": 40,
+     "time_share": 0.9944,
+     "test_s": 121.0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftime_offsets.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_cftimeindex_resample.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_strings.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_extensions.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexes.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_plot.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_sparse.py",
+      "xarray/tests/test_testing.py",
+      "xarray/tests/test_tutorial.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_units.py",
+      "xarray/tests/test_variable.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 412.6,
+   "at": "2026-12-20T14:28:33Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6992": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6992",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11723,
+    "R": {
+     "selected": 2122,
+     "files": 6,
+     "time_share": 0.2569,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 401.1,
+    "did_not_run": null,
+    "universe": 11723,
+    "R": {
+     "selected": 2122,
+     "files": 6,
+     "time_share": 0.2569,
+     "test_s": 27.2,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_plot.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 408.9,
+   "at": "2026-12-20T14:35:22Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-6999": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-6999",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11703,
+    "R": {
+     "selected": 1572,
+     "files": 8,
+     "time_share": 0.1595,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 399.0,
+    "did_not_run": null,
+    "universe": 11703,
+    "R": {
+     "selected": 1572,
+     "files": 8,
+     "time_share": 0.1595,
+     "test_s": 30.74,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 407.0,
+   "at": "2026-12-20T14:42:09Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7003": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7003",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11710,
+    "R": {
+     "selected": 9239,
+     "files": 33,
+     "time_share": 0.99,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 399.6,
+    "did_not_run": null,
+    "universe": 11710,
+    "R": {
+     "selected": 9239,
+     "files": 33,
+     "time_share": 0.99,
+     "test_s": 123.46,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_cftimeindex_resample.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_extensions.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexes.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_testing.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_variable.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 406.6,
+   "at": "2026-12-20T14:48:56Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7052": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7052",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11742,
+    "R": {
+     "selected": 9332,
+     "files": 38,
+     "time_share": 0.9916,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 399.9,
+    "did_not_run": null,
+    "universe": 11742,
+    "R": {
+     "selected": 9332,
+     "files": 38,
+     "time_share": 0.9916,
+     "test_s": 131.72,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_cftimeindex_resample.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_strings.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexes.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_plot.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_sparse.py",
+      "xarray/tests/test_testing.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_units.py",
+      "xarray/tests/test_utils.py",
+      "xarray/tests/test_variable.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 408.5,
+   "at": "2026-12-20T14:55:44Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7089": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7089",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 27.4,
+    "universe": 11731,
+    "R": {
+     "selected": 11594,
+     "files": 41,
+     "time_share": 0.9945,
+     "test_s": 133.22,
+     "missed": [],
+     "missed_visible": [],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection (xarray/tests/test_dask.py: TypeError: descriptor '__call__' for 'type'...)"
+    }
+   },
+   "isolated": {
+    "init_s": 452.1,
+    "did_not_run": null,
+    "universe": 11731,
+    "R": {
+     "selected": 11594,
+     "files": 41,
+     "time_share": 0.9945,
+     "test_s": 133.22,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftime_offsets.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_cftimeindex_resample.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_strings.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dask.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_extensions.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexes.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_plot.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_sparse.py",
+      "xarray/tests/test_testing.py",
+      "xarray/tests/test_tutorial.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_units.py",
+      "xarray/tests/test_variable.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 460.9,
+   "at": "2026-12-20T15:03:25Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7101": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7101",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11728,
+    "R": {
+     "selected": 5164,
+     "files": 20,
+     "time_share": 0.5627,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 395.9,
+    "did_not_run": null,
+    "universe": 11728,
+    "R": {
+     "selected": 5164,
+     "files": 20,
+     "time_share": 0.5627,
+     "test_s": 67.06,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 403.0,
+   "at": "2026-12-20T15:10:08Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7105": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7105",
+   "version": "2022.06",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11739,
+    "R": {
+     "selected": 11605,
+     "files": 40,
+     "time_share": 0.9936,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 400.0,
+    "did_not_run": null,
+    "universe": 11739,
+    "R": {
+     "selected": 11605,
+     "files": 40,
+     "time_share": 0.9936,
+     "test_s": 182.78,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftime_offsets.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_cftimeindex_resample.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_strings.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_distributed.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_extensions.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexes.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_plot.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_sparse.py",
+      "xarray/tests/test_testing.py",
+      "xarray/tests/test_tutorial.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_units.py",
+      "xarray/tests/test_variable.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 408.3,
+   "at": "2026-12-20T15:16:57Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7112": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7112",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11738,
+    "R": {
+     "selected": 9323,
+     "files": 33,
+     "time_share": 0.9889,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 424.4,
+    "did_not_run": null,
+    "universe": 11738,
+    "R": {
+     "selected": 9323,
+     "files": 33,
+     "time_share": 0.9889,
+     "test_s": 133.13,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_cftimeindex_resample.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_strings.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexes.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_testing.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_utils.py",
+      "xarray/tests/test_variable.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 435.0,
+   "at": "2026-12-20T15:24:12Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7120": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7120",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11732,
+    "R": {
+     "selected": 487,
+     "files": 2,
+     "time_share": 0.0311,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 419.9,
+    "did_not_run": null,
+    "universe": 11732,
+    "R": {
+     "selected": 487,
+     "files": 2,
+     "time_share": 0.0311,
+     "test_s": 3.89,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_groupby.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 428.3,
+   "at": "2026-12-20T15:31:20Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7147": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7147",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11740,
+    "R": {
+     "selected": 2200,
+     "files": 6,
+     "time_share": 0.2438,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 393.2,
+    "did_not_run": null,
+    "universe": 11740,
+    "R": {
+     "selected": 2200,
+     "files": 6,
+     "time_share": 0.2438,
+     "test_s": 23.95,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_formatting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 400.1,
+   "at": "2026-12-20T15:38:00Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7150": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7150",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11741,
+    "R": {
+     "selected": 1717,
+     "files": 5,
+     "time_share": 0.2175,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 392.0,
+    "did_not_run": null,
+    "universe": 11741,
+    "R": {
+     "selected": 1717,
+     "files": 5,
+     "time_share": 0.2175,
+     "test_s": 40.05,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_formatting.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 399.1,
+   "at": "2026-12-20T15:44:39Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7203": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7203",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11753,
+    "R": {
+     "selected": 4096,
+     "files": 14,
+     "time_share": 0.4071,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 396.5,
+    "did_not_run": null,
+    "universe": 11753,
+    "R": {
+     "selected": 4096,
+     "files": 14,
+     "time_share": 0.4071,
+     "test_s": 42.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_testing.py",
+      "xarray/tests/test_variable.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 403.3,
+   "at": "2026-12-20T15:51:23Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7229": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7229",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11826,
+    "R": {
+     "selected": 827,
+     "files": 4,
+     "time_share": 0.0739,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 430.4,
+    "did_not_run": null,
+    "universe": 11826,
+    "R": {
+     "selected": 827,
+     "files": 4,
+     "time_share": 0.0739,
+     "test_s": 11.8,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_groupby.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 437.4,
+   "at": "2026-12-20T15:58:40Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7233": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7233",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11812,
+    "R": {
+     "selected": 198,
+     "files": 1,
+     "time_share": 0.0076,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 404.5,
+    "did_not_run": null,
+    "universe": 11812,
+    "R": {
+     "selected": 198,
+     "files": 1,
+     "time_share": 0.0076,
+     "test_s": 1.05,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_coarsen.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 411.1,
+   "at": "2026-12-20T16:05:31Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7347": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7347",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11848,
+    "R": {
+     "selected": 9262,
+     "files": 30,
+     "time_share": 0.9837,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 440.4,
+    "did_not_run": null,
+    "universe": 11848,
+    "R": {
+     "selected": 9262,
+     "files": 30,
+     "time_share": 0.9837,
+     "test_s": 115.35,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_accessor_dt.py",
+      "xarray/tests/test_accessor_str.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_coarsen.py",
+      "xarray/tests/test_coding.py",
+      "xarray/tests/test_coding_times.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_extensions.py",
+      "xarray/tests/test_formatting.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexing.py",
+      "xarray/tests/test_interp.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_missing.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_testing.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_variable.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 447.4,
+   "at": "2026-12-20T16:12:58Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7391": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7391",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11968,
+    "R": {
+     "selected": 4323,
+     "files": 8,
+     "time_share": 0.7291,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 619.3,
+    "did_not_run": null,
+    "universe": 11968,
+    "R": {
+     "selected": 4323,
+     "files": 8,
+     "time_share": 0.7291,
+     "test_s": 84.62,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_merge.py",
+      "xarray/tests/test_rolling.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 631.4,
+   "at": "2026-12-20T16:23:30Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7393": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7393",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11950,
+    "R": {
+     "selected": 2475,
+     "files": 9,
+     "time_share": 0.245,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 547.5,
+    "did_not_run": null,
+    "universe": 11950,
+    "R": {
+     "selected": 2475,
+     "files": 9,
+     "time_share": 0.245,
+     "test_s": 30.91,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_backends_api.py",
+      "xarray/tests/test_conventions.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_formatting_html.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_indexes.py",
+      "xarray/tests/test_indexing.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 557.6,
+   "at": "2026-12-20T16:32:48Z",
+   "machine": "cloud"
+  },
+  "B1b/pydata__xarray-7400": {
+   "bench": "B1b",
+   "project": "pydata__xarray",
+   "id": "pydata__xarray-7400",
+   "version": "2022.09",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "xarray/tests/test_dask.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 11966,
+    "R": {
+     "selected": 5159,
+     "files": 14,
+     "time_share": 0.4827,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 518.3,
+    "did_not_run": null,
+    "universe": 11966,
+    "R": {
+     "selected": 5159,
+     "files": 14,
+     "time_share": 0.4827,
+     "test_s": 60.57,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "xarray/tests/test_array_api.py",
+      "xarray/tests/test_backends.py",
+      "xarray/tests/test_calendar_ops.py",
+      "xarray/tests/test_cftimeindex.py",
+      "xarray/tests/test_combine.py",
+      "xarray/tests/test_computation.py",
+      "xarray/tests/test_concat.py",
+      "xarray/tests/test_dataarray.py",
+      "xarray/tests/test_dataset.py",
+      "xarray/tests/test_duck_array_ops.py",
+      "xarray/tests/test_groupby.py",
+      "xarray/tests/test_options.py",
+      "xarray/tests/test_ufuncs.py",
+      "xarray/tests/test_weighted.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 527.1,
+   "at": "2026-12-20T16:41:35Z",
+   "machine": "cloud"
+  }
+ }
+}

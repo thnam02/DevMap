@@ -1,0 +1,12 @@
+{
+ "key": "b1ct-sqlglot-r3-a1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-22T13:12:42Z",
+ "end": "2026-12-22T13:23:58Z",
+ "hours": 0.19,
+ "peak_gib": 4.1,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_TOOLS=testmon B1C_CPUS=8,9,10,11,12,13,14,15,24,25,26,27,28,29,30,31 /home/thnam/proviso-work/venv-b1c-86/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c_tools.py pair sqlglot 3",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

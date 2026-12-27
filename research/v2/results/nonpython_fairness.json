@@ -1,0 +1,1642 @@
+{
+ "written": "2026-12-23T19:22:14Z",
+ "plan": "results/stats/PLAN.md 15 (3201f6d2a)",
+ "table": {
+  "B1": {
+   "breaking": 116,
+   "np_cases": 6,
+   "outside_heuristic_py_cases": 5,
+   "np_by_project": {
+    "pygments": 6
+   },
+   "tools": {
+    "proviso": {
+     "all": {
+      "n": 116,
+      "no_entry": 0,
+      "complete_v": 113,
+      "complete_o": 113,
+      "none_v": 0,
+      "none_o": 0
+     },
+     "without_np": {
+      "n": 110,
+      "no_entry": 0,
+      "complete_v": 107,
+      "complete_o": 107,
+      "none_v": 0,
+      "none_o": 0
+     },
+     "np_only": {
+      "n": 6,
+      "no_entry": 0,
+      "complete_v": 6,
+      "complete_o": 6,
+      "none_v": 0,
+      "none_o": 0
+     }
+    },
+    "testmon": {
+     "all": {
+      "n": 116,
+      "no_entry": 0,
+      "complete_v": 104,
+      "complete_o": 93,
+      "none_v": 7,
+      "none_o": 15
+     },
+     "without_np": {
+      "n": 110,
+      "no_entry": 0,
+      "complete_v": 101,
+      "complete_o": 90,
+      "none_v": 4,
+      "none_o": 12
+     },
+     "np_only": {
+      "n": 6,
+      "no_entry": 0,
+      "complete_v": 3,
+      "complete_o": 3,
+      "none_v": 3,
+      "none_o": 3
+     }
+    },
+    "namerts": {
+     "all": {
+      "n": 116,
+      "no_entry": 0,
+      "complete_v": 96,
+      "complete_o": 96,
+      "none_v": 14,
+      "none_o": 14
+     },
+     "without_np": {
+      "n": 110,
+      "no_entry": 0,
+      "complete_v": 96,
+      "complete_o": 96,
+      "none_v": 8,
+      "none_o": 8
+     },
+     "np_only": {
+      "n": 6,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 6,
+      "none_o": 6
+     }
+    },
+    "ekstap": {
+     "all": {
+      "n": 116,
+      "no_entry": 0,
+      "complete_v": 109,
+      "complete_o": 109,
+      "none_v": 7,
+      "none_o": 7
+     },
+     "without_np": {
+      "n": 110,
+      "no_entry": 0,
+      "complete_v": 109,
+      "complete_o": 109,
+      "none_v": 1,
+      "none_o": 1
+     },
+     "np_only": {
+      "n": 6,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 6,
+      "none_o": 6
+     }
+    }
+   }
+  },
+  "held-out": {
+   "breaking": 17,
+   "np_cases": 0,
+   "outside_heuristic_py_cases": 3,
+   "np_by_project": {},
+   "tools": {
+    "proviso": {
+     "all": {
+      "n": 17,
+      "no_entry": 0,
+      "complete_v": 17,
+      "complete_o": 17,
+      "none_v": 0,
+      "none_o": 0
+     },
+     "without_np": {
+      "n": 17,
+      "no_entry": 0,
+      "complete_v": 17,
+      "complete_o": 17,
+      "none_v": 0,
+      "none_o": 0
+     },
+     "np_only": {
+      "n": 0,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 0,
+      "none_o": 0
+     }
+    },
+    "testmon": {
+     "all": {
+      "n": 17,
+      "no_entry": 0,
+      "complete_v": 17,
+      "complete_o": 15,
+      "none_v": 0,
+      "none_o": 2
+     },
+     "without_np": {
+      "n": 17,
+      "no_entry": 0,
+      "complete_v": 17,
+      "complete_o": 15,
+      "none_v": 0,
+      "none_o": 2
+     },
+     "np_only": {
+      "n": 0,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 0,
+      "none_o": 0
+     }
+    },
+    "namerts": {
+     "all": {
+      "n": 17,
+      "no_entry": 0,
+      "complete_v": 17,
+      "complete_o": 17,
+      "none_v": 0,
+      "none_o": 0
+     },
+     "without_np": {
+      "n": 17,
+      "no_entry": 0,
+      "complete_v": 17,
+      "complete_o": 17,
+      "none_v": 0,
+      "none_o": 0
+     },
+     "np_only": {
+      "n": 0,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 0,
+      "none_o": 0
+     }
+    },
+    "ekstap": {
+     "all": {
+      "n": 17,
+      "no_entry": 0,
+      "complete_v": 17,
+      "complete_o": 17,
+      "none_v": 0,
+      "none_o": 0
+     },
+     "without_np": {
+      "n": 17,
+      "no_entry": 0,
+      "complete_v": 17,
+      "complete_o": 17,
+      "none_v": 0,
+      "none_o": 0
+     },
+     "np_only": {
+      "n": 0,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 0,
+      "none_o": 0
+     }
+    }
+   }
+  },
+  "B1b": {
+   "breaking": 175,
+   "np_cases": 0,
+   "outside_heuristic_py_cases": 2,
+   "np_by_project": {},
+   "tools": {
+    "proviso": {
+     "all": {
+      "n": 175,
+      "no_entry": 0,
+      "complete_v": 175,
+      "complete_o": 175,
+      "none_v": 0,
+      "none_o": 0
+     },
+     "without_np": {
+      "n": 175,
+      "no_entry": 0,
+      "complete_v": 175,
+      "complete_o": 175,
+      "none_v": 0,
+      "none_o": 0
+     },
+     "np_only": {
+      "n": 0,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 0,
+      "none_o": 0
+     }
+    },
+    "testmon": {
+     "all": {
+      "n": 174,
+      "no_entry": 1,
+      "complete_v": 171,
+      "complete_o": 165,
+      "none_v": 2,
+      "none_o": 6
+     },
+     "without_np": {
+      "n": 174,
+      "no_entry": 1,
+      "complete_v": 171,
+      "complete_o": 165,
+      "none_v": 2,
+      "none_o": 6
+     },
+     "np_only": {
+      "n": 0,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 0,
+      "none_o": 0
+     }
+    },
+    "namerts": {
+     "all": {
+      "n": 159,
+      "no_entry": 16,
+      "complete_v": 147,
+      "complete_o": 147,
+      "none_v": 11,
+      "none_o": 11
+     },
+     "without_np": {
+      "n": 159,
+      "no_entry": 16,
+      "complete_v": 147,
+      "complete_o": 147,
+      "none_v": 11,
+      "none_o": 11
+     },
+     "np_only": {
+      "n": 0,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 0,
+      "none_o": 0
+     }
+    },
+    "ekstap": {
+     "all": {
+      "n": 175,
+      "no_entry": 0,
+      "complete_v": 171,
+      "complete_o": 171,
+      "none_v": 2,
+      "none_o": 2
+     },
+     "without_np": {
+      "n": 175,
+      "no_entry": 0,
+      "complete_v": 171,
+      "complete_o": 171,
+      "none_v": 2,
+      "none_o": 2
+     },
+     "np_only": {
+      "n": 0,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 0,
+      "none_o": 0
+     }
+    }
+   }
+  },
+  "B3": {
+   "breaking": 322,
+   "np_cases": 0,
+   "outside_heuristic_py_cases": 1,
+   "np_by_project": {},
+   "tools": {
+    "proviso": {
+     "all": {
+      "n": 322,
+      "no_entry": 0,
+      "complete_v": 298,
+      "complete_o": 298,
+      "none_v": 0,
+      "none_o": 0
+     },
+     "without_np": {
+      "n": 322,
+      "no_entry": 0,
+      "complete_v": 298,
+      "complete_o": 298,
+      "none_v": 0,
+      "none_o": 0
+     },
+     "np_only": {
+      "n": 0,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 0,
+      "none_o": 0
+     }
+    },
+    "testmon": {
+     "all": {
+      "n": 322,
+      "no_entry": 0,
+      "complete_v": 264,
+      "complete_o": 257,
+      "none_v": 0,
+      "none_o": 4
+     },
+     "without_np": {
+      "n": 322,
+      "no_entry": 0,
+      "complete_v": 264,
+      "complete_o": 257,
+      "none_v": 0,
+      "none_o": 4
+     },
+     "np_only": {
+      "n": 0,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 0,
+      "none_o": 0
+     }
+    },
+    "namerts": {
+     "all": {
+      "n": 314,
+      "no_entry": 8,
+      "complete_v": 255,
+      "complete_o": 243,
+      "none_v": 17,
+      "none_o": 17
+     },
+     "without_np": {
+      "n": 314,
+      "no_entry": 8,
+      "complete_v": 255,
+      "complete_o": 243,
+      "none_v": 17,
+      "none_o": 17
+     },
+     "np_only": {
+      "n": 0,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 0,
+      "none_o": 0
+     }
+    },
+    "ekstap": {
+     "all": {
+      "n": 322,
+      "no_entry": 0,
+      "complete_v": 317,
+      "complete_o": 317,
+      "none_v": 1,
+      "none_o": 1
+     },
+     "without_np": {
+      "n": 322,
+      "no_entry": 0,
+      "complete_v": 317,
+      "complete_o": 317,
+      "none_v": 1,
+      "none_o": 1
+     },
+     "np_only": {
+      "n": 0,
+      "no_entry": 0,
+      "complete_v": 0,
+      "complete_o": 0,
+      "none_v": 0,
+      "none_o": 0
+     }
+    }
+   }
+  }
+ },
+ "paired": {
+  "B1 namerts": {
+   "full": {
+    "label": "A1 B1 ValueRTS vs namerts (full)",
+    "n": 116,
+    "clusters": 12,
+    "both_complete": 96,
+    "valuerts_only": 17,
+    "other_only": 0,
+    "neither": 3,
+    "valuerts_complete": 113,
+    "other_complete": 96,
+    "valuerts_wilson": [
+     0.9267,
+     0.9912
+    ],
+    "other_wilson": [
+     0.7486,
+     0.8855
+    ],
+    "diff": 0.1466,
+    "diff_ci": [
+     0.049,
+     0.2963
+    ],
+    "p": 1.52587890625e-05,
+    "few_clusters": true
+   },
+   "reduced": {
+    "label": "A1 B1 ValueRTS vs namerts (without NP cases)",
+    "n": 110,
+    "clusters": 12,
+    "both_complete": 96,
+    "valuerts_only": 11,
+    "other_only": 0,
+    "neither": 3,
+    "valuerts_complete": 107,
+    "other_complete": 96,
+    "valuerts_wilson": [
+     0.9229,
+     0.9907
+    ],
+    "other_wilson": [
+     0.7976,
+     0.9227
+    ],
+    "diff": 0.1,
+    "diff_ci": [
+     0.0417,
+     0.1765
+    ],
+    "p": 0.0009765625,
+    "few_clusters": true
+   },
+   "np_left_out": 6
+  },
+  "B1 ekstap": {
+   "full": {
+    "label": "A1 B1 ValueRTS vs ekstap (full)",
+    "n": 116,
+    "clusters": 12,
+    "both_complete": 106,
+    "valuerts_only": 7,
+    "other_only": 3,
+    "neither": 0,
+    "valuerts_complete": 113,
+    "other_complete": 109,
+    "valuerts_wilson": [
+     0.9267,
+     0.9912
+    ],
+    "other_wilson": [
+     0.8807,
+     0.9705
+    ],
+    "diff": 0.0345,
+    "diff_ci": [
+     -0.0643,
+     0.2
+    ],
+    "p": 0.34375,
+    "few_clusters": true
+   },
+   "reduced": {
+    "label": "A1 B1 ValueRTS vs ekstap (without NP cases)",
+    "n": 110,
+    "clusters": 12,
+    "both_complete": 106,
+    "valuerts_only": 1,
+    "other_only": 3,
+    "neither": 0,
+    "valuerts_complete": 107,
+    "other_complete": 109,
+    "valuerts_wilson": [
+     0.9229,
+     0.9907
+    ],
+    "other_wilson": [
+     0.9503,
+     0.9984
+    ],
+    "diff": -0.0182,
+    "diff_ci": [
+     -0.0726,
+     0.0312
+    ],
+    "p": 0.625,
+    "few_clusters": true
+   },
+   "np_left_out": 6
+  },
+  "B1b namerts": {
+   "full": {
+    "label": "A1 B1b ValueRTS vs namerts (full)",
+    "n": 167,
+    "clusters": 167,
+    "both_complete": 155,
+    "valuerts_only": 12,
+    "other_only": 0,
+    "neither": 0,
+    "valuerts_complete": 167,
+    "other_complete": 155,
+    "valuerts_wilson": [
+     0.9775,
+     1.0
+    ],
+    "other_wilson": [
+     0.8786,
+     0.9584
+    ],
+    "diff": 0.0719,
+    "diff_ci": [
+     0.0359,
+     0.1138
+    ],
+    "p": 0.00048828125,
+    "few_clusters": false
+   },
+   "reduced": {
+    "label": "A1 B1b ValueRTS vs namerts (without NP cases)",
+    "n": 167,
+    "clusters": 167,
+    "both_complete": 155,
+    "valuerts_only": 12,
+    "other_only": 0,
+    "neither": 0,
+    "valuerts_complete": 167,
+    "other_complete": 155,
+    "valuerts_wilson": [
+     0.9775,
+     1.0
+    ],
+    "other_wilson": [
+     0.8786,
+     0.9584
+    ],
+    "diff": 0.0719,
+    "diff_ci": [
+     0.0359,
+     0.1138
+    ],
+    "p": 0.00048828125,
+    "few_clusters": false
+   },
+   "np_left_out": 0
+  },
+  "B1b ekstap": {
+   "full": {
+    "label": "A1 B1b ValueRTS vs ekstap (full)",
+    "n": 184,
+    "clusters": 184,
+    "both_complete": 180,
+    "valuerts_only": 4,
+    "other_only": 0,
+    "neither": 0,
+    "valuerts_complete": 184,
+    "other_complete": 180,
+    "valuerts_wilson": [
+     0.9795,
+     1.0
+    ],
+    "other_wilson": [
+     0.9454,
+     0.9915
+    ],
+    "diff": 0.0217,
+    "diff_ci": [
+     0.0054,
+     0.0435
+    ],
+    "p": 0.125,
+    "few_clusters": false
+   },
+   "reduced": {
+    "label": "A1 B1b ValueRTS vs ekstap (without NP cases)",
+    "n": 184,
+    "clusters": 184,
+    "both_complete": 180,
+    "valuerts_only": 4,
+    "other_only": 0,
+    "neither": 0,
+    "valuerts_complete": 184,
+    "other_complete": 180,
+    "valuerts_wilson": [
+     0.9795,
+     1.0
+    ],
+    "other_wilson": [
+     0.9454,
+     0.9915
+    ],
+    "diff": 0.0217,
+    "diff_ci": [
+     0.0054,
+     0.0435
+    ],
+    "p": 0.125,
+    "few_clusters": false
+   },
+   "np_left_out": 0
+  },
+  "B3 namerts": {
+   "full": {
+    "label": "A1 B3 ValueRTS vs namerts (full)",
+    "n": 314,
+    "clusters": 124,
+    "both_complete": 238,
+    "valuerts_only": 52,
+    "other_only": 17,
+    "neither": 7,
+    "valuerts_complete": 290,
+    "other_complete": 255,
+    "valuerts_wilson": [
+     0.8888,
+     0.9481
+    ],
+    "other_wilson": [
+     0.7652,
+     0.8514
+    ],
+    "diff": 0.1115,
+    "diff_ci": [
+     0.0543,
+     0.1688
+    ],
+    "p": 2.9304321745456655e-05,
+    "few_clusters": false
+   },
+   "reduced": {
+    "label": "A1 B3 ValueRTS vs namerts (without NP cases)",
+    "n": 314,
+    "clusters": 124,
+    "both_complete": 238,
+    "valuerts_only": 52,
+    "other_only": 17,
+    "neither": 7,
+    "valuerts_complete": 290,
+    "other_complete": 255,
+    "valuerts_wilson": [
+     0.8888,
+     0.9481
+    ],
+    "other_wilson": [
+     0.7652,
+     0.8514
+    ],
+    "diff": 0.1115,
+    "diff_ci": [
+     0.0543,
+     0.1688
+    ],
+    "p": 2.9304321745456655e-05,
+    "few_clusters": false
+   },
+   "np_left_out": 0
+  },
+  "B3 ekstap": {
+   "full": {
+    "label": "A1 B3 ValueRTS vs ekstap (full)",
+    "n": 322,
+    "clusters": 130,
+    "both_complete": 293,
+    "valuerts_only": 5,
+    "other_only": 24,
+    "neither": 0,
+    "valuerts_complete": 298,
+    "other_complete": 317,
+    "valuerts_wilson": [
+     0.8915,
+     0.9494
+    ],
+    "other_wilson": [
+     0.9642,
+     0.9933
+    ],
+    "diff": -0.059,
+    "diff_ci": [
+     -0.099,
+     -0.0216
+    ],
+    "p": 0.0005461126565933228,
+    "few_clusters": false
+   },
+   "reduced": {
+    "label": "A1 B3 ValueRTS vs ekstap (without NP cases)",
+    "n": 322,
+    "clusters": 130,
+    "both_complete": 293,
+    "valuerts_only": 5,
+    "other_only": 24,
+    "neither": 0,
+    "valuerts_complete": 298,
+    "other_complete": 317,
+    "valuerts_wilson": [
+     0.8915,
+     0.9494
+    ],
+    "other_wilson": [
+     0.9642,
+     0.9933
+    ],
+    "diff": -0.059,
+    "diff_ci": [
+     -0.099,
+     -0.0216
+    ],
+    "p": 0.0005461126565933228,
+    "few_clusters": false
+   },
+   "np_left_out": 0
+  },
+  "held-out namerts (descriptive, no stored A1)": {
+   "full": {
+    "label": "held-out (no stored test)",
+    "n": 17,
+    "clusters": 5,
+    "both_complete": 17,
+    "valuerts_only": 0,
+    "other_only": 0,
+    "neither": 0,
+    "valuerts_complete": 17,
+    "other_complete": 17,
+    "valuerts_wilson": [
+     0.8157,
+     1.0
+    ],
+    "other_wilson": [
+     0.8157,
+     1.0
+    ],
+    "diff": 0.0,
+    "diff_ci": [
+     0.0,
+     0.0
+    ],
+    "p": null,
+    "few_clusters": true
+   },
+   "reduced": {
+    "label": "held-out",
+    "n": 17,
+    "clusters": 5,
+    "both_complete": 17,
+    "valuerts_only": 0,
+    "other_only": 0,
+    "neither": 0,
+    "valuerts_complete": 17,
+    "other_complete": 17,
+    "valuerts_wilson": [
+     0.8157,
+     1.0
+    ],
+    "other_wilson": [
+     0.8157,
+     1.0
+    ],
+    "diff": 0.0,
+    "diff_ci": [
+     0.0,
+     0.0
+    ],
+    "p": null,
+    "few_clusters": true
+   }
+  },
+  "held-out ekstap (descriptive, no stored A1)": {
+   "full": {
+    "label": "held-out (no stored test)",
+    "n": 17,
+    "clusters": 5,
+    "both_complete": 17,
+    "valuerts_only": 0,
+    "other_only": 0,
+    "neither": 0,
+    "valuerts_complete": 17,
+    "other_complete": 17,
+    "valuerts_wilson": [
+     0.8157,
+     1.0
+    ],
+    "other_wilson": [
+     0.8157,
+     1.0
+    ],
+    "diff": 0.0,
+    "diff_ci": [
+     0.0,
+     0.0
+    ],
+    "p": null,
+    "few_clusters": true
+   },
+   "reduced": {
+    "label": "held-out",
+    "n": 17,
+    "clusters": 5,
+    "both_complete": 17,
+    "valuerts_only": 0,
+    "other_only": 0,
+    "neither": 0,
+    "valuerts_complete": 17,
+    "other_complete": 17,
+    "valuerts_wilson": [
+     0.8157,
+     1.0
+    ],
+    "other_wilson": [
+     0.8157,
+     1.0
+    ],
+    "diff": 0.0,
+    "diff_ci": [
+     0.0,
+     0.0
+    ],
+    "p": null,
+    "few_clusters": true
+   }
+  }
+ },
+ "np_cases": [
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "6a62df1d1fc77af7e9fc61325ef376297cadffbb",
+   "sc": "S",
+   "failing": 1,
+   "np_examples": [
+    "tests/examplefiles/vim/phpcomplete.vim::"
+   ]
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7a45519e886fb5bda97830535720c7a56d9bf150",
+   "sc": "S",
+   "failing": 1,
+   "np_examples": [
+    "tests/snippets/kusto/test_kusto.txt::"
+   ]
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "9c436b34ccafdf9376527f66c6e587ffe0d1b84c",
+   "sc": "S",
+   "failing": 1,
+   "np_examples": [
+    "tests/examplefiles/go/generics.go::"
+   ]
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980a2a60a79e7aa84265ce4a2ca5f49",
+   "sc": "S",
+   "failing": 1,
+   "np_examples": [
+    "tests/examplefiles/fstar/example.fst::"
+   ]
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "dab45b6e440a4b3bd05439b425858d94ddb4a5d8",
+   "sc": "S",
+   "failing": 1,
+   "np_examples": [
+    "tests/examplefiles/swift/test.swift::"
+   ]
+  },
+  {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "ba6c1d6d6c1545b383e74c0d8eed9cc5ca780c6c",
+   "sc": "S",
+   "failing": 2,
+   "np_examples": [
+    "tests/examplefiles/vim/phpcomplete.vim::",
+    "tests/examplefiles/vim/vimrc::"
+   ]
+  }
+ ],
+ "outside_heuristic_py_cases": [
+  {
+   "bench": "B1",
+   "project": "sqlalchemy",
+   "id": "a38c6af9ca88a78c2cab42a15403e7cae694d6cf",
+   "sc": "S",
+   "failing": 3
+  },
+  {
+   "bench": "B1",
+   "project": "sqlalchemy",
+   "id": "f46ead8007f8f814f0639b785c637b29afdaec79",
+   "sc": "S",
+   "failing": 1
+  },
+  {
+   "bench": "B1",
+   "project": "sqlalchemy",
+   "id": "ae11d43079207e159f3ba00f3c0e5188e2ccfe45",
+   "sc": "S",
+   "failing": 1
+  },
+  {
+   "bench": "B1",
+   "project": "sqlalchemy",
+   "id": "f1693787ade67c1dbb62b2295122814c3abe3ae9",
+   "sc": "S",
+   "failing": 13
+  },
+  {
+   "bench": "B1",
+   "project": "sqlalchemy",
+   "id": "3c689822e2273ff44d394221931db6e962304559",
+   "sc": "S",
+   "failing": 1
+  },
+  {
+   "bench": "B1b",
+   "project": "pytest-dev__pytest",
+   "id": "pytest-dev__pytest-11178",
+   "sc": "R",
+   "failing": 1
+  },
+  {
+   "bench": "B1b",
+   "project": "pytest-dev__pytest",
+   "id": "pytest-dev__pytest-8428",
+   "sc": "R",
+   "failing": 3
+  },
+  {
+   "bench": "B3",
+   "project": "pytest-dev__pytest",
+   "id": "pytest-dev__pytest-11178::test/20240728_sweagent_gpt4o",
+   "sc": "A",
+   "failing": 9
+  },
+  {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "cd770b059b543be29298ea5c52afb0b1b090f5ed",
+   "sc": "S",
+   "failing": 21
+  },
+  {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "07408cec79d1856d81bb42c74a904a24fdb9e465",
+   "sc": "S",
+   "failing": 3
+  },
+  {
+   "bench": "held-out",
+   "project": "urllib3",
+   "id": "adde463f32b7c52727211d10f45ae961650ffd4c",
+   "sc": "S",
+   "failing": 1
+  }
+ ],
+ "session11": [
+  {
+   "case": "pydata__xarray-6721::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+   "changed": [
+    "test_chunks.py",
+    "xarray/core/variable.py"
+   ],
+   "collect_failure": "session",
+   "error": "SyntaxError: from __future__ imports must occur at the beginning of the file",
+   "py_compile_failures": [
+    "xarray/core/variable.py: SyntaxError: from __future__ imports must occur at the beginning of the file (variable.py, line 2)"
+   ],
+   "traceback_names": [
+    "xarray/core/variable.py"
+   ],
+   "base_collected": 12330,
+   "base_tests": 12330,
+   "patched_attempts": [
+    [
+     4,
+     "conftest"
+    ],
+    [
+     4,
+     "conftest"
+    ]
+   ],
+   "universe": 11643,
+   "failing": 11643,
+   "namerts_mode": "isolated",
+   "tools": {
+    "proviso": {
+     "complete": true,
+     "selected": 11643
+    },
+    "testmon": {
+     "complete": true,
+     "selected": null
+    },
+    "namerts": {
+     "complete": false,
+     "selected": 0
+    },
+    "ekstap": {
+     "complete": true,
+     "selected": 11643
+    }
+   },
+   "valuerts_reason": "module xarray no longer imports",
+   "testmon_shows_error": "its own selection run crashed on the session's collection error"
+  },
+  {
+   "case": "pydata__xarray-6938::verified/20240820_epam-ai-run-gpt-4o",
+   "changed": [
+    "xarray/core/dataset.py"
+   ],
+   "collect_failure": "session",
+   "error": "SyntaxError: invalid syntax",
+   "py_compile_failures": [
+    "xarray/core/dataset.py: SyntaxError: invalid syntax (dataset.py, line 1)"
+   ],
+   "traceback_names": [
+    "xarray/core/dataset.py"
+   ],
+   "base_collected": 12380,
+   "base_tests": 12380,
+   "patched_attempts": [
+    [
+     4,
+     "conftest"
+    ],
+    [
+     4,
+     "conftest"
+    ]
+   ],
+   "universe": 11693,
+   "failing": 11693,
+   "namerts_mode": "isolated",
+   "tools": {
+    "proviso": {
+     "complete": true,
+     "selected": 11693
+    },
+    "testmon": {
+     "complete": true,
+     "selected": null
+    },
+    "namerts": {
+     "complete": false,
+     "selected": 0
+    },
+    "ekstap": {
+     "complete": true,
+     "selected": 11693
+    }
+   },
+   "valuerts_reason": "xarray/core/dataset.py no longer parses: every test that imports it fails",
+   "testmon_shows_error": "its own selection run crashed on the session's collection error"
+  },
+  {
+   "case": "pydata__xarray-7229::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+   "changed": [
+    "xarray/core/computation.py"
+   ],
+   "collect_failure": "session",
+   "error": "IndentationError: unexpected indent",
+   "py_compile_failures": [
+    "xarray/core/computation.py: IndentationError: unexpected indent (computation.py, line 3506)"
+   ],
+   "traceback_names": [
+    "xarray/core/computation.py"
+   ],
+   "base_collected": 12734,
+   "base_tests": 12734,
+   "patched_attempts": [
+    [
+     4,
+     "conftest"
+    ],
+    [
+     4,
+     "conftest"
+    ]
+   ],
+   "universe": 11825,
+   "failing": 11825,
+   "namerts_mode": "isolated",
+   "tools": {
+    "proviso": {
+     "complete": true,
+     "selected": 11825
+    },
+    "testmon": {
+     "complete": true,
+     "selected": null
+    },
+    "namerts": {
+     "complete": false,
+     "selected": 0
+    },
+    "ekstap": {
+     "complete": true,
+     "selected": 11825
+    }
+   },
+   "valuerts_reason": "xarray/core/computation.py no longer parses: every test that imports it fails",
+   "testmon_shows_error": "its own selection run crashed on the session's collection error"
+  },
+  {
+   "case": "pydata__xarray-7393::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+   "changed": [
+    "test_stack_dtype.py",
+    "xarray/core/dataset.py"
+   ],
+   "collect_failure": "session",
+   "error": "IndentationError: unexpected indent",
+   "py_compile_failures": [
+    "xarray/core/dataset.py: IndentationError: unexpected indent (dataset.py, line 4536)"
+   ],
+   "traceback_names": [
+    "xarray/core/dataset.py"
+   ],
+   "base_collected": 12774,
+   "base_tests": 12774,
+   "patched_attempts": [
+    [
+     4,
+     "conftest"
+    ],
+    [
+     4,
+     "conftest"
+    ]
+   ],
+   "universe": 11950,
+   "failing": 11950,
+   "namerts_mode": "isolated",
+   "tools": {
+    "proviso": {
+     "complete": true,
+     "selected": 11950
+    },
+    "testmon": {
+     "complete": true,
+     "selected": null
+    },
+    "namerts": {
+     "complete": false,
+     "selected": 0
+    },
+    "ekstap": {
+     "complete": true,
+     "selected": 11950
+    }
+   },
+   "valuerts_reason": "xarray/core/dataset.py no longer parses: every test that imports it fails",
+   "testmon_shows_error": "its own selection run crashed on the session's collection error"
+  },
+  {
+   "case": "pylint-dev__pylint-4970::verified/20250726_mini-v1.0.0_gemini-2.5-flash",
+   "changed": [
+    "pylint/checkers/similar.py"
+   ],
+   "collect_failure": "session",
+   "error": "IndentationError: expected an indented block after 'if' statement on line 143",
+   "py_compile_failures": [
+    "pylint/checkers/similar.py: IndentationError: expected an indented block after 'if' statement on line 143 (similar.py, line 145)"
+   ],
+   "traceback_names": [
+    "pylint/checkers/similar.py"
+   ],
+   "base_collected": 1325,
+   "base_tests": 1325,
+   "patched_attempts": [
+    [
+     4,
+     "conftest"
+    ],
+    [
+     4,
+     "conftest"
+    ]
+   ],
+   "universe": 1205,
+   "failing": 1205,
+   "namerts_mode": "single-process",
+   "tools": {
+    "proviso": {
+     "complete": true,
+     "selected": 1205
+    },
+    "testmon": {
+     "complete": true,
+     "selected": null
+    },
+    "namerts": {
+     "complete": false,
+     "selected": 0
+    },
+    "ekstap": {
+     "complete": true,
+     "selected": 1203
+    }
+   },
+   "valuerts_reason": "pylint/checkers/similar.py no longer parses: every test that imports it fails",
+   "testmon_shows_error": "its own selection run crashed on the session's collection error"
+  },
+  {
+   "case": "sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+   "changed": [
+    "sphinx/util/typing.py"
+   ],
+   "collect_failure": "session",
+   "error": "SyntaxError: invalid syntax",
+   "py_compile_failures": [
+    "sphinx/util/typing.py: SyntaxError: invalid syntax (typing.py, line 164)"
+   ],
+   "traceback_names": [
+    "sphinx/util/typing.py"
+   ],
+   "base_collected": 1677,
+   "base_tests": 1677,
+   "patched_attempts": [
+    [
+     1,
+     "start-up"
+    ],
+    [
+     1,
+     "start-up"
+    ]
+   ],
+   "universe": 1650,
+   "failing": 1650,
+   "namerts_mode": "isolated",
+   "tools": {
+    "proviso": {
+     "complete": true,
+     "selected": 1650
+    },
+    "testmon": {
+     "complete": true,
+     "selected": null
+    },
+    "namerts": {
+     "complete": false,
+     "selected": 0
+    },
+    "ekstap": {
+     "complete": true,
+     "selected": 1650
+    }
+   },
+   "valuerts_reason": "sphinx/util/typing.py no longer parses: every test that imports it fails",
+   "testmon_shows_error": "its own selection run crashed on the session's collection error"
+  },
+  {
+   "case": "sympy__sympy-21614::lite/20241117_reproducedRG_gpt4o",
+   "changed": [
+    "sympy/core/kind.py"
+   ],
+   "collect_failure": "session",
+   "error": "ImportError: cannot import name 'Basic' from partially initialized module 'sympy.core.basic' (most likely due to a circular import) (/home/thnam/proviso-work/v2/b3-sympy__sympy/trees/w2/sympy/core/bas",
+   "py_compile_failures": [],
+   "traceback_names": [
+    "sympy/core/kind.py"
+   ],
+   "base_collected": 9963,
+   "base_tests": 9963,
+   "patched_attempts": [
+    [
+     4,
+     "conftest"
+    ],
+    [
+     4,
+     "conftest"
+    ]
+   ],
+   "universe": 9915,
+   "failing": 9915,
+   "namerts_mode": "single-process",
+   "tools": {
+    "proviso": {
+     "complete": true,
+     "selected": 9915
+    },
+    "testmon": {
+     "complete": true,
+     "selected": null
+    },
+    "namerts": {
+     "complete": false,
+     "selected": 0
+    },
+    "ekstap": {
+     "complete": true,
+     "selected": 9915
+    }
+   },
+   "valuerts_reason": "module sympy no longer imports",
+   "testmon_shows_error": "its own selection run crashed on the session's collection error"
+  },
+  {
+   "case": "sympy__sympy-21930::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct",
+   "changed": [
+    "sympy/printing/latex.py",
+    "test_latex_printing.py"
+   ],
+   "collect_failure": "session",
+   "error": "IndentationError: unexpected indent",
+   "py_compile_failures": [
+    "sympy/printing/latex.py: IndentationError: unexpected indent (latex.py, line 241)"
+   ],
+   "traceback_names": [
+    "sympy/printing/latex.py"
+   ],
+   "base_collected": 10101,
+   "base_tests": 10101,
+   "patched_attempts": [
+    [
+     4,
+     "conftest"
+    ],
+    [
+     4,
+     "conftest"
+    ]
+   ],
+   "universe": 10088,
+   "failing": 10088,
+   "namerts_mode": "single-process",
+   "tools": {
+    "proviso": {
+     "complete": true,
+     "selected": 10088
+    },
+    "testmon": {
+     "complete": true,
+     "selected": null
+    },
+    "namerts": {
+     "complete": false,
+     "selected": 0
+    },
+    "ekstap": {
+     "complete": true,
+     "selected": 10088
+    }
+   },
+   "valuerts_reason": "sympy/printing/latex.py no longer parses: every test that imports it fails",
+   "testmon_shows_error": "its own selection run crashed on the session's collection error"
+  },
+  {
+   "case": "sympy__sympy-22914::verified/20241001_nfactorial",
+   "changed": [
+    "sympy/printing/pycode.py"
+   ],
+   "collect_failure": "session",
+   "error": "IndentationError: unindent does not match any outer indentation level",
+   "py_compile_failures": [
+    "sympy/printing/pycode.py: IndentationError: unindent does not match any outer indentation level (pycode.py, line 430)"
+   ],
+   "traceback_names": [
+    "sympy/printing/pycode.py"
+   ],
+   "base_collected": 10362,
+   "base_tests": 10362,
+   "patched_attempts": [
+    [
+     4,
+     "conftest"
+    ],
+    [
+     4,
+     "conftest"
+    ]
+   ],
+   "universe": 10353,
+   "failing": 10353,
+   "namerts_mode": "single-process",
+   "tools": {
+    "proviso": {
+     "complete": true,
+     "selected": 10353
+    },
+    "testmon": {
+     "complete": true,
+     "selected": null
+    },
+    "namerts": {
+     "complete": false,
+     "selected": 0
+    },
+    "ekstap": {
+     "complete": true,
+     "selected": 10353
+    }
+   },
+   "valuerts_reason": "sympy/printing/pycode.py no longer parses: every test that imports it fails",
+   "testmon_shows_error": "its own selection run crashed on the session's collection error"
+  },
+  {
+   "case": "sympy__sympy-23117::lite/20250207_aegis_o3mini",
+   "changed": [
+    "sympy/tensor/array/ndim_array.py"
+   ],
+   "collect_failure": "session",
+   "error": "IndentationError: expected an indented block after 'if' statement on line 194",
+   "py_compile_failures": [
+    "sympy/tensor/array/ndim_array.py: IndentationError: expected an indented block after 'if' statement on line 194 (ndim_array.py, line 195)"
+   ],
+   "traceback_names": [
+    "sympy/tensor/array/ndim_array.py"
+   ],
+   "base_collected": 10404,
+   "base_tests": 10404,
+   "patched_attempts": [
+    [
+     4,
+     "conftest"
+    ],
+    [
+     4,
+     "conftest"
+    ]
+   ],
+   "universe": 10395,
+   "failing": 10395,
+   "namerts_mode": "single-process",
+   "tools": {
+    "proviso": {
+     "complete": true,
+     "selected": 10395
+    },
+    "testmon": {
+     "complete": true,
+     "selected": null
+    },
+    "namerts": {
+     "complete": false,
+     "selected": 0
+    },
+    "ekstap": {
+     "complete": true,
+     "selected": 10395
+    }
+   },
+   "valuerts_reason": "sympy/tensor/array/ndim_array.py no longer parses: every test that imports it fails",
+   "testmon_shows_error": "its own selection run crashed on the session's collection error"
+  },
+  {
+   "case": "sympy__sympy-24539::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+   "changed": [
+    "sympy/polys/rings.py",
+    "test_as_expr.py"
+   ],
+   "collect_failure": "session",
+   "error": "SyntaxError: invalid syntax",
+   "py_compile_failures": [
+    "sympy/polys/rings.py: SyntaxError: invalid syntax (rings.py, line 1)"
+   ],
+   "traceback_names": [
+    "sympy/polys/rings.py"
+   ],
+   "base_collected": 10659,
+   "base_tests": 10659,
+   "patched_attempts": [
+    [
+     4,
+     "conftest"
+    ],
+    [
+     4,
+     "conftest"
+    ]
+   ],
+   "universe": 10654,
+   "failing": 10654,
+   "namerts_mode": "single-process",
+   "tools": {
+    "proviso": {
+     "complete": true,
+     "selected": 10654
+    },
+    "testmon": {
+     "complete": true,
+     "selected": null
+    },
+    "namerts": {
+     "complete": false,
+     "selected": 0
+    },
+    "ekstap": {
+     "complete": true,
+     "selected": 10654
+    }
+   },
+   "valuerts_reason": "sympy/polys/rings.py no longer parses: every test that imports it fails",
+   "testmon_shows_error": "its own selection run crashed on the session's collection error"
+  }
+ ],
+ "session_all": {
+  "cases": 33,
+  "per_tool": {
+   "proviso": {
+    "cases": 33,
+    "complete": 33,
+    "selected_nothing": 0
+   },
+   "testmon": {
+    "cases": 33,
+    "complete": 33,
+    "selected_nothing": 0
+   },
+   "namerts": {
+    "cases": 30,
+    "complete": 19,
+    "selected_nothing": 11
+   },
+   "ekstap": {
+    "cases": 33,
+    "complete": 33,
+    "selected_nothing": 0
+   }
+  }
+ },
+ "checks": {
+  "namerts_final_pooled (NAMERTS_FINAL.md)": {
+   "B1": {
+    "n": 116,
+    "no_entry": 0,
+    "complete_v": 96,
+    "complete_o": 96,
+    "none_v": 14,
+    "none_o": 14
+   },
+   "held-out": {
+    "n": 17,
+    "no_entry": 0,
+    "complete_v": 17,
+    "complete_o": 17,
+    "none_v": 0,
+    "none_o": 0
+   },
+   "B1b": {
+    "n": 159,
+    "no_entry": 16,
+    "complete_v": 147,
+    "complete_o": 147,
+    "none_v": 11,
+    "none_o": 11
+   },
+   "B3": {
+    "n": 314,
+    "no_entry": 8,
+    "complete_v": 255,
+    "complete_o": 243,
+    "none_v": 17,
+    "none_o": 17
+   }
+  }
+ }
+}

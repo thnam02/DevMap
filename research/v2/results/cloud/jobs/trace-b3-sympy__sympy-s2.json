@@ -1,0 +1,12 @@
+{
+ "key": "trace-b3-sympy__sympy-s2",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-20T18:00:47Z",
+ "end": "2026-12-20T19:21:39Z",
+ "hours": 1.35,
+ "peak_gib": 3.17,
+ "cmd": "/usr/bin/env TRACE10_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/trace10/b3-sympy__sympy-s2 TRACE10_IDS=sympy__sympy-20801::verified/20250901_entroPO_R2E_QwenCoder30BA3B,sympy__sympy-21101::test/20250131_amazon-q-developer-agent-20241202-dev,sympy__sympy-21286::test/20240620_sweagent_claude3.5sonnet,sympy__sympy-21370::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022,sympy__sympy-21436::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022,sympy__sympy-21596::verified/20241023_emergent,sympy__sympy-21930::verified/20241120_artemis_agent,sympy__sympy-21932::test/20240820_honeycomb,sympy__sympy-22080::verified/20250807_mini-v1.7.0_gpt-5-nano,sympy__sympy-22402::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022,sympy__sympy-22706::test/20240820_honeycomb,sympy__sympy-22740::test/20240820_honeycomb,sympy__sympy-22840::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022,sympy__sympy-23191::lite/20240908_infant_gpt4o,sympy__sympy-23296::test/20240620_sweagent_claude3.5sonnet,sympy__sympy-23808::test/20250131_amazon-q-developer-agent-20241202-dev,sympy__sympy-24066::lite/20250619_KGCompass_claude-3.5-sonnet-20241022,sympy__sympy-24152::test/20240620_sweagent_claude3.5sonnet,sympy__sympy-24443::verified/20250726_mini-v1.0.0_gemini-2.5-pro,sympy__sympy-24661::verified/20250110_blackboxai_agent_v1.1, TRACE10_TREE=tr10s2 V26E_TEST_OUT=/home/thnam/proviso-work/v2/trace10/te-test-out-b3-sympy__sympy-s2 RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/trace10.py b3 sympy__sympy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

@@ -1,0 +1,4621 @@
+{
+ "written": "2026-12-17T19:02:25Z",
+ "plan": "results/stats/PLAN.md section 5",
+ "n": {
+  "B1": 116,
+  "B1b": 179,
+  "B3": 322
+ },
+ "classes": {
+  "B1": {
+   "both": 77,
+   "import-time only": 16,
+   "function body only": 23
+  },
+  "B1b": {
+   "function body only": 94,
+   "both": 73,
+   "import-time only": 12
+  },
+  "B3": {
+   "both": 132,
+   "function body only": 160,
+   "undecided": 14,
+   "import-time only": 16
+  }
+ },
+ "undecided": {
+  "B1": [],
+  "B1b": [],
+  "B3": [
+   {
+    "id": "pylint-dev__pylint-4970::verified/20250726_mini-v1.0.0_gemini-2.5-flash",
+    "project": "pylint-dev__pylint",
+    "class": "undecided",
+    "kinds": [],
+    "unparsable": [
+     "pylint/checkers/similar.py"
+    ]
+   },
+   {
+    "id": "mwaskom__seaborn-3187::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+    "project": "mwaskom__seaborn",
+    "class": "undecided",
+    "kinds": [],
+    "unparsable": [
+     "seaborn/_core/scales.py"
+    ]
+   },
+   {
+    "id": "sphinx-doc__sphinx-10673::verified/20241120_artemis_agent",
+    "project": "sphinx-doc__sphinx",
+    "class": "undecided",
+    "kinds": [],
+    "unparsable": [
+     "sphinx/directives/other.py"
+    ]
+   },
+   {
+    "id": "pydata__xarray-6938::verified/20240820_epam-ai-run-gpt-4o",
+    "project": "pydata__xarray",
+    "class": "undecided",
+    "kinds": [],
+    "unparsable": [
+     "xarray/core/dataset.py"
+    ]
+   },
+   {
+    "id": "pydata__xarray-7393::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+    "project": "pydata__xarray",
+    "class": "undecided",
+    "kinds": [],
+    "unparsable": [
+     "xarray/core/dataset.py"
+    ]
+   },
+   {
+    "id": "sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet",
+    "project": "sphinx-doc__sphinx",
+    "class": "undecided",
+    "kinds": [],
+    "unparsable": [
+     "sphinx/ext/autodoc/__init__.py"
+    ]
+   },
+   {
+    "id": "sympy__sympy-23117::lite/20250207_aegis_o3mini",
+    "project": "sympy__sympy",
+    "class": "undecided",
+    "kinds": [],
+    "unparsable": [
+     "sympy/tensor/array/ndim_array.py"
+    ]
+   },
+   {
+    "id": "sympy__sympy-23262::verified/20241105_nfactorial",
+    "project": "sympy__sympy",
+    "class": "undecided",
+    "kinds": [
+     "removed or added name"
+    ],
+    "unparsable": [
+     "sympy/utilities/lambdify.py"
+    ]
+   },
+   {
+    "id": "sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+    "project": "sphinx-doc__sphinx",
+    "class": "undecided",
+    "kinds": [],
+    "unparsable": [
+     "sphinx/util/typing.py"
+    ]
+   },
+   {
+    "id": "pydata__xarray-7233::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+    "project": "pydata__xarray",
+    "class": "undecided",
+    "kinds": [],
+    "unparsable": [
+     "xarray/core/rolling.py"
+    ]
+   },
+   {
+    "id": "pydata__xarray-7229::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+    "project": "pydata__xarray",
+    "class": "undecided",
+    "kinds": [],
+    "unparsable": [
+     "xarray/core/computation.py"
+    ]
+   },
+   {
+    "id": "sympy__sympy-24539::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+    "project": "sympy__sympy",
+    "class": "undecided",
+    "kinds": [],
+    "unparsable": [
+     "sympy/polys/rings.py"
+    ]
+   },
+   {
+    "id": "sympy__sympy-22914::verified/20241001_nfactorial",
+    "project": "sympy__sympy",
+    "class": "undecided",
+    "kinds": [],
+    "unparsable": [
+     "sympy/printing/pycode.py"
+    ]
+   },
+   {
+    "id": "sympy__sympy-21930::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct",
+    "project": "sympy__sympy",
+    "class": "undecided",
+    "kinds": [],
+    "unparsable": [
+     "sympy/printing/latex.py"
+    ]
+   }
+  ]
+ },
+ "unclassified": [],
+ "benchmarks": {
+  "B1": {
+   "import-time": {
+    "visible": {
+     "n_cases": 93,
+     "tools": {
+      "proviso": {
+       "complete": 90,
+       "n": 93,
+       "wilson": [
+        0.9094,
+        0.989
+       ]
+      },
+      "testmon": {
+       "complete": 82,
+       "n": 93,
+       "wilson": [
+        0.8005,
+        0.9327
+       ]
+      },
+      "namerts": {
+       "complete": 73,
+       "n": 92,
+       "wilson": [
+        0.6998,
+        0.8636
+       ]
+      },
+      "ekstap": {
+       "complete": 86,
+       "n": 93,
+       "wilson": [
+        0.8527,
+        0.9631
+       ]
+      },
+      "traditional": {
+       "complete": 93,
+       "n": 93,
+       "wilson": [
+        0.9603,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 93,
+       "both": 82,
+       "valuerts_only": 8,
+       "other_only": 0,
+       "neither": 3,
+       "p": 0.0078125
+      },
+      "namerts": {
+       "n": 92,
+       "both": 73,
+       "valuerts_only": 16,
+       "other_only": 0,
+       "neither": 3,
+       "p": 3.0517578125e-05
+      }
+     }
+    },
+    "original": {
+     "n_cases": 93,
+     "tools": {
+      "proviso": {
+       "complete": 90,
+       "n": 93,
+       "wilson": [
+        0.9094,
+        0.989
+       ]
+      },
+      "testmon": {
+       "complete": 71,
+       "n": 93,
+       "wilson": [
+        0.6677,
+        0.8383
+       ]
+      },
+      "namerts": {
+       "complete": 73,
+       "n": 92,
+       "wilson": [
+        0.6998,
+        0.8636
+       ]
+      },
+      "ekstap": {
+       "complete": 86,
+       "n": 93,
+       "wilson": [
+        0.8527,
+        0.9631
+       ]
+      },
+      "traditional": {
+       "complete": 93,
+       "n": 93,
+       "wilson": [
+        0.9603,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 93,
+       "both": 71,
+       "valuerts_only": 19,
+       "other_only": 0,
+       "neither": 3,
+       "p": 3.814697265625e-06
+      },
+      "namerts": {
+       "n": 92,
+       "both": 73,
+       "valuerts_only": 16,
+       "other_only": 0,
+       "neither": 3,
+       "p": 3.0517578125e-05
+      }
+     }
+    }
+   },
+   "rest": {
+    "visible": {
+     "n_cases": 23,
+     "tools": {
+      "proviso": {
+       "complete": 23,
+       "n": 23,
+       "wilson": [
+        0.8569,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 22,
+       "n": 23,
+       "wilson": [
+        0.7901,
+        0.9923
+       ]
+      },
+      "namerts": {
+       "complete": 21,
+       "n": 23,
+       "wilson": [
+        0.732,
+        0.9758
+       ]
+      },
+      "ekstap": {
+       "complete": 23,
+       "n": 23,
+       "wilson": [
+        0.8569,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 23,
+       "n": 23,
+       "wilson": [
+        0.8569,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 23,
+       "both": 22,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      },
+      "namerts": {
+       "n": 23,
+       "both": 21,
+       "valuerts_only": 2,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.5
+      }
+     }
+    },
+    "original": {
+     "n_cases": 23,
+     "tools": {
+      "proviso": {
+       "complete": 23,
+       "n": 23,
+       "wilson": [
+        0.8569,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 22,
+       "n": 23,
+       "wilson": [
+        0.7901,
+        0.9923
+       ]
+      },
+      "namerts": {
+       "complete": 21,
+       "n": 23,
+       "wilson": [
+        0.732,
+        0.9758
+       ]
+      },
+      "ekstap": {
+       "complete": 23,
+       "n": 23,
+       "wilson": [
+        0.8569,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 23,
+       "n": 23,
+       "wilson": [
+        0.8569,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 23,
+       "both": 22,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      },
+      "namerts": {
+       "n": 23,
+       "both": 21,
+       "valuerts_only": 2,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.5
+      }
+     }
+    }
+   },
+   "undecided": {
+    "n": 0,
+    "visible": null
+   }
+  },
+  "B1b": {
+   "import-time": {
+    "visible": {
+     "n_cases": 85,
+     "tools": {
+      "proviso": {
+       "complete": 85,
+       "n": 85,
+       "wilson": [
+        0.9568,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 82,
+       "n": 84,
+       "wilson": [
+        0.9173,
+        0.9934
+       ]
+      },
+      "namerts": {
+       "complete": 52,
+       "n": 57,
+       "wilson": [
+        0.8106,
+        0.9619
+       ]
+      },
+      "ekstap": {
+       "complete": 83,
+       "n": 85,
+       "wilson": [
+        0.9182,
+        0.9935
+       ]
+      },
+      "traditional": {
+       "complete": 85,
+       "n": 85,
+       "wilson": [
+        0.9568,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 84,
+       "both": 82,
+       "valuerts_only": 2,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.5
+      },
+      "namerts": {
+       "n": 57,
+       "both": 52,
+       "valuerts_only": 5,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.0625
+      }
+     }
+    },
+    "original": {
+     "n_cases": 85,
+     "tools": {
+      "proviso": {
+       "complete": 85,
+       "n": 85,
+       "wilson": [
+        0.9568,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 76,
+       "n": 84,
+       "wilson": [
+        0.8232,
+        0.9509
+       ]
+      },
+      "namerts": {
+       "complete": 52,
+       "n": 57,
+       "wilson": [
+        0.8106,
+        0.9619
+       ]
+      },
+      "ekstap": {
+       "complete": 83,
+       "n": 85,
+       "wilson": [
+        0.9182,
+        0.9935
+       ]
+      },
+      "traditional": {
+       "complete": 85,
+       "n": 85,
+       "wilson": [
+        0.9568,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 84,
+       "both": 76,
+       "valuerts_only": 8,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.0078125
+      },
+      "namerts": {
+       "n": 57,
+       "both": 52,
+       "valuerts_only": 5,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.0625
+      }
+     }
+    }
+   },
+   "rest": {
+    "visible": {
+     "n_cases": 94,
+     "tools": {
+      "proviso": {
+       "complete": 94,
+       "n": 94,
+       "wilson": [
+        0.9607,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 92,
+       "n": 93,
+       "wilson": [
+        0.9416,
+        0.9981
+       ]
+      },
+      "namerts": {
+       "complete": 76,
+       "n": 80,
+       "wilson": [
+        0.8784,
+        0.9804
+       ]
+      },
+      "ekstap": {
+       "complete": 91,
+       "n": 93,
+       "wilson": [
+        0.9249,
+        0.9941
+       ]
+      },
+      "traditional": {
+       "complete": 94,
+       "n": 94,
+       "wilson": [
+        0.9607,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 93,
+       "both": 92,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      },
+      "namerts": {
+       "n": 80,
+       "both": 76,
+       "valuerts_only": 4,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.125
+      }
+     }
+    },
+    "original": {
+     "n_cases": 94,
+     "tools": {
+      "proviso": {
+       "complete": 94,
+       "n": 94,
+       "wilson": [
+        0.9607,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 92,
+       "n": 93,
+       "wilson": [
+        0.9416,
+        0.9981
+       ]
+      },
+      "namerts": {
+       "complete": 76,
+       "n": 80,
+       "wilson": [
+        0.8784,
+        0.9804
+       ]
+      },
+      "ekstap": {
+       "complete": 91,
+       "n": 93,
+       "wilson": [
+        0.9249,
+        0.9941
+       ]
+      },
+      "traditional": {
+       "complete": 94,
+       "n": 94,
+       "wilson": [
+        0.9607,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 93,
+       "both": 92,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      },
+      "namerts": {
+       "n": 80,
+       "both": 76,
+       "valuerts_only": 4,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.125
+      }
+     }
+    }
+   },
+   "undecided": {
+    "n": 0,
+    "visible": null
+   }
+  },
+  "B3": {
+   "import-time": {
+    "visible": {
+     "n_cases": 148,
+     "tools": {
+      "proviso": {
+       "complete": 137,
+       "n": 148,
+       "wilson": [
+        0.8718,
+        0.958
+       ]
+      },
+      "testmon": {
+       "complete": 122,
+       "n": 148,
+       "wilson": [
+        0.755,
+        0.8772
+       ]
+      },
+      "namerts": {
+       "complete": 117,
+       "n": 144,
+       "wilson": [
+        0.7409,
+        0.8678
+       ]
+      },
+      "ekstap": {
+       "complete": 145,
+       "n": 148,
+       "wilson": [
+        0.9421,
+        0.9931
+       ]
+      },
+      "traditional": {
+       "complete": 145,
+       "n": 148,
+       "wilson": [
+        0.9421,
+        0.9931
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 148,
+       "both": 113,
+       "valuerts_only": 24,
+       "other_only": 9,
+       "neither": 2,
+       "p": 0.013530986849218607
+      },
+      "namerts": {
+       "n": 144,
+       "both": 109,
+       "valuerts_only": 24,
+       "other_only": 8,
+       "neither": 3,
+       "p": 0.0070003666914999485
+      }
+     }
+    },
+    "original": {
+     "n_cases": 148,
+     "tools": {
+      "proviso": {
+       "complete": 137,
+       "n": 148,
+       "wilson": [
+        0.8718,
+        0.958
+       ]
+      },
+      "testmon": {
+       "complete": 117,
+       "n": 148,
+       "wilson": [
+        0.7181,
+        0.8483
+       ]
+      },
+      "namerts": {
+       "complete": 117,
+       "n": 144,
+       "wilson": [
+        0.7409,
+        0.8678
+       ]
+      },
+      "ekstap": {
+       "complete": 145,
+       "n": 148,
+       "wilson": [
+        0.9421,
+        0.9931
+       ]
+      },
+      "traditional": {
+       "complete": 145,
+       "n": 148,
+       "wilson": [
+        0.9421,
+        0.9931
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 148,
+       "both": 108,
+       "valuerts_only": 29,
+       "other_only": 9,
+       "neither": 2,
+       "p": 0.0016580525261815637
+      },
+      "namerts": {
+       "n": 144,
+       "both": 109,
+       "valuerts_only": 24,
+       "other_only": 8,
+       "neither": 3,
+       "p": 0.0070003666914999485
+      }
+     }
+    }
+   },
+   "rest": {
+    "visible": {
+     "n_cases": 160,
+     "tools": {
+      "proviso": {
+       "complete": 147,
+       "n": 160,
+       "wilson": [
+        0.866,
+        0.9519
+       ]
+      },
+      "testmon": {
+       "complete": 130,
+       "n": 160,
+       "wilson": [
+        0.745,
+        0.8654
+       ]
+      },
+      "namerts": {
+       "complete": 135,
+       "n": 156,
+       "wilson": [
+        0.803,
+        0.9102
+       ]
+      },
+      "ekstap": {
+       "complete": 158,
+       "n": 160,
+       "wilson": [
+        0.9556,
+        0.9966
+       ]
+      },
+      "traditional": {
+       "complete": 143,
+       "n": 160,
+       "wilson": [
+        0.8364,
+        0.9326
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 160,
+       "both": 130,
+       "valuerts_only": 17,
+       "other_only": 0,
+       "neither": 13,
+       "p": 1.52587890625e-05
+      },
+      "namerts": {
+       "n": 156,
+       "both": 128,
+       "valuerts_only": 15,
+       "other_only": 7,
+       "neither": 6,
+       "p": 0.13380050659179688
+      }
+     }
+    },
+    "original": {
+     "n_cases": 160,
+     "tools": {
+      "proviso": {
+       "complete": 147,
+       "n": 160,
+       "wilson": [
+        0.866,
+        0.9519
+       ]
+      },
+      "testmon": {
+       "complete": 129,
+       "n": 160,
+       "wilson": [
+        0.7381,
+        0.86
+       ]
+      },
+      "namerts": {
+       "complete": 135,
+       "n": 156,
+       "wilson": [
+        0.803,
+        0.9102
+       ]
+      },
+      "ekstap": {
+       "complete": 158,
+       "n": 160,
+       "wilson": [
+        0.9556,
+        0.9966
+       ]
+      },
+      "traditional": {
+       "complete": 143,
+       "n": 160,
+       "wilson": [
+        0.8364,
+        0.9326
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 160,
+       "both": 129,
+       "valuerts_only": 18,
+       "other_only": 0,
+       "neither": 13,
+       "p": 7.62939453125e-06
+      },
+      "namerts": {
+       "n": 156,
+       "both": 128,
+       "valuerts_only": 15,
+       "other_only": 7,
+       "neither": 6,
+       "p": 0.13380050659179688
+      }
+     }
+    }
+   },
+   "undecided": {
+    "n": 14,
+    "visible": {
+     "n_cases": 14,
+     "tools": {
+      "proviso": {
+       "complete": 14,
+       "n": 14,
+       "wilson": [
+        0.7847,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 12,
+       "n": 14,
+       "wilson": [
+        0.6006,
+        0.9599
+       ]
+      },
+      "namerts": {
+       "complete": 1,
+       "n": 14,
+       "wilson": [
+        0.0127,
+        0.3147
+       ]
+      },
+      "ekstap": {
+       "complete": 14,
+       "n": 14,
+       "wilson": [
+        0.7847,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 14,
+       "n": 14,
+       "wilson": [
+        0.7847,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 14,
+       "both": 12,
+       "valuerts_only": 2,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.5
+      },
+      "namerts": {
+       "n": 14,
+       "both": 1,
+       "valuerts_only": 13,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.000244140625
+      }
+     }
+    }
+   }
+  }
+ },
+ "b3_projects": {
+  "mwaskom__seaborn": {
+   "import-time": {
+    "visible": {
+     "n_cases": 7,
+     "tools": {
+      "proviso": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 6,
+       "n": 7,
+       "wilson": [
+        0.4869,
+        0.9743
+       ]
+      },
+      "namerts": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "ekstap": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 7,
+       "both": 6,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      },
+      "namerts": {
+       "n": 7,
+       "both": 7,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      }
+     }
+    },
+    "original": {
+     "n_cases": 7,
+     "tools": {
+      "proviso": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 6,
+       "n": 7,
+       "wilson": [
+        0.4869,
+        0.9743
+       ]
+      },
+      "namerts": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "ekstap": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 7,
+       "both": 6,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      },
+      "namerts": {
+       "n": 7,
+       "both": 7,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      }
+     }
+    }
+   },
+   "rest": {
+    "visible": {
+     "n_cases": 7,
+     "tools": {
+      "proviso": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "namerts": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "ekstap": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 7,
+       "both": 7,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      },
+      "namerts": {
+       "n": 7,
+       "both": 7,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      }
+     }
+    },
+    "original": {
+     "n_cases": 7,
+     "tools": {
+      "proviso": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "namerts": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "ekstap": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 7,
+       "n": 7,
+       "wilson": [
+        0.6457,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 7,
+       "both": 7,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      },
+      "namerts": {
+       "n": 7,
+       "both": 7,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      }
+     }
+    }
+   },
+   "undecided": {
+    "n": 1,
+    "visible": {
+     "n_cases": 1,
+     "tools": {
+      "proviso": {
+       "complete": 1,
+       "n": 1,
+       "wilson": [
+        0.2065,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 0,
+       "n": 1,
+       "wilson": [
+        0.0,
+        0.7935
+       ]
+      },
+      "namerts": {
+       "complete": 0,
+       "n": 1,
+       "wilson": [
+        0.0,
+        0.7935
+       ]
+      },
+      "ekstap": {
+       "complete": 1,
+       "n": 1,
+       "wilson": [
+        0.2065,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 1,
+       "n": 1,
+       "wilson": [
+        0.2065,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 1,
+       "both": 0,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      },
+      "namerts": {
+       "n": 1,
+       "both": 0,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      }
+     }
+    }
+   }
+  },
+  "pydata__xarray": {
+   "import-time": {
+    "visible": {
+     "n_cases": 28,
+     "tools": {
+      "proviso": {
+       "complete": 28,
+       "n": 28,
+       "wilson": [
+        0.8794,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 27,
+       "n": 28,
+       "wilson": [
+        0.8229,
+        0.9937
+       ]
+      },
+      "namerts": {
+       "complete": 27,
+       "n": 28,
+       "wilson": [
+        0.8229,
+        0.9937
+       ]
+      },
+      "ekstap": {
+       "complete": 28,
+       "n": 28,
+       "wilson": [
+        0.8794,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 28,
+       "n": 28,
+       "wilson": [
+        0.8794,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 28,
+       "both": 27,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      },
+      "namerts": {
+       "n": 28,
+       "both": 27,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      }
+     }
+    },
+    "original": {
+     "n_cases": 28,
+     "tools": {
+      "proviso": {
+       "complete": 28,
+       "n": 28,
+       "wilson": [
+        0.8794,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 24,
+       "n": 28,
+       "wilson": [
+        0.6851,
+        0.943
+       ]
+      },
+      "namerts": {
+       "complete": 27,
+       "n": 28,
+       "wilson": [
+        0.8229,
+        0.9937
+       ]
+      },
+      "ekstap": {
+       "complete": 28,
+       "n": 28,
+       "wilson": [
+        0.8794,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 28,
+       "n": 28,
+       "wilson": [
+        0.8794,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 28,
+       "both": 24,
+       "valuerts_only": 4,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.125
+      },
+      "namerts": {
+       "n": 28,
+       "both": 27,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      }
+     }
+    }
+   },
+   "rest": {
+    "visible": {
+     "n_cases": 42,
+     "tools": {
+      "proviso": {
+       "complete": 42,
+       "n": 42,
+       "wilson": [
+        0.9162,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 42,
+       "n": 42,
+       "wilson": [
+        0.9162,
+        1.0
+       ]
+      },
+      "namerts": {
+       "complete": 42,
+       "n": 42,
+       "wilson": [
+        0.9162,
+        1.0
+       ]
+      },
+      "ekstap": {
+       "complete": 42,
+       "n": 42,
+       "wilson": [
+        0.9162,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 42,
+       "n": 42,
+       "wilson": [
+        0.9162,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 42,
+       "both": 42,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      },
+      "namerts": {
+       "n": 42,
+       "both": 42,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      }
+     }
+    },
+    "original": {
+     "n_cases": 42,
+     "tools": {
+      "proviso": {
+       "complete": 42,
+       "n": 42,
+       "wilson": [
+        0.9162,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 41,
+       "n": 42,
+       "wilson": [
+        0.8768,
+        0.9958
+       ]
+      },
+      "namerts": {
+       "complete": 42,
+       "n": 42,
+       "wilson": [
+        0.9162,
+        1.0
+       ]
+      },
+      "ekstap": {
+       "complete": 42,
+       "n": 42,
+       "wilson": [
+        0.9162,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 42,
+       "n": 42,
+       "wilson": [
+        0.9162,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 42,
+       "both": 41,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      },
+      "namerts": {
+       "n": 42,
+       "both": 42,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      }
+     }
+    }
+   },
+   "undecided": {
+    "n": 4,
+    "visible": {
+     "n_cases": 4,
+     "tools": {
+      "proviso": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      },
+      "namerts": {
+       "complete": 0,
+       "n": 4,
+       "wilson": [
+        0.0,
+        0.4899
+       ]
+      },
+      "ekstap": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 4,
+       "both": 4,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      },
+      "namerts": {
+       "n": 4,
+       "both": 0,
+       "valuerts_only": 4,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.125
+      }
+     }
+    }
+   }
+  },
+  "pylint-dev__pylint": {
+   "import-time": {
+    "visible": {
+     "n_cases": 12,
+     "tools": {
+      "proviso": {
+       "complete": 12,
+       "n": 12,
+       "wilson": [
+        0.7575,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 10,
+       "n": 12,
+       "wilson": [
+        0.552,
+        0.953
+       ]
+      },
+      "namerts": {
+       "complete": 7,
+       "n": 12,
+       "wilson": [
+        0.3195,
+        0.8067
+       ]
+      },
+      "ekstap": {
+       "complete": 11,
+       "n": 12,
+       "wilson": [
+        0.6461,
+        0.9851
+       ]
+      },
+      "traditional": {
+       "complete": 12,
+       "n": 12,
+       "wilson": [
+        0.7575,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 12,
+       "both": 10,
+       "valuerts_only": 2,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.5
+      },
+      "namerts": {
+       "n": 12,
+       "both": 7,
+       "valuerts_only": 5,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.0625
+      }
+     }
+    },
+    "original": {
+     "n_cases": 12,
+     "tools": {
+      "proviso": {
+       "complete": 12,
+       "n": 12,
+       "wilson": [
+        0.7575,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 10,
+       "n": 12,
+       "wilson": [
+        0.552,
+        0.953
+       ]
+      },
+      "namerts": {
+       "complete": 7,
+       "n": 12,
+       "wilson": [
+        0.3195,
+        0.8067
+       ]
+      },
+      "ekstap": {
+       "complete": 11,
+       "n": 12,
+       "wilson": [
+        0.6461,
+        0.9851
+       ]
+      },
+      "traditional": {
+       "complete": 12,
+       "n": 12,
+       "wilson": [
+        0.7575,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 12,
+       "both": 10,
+       "valuerts_only": 2,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.5
+      },
+      "namerts": {
+       "n": 12,
+       "both": 7,
+       "valuerts_only": 5,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.0625
+      }
+     }
+    }
+   },
+   "rest": {
+    "visible": {
+     "n_cases": 5,
+     "tools": {
+      "proviso": {
+       "complete": 5,
+       "n": 5,
+       "wilson": [
+        0.5655,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 5,
+       "n": 5,
+       "wilson": [
+        0.5655,
+        1.0
+       ]
+      },
+      "namerts": {
+       "complete": 4,
+       "n": 5,
+       "wilson": [
+        0.3755,
+        0.9638
+       ]
+      },
+      "ekstap": {
+       "complete": 5,
+       "n": 5,
+       "wilson": [
+        0.5655,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 5,
+       "n": 5,
+       "wilson": [
+        0.5655,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 5,
+       "both": 5,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      },
+      "namerts": {
+       "n": 5,
+       "both": 4,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      }
+     }
+    },
+    "original": {
+     "n_cases": 5,
+     "tools": {
+      "proviso": {
+       "complete": 5,
+       "n": 5,
+       "wilson": [
+        0.5655,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 5,
+       "n": 5,
+       "wilson": [
+        0.5655,
+        1.0
+       ]
+      },
+      "namerts": {
+       "complete": 4,
+       "n": 5,
+       "wilson": [
+        0.3755,
+        0.9638
+       ]
+      },
+      "ekstap": {
+       "complete": 5,
+       "n": 5,
+       "wilson": [
+        0.5655,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 5,
+       "n": 5,
+       "wilson": [
+        0.5655,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 5,
+       "both": 5,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      },
+      "namerts": {
+       "n": 5,
+       "both": 4,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      }
+     }
+    }
+   },
+   "undecided": {
+    "n": 1,
+    "visible": {
+     "n_cases": 1,
+     "tools": {
+      "proviso": {
+       "complete": 1,
+       "n": 1,
+       "wilson": [
+        0.2065,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 1,
+       "n": 1,
+       "wilson": [
+        0.2065,
+        1.0
+       ]
+      },
+      "namerts": {
+       "complete": 0,
+       "n": 1,
+       "wilson": [
+        0.0,
+        0.7935
+       ]
+      },
+      "ekstap": {
+       "complete": 1,
+       "n": 1,
+       "wilson": [
+        0.2065,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 1,
+       "n": 1,
+       "wilson": [
+        0.2065,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 1,
+       "both": 1,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      },
+      "namerts": {
+       "n": 1,
+       "both": 0,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      }
+     }
+    }
+   }
+  },
+  "pytest-dev__pytest": {
+   "import-time": {
+    "visible": {
+     "n_cases": 4,
+     "tools": {
+      "proviso": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      },
+      "namerts": {
+       "complete": 0,
+       "n": 0,
+       "wilson": null
+      },
+      "ekstap": {
+       "complete": 3,
+       "n": 4,
+       "wilson": [
+        0.3006,
+        0.9544
+       ]
+      },
+      "traditional": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 4,
+       "both": 4,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      },
+      "namerts": {
+       "n": 0,
+       "both": 0,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      }
+     }
+    },
+    "original": {
+     "n_cases": 4,
+     "tools": {
+      "proviso": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      },
+      "namerts": {
+       "complete": 0,
+       "n": 0,
+       "wilson": null
+      },
+      "ekstap": {
+       "complete": 3,
+       "n": 4,
+       "wilson": [
+        0.3006,
+        0.9544
+       ]
+      },
+      "traditional": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 4,
+       "both": 4,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      },
+      "namerts": {
+       "n": 0,
+       "both": 0,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      }
+     }
+    }
+   },
+   "rest": {
+    "visible": {
+     "n_cases": 4,
+     "tools": {
+      "proviso": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 2,
+       "n": 4,
+       "wilson": [
+        0.15,
+        0.85
+       ]
+      },
+      "namerts": {
+       "complete": 0,
+       "n": 0,
+       "wilson": null
+      },
+      "ekstap": {
+       "complete": 3,
+       "n": 4,
+       "wilson": [
+        0.3006,
+        0.9544
+       ]
+      },
+      "traditional": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 4,
+       "both": 2,
+       "valuerts_only": 2,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.5
+      },
+      "namerts": {
+       "n": 0,
+       "both": 0,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      }
+     }
+    },
+    "original": {
+     "n_cases": 4,
+     "tools": {
+      "proviso": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 2,
+       "n": 4,
+       "wilson": [
+        0.15,
+        0.85
+       ]
+      },
+      "namerts": {
+       "complete": 0,
+       "n": 0,
+       "wilson": null
+      },
+      "ekstap": {
+       "complete": 3,
+       "n": 4,
+       "wilson": [
+        0.3006,
+        0.9544
+       ]
+      },
+      "traditional": {
+       "complete": 4,
+       "n": 4,
+       "wilson": [
+        0.5101,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 4,
+       "both": 2,
+       "valuerts_only": 2,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.5
+      },
+      "namerts": {
+       "n": 0,
+       "both": 0,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      }
+     }
+    }
+   },
+   "undecided": {
+    "n": 0,
+    "visible": null
+   }
+  },
+  "sphinx-doc__sphinx": {
+   "import-time": {
+    "visible": {
+     "n_cases": 41,
+     "tools": {
+      "proviso": {
+       "complete": 34,
+       "n": 41,
+       "wilson": [
+        0.6874,
+        0.9147
+       ]
+      },
+      "testmon": {
+       "complete": 41,
+       "n": 41,
+       "wilson": [
+        0.9143,
+        1.0
+       ]
+      },
+      "namerts": {
+       "complete": 29,
+       "n": 41,
+       "wilson": [
+        0.5552,
+        0.8239
+       ]
+      },
+      "ekstap": {
+       "complete": 41,
+       "n": 41,
+       "wilson": [
+        0.9143,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 38,
+       "n": 41,
+       "wilson": [
+        0.8057,
+        0.9748
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 41,
+       "both": 34,
+       "valuerts_only": 0,
+       "other_only": 7,
+       "neither": 0,
+       "p": 0.015625
+      },
+      "namerts": {
+       "n": 41,
+       "both": 24,
+       "valuerts_only": 10,
+       "other_only": 5,
+       "neither": 2,
+       "p": 0.30175781249999994
+      }
+     }
+    },
+    "original": {
+     "n_cases": 41,
+     "tools": {
+      "proviso": {
+       "complete": 34,
+       "n": 41,
+       "wilson": [
+        0.6874,
+        0.9147
+       ]
+      },
+      "testmon": {
+       "complete": 40,
+       "n": 41,
+       "wilson": [
+        0.874,
+        0.9957
+       ]
+      },
+      "namerts": {
+       "complete": 29,
+       "n": 41,
+       "wilson": [
+        0.5552,
+        0.8239
+       ]
+      },
+      "ekstap": {
+       "complete": 41,
+       "n": 41,
+       "wilson": [
+        0.9143,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 38,
+       "n": 41,
+       "wilson": [
+        0.8057,
+        0.9748
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 41,
+       "both": 33,
+       "valuerts_only": 1,
+       "other_only": 7,
+       "neither": 0,
+       "p": 0.0703125
+      },
+      "namerts": {
+       "n": 41,
+       "both": 24,
+       "valuerts_only": 10,
+       "other_only": 5,
+       "neither": 2,
+       "p": 0.30175781249999994
+      }
+     }
+    }
+   },
+   "rest": {
+    "visible": {
+     "n_cases": 40,
+     "tools": {
+      "proviso": {
+       "complete": 31,
+       "n": 40,
+       "wilson": [
+        0.625,
+        0.8768
+       ]
+      },
+      "testmon": {
+       "complete": 31,
+       "n": 40,
+       "wilson": [
+        0.625,
+        0.8768
+       ]
+      },
+      "namerts": {
+       "complete": 33,
+       "n": 40,
+       "wilson": [
+        0.6805,
+        0.9125
+       ]
+      },
+      "ekstap": {
+       "complete": 40,
+       "n": 40,
+       "wilson": [
+        0.9124,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 31,
+       "n": 40,
+       "wilson": [
+        0.625,
+        0.8768
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 40,
+       "both": 31,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 9,
+       "p": null
+      },
+      "namerts": {
+       "n": 40,
+       "both": 28,
+       "valuerts_only": 3,
+       "other_only": 5,
+       "neither": 4,
+       "p": 0.7265625
+      }
+     }
+    },
+    "original": {
+     "n_cases": 40,
+     "tools": {
+      "proviso": {
+       "complete": 31,
+       "n": 40,
+       "wilson": [
+        0.625,
+        0.8768
+       ]
+      },
+      "testmon": {
+       "complete": 31,
+       "n": 40,
+       "wilson": [
+        0.625,
+        0.8768
+       ]
+      },
+      "namerts": {
+       "complete": 33,
+       "n": 40,
+       "wilson": [
+        0.6805,
+        0.9125
+       ]
+      },
+      "ekstap": {
+       "complete": 40,
+       "n": 40,
+       "wilson": [
+        0.9124,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 31,
+       "n": 40,
+       "wilson": [
+        0.625,
+        0.8768
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 40,
+       "both": 31,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 9,
+       "p": null
+      },
+      "namerts": {
+       "n": 40,
+       "both": 28,
+       "valuerts_only": 3,
+       "other_only": 5,
+       "neither": 4,
+       "p": 0.7265625
+      }
+     }
+    }
+   },
+   "undecided": {
+    "n": 3,
+    "visible": {
+     "n_cases": 3,
+     "tools": {
+      "proviso": {
+       "complete": 3,
+       "n": 3,
+       "wilson": [
+        0.4385,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 2,
+       "n": 3,
+       "wilson": [
+        0.2077,
+        0.9385
+       ]
+      },
+      "namerts": {
+       "complete": 0,
+       "n": 3,
+       "wilson": [
+        0.0,
+        0.5615
+       ]
+      },
+      "ekstap": {
+       "complete": 3,
+       "n": 3,
+       "wilson": [
+        0.4385,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 3,
+       "n": 3,
+       "wilson": [
+        0.4385,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 3,
+       "both": 2,
+       "valuerts_only": 1,
+       "other_only": 0,
+       "neither": 0,
+       "p": 1.0
+      },
+      "namerts": {
+       "n": 3,
+       "both": 0,
+       "valuerts_only": 3,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.25
+      }
+     }
+    }
+   }
+  },
+  "sympy__sympy": {
+   "import-time": {
+    "visible": {
+     "n_cases": 56,
+     "tools": {
+      "proviso": {
+       "complete": 52,
+       "n": 56,
+       "wilson": [
+        0.8302,
+        0.9719
+       ]
+      },
+      "testmon": {
+       "complete": 34,
+       "n": 56,
+       "wilson": [
+        0.4763,
+        0.7242
+       ]
+      },
+      "namerts": {
+       "complete": 47,
+       "n": 56,
+       "wilson": [
+        0.7219,
+        0.9131
+       ]
+      },
+      "ekstap": {
+       "complete": 55,
+       "n": 56,
+       "wilson": [
+        0.9055,
+        0.9968
+       ]
+      },
+      "traditional": {
+       "complete": 56,
+       "n": 56,
+       "wilson": [
+        0.9358,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 56,
+       "both": 32,
+       "valuerts_only": 20,
+       "other_only": 2,
+       "neither": 2,
+       "p": 0.00012111663818359375
+      },
+      "namerts": {
+       "n": 56,
+       "both": 44,
+       "valuerts_only": 8,
+       "other_only": 3,
+       "neither": 1,
+       "p": 0.2265625
+      }
+     }
+    },
+    "original": {
+     "n_cases": 56,
+     "tools": {
+      "proviso": {
+       "complete": 52,
+       "n": 56,
+       "wilson": [
+        0.8302,
+        0.9719
+       ]
+      },
+      "testmon": {
+       "complete": 33,
+       "n": 56,
+       "wilson": [
+        0.4588,
+        0.7083
+       ]
+      },
+      "namerts": {
+       "complete": 47,
+       "n": 56,
+       "wilson": [
+        0.7219,
+        0.9131
+       ]
+      },
+      "ekstap": {
+       "complete": 55,
+       "n": 56,
+       "wilson": [
+        0.9055,
+        0.9968
+       ]
+      },
+      "traditional": {
+       "complete": 56,
+       "n": 56,
+       "wilson": [
+        0.9358,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 56,
+       "both": 31,
+       "valuerts_only": 21,
+       "other_only": 2,
+       "neither": 2,
+       "p": 6.604194641113281e-05
+      },
+      "namerts": {
+       "n": 56,
+       "both": 44,
+       "valuerts_only": 8,
+       "other_only": 3,
+       "neither": 1,
+       "p": 0.2265625
+      }
+     }
+    }
+   },
+   "rest": {
+    "visible": {
+     "n_cases": 62,
+     "tools": {
+      "proviso": {
+       "complete": 58,
+       "n": 62,
+       "wilson": [
+        0.8455,
+        0.9746
+       ]
+      },
+      "testmon": {
+       "complete": 43,
+       "n": 62,
+       "wilson": [
+        0.5703,
+        0.7942
+       ]
+      },
+      "namerts": {
+       "complete": 49,
+       "n": 62,
+       "wilson": [
+        0.6736,
+        0.8732
+       ]
+      },
+      "ekstap": {
+       "complete": 61,
+       "n": 62,
+       "wilson": [
+        0.9141,
+        0.9971
+       ]
+      },
+      "traditional": {
+       "complete": 54,
+       "n": 62,
+       "wilson": [
+        0.7655,
+        0.9331
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 62,
+       "both": 43,
+       "valuerts_only": 15,
+       "other_only": 0,
+       "neither": 4,
+       "p": 6.103515625e-05
+      },
+      "namerts": {
+       "n": 62,
+       "both": 47,
+       "valuerts_only": 11,
+       "other_only": 2,
+       "neither": 2,
+       "p": 0.0224609375
+      }
+     }
+    },
+    "original": {
+     "n_cases": 62,
+     "tools": {
+      "proviso": {
+       "complete": 58,
+       "n": 62,
+       "wilson": [
+        0.8455,
+        0.9746
+       ]
+      },
+      "testmon": {
+       "complete": 43,
+       "n": 62,
+       "wilson": [
+        0.5703,
+        0.7942
+       ]
+      },
+      "namerts": {
+       "complete": 49,
+       "n": 62,
+       "wilson": [
+        0.6736,
+        0.8732
+       ]
+      },
+      "ekstap": {
+       "complete": 61,
+       "n": 62,
+       "wilson": [
+        0.9141,
+        0.9971
+       ]
+      },
+      "traditional": {
+       "complete": 54,
+       "n": 62,
+       "wilson": [
+        0.7655,
+        0.9331
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 62,
+       "both": 43,
+       "valuerts_only": 15,
+       "other_only": 0,
+       "neither": 4,
+       "p": 6.103515625e-05
+      },
+      "namerts": {
+       "n": 62,
+       "both": 47,
+       "valuerts_only": 11,
+       "other_only": 2,
+       "neither": 2,
+       "p": 0.0224609375
+      }
+     }
+    }
+   },
+   "undecided": {
+    "n": 5,
+    "visible": {
+     "n_cases": 5,
+     "tools": {
+      "proviso": {
+       "complete": 5,
+       "n": 5,
+       "wilson": [
+        0.5655,
+        1.0
+       ]
+      },
+      "testmon": {
+       "complete": 5,
+       "n": 5,
+       "wilson": [
+        0.5655,
+        1.0
+       ]
+      },
+      "namerts": {
+       "complete": 1,
+       "n": 5,
+       "wilson": [
+        0.0362,
+        0.6245
+       ]
+      },
+      "ekstap": {
+       "complete": 5,
+       "n": 5,
+       "wilson": [
+        0.5655,
+        1.0
+       ]
+      },
+      "traditional": {
+       "complete": 5,
+       "n": 5,
+       "wilson": [
+        0.5655,
+        1.0
+       ]
+      }
+     },
+     "mcnemar": {
+      "testmon": {
+       "n": 5,
+       "both": 5,
+       "valuerts_only": 0,
+       "other_only": 0,
+       "neither": 0,
+       "p": null
+      },
+      "namerts": {
+       "n": 5,
+       "both": 1,
+       "valuerts_only": 4,
+       "other_only": 0,
+       "neither": 0,
+       "p": 0.125
+      }
+     }
+    }
+   }
+  }
+ },
+ "share": {
+  "B1": {
+   "by_subset": {
+    "import-time": {
+     "valuerts_only": 8,
+     "testmon_only": 0,
+     "net": 8
+    },
+    "rest": {
+     "valuerts_only": 1,
+     "testmon_only": 0,
+     "net": 1
+    },
+    "undecided": {
+     "valuerts_only": 0,
+     "testmon_only": 0,
+     "net": 0
+    }
+   },
+   "total_net": 9,
+   "share_import_time": 0.8889,
+   "why_no_share": null
+  },
+  "B1b": {
+   "by_subset": {
+    "import-time": {
+     "valuerts_only": 2,
+     "testmon_only": 0,
+     "net": 2
+    },
+    "rest": {
+     "valuerts_only": 1,
+     "testmon_only": 0,
+     "net": 1
+    },
+    "undecided": {
+     "valuerts_only": 0,
+     "testmon_only": 0,
+     "net": 0
+    }
+   },
+   "total_net": 3,
+   "share_import_time": 0.6667,
+   "why_no_share": null
+  },
+  "B3": {
+   "by_subset": {
+    "import-time": {
+     "valuerts_only": 24,
+     "testmon_only": 9,
+     "net": 15
+    },
+    "rest": {
+     "valuerts_only": 17,
+     "testmon_only": 0,
+     "net": 17
+    },
+    "undecided": {
+     "valuerts_only": 2,
+     "testmon_only": 0,
+     "net": 2
+    }
+   },
+   "total_net": 32,
+   "share_import_time": 0.4688,
+   "why_no_share": null
+  }
+ },
+ "b3_causes": {
+  "cases": [
+   {
+    "tool": "testmon",
+    "id": "pydata__xarray-6857::test/20240728_sweagent_gpt4o",
+    "project": "pydata__xarray",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "pylint-dev__pylint-4492::test/20240728_sweagent_gpt4o",
+    "project": "pylint-dev__pylint",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "pytest-dev__pytest-11148::lite/20250214_agentless_lite_o3_mini",
+    "project": "pytest-dev__pytest",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "pytest-dev__pytest-11148::lite/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+    "project": "pytest-dev__pytest",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "mwaskom__seaborn-3276::test/20240728_sweagent_gpt4o",
+    "project": "mwaskom__seaborn",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "mwaskom__seaborn-3187::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+    "project": "mwaskom__seaborn",
+    "subset": "undecided",
+    "class": "undecided",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sphinx-doc__sphinx-10673::verified/20250410_cortexa",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "pylint-dev__pylint-5136::test/20250131_amazon-q-developer-agent-20241202-dev",
+    "project": "pylint-dev__pylint",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sphinx-doc__sphinx-10323::verified/20250112_ugaiforge",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet",
+    "project": "sphinx-doc__sphinx",
+    "subset": "undecided",
+    "class": "undecided",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-21596::verified/20250117_wandb_programmer_o1_crosscheck5",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-24562::verified/20250110_blackboxai_agent_v1.1",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-23808::test/20250227_sweagent-claude-3-7-20250219",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-23808::test/20250131_amazon-q-developer-agent-20241202-dev",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-24066::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-23262::verified/20241002_lingma-agent_lingma-swe-gpt-72b",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-21286::test/20250131_amazon-q-developer-agent-20241202-dev",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "cache",
+    "counts": {
+     "cache": 3,
+     "test_files": 1
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-21379::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "cache",
+    "counts": {
+     "cache": 3,
+     "no record": 1
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-24213::verified/20241016_epam-ai-run-gpt-4o",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "import-time only",
+    "cause": "no record",
+    "counts": {
+     "file-level ids": 78,
+     "cache": 97,
+     "no record": 718
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-24661::verified/20250110_blackboxai_agent_v1.1",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "cache",
+    "counts": {
+     "cache": 12,
+     "no record": 1,
+     "test_files": 1
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-24661::verified/20241212_google_jules_gemini_2.0_flash_experimental",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "cache",
+    "counts": {
+     "file-level ids": 2,
+     "cache": 12,
+     "no record": 4
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-24661::verified/20241106_navie-2-gpt4o-sonnet",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "cache",
+    "counts": {
+     "cache": 18,
+     "no record": 2
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sphinx-doc__sphinx-10449::verified/20241120_artemis_agent",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "not diagnosed",
+    "counts": null,
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-24152::lite/20250515_codartai",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-21370::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22236::test/20240820_honeycomb",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "cache",
+    "counts": {
+     "cache": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-21432::test/20240728_sweagent_gpt4o",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22714::lite/20241203_KortixAI-AgentPress-sonnet-20241022",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22914::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-23950::verified/20240918_lingma-agent_lingma-swe-gpt-7b",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "cache",
+    "counts": {
+     "cache": 5
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-20801::verified/20250627_agentless_MCTS-Refine-7B",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "cache",
+    "counts": {
+     "file-level ids": 35,
+     "cache": 136,
+     "no record": 11
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-23534::verified/20240920_solver",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "cache",
+    "counts": {
+     "cache": 2
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-21379::lite/20240806_SuperCoder2.0",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "cache",
+    "counts": {
+     "cache": 88,
+     "no record": 14,
+     "test_files": 1
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22840::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22840::lite/20241220_PatchKitty-0.9_claude-3.5-sonnet-20241022",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-21101::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-21101::test/20250131_amazon-q-developer-agent-20241202-dev",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-21436::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22080::verified/20250405_amazon-q-developer-agent-20250405-dev",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22080::verified/20251110_frogboss-32b",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22080::verified/20250930_zai_glm4-6",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22080::verified/20240728_sweagent_gpt4o",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "cache",
+    "counts": {
+     "cache": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-21952::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "test_files",
+    "counts": {
+     "test_files": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-24909::test/20240728_sweagent_gpt4o",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "no record",
+    "counts": {
+     "file-level ids": 72,
+     "cache": 148,
+     "no record": 669
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22456::verified/20241016_epam-ai-run-gpt-4o",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "import-time only",
+    "cause": "cache",
+    "counts": {
+     "file-level ids": 12,
+     "cache": 126,
+     "no record": 56
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22456::verified/20240620_sweagent_claude3.5sonnet",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "import-time only",
+    "cause": "file-level ids",
+    "counts": {
+     "file-level ids": 2,
+     "no record": 1,
+     "test_files": 1
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22714::verified/20250527_amazon.nova-premier-v1.0",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "cache",
+    "counts": {
+     "file-level ids": 70,
+     "cache": 407,
+     "no record": 365
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22402::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "cache",
+    "counts": {
+     "cache": 264,
+     "no record": 30
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-23413::test/20240820_honeycomb",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "no record",
+    "counts": {
+     "file-level ids": 1,
+     "no record": 3,
+     "test_files": 1
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-23413::verified/20240728_sweagent_gpt4o",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "import-time only",
+    "cause": "no record",
+    "counts": {
+     "file-level ids": 1,
+     "no record": 3
+    },
+    "mixed": true
+   },
+   {
+    "tool": "testmon",
+    "id": "sympy__sympy-22098::test/20240820_honeycomb",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "no record",
+    "counts": {
+     "file-level ids": 66,
+     "cache": 382,
+     "no record": 428
+    },
+    "mixed": true
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 194,
+     "cross-file state": 2
+    },
+    "mixed": true
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 21
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-10673::verified/20250410_cortexa",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 244
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1",
+    "project": "sphinx-doc__sphinx",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 4
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+    "project": "sphinx-doc__sphinx",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 24,
+     "name lookup": 3
+    },
+    "mixed": true
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-10323::verified/20250112_ugaiforge",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 194,
+     "cross-file state": 2
+    },
+    "mixed": true
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 2
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5",
+    "project": "sphinx-doc__sphinx",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 197,
+     "name lookup": 1
+    },
+    "mixed": true
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-9902::test/20240820_honeycomb",
+    "project": "sphinx-doc__sphinx",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 121
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 27
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "per-file cache",
+    "counts": {
+     "per-file cache": 3
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sympy__sympy-24661::verified/20241106_navie-2-gpt4o-sonnet",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "per-file cache",
+    "counts": {
+     "per-file cache": 19
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+    "project": "sphinx-doc__sphinx",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "name lookup",
+    "counts": {
+     "cross-file state": 3,
+     "name lookup": 478
+    },
+    "mixed": true
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-10449::verified/20241120_artemis_agent",
+    "project": "sphinx-doc__sphinx",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 2
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet",
+    "project": "sphinx-doc__sphinx",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 193
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "project": "sphinx-doc__sphinx",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "shared build",
+    "counts": {
+     "shared build": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sympy__sympy-23950::verified/20240918_lingma-agent_lingma-swe-gpt-7b",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "per-file cache",
+    "counts": {
+     "per-file cache": 5
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sympy__sympy-23534::verified/20240920_solver",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "not linked",
+    "counts": {
+     "per-file cache": 13,
+     "not linked": 14,
+     "file-level id": 5
+    },
+    "mixed": true
+   },
+   {
+    "tool": "proviso",
+    "id": "sympy__sympy-21379::lite/20240806_SuperCoder2.0",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "per-file cache",
+    "counts": {
+     "per-file cache": 80,
+     "not traced": 1
+    },
+    "mixed": true
+   },
+   {
+    "tool": "proviso",
+    "id": "sympy__sympy-22402::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "per-file cache",
+    "counts": {
+     "per-file cache": 16
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sympy__sympy-21932::test/20240620_sweagent_claude3.5sonnet",
+    "project": "sympy__sympy",
+    "subset": "import-time",
+    "class": "both",
+    "cause": "per-file cache",
+    "counts": {
+     "per-file cache": 1
+    },
+    "mixed": false
+   },
+   {
+    "tool": "proviso",
+    "id": "sympy__sympy-22402::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "project": "sympy__sympy",
+    "subset": "rest",
+    "class": "function body only",
+    "cause": "per-file cache",
+    "counts": {
+     "per-file cache": 292
+    },
+    "mixed": false
+   }
+  ],
+  "unmatched_diagnoses": [],
+  "diagnosed_but_complete": [],
+  "table": [
+   {
+    "tool": "proviso",
+    "cause": "name lookup",
+    "import-time": 1
+   },
+   {
+    "tool": "proviso",
+    "cause": "not linked",
+    "import-time": 1
+   },
+   {
+    "tool": "proviso",
+    "cause": "per-file cache",
+    "rest": 4,
+    "import-time": 3
+   },
+   {
+    "tool": "proviso",
+    "cause": "shared build",
+    "rest": 9,
+    "import-time": 6
+   },
+   {
+    "tool": "testmon",
+    "cause": "cache",
+    "rest": 7,
+    "import-time": 7
+   },
+   {
+    "tool": "testmon",
+    "cause": "file-level ids",
+    "import-time": 1
+   },
+   {
+    "tool": "testmon",
+    "cause": "no record",
+    "import-time": 5
+   },
+   {
+    "tool": "testmon",
+    "cause": "not diagnosed",
+    "import-time": 4,
+    "rest": 11,
+    "undecided": 2
+   },
+   {
+    "tool": "testmon",
+    "cause": "test_files",
+    "import-time": 9,
+    "rest": 12
+   }
+  ]
+ },
+ "case_subsets": {
+  "B1": {
+   "b4916e11dd9a5cc3296ac8d6b7a8cbef5962bf02": "import-time",
+   "ae7de9738e9714c5a87faece94f5f202486499ce": "import-time",
+   "432c3b32bb7ff542af7fe77cb9ddb25476fdff10": "import-time",
+   "c18c79670528172194608ca60f84e517350fb94e": "import-time",
+   "56911eea990535a2fdfa9055c0cb63f1db7e59bc": "import-time",
+   "cb8be876664c40bdb7365da767a4c92ec0535621": "import-time",
+   "2093264f6f5e0460a4231eb0e917d0894d76df8e": "import-time",
+   "7b7e3c7b25c96121bdca74bf2e61fc2e11ed9b4e": "rest",
+   "5be6b7f7a02f6cff8125b6b49bc5f8eef654f939": "import-time",
+   "d7023536c4143563c6c32e898b4562c8c7337e9f": "rest",
+   "ded286719f3e3b5be6b473a2b8536af8e8329387": "rest",
+   "a994fb7e633ee225be7a844bdae7e5b2649dd554": "import-time",
+   "258f78f61c3c47dbf2ed8b12d997f0c08d3fedb6": "import-time",
+   "5953f82f30df3d33d536fff2b16ca3674fe53a54": "import-time",
+   "6a62df1d1fc77af7e9fc61325ef376297cadffbb": "import-time",
+   "7a45519e886fb5bda97830535720c7a56d9bf150": "import-time",
+   "9c436b34ccafdf9376527f66c6e587ffe0d1b84c": "import-time",
+   "7c1961504980a2a60a79e7aa84265ce4a2ca5f49": "import-time",
+   "c97c0b54f58d496e34f4b37eb9d0c482e79e21b3": "import-time",
+   "dab45b6e440a4b3bd05439b425858d94ddb4a5d8": "import-time",
+   "ba6c1d6d6c1545b383e74c0d8eed9cc5ca780c6c": "import-time",
+   "4a8a7b2c28b4567fa124f7efb5272ab9403f9938": "import-time",
+   "9311c763bb3528f87c3c5a13a25ec7387f2cc545": "import-time",
+   "83c9d118999fd7898fa9dc30f5f6b6eeb5d78f5e": "import-time",
+   "620772ad0209f8b369620f668c1550cd37f845a7": "rest",
+   "6219f2ffea51840ae859e002fed27b5b420e2f79": "import-time",
+   "92952b912c6e32866f2ec3dd6bee2aa5403d418b": "rest",
+   "25886343588b892928e9616223ab010b7111a59f": "import-time",
+   "b338c6f5f6b39dd3e0a341431f071d8cecb0d12b": "import-time",
+   "92c7d4b60888c34660afc336bd04c7dfa6fd98f2": "import-time",
+   "d334539a1e2dc9cb409e4b6a497f66a366cb9288": "import-time",
+   "ceef3516226568b2913528110a69d16bcf5c3c2f": "rest",
+   "9bce2eec7c2b68dec545dcdd1810a5dcebf98d30": "import-time",
+   "7f1cf60c884868a295f76dfd42745b931dd9cfbb": "import-time",
+   "f2b81bfb2d2cf5b14b01be5211e022b23b6bec19": "import-time",
+   "aa64321744bcb38828146b33ead1c0529dd64652": "import-time",
+   "f5dd70bff7ebce048d6bdd3f782328104c6c119d": "import-time",
+   "6de29fdce762e564002e0ae0d8d09c388ebc4cfb": "import-time",
+   "ee7567c86d9a418cc517f80194e6fc35e075be4a": "import-time",
+   "a7fcf9e07f53ee47d330466675c9614deb5c5d60": "import-time",
+   "5e6887adc805ee13b359e25b1d17e062b0a60342": "import-time",
+   "b12b50fc068730fd04f864a3757cd8d356afccfa": "import-time",
+   "5fe5606b905f38930017149c4a6e3d1b3a3a5616": "import-time",
+   "5cc5ef046e8213dcb373c82f6c00fcf918fb4a5b": "import-time",
+   "fdc0339b219da56b4433198e3cd53e7604d53188": "import-time",
+   "49d6ed436647447a775f4bba5f1af94702f31055": "import-time",
+   "15a77f1d89c3c6baac93230173e48b626497027d": "import-time",
+   "cb5d8da1bac8eafb2b64618ff205dddbe53664f7": "rest",
+   "38b63ac1d9c1c24e609be63c3e1fe91a1d814f94": "import-time",
+   "c66868215665ec107b16a7a6a0b4bd52eaaaec16": "import-time",
+   "553fd50d7c9bb3f29521d590f376535d9cb3fd22": "rest",
+   "c23674554a7fac2fbb390cb6712a51bcc44451a6": "rest",
+   "447124279d69fe6379188675d3822555be4176a8": "rest",
+   "7422cf32b1cfac4bb7be58e94d83b756c3a5f8ca": "import-time",
+   "eb0cf8af6fbbda76cdc311a34f10267045fc0f8a": "rest",
+   "ad14b5bf9f2eaaf9b69a0daef09d1d944e1b11cf": "rest",
+   "25a0f9e03dac32b9f2d2f0ff1c01ff70dfc0b100": "import-time",
+   "44740e5e5cdd2b80321a4f0ed4254213d058b9f6": "import-time",
+   "af613f1db95e2ebc02810a985723f7fab19ff01c": "import-time",
+   "58cf6285d7299ac6dda83bbd4af8dbd019c58058": "import-time",
+   "3d3d715989d1a9cecc2b08fb23c695b6bb686754": "import-time",
+   "fbc44d57b34dadbea765da3ae3d52cf4fa6effbf": "import-time",
+   "65d8692070aa79fca8c29cc715e4ada1a8e8298d": "rest",
+   "92c22bc69955536947a0f538ae9fb7360223db1c": "import-time",
+   "d00a27df750130e28e4801caaedc782433863a37": "import-time",
+   "03d703b80f0fcc20a037d476af0d1fb25b5f3870": "import-time",
+   "785708f4a4b5a4497958fa611df78da96b311879": "import-time",
+   "77dde9dddd5cc5cc5f3aca40c59f475a18469cec": "import-time",
+   "8e48eb8dfb4dcaccc42c93e98dfd1ebcf5d8eb4a": "import-time",
+   "6ad5ad51ba075bea167d46854ad8a0ed7679e441": "rest",
+   "a1dd0d7dcdd896d7068683f35f01e9584817ffc4": "rest",
+   "16872fde0eca364c7855f5dadc0a9ae61c8827e3": "import-time",
+   "4a092029634b882725d2a796318e549cdf70a642": "import-time",
+   "d5d4d8e4ddf28c42075a3e124752862e229e651a": "import-time",
+   "a96ca753d2064264e7e3e8b13810fc15ed611b3e": "import-time",
+   "91ecd9e704352fc868ed5fc5a39d4f879bb33b23": "import-time",
+   "13bb6ab638b2c81a47c3f588130993730d54dd2b": "import-time",
+   "8fcd3ac17435863ffe007ee62e7e8aca997e082b": "rest",
+   "e61f3b326ac2d5a0ccb58c190ece38a08140f165": "import-time",
+   "d8c57107dfde59840716efc0b50f636a57ad91e9": "rest",
+   "f08d10cd2d8810851c9db2f3a866bd2716684daf": "import-time",
+   "a9129a848fa7a1520467305b23c13c88386d875a": "import-time",
+   "2149e26627dfc25d883616a9b7b4a9dd30e6dc3d": "import-time",
+   "d10bf4a174b2dfbd701e6ef880dfa3ddcc25afcb": "rest",
+   "fdf5411c1c329c8242eef939dfc639e03f1ba42c": "import-time",
+   "de745a9eaa2c1b40a70d835e7a99a832f405afb6": "import-time",
+   "e3175f44778c9d55b82956e2b6a0b7275e6e850e": "import-time",
+   "5e0b3ef9e17be10dab6ded07c69cf9ed4d11e633": "import-time",
+   "8923f086769e24e0ed13cf0c23a0c5083a1824ea": "import-time",
+   "f1941789674e08cb3088ca3452998c3e4bd3088a": "import-time",
+   "dcfaa98e80727418b3f5ad631ecdf82507180584": "import-time",
+   "ff3e1d23e30891da3110f6fc9fba4f94f3662b91": "import-time",
+   "90192fc7635dba51933ea56f779cf5ca77a29bc9": "import-time",
+   "465b758a35f6cb5be066997ef970ad69fe879cf8": "import-time",
+   "54e80f70ae29fa8a9c72aab0c6b708636295d82a": "import-time",
+   "8c86bad0ef0f6ab99a7fc4529ea5f6dd62721b94": "import-time",
+   "6127d76bb47036a9c23d5fab7cc9663953acecd7": "import-time",
+   "4c89a82c1db13a12a5423b12595e646dc7a58583": "import-time",
+   "1156555fcc63a065424ee5718ea037884745943a": "import-time",
+   "f7b98a03c631ea5ea970ba9ece562a2fde888e80": "import-time",
+   "c19aa4faf67890650fc9921c9becc5eeda333cbf": "import-time",
+   "99a1ad2144cfeb44b5fff1aa1cebd6dfcf962672": "rest",
+   "516ec07ef222a25d488339e43b6815db7aec3756": "import-time",
+   "1e3bca3306f158f016c6f4c94376277927044edd": "import-time",
+   "5e96d5f1b5bb771725d3ebfde3eec0d5476aa0c5": "rest",
+   "bb3302e8ddae31e087aecd97116085427739fa03": "rest",
+   "46dcabb0eeae3d3b3e7f007d8a7a6f5d2e2209f3": "rest",
+   "0194ef495f500af130426f5cc547ce79008e3f89": "import-time",
+   "c8ef947bd38e2b739ad3eccdbcce42e08d8c3f4a": "rest",
+   "c68e71d204b38cf6500090f48f99daa3884463f8": "import-time",
+   "8f730a3a395ee6b7889647b0a8f626a90dfdcd2f": "import-time",
+   "a38c6af9ca88a78c2cab42a15403e7cae694d6cf": "import-time",
+   "f46ead8007f8f814f0639b785c637b29afdaec79": "import-time",
+   "ae11d43079207e159f3ba00f3c0e5188e2ccfe45": "import-time",
+   "f1693787ade67c1dbb62b2295122814c3abe3ae9": "import-time",
+   "3c689822e2273ff44d394221931db6e962304559": "import-time"
+  },
+  "B1b": {
+   "mwaskom__seaborn-3180": "rest",
+   "mwaskom__seaborn-3187": "rest",
+   "mwaskom__seaborn-3190": "rest",
+   "mwaskom__seaborn-3202": "rest",
+   "mwaskom__seaborn-3216": "rest",
+   "mwaskom__seaborn-3217": "rest",
+   "mwaskom__seaborn-3276": "rest",
+   "mwaskom__seaborn-3394": "rest",
+   "mwaskom__seaborn-3407": "rest",
+   "pydata__xarray-4879": "import-time",
+   "pydata__xarray-6386": "rest",
+   "pydata__xarray-6394": "rest",
+   "pydata__xarray-6400": "import-time",
+   "pydata__xarray-6461": "rest",
+   "pydata__xarray-6548": "import-time",
+   "pydata__xarray-6598": "rest",
+   "pydata__xarray-6599": "rest",
+   "pydata__xarray-6601": "rest",
+   "pydata__xarray-6721": "rest",
+   "pydata__xarray-6744": "import-time",
+   "pydata__xarray-6798": "import-time",
+   "pydata__xarray-6804": "import-time",
+   "pydata__xarray-6823": "import-time",
+   "pydata__xarray-6857": "rest",
+   "pydata__xarray-6882": "rest",
+   "pydata__xarray-6889": "rest",
+   "pydata__xarray-6938": "import-time",
+   "pydata__xarray-6971": "import-time",
+   "pydata__xarray-6992": "rest",
+   "pydata__xarray-6999": "import-time",
+   "pydata__xarray-7003": "rest",
+   "pydata__xarray-7052": "import-time",
+   "pydata__xarray-7089": "import-time",
+   "pydata__xarray-7101": "rest",
+   "pydata__xarray-7105": "import-time",
+   "pydata__xarray-7112": "import-time",
+   "pydata__xarray-7120": "rest",
+   "pydata__xarray-7147": "rest",
+   "pydata__xarray-7150": "rest",
+   "pydata__xarray-7203": "rest",
+   "pydata__xarray-7229": "rest",
+   "pydata__xarray-7233": "rest",
+   "pydata__xarray-7347": "rest",
+   "pydata__xarray-7391": "rest",
+   "pydata__xarray-7393": "rest",
+   "pydata__xarray-7400": "import-time",
+   "sphinx-doc__sphinx-10021": "import-time",
+   "sphinx-doc__sphinx-10048": "rest",
+   "sphinx-doc__sphinx-10067": "import-time",
+   "sphinx-doc__sphinx-10097": "rest",
+   "sphinx-doc__sphinx-10137": "rest",
+   "sphinx-doc__sphinx-10191": "rest",
+   "sphinx-doc__sphinx-10207": "import-time",
+   "sphinx-doc__sphinx-10320": "import-time",
+   "sphinx-doc__sphinx-10321": "rest",
+   "sphinx-doc__sphinx-10323": "rest",
+   "sphinx-doc__sphinx-10325": "import-time",
+   "sphinx-doc__sphinx-10353": "import-time",
+   "sphinx-doc__sphinx-10360": "import-time",
+   "sphinx-doc__sphinx-10427": "import-time",
+   "sphinx-doc__sphinx-10435": "rest",
+   "sphinx-doc__sphinx-10449": "import-time",
+   "sphinx-doc__sphinx-10451": "rest",
+   "sphinx-doc__sphinx-10457": "rest",
+   "sphinx-doc__sphinx-10466": "rest",
+   "sphinx-doc__sphinx-10481": "rest",
+   "sphinx-doc__sphinx-10492": "rest",
+   "sphinx-doc__sphinx-10504": "rest",
+   "sphinx-doc__sphinx-10551": "rest",
+   "sphinx-doc__sphinx-10614": "rest",
+   "sphinx-doc__sphinx-10673": "import-time",
+   "sphinx-doc__sphinx-10757": "rest",
+   "sphinx-doc__sphinx-10807": "import-time",
+   "sphinx-doc__sphinx-10819": "import-time",
+   "pylint-dev__pylint-4175": "rest",
+   "pylint-dev__pylint-4330": "import-time",
+   "pylint-dev__pylint-4339": "import-time",
+   "pylint-dev__pylint-4398": "import-time",
+   "pylint-dev__pylint-4421": "import-time",
+   "pylint-dev__pylint-4492": "import-time",
+   "pylint-dev__pylint-4516": "import-time",
+   "pylint-dev__pylint-4551": "import-time",
+   "pylint-dev__pylint-4604": "import-time",
+   "pylint-dev__pylint-4661": "import-time",
+   "pylint-dev__pylint-4669": "rest",
+   "pylint-dev__pylint-4703": "import-time",
+   "pylint-dev__pylint-4812": "rest",
+   "pylint-dev__pylint-4858": "import-time",
+   "pylint-dev__pylint-4970": "rest",
+   "pylint-dev__pylint-5136": "import-time",
+   "pylint-dev__pylint-5175": "import-time",
+   "pylint-dev__pylint-5201": "import-time",
+   "pylint-dev__pylint-5231": "import-time",
+   "pylint-dev__pylint-8898": "import-time",
+   "pylint-dev__pylint-8929": "import-time",
+   "pytest-dev__pytest-11125": "import-time",
+   "sphinx-doc__sphinx-11109": "rest",
+   "sphinx-doc__sphinx-11192": "rest",
+   "sphinx-doc__sphinx-11266": "rest",
+   "sphinx-doc__sphinx-11311": "import-time",
+   "sphinx-doc__sphinx-11312": "import-time",
+   "sphinx-doc__sphinx-11316": "import-time",
+   "sphinx-doc__sphinx-11445": "import-time",
+   "sphinx-doc__sphinx-11489": "rest",
+   "sphinx-doc__sphinx-11502": "rest",
+   "sphinx-doc__sphinx-11503": "import-time",
+   "sphinx-doc__sphinx-11510": "import-time",
+   "sphinx-doc__sphinx-11544": "rest",
+   "sphinx-doc__sphinx-11550": "import-time",
+   "sphinx-doc__sphinx-7961": "rest",
+   "sphinx-doc__sphinx-8284": "rest",
+   "sphinx-doc__sphinx-8509": "rest",
+   "sphinx-doc__sphinx-8593": "import-time",
+   "sphinx-doc__sphinx-8595": "rest",
+   "sphinx-doc__sphinx-8599": "import-time",
+   "sphinx-doc__sphinx-8620": "rest",
+   "sphinx-doc__sphinx-8621": "import-time",
+   "sphinx-doc__sphinx-8627": "import-time",
+   "sphinx-doc__sphinx-8633": "import-time",
+   "sphinx-doc__sphinx-8638": "import-time",
+   "sphinx-doc__sphinx-8658": "import-time",
+   "sphinx-doc__sphinx-8674": "import-time",
+   "sphinx-doc__sphinx-8679": "rest",
+   "sphinx-doc__sphinx-8684": "import-time",
+   "sphinx-doc__sphinx-8697": "import-time",
+   "sphinx-doc__sphinx-8707": "import-time",
+   "sphinx-doc__sphinx-8713": "rest",
+   "sphinx-doc__sphinx-8719": "import-time",
+   "sphinx-doc__sphinx-8721": "rest",
+   "sphinx-doc__sphinx-8729": "import-time",
+   "sphinx-doc__sphinx-8731": "import-time",
+   "sphinx-doc__sphinx-8801": "rest",
+   "sphinx-doc__sphinx-9459": "import-time",
+   "sphinx-doc__sphinx-9547": "import-time",
+   "sphinx-doc__sphinx-9591": "rest",
+   "sphinx-doc__sphinx-9602": "rest",
+   "sphinx-doc__sphinx-9654": "import-time",
+   "sphinx-doc__sphinx-9658": "import-time",
+   "sphinx-doc__sphinx-9665": "rest",
+   "sphinx-doc__sphinx-9673": "rest",
+   "sphinx-doc__sphinx-9698": "rest",
+   "sphinx-doc__sphinx-9711": "import-time",
+   "sphinx-doc__sphinx-9797": "rest",
+   "sphinx-doc__sphinx-9798": "rest",
+   "sphinx-doc__sphinx-9799": "import-time",
+   "sphinx-doc__sphinx-9828": "import-time",
+   "sphinx-doc__sphinx-9829": "rest",
+   "sphinx-doc__sphinx-9902": "import-time",
+   "sphinx-doc__sphinx-9931": "import-time",
+   "sphinx-doc__sphinx-9982": "import-time",
+   "sphinx-doc__sphinx-9987": "rest",
+   "sphinx-doc__sphinx-9997": "import-time",
+   "sphinx-doc__sphinx-9999": "rest",
+   "pytest-dev__pytest-11143": "rest",
+   "pytest-dev__pytest-11148": "rest",
+   "pytest-dev__pytest-11160": "rest",
+   "pytest-dev__pytest-11178": "rest",
+   "pytest-dev__pytest-11217": "rest",
+   "pytest-dev__pytest-8428": "import-time",
+   "sympy__sympy-22706": "rest",
+   "sympy__sympy-22098": "import-time",
+   "sympy__sympy-20639": "import-time",
+   "sympy__sympy-20428": "rest",
+   "sympy__sympy-21208": "rest",
+   "sympy__sympy-20916": "import-time",
+   "sympy__sympy-20264": "rest",
+   "sympy__sympy-23262": "rest",
+   "sympy__sympy-22934": "rest",
+   "sympy__sympy-22969": "import-time",
+   "sympy__sympy-23117": "rest",
+   "sympy__sympy-23191": "rest",
+   "sympy__sympy-21436": "import-time",
+   "sympy__sympy-21432": "rest",
+   "sympy__sympy-23824": "rest",
+   "sympy__sympy-24102": "rest",
+   "sympy__sympy-24443": "rest",
+   "sympy__sympy-24152": "rest",
+   "sympy__sympy-24661": "import-time",
+   "sympy__sympy-24353": "import-time"
+  },
+  "B3": {
+   "sphinx-doc__sphinx-9829::test/20240820_honeycomb": "import-time",
+   "pydata__xarray-6889::test/20240620_sweagent_claude3.5sonnet": "rest",
+   "pydata__xarray-6889::test/20240820_honeycomb": "rest",
+   "pydata__xarray-6889::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "pytest-dev__pytest-11160::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": "rest",
+   "sphinx-doc__sphinx-9459::test/20250131_amazon-q-developer-agent-20241202-dev": "rest",
+   "sphinx-doc__sphinx-9459::test/20240728_sweagent_gpt4o": "rest",
+   "pydata__xarray-6598::test/20240820_honeycomb": "rest",
+   "pydata__xarray-6857::test/20240820_honeycomb": "import-time",
+   "pydata__xarray-6857::test/20240728_sweagent_gpt4o": "import-time",
+   "pydata__xarray-6857::test/20240620_sweagent_claude3.5sonnet": "import-time",
+   "pydata__xarray-6857::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "pylint-dev__pylint-4970::verified/20250627_agentless_MCTS-Refine-7B": "rest",
+   "pylint-dev__pylint-4970::verified/20241120_artemis_agent": "rest",
+   "pylint-dev__pylint-4970::verified/20240820_honeycomb": "import-time",
+   "sphinx-doc__sphinx-9698::verified/20241023_emergent": "rest",
+   "sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b": "rest",
+   "mwaskom__seaborn-3407::lite/20240925_hyperagent_lite1": "rest",
+   "mwaskom__seaborn-3407::lite/20250515_codartai": "rest",
+   "pytest-dev__pytest-8428::test/20240820_honeycomb": "import-time",
+   "pylint-dev__pylint-4970::verified/20250726_mini-v1.0.0_gemini-2.5-flash": "undecided",
+   "pytest-dev__pytest-11143::lite/20250515_codartai": "rest",
+   "pytest-dev__pytest-11178::test/20240728_sweagent_gpt4o": "import-time",
+   "sphinx-doc__sphinx-9547::test/20250227_sweagent-claude-3-7-20250219": "import-time",
+   "pydata__xarray-6882::test/20240728_sweagent_gpt4o": "rest",
+   "pylint-dev__pylint-4492::test/20240620_sweagent_claude3.5sonnet": "import-time",
+   "pylint-dev__pylint-4492::test/20240728_sweagent_gpt4o": "import-time",
+   "pytest-dev__pytest-11217::test/20240820_honeycomb": "import-time",
+   "sphinx-doc__sphinx-11311::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "pydata__xarray-6461::verified/20241120_artemis_agent": "rest",
+   "pydata__xarray-6461::verified/20240918_lingma-agent_lingma-swe-gpt-7b": "rest",
+   "mwaskom__seaborn-3190::lite/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128": "rest",
+   "mwaskom__seaborn-3190::lite/20250901_entroPO_R2E_QwenCoder30BA3B": "import-time",
+   "mwaskom__seaborn-3190::lite/20240829_Isoform": "rest",
+   "mwaskom__seaborn-3190::test/20250131_amazon-q-developer-agent-20241202-dev": "import-time",
+   "pytest-dev__pytest-11148::lite/20241016_IBM-SWE-1.0": "import-time",
+   "pytest-dev__pytest-11148::lite/20250214_agentless_lite_o3_mini": "rest",
+   "pytest-dev__pytest-11148::lite/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128": "rest",
+   "pydata__xarray-6992::verified/20240918_lingma-agent_lingma-swe-gpt-72b": "rest",
+   "pydata__xarray-6992::verified/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128": "rest",
+   "pydata__xarray-6992::verified/20250807_mini-v1.7.0_gpt-oss-120b": "rest",
+   "pydata__xarray-6992::verified/20240820_honeycomb": "rest",
+   "pylint-dev__pylint-4669::test/20240820_honeycomb": "import-time",
+   "pylint-dev__pylint-4669::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": "rest",
+   "mwaskom__seaborn-3276::test/20240820_honeycomb": "import-time",
+   "mwaskom__seaborn-3276::test/20240728_sweagent_gpt4o": "import-time",
+   "sphinx-doc__sphinx-9673::verified/20240918_lingma-agent_lingma-swe-gpt-7b": "rest",
+   "sphinx-doc__sphinx-9673::verified/20241016_composio_swekit": "rest",
+   "sphinx-doc__sphinx-9673::verified/20250214_agentless_lite_o3_mini": "rest",
+   "pylint-dev__pylint-4339::test/20240820_honeycomb": "import-time",
+   "pylint-dev__pylint-4339::test/20251219_sonar-foundation-agent_claude-opus-4-5": "rest",
+   "pylint-dev__pylint-4339::test/20250227_sweagent-claude-3-7-20250219": "import-time",
+   "pylint-dev__pylint-4339::test/20250131_amazon-q-developer-agent-20241202-dev": "import-time",
+   "mwaskom__seaborn-3187::verified/20241016_epam-ai-run-gpt-4o": "rest",
+   "mwaskom__seaborn-3187::verified/20241002_lingma-agent_lingma-swe-gpt-7b": "rest",
+   "mwaskom__seaborn-3187::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct": "undecided",
+   "mwaskom__seaborn-3187::test/20240820_honeycomb": "import-time",
+   "mwaskom__seaborn-3187::verified/20251210_mini-v1.17.2_kimi-k2-thinking": "import-time",
+   "sphinx-doc__sphinx-10673::verified/20241120_artemis_agent": "undecided",
+   "sphinx-doc__sphinx-10673::verified/20250226_swerl_llama3_70b": "rest",
+   "sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6": "rest",
+   "sphinx-doc__sphinx-10673::verified/20250410_cortexa": "rest",
+   "sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1": "import-time",
+   "pydata__xarray-6386::test/20240820_honeycomb": "import-time",
+   "pydata__xarray-6386::test/20240728_sweagent_gpt4o": "import-time",
+   "pylint-dev__pylint-5231::test/20240620_sweagent_claude3.5sonnet": "import-time",
+   "pylint-dev__pylint-5231::test/20250131_amazon-q-developer-agent-20241202-dev": "import-time",
+   "pylint-dev__pylint-5231::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "pylint-dev__pylint-5231::test/20240820_honeycomb": "import-time",
+   "pylint-dev__pylint-5231::test/20240728_sweagent_gpt4o": "rest",
+   "mwaskom__seaborn-3216::test/20240728_sweagent_gpt4o": "rest",
+   "pydata__xarray-6394::test/20250131_amazon-q-developer-agent-20241202-dev": "rest",
+   "pydata__xarray-6394::test/20240728_sweagent_gpt4o": "import-time",
+   "mwaskom__seaborn-3202::test/20240728_sweagent_gpt4o": "import-time",
+   "sphinx-doc__sphinx-11445::verified/20241125_enginelabs": "import-time",
+   "sphinx-doc__sphinx-11445::verified/20250520_openhands_devstral_small": "rest",
+   "sphinx-doc__sphinx-11445::verified/20250807_mini-v1.7.0_gpt-oss-120b": "import-time",
+   "sphinx-doc__sphinx-11445::lite/20241208_gru": "rest",
+   "pydata__xarray-6744::verified/20241001_nfactorial": "rest",
+   "pydata__xarray-6744::verified/20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022": "rest",
+   "pydata__xarray-6744::verified/20241002_lingma-agent_lingma-swe-gpt-7b": "rest",
+   "pydata__xarray-6744::verified/20251201_mini-v1.17.1_glm-4.6": "rest",
+   "pydata__xarray-6744::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct": "rest",
+   "pylint-dev__pylint-5136::test/20250131_amazon-q-developer-agent-20241202-dev": "import-time",
+   "pydata__xarray-7347::test/20250605_atlassian-rovo-dev": "rest",
+   "sphinx-doc__sphinx-10021::test/20240820_honeycomb": "import-time",
+   "sphinx-doc__sphinx-10021::test/20240620_sweagent_claude3.5sonnet": "import-time",
+   "pydata__xarray-7101::test/20240820_honeycomb": "import-time",
+   "pydata__xarray-7101::test/20240728_sweagent_gpt4o": "rest",
+   "sphinx-doc__sphinx-10360::test/20240728_sweagent_gpt4o": "rest",
+   "sphinx-doc__sphinx-10360::test/20240820_honeycomb": "import-time",
+   "pydata__xarray-7150::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "pydata__xarray-7150::test/20240728_sweagent_gpt4o": "import-time",
+   "sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20": "import-time",
+   "sphinx-doc__sphinx-10323::verified/20250616_Skywork-SWE-32B+TTS_Bo8": "import-time",
+   "sphinx-doc__sphinx-10323::verified/20250112_ugaiforge": "rest",
+   "pydata__xarray-7120::test/20240820_honeycomb": "rest",
+   "pydata__xarray-4879::test/20250131_amazon-q-developer-agent-20241202-dev": "import-time",
+   "pydata__xarray-4879::test/20240728_sweagent_gpt4o": "rest",
+   "pydata__xarray-6938::verified/20241125_enginelabs": "rest",
+   "pydata__xarray-6938::verified/20240820_epam-ai-run-gpt-4o": "undecided",
+   "sphinx-doc__sphinx-9997::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "rest",
+   "sphinx-doc__sphinx-9997::test/20250605_atlassian-rovo-dev": "import-time",
+   "pydata__xarray-6599::test/20250131_amazon-q-developer-agent-20241202-dev": "rest",
+   "pydata__xarray-6599::verified/20241125_enginelabs": "rest",
+   "pydata__xarray-6599::verified/20250228_epam-ai-run-claude-3-5-sonnet": "rest",
+   "pydata__xarray-6599::verified/20240820_honeycomb": "rest",
+   "pydata__xarray-6599::test/20240728_sweagent_gpt4o": "rest",
+   "pydata__xarray-7391::test/20240820_honeycomb": "import-time",
+   "pydata__xarray-7391::test/20240728_sweagent_gpt4o": "rest",
+   "pydata__xarray-7393::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20": "undecided",
+   "pydata__xarray-7393::verified/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128": "rest",
+   "pydata__xarray-7393::verified/20240728_sweagent_gpt4o": "rest",
+   "pydata__xarray-7393::verified/20241125_marscode-agent-dev": "rest",
+   "pydata__xarray-7393::verified/20250715_qodo_command": "rest",
+   "sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR": "rest",
+   "sphinx-doc__sphinx-9591::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct": "import-time",
+   "sphinx-doc__sphinx-9591::verified/20240924_solver": "rest",
+   "sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16": "rest",
+   "pydata__xarray-6721::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20": "rest",
+   "pydata__xarray-6721::verified/20250726_mini-v1.0.0_gemini-2.0-flash": "import-time",
+   "sphinx-doc__sphinx-9602::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "rest",
+   "sphinx-doc__sphinx-9602::verified/20251124_mini-v1.16.0_claude-opus-4-5-20251101": "rest",
+   "sphinx-doc__sphinx-9602::test/20250227_sweagent-claude-3-7-20250219": "rest",
+   "sphinx-doc__sphinx-9602::verified/20240918_lingma-agent_lingma-swe-gpt-72b": "import-time",
+   "sphinx-doc__sphinx-10353::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "pydata__xarray-6999::test/20240820_honeycomb": "import-time",
+   "pydata__xarray-6999::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "rest",
+   "pydata__xarray-6999::test/20240728_sweagent_gpt4o": "rest",
+   "pydata__xarray-6999::test/20240620_sweagent_claude3.5sonnet": "rest",
+   "pydata__xarray-6601::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": "rest",
+   "pydata__xarray-6798::test/20251219_sonar-foundation-agent_claude-opus-4-5": "import-time",
+   "pydata__xarray-6798::test/20240728_sweagent_gpt4o": "import-time",
+   "pydata__xarray-6798::test/20240620_sweagent_claude3.5sonnet": "rest",
+   "pydata__xarray-6798::test/20250227_sweagent-claude-3-7-20250219": "import-time",
+   "pydata__xarray-6798::test/20240820_honeycomb": "import-time",
+   "sphinx-doc__sphinx-11503::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "sphinx-doc__sphinx-11503::test/20250131_amazon-q-developer-agent-20241202-dev": "import-time",
+   "sphinx-doc__sphinx-11503::test/20240620_sweagent_claude3.5sonnet": "import-time",
+   "sphinx-doc__sphinx-10451::lite/20240811_gru": "rest",
+   "sphinx-doc__sphinx-10451::test/20251027_salesforce_SAGE": "import-time",
+   "sphinx-doc__sphinx-10451::lite/20240725_opendevin_codeact_v1.8_claude35sonnet": "undecided",
+   "sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev": "rest",
+   "sphinx-doc__sphinx-9931::test/20240620_sweagent_claude3.5sonnet": "import-time",
+   "sphinx-doc__sphinx-9658::verified/20250629_deepswerl_r2eagent_tts": "rest",
+   "sphinx-doc__sphinx-9658::verified/20250725_sweagent_devstral_small_2507": "rest",
+   "sphinx-doc__sphinx-9658::verified/20250511_sweagent_lm_32b": "rest",
+   "sphinx-doc__sphinx-9658::verified/20241001_nfactorial": "rest",
+   "sphinx-doc__sphinx-10325::lite/20240925_hyperagent_lite1": "import-time",
+   "sphinx-doc__sphinx-10325::lite/20240725_opendevin_codeact_v1.8_claude35sonnet": "import-time",
+   "sphinx-doc__sphinx-11510::verified/20241212_epam-ai-run-claude-3-5-sonnet": "import-time",
+   "sphinx-doc__sphinx-11510::verified/20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022": "rest",
+   "sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5": "import-time",
+   "sphinx-doc__sphinx-11316::test/20250131_amazon-q-developer-agent-20241202-dev": "rest",
+   "sphinx-doc__sphinx-9902::test/20240820_honeycomb": "import-time",
+   "sphinx-doc__sphinx-9902::test/20240728_sweagent_gpt4o": "import-time",
+   "sphinx-doc__sphinx-10435::test/20240728_sweagent_gpt4o": "import-time",
+   "sphinx-doc__sphinx-10435::test/20240820_honeycomb": "import-time",
+   "sphinx-doc__sphinx-10435::verified/20251110_frogmini-14b": "rest",
+   "sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano": "rest",
+   "sphinx-doc__sphinx-9982::test/20240820_honeycomb": "import-time",
+   "sympy__sympy-21313::test/20240820_honeycomb": "import-time",
+   "sympy__sympy-20916::verified/20250725_sweagent_devstral_small_2507": "import-time",
+   "sympy__sympy-20801::verified/20250520_openhands_devstral_small": "rest",
+   "sympy__sympy-20801::verified/20250901_entroPO_R2E_QwenCoder30BA3B": "rest",
+   "sympy__sympy-20801::verified/20241120_artemis_agent": "import-time",
+   "sympy__sympy-23117::lite/20250207_aegis_o3mini": "undecided",
+   "sympy__sympy-23117::test/20240620_sweagent_claude3.5sonnet": "rest",
+   "sympy__sympy-21567::test/20240728_sweagent_gpt4o": "import-time",
+   "sympy__sympy-21567::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": "rest",
+   "sympy__sympy-22773::test/20240728_sweagent_gpt4o": "import-time",
+   "sympy__sympy-21596::verified/20241023_emergent": "import-time",
+   "sympy__sympy-21596::verified/20250117_wandb_programmer_o1_crosscheck5": "import-time",
+   "sympy__sympy-21596::verified/20241030_nfactorial": "import-time",
+   "sympy__sympy-24213::verified/20240820_epam-ai-run-gpt-4o": "rest",
+   "sympy__sympy-24213::lite/20240728_sweagent_gpt4o": "rest",
+   "sympy__sympy-24213::verified/20250527_amazon.nova-premier-v1.0": "rest",
+   "sympy__sympy-24562::verified/20250110_blackboxai_agent_v1.1": "rest",
+   "sympy__sympy-24562::verified/20241113_nebius-search-open-weight-models-11-24": "rest",
+   "sympy__sympy-23808::test/20250227_sweagent-claude-3-7-20250219": "rest",
+   "sympy__sympy-23808::test/20250131_amazon-q-developer-agent-20241202-dev": "import-time",
+   "sympy__sympy-24066::verified/20250527_amazon.nova-premier-v1.0": "rest",
+   "sympy__sympy-24066::verified/20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor": "rest",
+   "sympy__sympy-24066::lite/20250619_KGCompass_claude-3.5-sonnet-20241022": "rest",
+   "sympy__sympy-24066::lite/20240811_gru": "rest",
+   "sympy__sympy-24066::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct": "import-time",
+   "sympy__sympy-23262::verified/20241002_lingma-agent_lingma-swe-gpt-72b": "rest",
+   "sympy__sympy-23262::verified/20241105_nfactorial": "undecided",
+   "sympy__sympy-23262::verified/20240728_sweagent_gpt4o": "rest",
+   "sympy__sympy-23534::verified/20240918_lingma-agent_lingma-swe-gpt-72b": "rest",
+   "sympy__sympy-21286::test/20240620_sweagent_claude3.5sonnet": "rest",
+   "sympy__sympy-21286::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": "rest",
+   "sympy__sympy-21286::test/20250131_amazon-q-developer-agent-20241202-dev": "rest",
+   "sympy__sympy-21286::test/20240820_honeycomb": "rest",
+   "sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev": "rest",
+   "sympy__sympy-21379::verified/20250726_mini-v1.0.0_gemini-2.5-pro": "rest",
+   "sympy__sympy-21379::verified/20240820_epam-ai-run-gpt-4o": "import-time",
+   "sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro": "undecided",
+   "sphinx-doc__sphinx-10757::test/20240620_sweagent_claude3.5sonnet": "import-time",
+   "sympy__sympy-24213::verified/20241016_epam-ai-run-gpt-4o": "import-time",
+   "sympy__sympy-24661::verified/20250110_blackboxai_agent_v1.1": "import-time",
+   "sympy__sympy-24661::verified/20241212_google_jules_gemini_2.0_flash_experimental": "import-time",
+   "sympy__sympy-24661::verified/20241106_navie-2-gpt4o-sonnet": "rest",
+   "sphinx-doc__sphinx-10449::verified/20241025_composio_swekit": "rest",
+   "sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b": "import-time",
+   "sphinx-doc__sphinx-10449::verified/20241120_artemis_agent": "rest",
+   "sphinx-doc__sphinx-10449::verified/20240920_solver": "rest",
+   "sphinx-doc__sphinx-10449::verified/20250112_ugaiforge": "rest",
+   "pydata__xarray-7233::verified/20241022_tools_claude-3-5-haiku": "rest",
+   "pydata__xarray-7233::verified/20250726_mini-v1.0.0_gemini-2.0-flash": "undecided",
+   "pydata__xarray-7233::verified/20241002_lingma-agent_lingma-swe-gpt-7b": "rest",
+   "pydata__xarray-7112::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": "rest",
+   "pydata__xarray-7112::test/20240728_sweagent_gpt4o": "import-time",
+   "pydata__xarray-7112::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "pydata__xarray-7229::verified/20240920_solver": "import-time",
+   "pydata__xarray-7229::verified/20250726_mini-v1.0.0_gemini-2.0-flash": "undecided",
+   "pydata__xarray-7229::verified/20241212_google_jules_gemini_2.0_flash_experimental": "import-time",
+   "pydata__xarray-7229::verified/20241105_nfactorial": "rest",
+   "pydata__xarray-7229::verified/20250726_mini-v1.0.0_gemini-2.5-flash": "rest",
+   "sphinx-doc__sphinx-10137::test/20250227_sweagent-claude-3-7-20250219": "rest",
+   "pydata__xarray-7400::test/20250227_sweagent-claude-3-7-20250219": "import-time",
+   "pydata__xarray-7400::test/20240820_honeycomb": "import-time",
+   "pydata__xarray-7400::test/20250131_amazon-q-developer-agent-20241202-dev": "import-time",
+   "pydata__xarray-7400::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "pydata__xarray-7400::test/20240620_sweagent_claude3.5sonnet": "import-time",
+   "sphinx-doc__sphinx-11109::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "rest",
+   "sphinx-doc__sphinx-11109::test/20250605_atlassian-rovo-dev": "rest",
+   "sphinx-doc__sphinx-11109::test/20250227_sweagent-claude-3-7-20250219": "rest",
+   "sphinx-doc__sphinx-11109::test/20240820_honeycomb": "import-time",
+   "sphinx-doc__sphinx-10207::test/20240820_honeycomb": "import-time",
+   "sphinx-doc__sphinx-10481::test/20240728_sweagent_gpt4o": "rest",
+   "sphinx-doc__sphinx-10481::test/20240820_honeycomb": "import-time",
+   "sphinx-doc__sphinx-10807::test/20240820_honeycomb": "import-time",
+   "sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet": "import-time",
+   "sphinx-doc__sphinx-10807::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": "import-time",
+   "sphinx-doc__sphinx-9828::test/20240820_honeycomb": "import-time",
+   "sphinx-doc__sphinx-9828::test/20240728_sweagent_gpt4o": "import-time",
+   "sphinx-doc__sphinx-11544::test/20240728_sweagent_gpt4o": "import-time",
+   "sympy__sympy-24152::test/20240620_sweagent_claude3.5sonnet": "import-time",
+   "sympy__sympy-24152::lite/20250515_codartai": "rest",
+   "sympy__sympy-24152::lite/20250214_agentless_lite_o3_mini": "rest",
+   "sympy__sympy-21055::lite/20240725_opendevin_codeact_v1.8_claude35sonnet": "import-time",
+   "sympy__sympy-21627::lite/20250104_patched_codes_claude-3.5-sonnet-20241022": "import-time",
+   "sympy__sympy-21271::test/20240820_honeycomb": "rest",
+   "sympy__sympy-21271::test/20250227_sweagent-claude-3-7-20250219": "rest",
+   "sympy__sympy-20741::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "sympy__sympy-20741::test/20240620_sweagent_claude3.5sonnet": "import-time",
+   "sympy__sympy-21370::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": "import-time",
+   "sympy__sympy-21370::test/20240728_sweagent_gpt4o": "rest",
+   "sympy__sympy-22236::test/20240820_honeycomb": "import-time",
+   "sympy__sympy-22236::test/20250605_atlassian-rovo-dev": "rest",
+   "sympy__sympy-24539::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct": "undecided",
+   "sympy__sympy-23296::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "sympy__sympy-23296::test/20240620_sweagent_claude3.5sonnet": "import-time",
+   "sympy__sympy-21432::test/20240728_sweagent_gpt4o": "rest",
+   "sympy__sympy-22714::verified/20240918_lingma-agent_lingma-swe-gpt-72b": "rest",
+   "sympy__sympy-22714::verified/20240620_sweagent_claude3.5sonnet": "rest",
+   "sympy__sympy-22714::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20": "rest",
+   "sympy__sympy-22714::lite/20241203_KortixAI-AgentPress-sonnet-20241022": "rest",
+   "sympy__sympy-22914::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct": "import-time",
+   "sympy__sympy-22914::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20": "import-time",
+   "sympy__sympy-22914::verified/20241001_nfactorial": "undecided",
+   "sympy__sympy-24661::verified/20250726_mini-v1.0.0_gemini-2.0-flash": "import-time",
+   "sympy__sympy-23950::verified/20240820_epam-ai-run-gpt-4o": "import-time",
+   "sympy__sympy-23950::verified/20240918_lingma-agent_lingma-swe-gpt-7b": "rest",
+   "sympy__sympy-24723::test/20240728_sweagent_gpt4o": "rest",
+   "sympy__sympy-23191::lite/20240908_infant_gpt4o": "rest",
+   "sympy__sympy-23191::test/20240820_honeycomb": "import-time",
+   "sympy__sympy-23191::lite/20241207_kodu_sonnet_v1": "import-time",
+   "sympy__sympy-23824::verified/20241001_nfactorial": "rest",
+   "sympy__sympy-20801::verified/20250627_agentless_MCTS-Refine-7B": "rest",
+   "sympy__sympy-23534::verified/20240920_solver": "import-time",
+   "sympy__sympy-21847::verified/20250807_mini-v1.7.0_gpt-oss-120b": "import-time",
+   "sympy__sympy-21379::lite/20240806_SuperCoder2.0": "import-time",
+   "sympy__sympy-22840::lite/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128": "rest",
+   "sympy__sympy-22840::lite/20241203_KortixAI-AgentPress-sonnet-20241022": "import-time",
+   "sympy__sympy-22840::lite/20241202_agentless-1.5_claude-3.5-sonnet-20241022": "rest",
+   "sympy__sympy-22840::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": "rest",
+   "sympy__sympy-22840::lite/20241220_PatchKitty-0.9_claude-3.5-sonnet-20241022": "rest",
+   "sympy__sympy-22456::verified/20250522_tools_claude-4-opus": "import-time",
+   "sympy__sympy-22456::verified/20250214_agentless_lite_o3_mini": "rest",
+   "sympy__sympy-21101::test/20240728_sweagent_gpt4o": "rest",
+   "sympy__sympy-21101::test/20250227_sweagent-claude-3-7-20250219": "import-time",
+   "sympy__sympy-21101::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "sympy__sympy-21101::test/20240820_honeycomb": "rest",
+   "sympy__sympy-21101::test/20250131_amazon-q-developer-agent-20241202-dev": "rest",
+   "sympy__sympy-21171::lite/20240829_Isoform": "import-time",
+   "sympy__sympy-21171::lite/20241111_codeshelltester_gpt4o": "import-time",
+   "sympy__sympy-21436::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": "import-time",
+   "sympy__sympy-21930::verified/20241212_epam-ai-run-claude-3-5-sonnet": "rest",
+   "sympy__sympy-21930::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct": "undecided",
+   "sympy__sympy-21930::verified/20250520_openhands_devstral_small": "rest",
+   "sympy__sympy-21930::verified/20241120_artemis_agent": "import-time",
+   "sympy__sympy-21614::lite/20241117_reproducedRG_gpt4o": "import-time",
+   "sympy__sympy-21586::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "rest",
+   "sympy__sympy-21586::test/20240728_sweagent_gpt4o": "rest",
+   "sympy__sympy-21586::test/20240820_honeycomb": "rest",
+   "sympy__sympy-22706::test/20240820_honeycomb": "rest",
+   "sympy__sympy-22080::verified/20250405_amazon-q-developer-agent-20250405-dev": "rest",
+   "sympy__sympy-22080::verified/20251110_frogboss-32b": "import-time",
+   "sympy__sympy-22080::verified/20250930_zai_glm4-6": "import-time",
+   "sympy__sympy-22080::verified/20240728_sweagent_gpt4o": "import-time",
+   "sympy__sympy-22080::verified/20250807_mini-v1.7.0_gpt-5-nano": "import-time",
+   "sympy__sympy-22402::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "import-time",
+   "sympy__sympy-22740::test/20240820_honeycomb": "rest",
+   "sympy__sympy-24443::verified/20250726_mini-v1.0.0_gemini-2.5-pro": "rest",
+   "sympy__sympy-24370::test/20240728_sweagent_gpt4o": "import-time",
+   "sympy__sympy-21952::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "rest",
+   "sympy__sympy-21932::test/20240620_sweagent_claude3.5sonnet": "import-time",
+   "sympy__sympy-21932::test/20240728_sweagent_gpt4o": "import-time",
+   "sympy__sympy-21932::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": "rest",
+   "sympy__sympy-21932::test/20240820_honeycomb": "import-time",
+   "sympy__sympy-21932::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": "rest",
+   "sympy__sympy-24909::test/20240728_sweagent_gpt4o": "import-time",
+   "sympy__sympy-22456::verified/20241016_epam-ai-run-gpt-4o": "import-time",
+   "sympy__sympy-22456::verified/20240620_sweagent_claude3.5sonnet": "import-time",
+   "sympy__sympy-22714::verified/20250527_amazon.nova-premier-v1.0": "rest",
+   "sympy__sympy-22402::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": "rest",
+   "sympy__sympy-23413::test/20240820_honeycomb": "import-time",
+   "sympy__sympy-23413::verified/20240728_sweagent_gpt4o": "import-time",
+   "sympy__sympy-22098::test/20240820_honeycomb": "import-time"
+  }
+ }
+}

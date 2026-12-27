@@ -1,0 +1,6158 @@
+{
+ "by_project": {
+  "b1:dask": {
+   "none | F | not all": 48,
+   "none | F | all selected": 1,
+   "none | S | not all": 49
+  },
+  "b1:datasette": {
+   "none | F | not all": 51,
+   "none | F | all selected": 1,
+   "none | S | not all": 51,
+   "none | S | all selected": 1
+  },
+  "b1:loguru": {
+   "none | F | not all": 38,
+   "none | F | all selected": 12,
+   "none | S | not all": 44,
+   "none | S | all selected": 6
+  },
+  "b1:pvlib": {
+   "none | F | not all": 50,
+   "none | S | not all": 50
+  },
+  "b1:pygments": {
+   "none | F | not all": 52,
+   "none | S | not all": 52
+  },
+  "b1:pylint": {
+   "none | F | not all": 50,
+   "none | S | not all": 50
+  },
+  "b1:seaborn": {
+   "none | F | not all": 49,
+   "none | F | all selected": 1,
+   "none | S | not all": 50
+  },
+  "b1:sphinx": {
+   "none | F | not all": 48,
+   "none | F | all selected": 2,
+   "none | S | not all": 50
+  },
+  "b1:sqlalchemy": {
+   "none | F | not all": 10,
+   "none | F | all selected": 2,
+   "none | S | not all": 10,
+   "none | S | all selected": 2
+  },
+  "b1:sqlglot": {
+   "none | F | not all": 52,
+   "none | S | not all": 52
+  },
+  "b1:sympy": {
+   "-m | F | not all": 50,
+   "-m | S | not all": 50
+  },
+  "b1:xarray": {
+   "none | F | not all": 15,
+   "none | S | not all": 15
+  },
+  "b1b:mwaskom__seaborn": {
+   "none | R | not all": 20
+  },
+  "b1b:pallets__flask": {
+   "none | R | not all": 10
+  },
+  "b1b:pydata__xarray": {
+   "none | R | not all": 107
+  },
+  "b1b:pylint-dev__pylint": {
+   "-m | R | not all": 4,
+   "-m | R | all selected": 15,
+   "none | R | not all": 21
+  },
+  "b1b:pytest-dev__pytest": {
+   "none | R | not all": 1,
+   "none | R | all selected": 5
+  },
+  "b1b:sphinx-doc__sphinx": {
+   "none | R | not all": 85
+  },
+  "heldout-check:networkx": {
+   "none | F | not all": 3,
+   "none | S | not all": 3
+  },
+  "heldout-check:packaging": {
+   "-m | F | not all": 1,
+   "-m | F | all selected": 1,
+   "-m | S | not all": 1,
+   "-m | S | all selected": 1
+  },
+  "heldout:networkx": {
+   "none | F | not all": 6,
+   "none | S | not all": 6
+  }
+ },
+ "rows": {
+  "b1:dask": [
+   {
+    "id": "0194ef495f50",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "913026f87bda",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "02a9e8548728",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ef1c0131b62f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7df5674fe31f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "c2a73036ca68",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "c8ef947bd38e",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "a10e2acf53ad",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "20d7d4d45e15",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "9606e8806110",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f30bb4990206",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "267272a71604",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7751beb21807",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f7a40bab22e6",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "001f4d0aa614",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f6bd58581379",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8639b6e7edbb",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "233d8d6e57ef",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "3a810721c0d6",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "1e3bca3306f1",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "37f468772370",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "52c361ec8625",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "5e96d5f1b5bb",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "bb3302e8ddae",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "6b27fbaabe50",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7073bd348ab1",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "500bdadfba82",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "cf5bf12850c3",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "285c96f9f4a3",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "46dcabb0eeae",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "035e05a330e7",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "3801bedc7c71",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "5aaeb8cbed2e",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "14f5a90e5628",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ef66102072b5",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "bd14af0a9757",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f1595e9338bd",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "4914f2f58df7",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ba63b71b6ae6",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8f730a3a395e",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "fe4abb9bac7e",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "46751674abfc",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "d1bea3f3cafe",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "271d2ae36355",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "13d7c513b102",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f704b959d251",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "9f2d9046a29c",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "279448836b98",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "5008e1f3b109",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-v -rsfE --durations=10 --color=yes --cov-config=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   }
+  ],
+  "b1:datasette": [
+   {
+    "id": "c435a8003069",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "e1a4e036355d",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "90f2f1910f26",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "5c9aa3e52ae3",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "287e8ba3b298",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "b80535c48a21",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8614bb777992",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "9cdf95ac2c47",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "d2098e9f84f3",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "6dd5297b3429",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "4bf30aaf8e83",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "920adc6880c0",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "cca08d288640",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "b338c6f5f6b3",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "f70edbfa6001",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "d334539a1e2d",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "e429bd2efa5c",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "a8e13cc489b4",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "d0836ddedc50",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8e17729ff3cd",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "aa8c2e36f73b",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "d9f9ed50276f",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "25886343588b",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "05ca128c0286",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "daf1989ebe95",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "caf238aac86e",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "926c6ed2cbc7",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "faff4c8820b2",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "82ed8d47f9c4",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "784695aea6dc",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "15388328307d",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "92c7d4b60888",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "3f8d8417f6ac",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "506c4bb522e8",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "95dc7f90701e",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7deb302aea0f",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "34a7c28ba38b",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "83cef452ea76",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "d9457d782e0f",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "29a2e6605d5f",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "9bce2eec7c2b",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "2eb2571fee3d",
+    "addopts": [
+     [
+      "pytest.ini",
+      "--ignore=ignored"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "266eaddb7370",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "df4c0fde0f96",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "27b7240f3048",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "374b194ff51b",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "0c317785806d",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5e7cdaabbdda",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "e036907fc38f",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "628cec8f0cd4",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "c6ba7b3298a5",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "ceef35162265",
+    "addopts": [],
+    "flags": []
+   }
+  ],
+  "b1:loguru": [
+   {
+    "id": "dcf42d962567",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "9311c763bb35",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "80f05fd2635a",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "46fd1b3c5911",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "636666265c63",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "31d02f046d45",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "a486a6c00459",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "a068c14ba6a5",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "24c551305fbe",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "dfe9607a233f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "148da56181a1",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "3ace6db5a8d7",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "258326b74776",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7748b6cde698",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "bc2ec9abe928",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7608a014df0f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "92952b912c6e",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "940b7cfea0be",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "268bd3c1638b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "6af1cafaa258",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "3a901de465b0",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8c3c8e45448b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "11cc211966bb",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ed0daf8b6368",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "06e0d3adfed7",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ab33cc010112",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ef12cbbaf54f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7455a070e557",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f3830e1cc6e2",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "b2a5f7328b7f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7b6f6e3741ee",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ab794fe877ae",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "6219f2ffea51",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8a4e85993a64",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "76355dd97ce6",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "83c9d118999f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "91e3646e8c0f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "08e7ccc8c77b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "620772ad0209",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "280e584e9403",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "296af975d854",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "5f3c3e96878e",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "57dbda17cf7d",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "c490ce0534c6",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "b64e1d537ffb",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "2f7007afcba2",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "e17479bd0701",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f64b9e37ab23",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8854a12c8a61",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "2e789f7a4bc8",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-l"
+     ]
+    ],
+    "flags": []
+   }
+  ],
+  "b1:pvlib": [
+   {
+    "id": "4b2580158725",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "432c3b32bb7f",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "0b6e1690a600",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "7fb818b43f97",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "1428b6b33b65",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "2093264f6f5e",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "f33be832ec46",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "e711e9e78da0",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "15d09111e219",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "6e6a71bd32d5",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "4ef281386778",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "c1633dfcc4b4",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "ded286719f3e",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "73b828da980f",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "72404a872a28",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "258f78f61c3c",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "b70fb0f70d0a",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "b4916e11dd9a",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "ae7de9738e97",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "c18c79670528",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "7e34a320c450",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "496b56819977",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "cb8be876664c",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "bedd9e13e396",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "904faee333fd",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5be6b7f7a02f",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "49528aa33d2b",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "e4d3aa4f3065",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "b8c56c5e725e",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "59d2e8ed7d7a",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "2aa17b4f0bfd",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "a994fb7e633e",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "bc67019578db",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "90af1f286f6e",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "40a213b74174",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "9f5ac3f19d81",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "56911eea9905",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "665a076ca7a9",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "47b8df2ad5fc",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "a89e3c46ca27",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "3b352617b673",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "7b7e3c7b25c9",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "3bc67a23898f",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "d7023536c414",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "62535f8cf5cc",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "908d3da1f898",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "39867da0c6d3",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "41d6022c2779",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "74ded020440f",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5953f82f30df",
+    "addopts": [],
+    "flags": []
+   }
+  ],
+  "b1:pygments": [
+   {
+    "id": "d8f14cb39502",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "bd225771e856",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "d3441d00a334",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "82e3442fa3c7",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5b57beacc211",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5b7a089b1578",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "86ee7c61a533",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "b6aaaca75fd3",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "6ea4ac519233",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "f1a91515811a",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "7701d32e4647",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "ce720cb81614",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "2cad26420584",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "f7c11a0ff910",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "a21449839c91",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "4a8a7b2c28b4",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "857e46ae5bf7",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "a43b45dcf081",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "9992e0992ad2",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "aabba32860b5",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "bc57a65d6154",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "6a7aa837d500",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "7a45519e886f",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "e1d0cd038c7e",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "8c7866d2265d",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "6c2cf2819a23",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "38c6c59e3f7e",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "7de59ba70ca4",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "7c1961504980",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "53750ec8def2",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "dab45b6e440a",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "ba6c1d6d6c15",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "fa42af4eba48",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "312dd03fafbb",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "19c581704c46",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "6a62df1d1fc7",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "8549c5a79686",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "2f0d713b396d",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "57c372782935",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "f05190042c19",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "ee289546df0a",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "9c436b34ccaf",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "1d0e749f63a3",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "8882fe3238a3",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "8cc5e980a06f",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "c97c0b54f58d",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5b198488bb33",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "85ded1d005aa",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "a0204f6906bb",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "28e58aa93c0d",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "760627e5455f",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "328319ca3481",
+    "addopts": [],
+    "flags": []
+   }
+  ],
+  "b1:pylint": [
+   {
+    "id": "38b63ac1d9c1",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "2bb1a4494899",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "512c8bee6cd2",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "bf9056e22741",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f98805e130f5",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "48473141e7bd",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "6faf5b4da54f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "1812899d04b5",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "0e406c1fa7a9",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ad14b5bf9f2e",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "25a0f9e03dac",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "58092f5273a8",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8a041aa9574b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "d4ef72cf2f90",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8d4c687fc411",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "44740e5e5cdd",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "945880e00d06",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "0a1044b1d06c",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "1e0844804b87",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "5f26f32c8eac",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "e6cbd41e9322",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "9a6168d3041b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "cd7c012ea726",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7422cf32b1cf",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "77481a6e36fa",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "a0c180dbb02b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "eb0cf8af6fbb",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "d69d13a459d7",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "cb3f1a456d06",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "eb1658e7efa6",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "31cf98e81f24",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "d9927e4c1471",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ba26b715e1cf",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "d363fca11072",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "c66868215665",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "553fd50d7c9b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "78666e488de1",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "21cf77eb4e4c",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "c23674554a7f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "447124279d69",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7d6f3f230e03",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "d396616db599",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "3356e5eac652",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ed5963235706",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "b0c50ba7bc2e",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "a964b20b3a50",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7f5e9965f01a",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "52cad2e91896",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "85c8f50f7803",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "9e72867c1ac4",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   }
+  ],
+  "b1:seaborn": [
+   {
+    "id": "af613f1db95e",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "b3e6b8d62194",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "20db4d4e14f9",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "01fddcfa8724",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "74a83017fd41",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "fbc44d57b34d",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "65d8692070aa",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "c8459c28da68",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "d657c54add9e",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "d00a27df7501",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "acbb9cf8d447",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "aa3da42a006e",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "2bb945c01ad0",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "cfa74b4c1ab0",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "785708f4a4b5",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "f0b48e891a1b",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "eb0b5cc1c331",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "238603658164",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "67a777a54dd1",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "3d3d715989d1",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "ce02525ef40f",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "082486d8505c",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "e71d95b661a0",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "c01e103d79de",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "9af5cfe3cf4b",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "6b9e2fb93ba3",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "4888797c7aa9",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "877ca7c0d516",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "ea51c41b51e3",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "7e3da70b6b33",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "056413d7393e",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "45a098fd254b",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "d767578eceaf",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5023f2ee885a",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "58cf6285d729",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "9049ddd2e767",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "07711372d1b7",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "0a64c1aec2ec",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "ff446eef75f8",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "1f7882018229",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "cbac948ef6ee",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "92c22bc69955",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "782b71ee81ba",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "a8b6cac4c829",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "2a469a2f5f3b",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "9a2196d42a53",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "03d703b80f0f",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "2c115ed7626a",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "7aed2a044ce2",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "385e54676ca1",
+    "addopts": [],
+    "flags": []
+   }
+  ],
+  "b1:sphinx": [
+   {
+    "id": "f265d50a14e9",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "9664829e1baa",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "44a98961b281",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "5e0b3ef9e17b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8923f086769e",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f224e043bc42",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f1941789674e",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "dcfaa98e8072",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ff3e1d23e308",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7121e990e418",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "90192fc7635d",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "465b758a35f6",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "54e80f70ae29",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8c86bad0ef0f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "6127d76bb470",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "796a5722e080",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "245dea0911d5",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "342b30e1de39",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "c76c2ad63c17",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f578eedb106f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "046151a2d5ae",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "99e5ccb22f60",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "10a7a6c56919",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "e281d26b5e7f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "2e8cedb8b616",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "a4a8accbd5c5",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "b5870e6904d4",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "fd32eb54dc6c",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "fdf5411c1c32",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "de745a9eaa2c",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "08c7ee36cf56",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "83442bee4b16",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "4d2bd1e86243",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "e3175f44778c",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "11a0ddca44fe",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8dd7a23feceb",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "2b5c693c86cf",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f3e8999a5336",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ad3f3cc062ed",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "4c89a82c1db1",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "c58caeffd71a",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "3dec8620aea3",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "1156555fcc63",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "9203f2ff3e2e",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "6083b5a550d0",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7993a8b36a09",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "bb6b79b67160",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "fcc9ca037d53",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "6de23cd95e4b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f7b98a03c631",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --import-mode=prepend --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   }
+  ],
+  "b1:sqlalchemy": [
+   {
+    "id": "10f4d1e2d706",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "69e49c9c07e4",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "a4ceb755ab60",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "cab7d900f624",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "6721d16d5ff2",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ca87553c6aa3",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8301becbe64b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "cf951a246eab",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "93b3ac6aba15",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "c106d6c487b1",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "092caa5d1b80",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "ac3deaea1e2f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--tb native -v -r sfxX --maxfail=250 -p warnings -p logging --strict-markers"
+     ]
+    ],
+    "flags": []
+   }
+  ],
+  "b1:sqlglot": [
+   {
+    "id": "f8606fe8f97a",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "818483464bf5",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "30958d61522b",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "d5d436bc3203",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "ee7567c86d9a",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "51587ffdecfc",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "a980f017130a",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "f337c70ee426",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "fc4964bbe8a8",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "0ceaf1319e65",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "b12b50fc0687",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "268ad021b8bf",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "06fdfb4d20b0",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "fdc0339b219d",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "c7778cf56d90",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "cb5d8da1bac8",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "7f1cf60c8848",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "f2b81bfb2d2c",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "022bb41fc5f9",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "aa64321744bc",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "b7e515399a58",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "3096a591d65b",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "e1e0d2e52f45",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "48beaa64b8d3",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5b7b413451e2",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "fc8178edd3e4",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "50d7ce4a9808",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "74d8bec7ddbd",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "7fb054f17f0b",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5e6887adc805",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "a6698b765b00",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "b65592b45831",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "1d2a99b9cc0a",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "13463de608e9",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "db3931c8bac7",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "15a77f1d89c3",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5d997d94d804",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "6aeb6a0ab705",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "f5dd70bff7eb",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "af9915fa4cc1",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "6de29fdce762",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "e3ed74860fd5",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "971d004474ff",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "c7957e8c867e",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "47b94d424a05",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "a7fcf9e07f53",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "8a713b6e4969",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "bffcdefc16b0",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5fc93a9eab14",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5fe5606b905f",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5cc5ef046e82",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "49d6ed436647",
+    "addopts": [],
+    "flags": []
+   }
+  ],
+  "b1:sympy": [
+   {
+    "id": "1bc499bbceab",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "4cb405cef58f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "776d5121f4f6",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "16872fde0eca",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "5aed8933df46",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "51eae550327c",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "d5d4d8e4ddf2",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "bc241b0cfb6d",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "4bbd566c7646",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "fe5acc309a24",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "97581bd18d82",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "4e6ac53cf8e2",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "5604379da4a3",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "a85059832a9e",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "6b00a6475243",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "a9129a848fa7",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "d10bf4a174b2",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "d854b099d01c",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "8e48eb8dfb4d",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "6ad5ad51ba07",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "a1dd0d7dcdd8",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "1ae71856a825",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "c9ae67e4219e",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "4a092029634b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "44a481f368ef",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "93dae60ec52b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "91ecd9e70435",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "8fcd3ac17435",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "1b4e606898d8",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "d8c57107dfde",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "9173d613a048",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "f340d66ac765",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "f08d10cd2d88",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "cf7fec37fe80",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "77dde9dddd5c",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "09f466791138",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "363f2937d49f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "155ebb1e5580",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "a72317f519ff",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "d9f3ccf17f38",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "ec45be7510a4",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "a96ca753d206",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "d3efb6dd3d1b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "13bb6ab638b2",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "e61f3b326ac2",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "e44d917e3621",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "1c03ff526461",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "742fd88e8c0b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "0fce2fcd7b95",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "2149e26627df",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-m 'not slow and not tooslow'"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   }
+  ],
+  "b1:xarray": [
+   {
+    "id": "97fb90b2711c",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f95bd2d3bc55",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "5c396407ef01",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "8796d55a8506",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "f1738a0d276b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "c19aa4faf678",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "4d0300e00c5f",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "24e83ac253d2",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "99a1ad2144cf",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "5f47a0398665",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "c12edb2bc2ab",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "df42715238c0",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "28a6b63a0c8b",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "5e4e18f15477",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "7a654ad54af9",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-config --strict-markers --mypy-only-local-stub --mypy-pyproject-toml-file=pyproject.toml"
+     ]
+    ],
+    "flags": []
+   }
+  ],
+  "b1b:mwaskom__seaborn": [
+   {
+    "id": "mwaskom__seaborn-3217",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-3276",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-3216",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-3394",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-3407",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-3202",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-2946",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-2846",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-2996",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-3187",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-2848",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-3180",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-3069",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-2979",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-3010",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-3190",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-2853",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-2813",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-2576",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-2389",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "mwaskom__seaborn-2457",
+    "addopts": [],
+    "flags": []
+   }
+  ],
+  "b1b:pallets__flask": [
+   {
+    "id": "pallets__flask-4935",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pallets__flask-4992",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pallets__flask-5063",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pallets__flask-5014",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pallets__flask-4575",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pallets__flask-4642",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pallets__flask-4074",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pallets__flask-4160",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pallets__flask-4045",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pallets__flask-4169",
+    "addopts": [],
+    "flags": []
+   }
+  ],
+  "b1b:pydata__xarray": [
+   {
+    "id": "pydata__xarray-5731",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-5682",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-5662",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7347",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7147",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7203",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7400",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7233",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7179",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7112",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7150",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7229",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7120",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7393",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7391",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-5580",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-5365",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-5455",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-5362",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7105",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6857",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7003",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7052",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6992",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6798",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6971",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7101",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6882",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6744",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6889",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6823",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7019",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6938",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6999",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6721",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6804",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-7089",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4493",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4683",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-5187",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4248",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4423",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4075",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4879",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4094",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3993",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4767",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-2905",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4684",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-5233",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4182",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4687",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4629",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3976",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-2922",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3812",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3905",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-5131",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4695",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3151",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3095",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3364",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3239",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3305",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3156",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3649",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3631",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-5180",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3637",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3520",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3302",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3527",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3406",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3979",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4758",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4802",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3733",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4510",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4939",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4098",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4827",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4419",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3159",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4819",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4911",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3677",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4940",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4356",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4759",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4184",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-5126",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3114",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4442",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3338",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-3635",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4750",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4994",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4339",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-5033",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-4966",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6598",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6394",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6599",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6400",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6386",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6461",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6601",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "pydata__xarray-6548",
+    "addopts": [],
+    "flags": []
+   }
+  ],
+  "b1b:pylint-dev__pylint": [
+   {
+    "id": "pylint-dev__pylint-4703",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-4551",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-5839",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-5446",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-5730",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-5595",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-5951",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-5613",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-5859",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-5743",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-4669",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-4604",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-5175",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-5136",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-5201",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-5231",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-4421",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-4339",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-4330",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-4492",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-4516",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-4398",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-4175",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-4970",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-4858",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-4661",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-4812",
+    "addopts": [
+     [
+      "setup.cfg",
+      "-m \"not acceptance\""
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "pylint-dev__pylint-6528",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-6358",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-6196",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-6517",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-6059",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-6357",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-6412",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-6556",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-6506",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-6386",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-6526",
+    "addopts": [
+     [
+      "setup.cfg",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-8898",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pylint-dev__pylint-8929",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--strict-markers"
+     ]
+    ],
+    "flags": []
+   }
+  ],
+  "b1b:sphinx-doc__sphinx": [
+   {
+    "id": "sphinx-doc__sphinx-8284",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8713",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-7961",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8509",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8638",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9797",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9798",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9654",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9799",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9829",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9665",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9658",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9698",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9459",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9711",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9673",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9828",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10492",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10457",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10451",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10551",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10449",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-11192",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-11109",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-11266",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8599",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8633",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8620",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8621",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8707",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8719",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8729",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8595",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8674",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8679",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8801",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8721",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8684",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8697",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8658",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8627",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8593",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-8731",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9591",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9602",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9547",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10435",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10067",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10048",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10353",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10325",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10207",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10323",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10360",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10481",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10321",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10504",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10191",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10427",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10466",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10320",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9999",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10137",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-11510",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--import-mode=importlib --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10614",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-11311",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--import-mode=importlib --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-11316",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--import-mode=importlib --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-11550",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "--import-mode=importlib --strict-config --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-11312",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9987",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9931",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9997",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10021",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9982",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-9902",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10097",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10807",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10673",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10757",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-10819",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-11503",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-11489",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-11445",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-11544",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "sphinx-doc__sphinx-11502",
+    "addopts": [],
+    "flags": []
+   }
+  ],
+  "b1b:pytest-dev__pytest": [
+   {
+    "id": "pytest-dev__pytest-11125",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-rfEX -p pytester --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pytest-dev__pytest-11178",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-rfEX -p pytester --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pytest-dev__pytest-8428",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-rfEX -p pytester --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pytest-dev__pytest-11160",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-rfEX -p pytester --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pytest-dev__pytest-11143",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-rfEX -p pytester --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pytest-dev__pytest-11148",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-rfEX -p pytester --strict-markers"
+     ]
+    ],
+    "flags": []
+   },
+   {
+    "id": "pytest-dev__pytest-11217",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-rfEX -p pytester --strict-markers"
+     ]
+    ],
+    "flags": []
+   }
+  ],
+  "heldout:networkx": [
+   {
+    "id": "892de25b36a6",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "8452f83512c7",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "2e0ae8ad9578",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "6855cd586982",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "5f9d15fb7e40",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "c32b376b5322",
+    "addopts": [],
+    "flags": []
+   }
+  ],
+  "heldout-check:packaging": [
+   {
+    "id": "38b09627c236",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --showlocals --strict-markers --strict-config -m not property --capture=sys -p no:logging -p no:threadexception -p no:tmpdir -p no:legacypath"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "8fb1b46edad1",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --showlocals --strict-markers --strict-config -m not property --capture=sys -p no:logging -p no:threadexception -p no:tmpdir -p no:legacypath"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "19a13d0652ab",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --showlocals --strict-markers --strict-config -m not property --capture=sys -p no:logging -p no:threadexception -p no:tmpdir -p no:legacypath"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "56402fd89388",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --showlocals --strict-markers --strict-config -m not property --capture=sys -p no:logging -p no:threadexception -p no:tmpdir -p no:legacypath"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   },
+   {
+    "id": "641a31f7efd7",
+    "addopts": [
+     [
+      "pyproject.toml",
+      "-ra --showlocals --strict-markers --strict-config -m not property --capture=sys -p no:logging -p no:threadexception -p no:tmpdir -p no:legacypath"
+     ]
+    ],
+    "flags": [
+     "-m"
+    ]
+   }
+  ],
+  "heldout-check:networkx": [
+   {
+    "id": "892de25b36a6",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "8452f83512c7",
+    "addopts": [],
+    "flags": []
+   },
+   {
+    "id": "2e0ae8ad9578",
+    "addopts": [],
+    "flags": []
+   }
+  ]
+ }
+}

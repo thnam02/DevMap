@@ -1,0 +1,12 @@
+{
+ "key": "b1ct-datasette-r5-tmcg-a1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T03:26:00Z",
+ "end": "2026-12-24T03:29:46Z",
+ "hours": 0.06,
+ "peak_gib": 1.9,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_TOOLS=testmon PROVISO_WORKERS=11 B1C_ROUND=tmcg PROVISO_TESTMON_CWDGUARD=1 B1C_CPU=22 /home/thnam/proviso-work/venv-pcpy-datasette/bin/python -u /home/thnam/proviso-dev/research/v2/b1c_tools.py pair datasette 5",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

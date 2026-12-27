@@ -73,7 +73,20 @@ def _handle_body(event: str, payload: dict[str, Any], cwd: str) -> dict[str, Any
     return {}
 
 
+HOOK_EVENTS = {
+    "pre-edit", "post-edit", "stop",
+    "proviso-context", "proviso-capture", "proviso-verify", "proviso-pretool", "proviso-gate",
+    "proviso-brief-1", "proviso-brief-2", "proviso-brief-3", "proviso-brief-4", "proviso-brief-5",
+    "preToolUse", "beforeShellExecution", "beforeMCPExecution", "afterFileEdit",
+}
+
+
 def run_cli(event: str, argv_root: str | None = None, fmt: str = "claude") -> int:
+    if event not in HOOK_EVENTS:
+        # never exit non-zero from a hook: exit 2 blocks the agent with this text (Stop, PreToolUse)
+        sys.stderr.write(f"dc-engine: unknown hook event {event!r}; ignored\n")
+        sys.stdout.write("{}\n")
+        return 0
     try:
         raw = sys.stdin.read()
         payload = json.loads(raw) if raw.strip() else {}
@@ -87,10 +100,16 @@ def run_cli(event: str, argv_root: str | None = None, fmt: str = "claude") -> in
             traceback_s=traceback.format_exc(),
         )
         payload = {}
-    if fmt == "cursor":
-        out = handle_cursor(event, payload, argv_root)
-    else:
-        out = handle(event, payload, argv_root)
+    try:
+        if fmt == "cursor":
+            out = handle_cursor(event, payload, argv_root)
+        else:
+            out = handle(event, payload, argv_root)
+    except Exception as exc:  # noqa: BLE001  (a crash in a hook must never block or derail the agent)
+        _append_invocation_log(argv_root or os.getcwd(), fmt, event, payload, decision="none", duration_ms=0,
+                               error=f"{type(exc).__name__}: {exc}", traceback_s=traceback.format_exc())
+        sys.stderr.write(f"dc-engine: hook {event} failed ({type(exc).__name__}); ignored\n")
+        out = {}
     sys.stdout.write(json.dumps(out, ensure_ascii=False) + "\n")
     return 0
 
@@ -521,7 +540,7 @@ def _run_logged(
     if fmt == "cursor":
         cwd = _cursor_root(payload, root)
     else:
-        cwd = root or payload.get("cwd") or os.getcwd()
+        cwd = root or _project_root(str(payload.get("cwd") or os.getcwd()))
         cwd = os.path.abspath(str(cwd))
     error = None
     tb = None
@@ -543,6 +562,19 @@ def _run_logged(
         message="\n".join(_HOOK_NOTES) if _HOOK_NOTES else None,
     )
     return out
+
+
+def _project_root(path: str) -> str:
+    """The repository the agent works in: Claude Code reports the shell's current directory, which is a subdirectory
+    after the agent runs `cd pkg/sub`; the project's state (.dc-engine, the dependency map) lives at the top."""
+    p = os.path.abspath(path)
+    while True:
+        if os.path.exists(os.path.join(p, ".git")):
+            return p
+        parent = os.path.dirname(p)
+        if parent == p:
+            return os.path.abspath(path)
+        p = parent
 
 
 def _cursor_root(payload: dict[str, Any], root: str | None) -> str:

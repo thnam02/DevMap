@@ -1,0 +1,45 @@
+{
+ "bench": "b1b",
+ "project": "sympy__sympy",
+ "machine": "cloud",
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "pairs": [
+  {
+   "id": "sympy__sympy-20264",
+   "parent": "d5571e8b55ffbb62378ab3f2edda4847d0ef4416",
+   "tests_pc": 9631,
+   "tests_cloud": 9631,
+   "failing_pc": 50,
+   "failing_cloud": 50,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 3048.5,
+   "note": "time not for any timing table (machine cloud)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/sympy__sympy__1.8/bin/python"
+  },
+  {
+   "id": "sympy__sympy-20428",
+   "parent": "c0e85160406f9bf2bcaa2992138587668a1cd0bc",
+   "tests_pc": 9636,
+   "tests_cloud": 9636,
+   "failing_pc": 51,
+   "failing_cloud": 51,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 2641.4,
+   "note": "time not for any timing table (machine cloud)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/sympy__sympy__1.8/bin/python"
+  }
+ ],
+ "covers": "the SWE environments B1b and B3 use",
+ "at": "2026-12-20T12:01:21Z",
+ "equal": true
+}

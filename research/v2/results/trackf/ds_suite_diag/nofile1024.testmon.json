@@ -1,0 +1,8 @@
+{
+ "label": "nofile1024",
+ "db": "/home/thnam/proviso-work/v2/datasette/ds-suite-diag/nofile1024.testmondata",
+ "counts": {
+  "test_execution": 2853,
+  "test_execution.failed": 1
+ }
+}

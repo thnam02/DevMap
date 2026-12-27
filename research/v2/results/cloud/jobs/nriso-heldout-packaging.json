@@ -1,0 +1,60 @@
+{
+ "key": "nriso-heldout-packaging",
+ "machine": "cloud",
+ "exit": 0,
+ "start": "2026-12-23T12:57:55Z",
+ "end": "2026-12-24T19:17:02Z",
+ "hours": 30.32,
+ "peak_gib": 6.3,
+ "chunks": [
+  {
+   "key": "nriso-heldout-packaging-c0",
+   "machine": "cloud",
+   "exit": 0,
+   "result": "success",
+   "start": "2026-12-24T10:30:07Z",
+   "end": "2026-12-24T13:21:45Z",
+   "hours": 2.86,
+   "peak_gib": 5.82,
+   "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-packaging.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-packaging-c0.json NRISO_IDS=38b09627c236,641a31f7efd7,b8ecefd3f425,cf2cdf099375,f1c57155f973,72f951fde68c,3a124d720dca,a00861f4cb12,8b564133a5ad,799d70f457e7,b32ed54d81d3,7d0611d420c8,15d351650206, NRISO_TREE=nriso-c0 NRISO_ASIS=1 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/packaging/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout packaging",
+   "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+  },
+  {
+   "key": "nriso-heldout-packaging-c1",
+   "machine": "cloud",
+   "exit": 0,
+   "result": "success",
+   "start": "2026-12-24T10:04:16Z",
+   "end": "2026-12-24T11:30:50Z",
+   "hours": 1.44,
+   "peak_gib": 5.6,
+   "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-packaging.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-packaging-c1.json NRISO_IDS=8fb1b46edad1,efc0071b27d2,dbddf5b01212,f91ea7931fa5,0efe21aa398d,72475e5f85c9,1a62128470d7,4d7875f85e64,8efde605cc26,71de7cb379c8,20d631af92bc,491af5d517cd,8c37b0476f94, NRISO_TREE=nriso-c1 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/packaging/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout packaging",
+   "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+  },
+  {
+   "key": "nriso-heldout-packaging-c2",
+   "machine": "cloud",
+   "exit": 0,
+   "result": "success",
+   "start": "2026-12-24T11:46:35Z",
+   "end": "2026-12-24T15:02:29Z",
+   "hours": 3.27,
+   "peak_gib": 6.09,
+   "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-packaging.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-packaging-c2.json NRISO_IDS=19a13d0652ab,a6308d48ab46,98f4f0222baf,6a69a83d8d89,46167dcdb1c8,882c95dccf12,154b7c8759cf,7f97c257563e,8e21512a575f,5fc2cf50f2da,d53a4f888667,a03bde12d560, NRISO_TREE=nriso-c2 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/packaging/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout packaging",
+   "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+  },
+  {
+   "key": "nriso-heldout-packaging-c3",
+   "machine": "cloud",
+   "exit": 0,
+   "result": "success",
+   "start": "2026-12-24T16:18:10Z",
+   "end": "2026-12-24T19:17:02Z",
+   "hours": 2.98,
+   "peak_gib": 6.3,
+   "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-packaging.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-packaging-c3.json NRISO_IDS=56402fd89388,126bc239ab46,1ea6d93143ce,2a23b52ea95a,ecf963ad0dcc,f4c6fa754a59,5a7d3386d277,a48d678b3cf6,268e4549b500,284ff8900e59,ba8c80de88a2,cd91074b0500, NRISO_TREE=nriso-c3 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/packaging/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout packaging",
+   "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+  }
+ ],
+ "note": "cloud figures: for the user's report only, not for any timing table"
+}

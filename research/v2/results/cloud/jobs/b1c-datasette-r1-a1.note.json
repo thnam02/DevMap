@@ -1,0 +1,4 @@
+{
+ "record": "b1c-datasette-r1-a1.json",
+ "note": "stopped: TMPDIR on the disk, not tmpfs as in B1 (harness fault); runs again. The record's 'memguard (deadlock rule)' wording is cjob.sh's fixed text."
+}

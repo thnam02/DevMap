@@ -1,0 +1,2373 @@
+{
+ "pool": "2",
+ "pairs": {
+  "B3/mwaskom__seaborn-2996::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-2996",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "mwaskom__seaborn-2996::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 175.4,
+    "universe": 1176,
+    "A": {
+     "selected": 97,
+     "files": 1,
+     "time_share": 0.0214,
+     "test_s": 3.07,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 8.25,
+     "pct_time": 2.14,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 3.17
+    }
+   },
+   "as_is_check": {
+    "init_s": 448.3,
+    "did_not_run": null,
+    "universe": 1176,
+    "A": {
+     "selected": 97,
+     "files": 1,
+     "time_share": 0.0214,
+     "test_s": 3.07,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 8.25,
+     "pct_time": 2.14,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 4.58
+    }
+   },
+   "isolated": {
+    "init_s": 440.6,
+    "did_not_run": null,
+    "universe": 1176,
+    "A": {
+     "selected": 97,
+     "files": 1,
+     "time_share": 0.0214,
+     "test_s": 3.07,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 8.25,
+     "pct_time": 2.14,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 4.45
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 3114.7,
+   "at": "2026-12-21T02:41:03Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-2848::lite/20250515_codartai": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-2848",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-2848::lite/20250515_codartai",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 165.4,
+    "universe": 1124,
+    "A": {
+     "selected": 459,
+     "files": 7,
+     "time_share": 0.8905,
+     "test_s": 121.92,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 40.84,
+     "pct_time": 89.05,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 90.15
+    }
+   },
+   "isolated": {
+    "init_s": 550.5,
+    "did_not_run": null,
+    "universe": 1124,
+    "A": {
+     "selected": 459,
+     "files": 7,
+     "time_share": 0.8905,
+     "test_s": 121.92,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_core.py",
+      "tests/test_distributions.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 40.84,
+     "pct_time": 89.05,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 91.83
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 562.6,
+   "at": "2026-12-21T02:50:26Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-2848::lite/20241208_gru": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-2848",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-2848::lite/20241208_gru",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 165.4,
+    "universe": 1124,
+    "A": {
+     "selected": 163,
+     "files": 3,
+     "time_share": 0.23,
+     "test_s": 31.48,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 14.5,
+     "pct_time": 23.0,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 24.14
+    }
+   },
+   "isolated": {
+    "init_s": 550.5,
+    "did_not_run": null,
+    "universe": 1124,
+    "A": {
+     "selected": 163,
+     "files": 3,
+     "time_share": 0.23,
+     "test_s": 31.48,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 14.5,
+     "pct_time": 23.0,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 25.62
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 562.6,
+   "at": "2026-12-21T02:50:26Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-2846::test/20240820_honeycomb": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-2846",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-2846::test/20240820_honeycomb",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 164.2,
+    "universe": 1120,
+    "A": {
+     "selected": 47,
+     "files": 1,
+     "time_share": 0.0817,
+     "test_s": 11.27,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 4.2,
+     "pct_time": 8.17,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 9.15
+    }
+   },
+   "isolated": {
+    "init_s": 401.4,
+    "did_not_run": null,
+    "universe": 1120,
+    "A": {
+     "selected": 47,
+     "files": 1,
+     "time_share": 0.0817,
+     "test_s": 11.27,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_relational.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 4.2,
+     "pct_time": 8.17,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 10.64
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 415.9,
+   "at": "2026-12-21T02:57:22Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-2846::test/20240620_sweagent_claude3.5sonnet": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-2846",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-2846::test/20240620_sweagent_claude3.5sonnet",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 164.2,
+    "universe": 1120,
+    "A": {
+     "selected": 1120,
+     "files": 31,
+     "time_share": 1.0,
+     "test_s": 137.93,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 100.0,
+     "pct_time": 100.0,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 101.07
+    }
+   },
+   "isolated": {
+    "init_s": 401.4,
+    "did_not_run": null,
+    "universe": 1120,
+    "A": {
+     "selected": 1120,
+     "files": 31,
+     "time_share": 1.0,
+     "test_s": 137.93,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_data.py",
+      "tests/_core/test_groupby.py",
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_rules.py",
+      "tests/_core/test_scales.py",
+      "tests/_core/test_subplots.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bars.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_lines.py",
+      "tests/_marks/test_scatter.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_histograms.py",
+      "tests/_stats/test_regression.py",
+      "tests/test_algorithms.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_core.py",
+      "tests/test_decorators.py",
+      "tests/test_distributions.py",
+      "tests/test_docstrings.py",
+      "tests/test_matrix.py",
+      "tests/test_miscplot.py",
+      "tests/test_palettes.py",
+      "tests/test_rcmod.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_statistics.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 100.0,
+     "pct_time": 100.0,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 102.32
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 415.9,
+   "at": "2026-12-21T02:57:22Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3407::lite/20240925_hyperagent_lite1": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3407",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3407::lite/20240925_hyperagent_lite1",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.13.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 187.8,
+    "universe": 2225,
+    "A": {
+     "selected": 1355,
+     "files": 8,
+     "time_share": 0.9155,
+     "test_s": 162.34,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 60.9,
+     "pct_time": 91.55,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 92.4
+    }
+   },
+   "isolated": {
+    "init_s": 555.3,
+    "did_not_run": null,
+    "universe": 2225,
+    "A": {
+     "selected": 1355,
+     "files": 8,
+     "time_share": 0.9155,
+     "test_s": 162.34,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_core.py",
+      "tests/test_distributions.py",
+      "tests/test_matrix.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 60.9,
+     "pct_time": 91.55,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 93.25
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 977.3,
+   "at": "2026-12-21T03:13:39Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3407::lite/20250515_codartai": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3407",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3407::lite/20250515_codartai",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.13.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 187.8,
+    "universe": 2225,
+    "A": {
+     "selected": 120,
+     "files": 1,
+     "time_share": 0.218,
+     "test_s": 38.66,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 5.39,
+     "pct_time": 21.8,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 22.59
+    }
+   },
+   "isolated": {
+    "init_s": 555.3,
+    "did_not_run": null,
+    "universe": 2225,
+    "A": {
+     "selected": 120,
+     "files": 1,
+     "time_share": 0.218,
+     "test_s": 38.66,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_axisgrid.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 5.39,
+     "pct_time": 21.8,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 23.44
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 977.3,
+   "at": "2026-12-21T03:13:39Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-2813::test/20240820_honeycomb": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-2813",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-2813::test/20240820_honeycomb",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 155.4,
+    "universe": 1191,
+    "A": {
+     "selected": 415,
+     "files": 6,
+     "time_share": 0.2703,
+     "test_s": 38.42,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 34.84,
+     "pct_time": 27.03,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 28.54
+    }
+   },
+   "isolated": {
+    "init_s": 376.6,
+    "did_not_run": null,
+    "universe": 1191,
+    "A": {
+     "selected": 415,
+     "files": 6,
+     "time_share": 0.2703,
+     "test_s": 38.42,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "seaborn/tests/test_axisgrid.py",
+      "seaborn/tests/test_categorical.py",
+      "seaborn/tests/test_core.py",
+      "seaborn/tests/test_distributions.py",
+      "seaborn/tests/test_relational.py",
+      "seaborn/tests/test_statistics.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 34.84,
+     "pct_time": 27.03,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 30.2
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 390.3,
+   "at": "2026-12-21T03:20:09Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3190::lite/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3190",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3190::lite/20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 160.7,
+    "universe": 1882,
+    "A": {
+     "selected": 338,
+     "files": 7,
+     "time_share": 0.0418,
+     "test_s": 8.88,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 17.96,
+     "pct_time": 4.18,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 4.82
+    }
+   },
+   "isolated": {
+    "init_s": 582.1,
+    "did_not_run": null,
+    "universe": 1882,
+    "A": {
+     "selected": 338,
+     "files": 7,
+     "time_share": 0.0418,
+     "test_s": 8.88,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 17.96,
+     "pct_time": 4.18,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 5.92
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 609.6,
+   "at": "2026-12-21T03:30:19Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3190::lite/20250901_entroPO_R2E_QwenCoder30BA3B": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3190",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3190::lite/20250901_entroPO_R2E_QwenCoder30BA3B",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 160.7,
+    "universe": 1882,
+    "A": {
+     "selected": 1251,
+     "files": 14,
+     "time_share": 0.9616,
+     "test_s": 204.49,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 66.47,
+     "pct_time": 96.16,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 96.76
+    }
+   },
+   "isolated": {
+    "init_s": 582.1,
+    "did_not_run": null,
+    "universe": 1882,
+    "A": {
+     "selected": 1251,
+     "files": 14,
+     "time_share": 0.9616,
+     "test_s": 204.49,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_matrix.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 66.47,
+     "pct_time": 96.16,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 102.23
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 609.6,
+   "at": "2026-12-21T03:30:19Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3190::lite/20240829_Isoform": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3190",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3190::lite/20240829_Isoform",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 160.7,
+    "universe": 1882,
+    "A": {
+     "selected": 338,
+     "files": 7,
+     "time_share": 0.0418,
+     "test_s": 8.88,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 17.96,
+     "pct_time": 4.18,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 4.87
+    }
+   },
+   "isolated": {
+    "init_s": 582.1,
+    "did_not_run": null,
+    "universe": 1882,
+    "A": {
+     "selected": 338,
+     "files": 7,
+     "time_share": 0.0418,
+     "test_s": 8.88,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 17.96,
+     "pct_time": 4.18,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 6.01
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 609.6,
+   "at": "2026-12-21T03:30:19Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3190::test/20250131_amazon-q-developer-agent-20241202-dev": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3190",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3190::test/20250131_amazon-q-developer-agent-20241202-dev",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 160.7,
+    "universe": 1882,
+    "A": {
+     "selected": 484,
+     "files": 9,
+     "time_share": 0.042,
+     "test_s": 8.93,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 25.72,
+     "pct_time": 4.2,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 4.89
+    }
+   },
+   "isolated": {
+    "init_s": 582.1,
+    "did_not_run": null,
+    "universe": 1882,
+    "A": {
+     "selected": 484,
+     "files": 9,
+     "time_share": 0.042,
+     "test_s": 8.93,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 25.72,
+     "pct_time": 4.2,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 5.66
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 609.6,
+   "at": "2026-12-21T03:30:19Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3069::verified/20240824_gru": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3069",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3069::verified/20240824_gru",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 205.7,
+    "universe": 1209,
+    "A": {
+     "selected": 181,
+     "files": 7,
+     "time_share": 0.0257,
+     "test_s": 4.17,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 14.97,
+     "pct_time": 2.57,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 3.54
+    }
+   },
+   "isolated": {
+    "init_s": 482.2,
+    "did_not_run": null,
+    "universe": 1209,
+    "A": {
+     "selected": 181,
+     "files": 7,
+     "time_share": 0.0257,
+     "test_s": 4.17,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 14.97,
+     "pct_time": 2.57,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 4.79
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 506.4,
+   "at": "2026-12-21T03:38:45Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3069::verified/20250117_wandb_programmer_o1_crosscheck5": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3069",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3069::verified/20250117_wandb_programmer_o1_crosscheck5",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 205.7,
+    "universe": 1209,
+    "A": {
+     "selected": 181,
+     "files": 7,
+     "time_share": 0.0257,
+     "test_s": 4.17,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 14.97,
+     "pct_time": 2.57,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 3.6
+    }
+   },
+   "isolated": {
+    "init_s": 482.2,
+    "did_not_run": null,
+    "universe": 1209,
+    "A": {
+     "selected": 181,
+     "files": 7,
+     "time_share": 0.0257,
+     "test_s": 4.17,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 14.97,
+     "pct_time": 2.57,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 5.04
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 506.4,
+   "at": "2026-12-21T03:38:45Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3069::verified/20250206_agentscope": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3069",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3069::verified/20250206_agentscope",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 205.7,
+    "universe": 1209,
+    "A": {
+     "selected": 181,
+     "files": 7,
+     "time_share": 0.0257,
+     "test_s": 4.17,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 14.97,
+     "pct_time": 2.57,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 3.82
+    }
+   },
+   "isolated": {
+    "init_s": 482.2,
+    "did_not_run": null,
+    "universe": 1209,
+    "A": {
+     "selected": 181,
+     "files": 7,
+     "time_share": 0.0257,
+     "test_s": 4.17,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 14.97,
+     "pct_time": 2.57,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 4.79
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 506.4,
+   "at": "2026-12-21T03:38:45Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3069::verified/20250203_openhands_4x_scaled": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3069",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3069::verified/20250203_openhands_4x_scaled",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 205.7,
+    "universe": 1209,
+    "A": {
+     "selected": 181,
+     "files": 7,
+     "time_share": 0.0257,
+     "test_s": 4.17,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 14.97,
+     "pct_time": 2.57,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 3.54
+    }
+   },
+   "isolated": {
+    "init_s": 482.2,
+    "did_not_run": null,
+    "universe": 1209,
+    "A": {
+     "selected": 181,
+     "files": 7,
+     "time_share": 0.0257,
+     "test_s": 4.17,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 14.97,
+     "pct_time": 2.57,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 4.73
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 506.4,
+   "at": "2026-12-21T03:38:45Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3069::verified/20241002_lingma-agent_lingma-swe-gpt-7b": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3069",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3069::verified/20241002_lingma-agent_lingma-swe-gpt-7b",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 205.7,
+    "universe": 1209,
+    "A": {
+     "selected": 99,
+     "files": 6,
+     "time_share": 0.0251,
+     "test_s": 4.07,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 8.19,
+     "pct_time": 2.51,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 3.42
+    }
+   },
+   "isolated": {
+    "init_s": 482.2,
+    "did_not_run": null,
+    "universe": 1209,
+    "A": {
+     "selected": 99,
+     "files": 6,
+     "time_share": 0.0251,
+     "test_s": 4.07,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 8.19,
+     "pct_time": 2.51,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 5.04
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 506.4,
+   "at": "2026-12-21T03:38:45Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-2946::test/20240820_honeycomb": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-2946",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-2946::test/20240820_honeycomb",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 203.2,
+    "universe": 1157,
+    "A": {
+     "selected": 214,
+     "files": 4,
+     "time_share": 0.1676,
+     "test_s": 25.15,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 18.5,
+     "pct_time": 16.76,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 17.92
+    }
+   },
+   "isolated": {
+    "init_s": 624.5,
+    "did_not_run": null,
+    "universe": 1157,
+    "A": {
+     "selected": 214,
+     "files": 4,
+     "time_share": 0.1676,
+     "test_s": 25.15,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_stats/test_aggregation.py",
+      "tests/test_categorical.py",
+      "tests/test_relational.py",
+      "tests/test_statistics.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 18.5,
+     "pct_time": 16.76,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 18.89
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 635.7,
+   "at": "2026-12-21T03:49:21Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-2946::test/20240620_sweagent_claude3.5sonnet": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-2946",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-2946::test/20240620_sweagent_claude3.5sonnet",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 203.2,
+    "universe": 1157,
+    "A": {
+     "selected": 432,
+     "files": 7,
+     "time_share": 0.3013,
+     "test_s": 45.22,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 37.34,
+     "pct_time": 30.13,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 31.36
+    }
+   },
+   "isolated": {
+    "init_s": 624.5,
+    "did_not_run": null,
+    "universe": 1157,
+    "A": {
+     "selected": 432,
+     "files": 7,
+     "time_share": 0.3013,
+     "test_s": 45.22,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_stats/test_aggregation.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_core.py",
+      "tests/test_distributions.py",
+      "tests/test_relational.py",
+      "tests/test_statistics.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 37.34,
+     "pct_time": 30.13,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 32.33
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 635.7,
+   "at": "2026-12-21T03:49:21Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3276::test/20240820_honeycomb": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3276",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "mwaskom__seaborn-3276::test/20240820_honeycomb",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.13.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 204.8,
+    "universe": 2097,
+    "A": {
+     "selected": 87,
+     "files": 1,
+     "time_share": 0.0443,
+     "test_s": 8.18,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 4.15,
+     "pct_time": 4.43,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 5.22
+    }
+   },
+   "isolated": {
+    "init_s": 6124.0,
+    "did_not_run": null,
+    "universe": 2097,
+    "A": {
+     "selected": 87,
+     "files": 1,
+     "time_share": 0.0443,
+     "test_s": 8.18,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/test_matrix.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 4.15,
+     "pct_time": 4.43,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 6.71
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 6135.5,
+   "at": "2026-12-21T05:31:36Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3276::test/20240728_sweagent_gpt4o": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3276",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "id": "mwaskom__seaborn-3276::test/20240728_sweagent_gpt4o",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.13.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 204.8,
+    "universe": 2097,
+    "A": {
+     "selected": 2097,
+     "files": 35,
+     "time_share": 1.0,
+     "test_s": 184.59,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 100.0,
+     "pct_time": 100.0,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 100.81
+    }
+   },
+   "isolated": {
+    "init_s": 6124.0,
+    "did_not_run": null,
+    "universe": 2097,
+    "A": {
+     "selected": 2097,
+     "files": 35,
+     "time_share": 1.0,
+     "test_s": 184.59,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_data.py",
+      "tests/_core/test_groupby.py",
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_rules.py",
+      "tests/_core/test_scales.py",
+      "tests/_core/test_subplots.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/_stats/test_regression.py",
+      "tests/test_algorithms.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_core.py",
+      "tests/test_decorators.py",
+      "tests/test_distributions.py",
+      "tests/test_docstrings.py",
+      "tests/test_matrix.py",
+      "tests/test_miscplot.py",
+      "tests/test_objects.py",
+      "tests/test_palettes.py",
+      "tests/test_rcmod.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_statistics.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 100.0,
+     "pct_time": 100.0,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 101.68
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 6135.5,
+   "at": "2026-12-21T05:31:36Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3187::verified/20241016_epam-ai-run-gpt-4o": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3187",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3187::verified/20241016_epam-ai-run-gpt-4o",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 187.1,
+    "universe": 1876,
+    "A": {
+     "selected": 333,
+     "files": 7,
+     "time_share": 0.0429,
+     "test_s": 10.22,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 17.75,
+     "pct_time": 4.29,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 4.94
+    }
+   },
+   "isolated": {
+    "init_s": 453.9,
+    "did_not_run": null,
+    "universe": 1876,
+    "A": {
+     "selected": 333,
+     "files": 7,
+     "time_share": 0.0429,
+     "test_s": 10.22,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 17.75,
+     "pct_time": 4.29,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 6.14
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 480.8,
+   "at": "2026-12-21T05:39:37Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3187::verified/20241002_lingma-agent_lingma-swe-gpt-7b": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3187",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3187::verified/20241002_lingma-agent_lingma-swe-gpt-7b",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 187.1,
+    "universe": 1876,
+    "A": {
+     "selected": 250,
+     "files": 6,
+     "time_share": 0.0425,
+     "test_s": 10.12,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 13.33,
+     "pct_time": 4.25,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 4.89
+    }
+   },
+   "isolated": {
+    "init_s": 453.9,
+    "did_not_run": null,
+    "universe": 1876,
+    "A": {
+     "selected": 250,
+     "files": 6,
+     "time_share": 0.0425,
+     "test_s": 10.12,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 13.33,
+     "pct_time": 4.25,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 6.1
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 480.8,
+   "at": "2026-12-21T05:39:37Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3187::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3187",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3187::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 187.1,
+    "universe": 1876,
+    "A": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/test_algorithms.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_matrix.py",
+      "tests/test_miscplot.py",
+      "tests/test_objects.py",
+      "tests/test_palettes.py",
+      "tests/test_rcmod.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ],
+     "missed_visible": [
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/test_algorithms.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_matrix.py",
+      "tests/test_miscplot.py",
+      "tests/test_objects.py",
+      "tests/test_palettes.py",
+      "tests/test_rcmod.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 0.0,
+     "pct_time": 0.0,
+     "all_broken_selected": false,
+     "any_broken_selected": false,
+     "none_broken_selected": true,
+     "e2e_pct": 0.64
+    }
+   },
+   "isolated": {
+    "init_s": 453.9,
+    "did_not_run": null,
+    "universe": 1876,
+    "A": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/test_algorithms.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_matrix.py",
+      "tests/test_miscplot.py",
+      "tests/test_objects.py",
+      "tests/test_palettes.py",
+      "tests/test_rcmod.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ],
+     "missed_visible": [
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/test_algorithms.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_distributions.py",
+      "tests/test_matrix.py",
+      "tests/test_miscplot.py",
+      "tests/test_objects.py",
+      "tests/test_palettes.py",
+      "tests/test_rcmod.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_utils.py"
+     ],
+     "selected_files": []
+    },
+    "b3": {
+     "pct_tests": 0.0,
+     "pct_time": 0.0,
+     "all_broken_selected": false,
+     "any_broken_selected": false,
+     "none_broken_selected": true,
+     "e2e_pct": 1.6
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 480.8,
+   "at": "2026-12-21T05:39:37Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3187::test/20240820_honeycomb": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3187",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3187::test/20240820_honeycomb",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 187.1,
+    "universe": 1876,
+    "A": {
+     "selected": 333,
+     "files": 7,
+     "time_share": 0.0429,
+     "test_s": 10.22,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 17.75,
+     "pct_time": 4.29,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 4.98
+    }
+   },
+   "isolated": {
+    "init_s": 453.9,
+    "did_not_run": null,
+    "universe": 1876,
+    "A": {
+     "selected": 333,
+     "files": 7,
+     "time_share": 0.0429,
+     "test_s": 10.22,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_scales.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 17.75,
+     "pct_time": 4.29,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 6.1
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 480.8,
+   "at": "2026-12-21T05:39:37Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3187::verified/20251210_mini-v1.17.2_kimi-k2-thinking": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3187",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3187::verified/20251210_mini-v1.17.2_kimi-k2-thinking",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 187.1,
+    "universe": 1876,
+    "A": {
+     "selected": 1876,
+     "files": 35,
+     "time_share": 1.0,
+     "test_s": 238.16,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 100.0,
+     "pct_time": 100.0,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 100.76
+    }
+   },
+   "isolated": {
+    "init_s": 453.9,
+    "did_not_run": null,
+    "universe": 1876,
+    "A": {
+     "selected": 1876,
+     "files": 35,
+     "time_share": 1.0,
+     "test_s": 238.16,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_data.py",
+      "tests/_core/test_groupby.py",
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_rules.py",
+      "tests/_core/test_scales.py",
+      "tests/_core/test_subplots.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_counting.py",
+      "tests/_stats/test_density.py",
+      "tests/_stats/test_order.py",
+      "tests/_stats/test_regression.py",
+      "tests/test_algorithms.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_core.py",
+      "tests/test_decorators.py",
+      "tests/test_distributions.py",
+      "tests/test_docstrings.py",
+      "tests/test_matrix.py",
+      "tests/test_miscplot.py",
+      "tests/test_objects.py",
+      "tests/test_palettes.py",
+      "tests/test_rcmod.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_statistics.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 100.0,
+     "pct_time": 100.0,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 101.68
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 480.8,
+   "at": "2026-12-21T05:39:37Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3216::test/20240728_sweagent_gpt4o": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3216",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3216::test/20240728_sweagent_gpt4o",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.13.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 205.1,
+    "universe": 1926,
+    "A": {
+     "selected": 290,
+     "files": 7,
+     "time_share": 0.0445,
+     "test_s": 10.75,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 15.06,
+     "pct_time": 4.45,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 5.09
+    }
+   },
+   "isolated": {
+    "init_s": 5528.7,
+    "did_not_run": null,
+    "universe": 1926,
+    "A": {
+     "selected": 290,
+     "files": 7,
+     "time_share": 0.0445,
+     "test_s": 10.75,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_subplots.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 15.06,
+     "pct_time": 4.45,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 6.61
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 5538.9,
+   "at": "2026-12-21T07:11:56Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-3202::test/20240728_sweagent_gpt4o": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-3202",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-3202::test/20240728_sweagent_gpt4o",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 208.9,
+    "universe": 1877,
+    "A": {
+     "selected": 286,
+     "files": 7,
+     "time_share": 0.0437,
+     "test_s": 11.54,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 15.24,
+     "pct_time": 4.37,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 4.95
+    }
+   },
+   "isolated": {
+    "init_s": 424.0,
+    "did_not_run": null,
+    "universe": 1877,
+    "A": {
+     "selected": 286,
+     "files": 7,
+     "time_share": 0.0437,
+     "test_s": 11.54,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_subplots.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_marks/test_text.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 15.24,
+     "pct_time": 4.37,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 5.66
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 435.4,
+   "at": "2026-12-21T07:19:11Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-2979::test/20250227_sweagent-claude-3-7-20250219": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-2979",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-2979::test/20250227_sweagent-claude-3-7-20250219",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 257.8,
+    "universe": 1162,
+    "A": {
+     "selected": 97,
+     "files": 5,
+     "time_share": 0.0265,
+     "test_s": 4.65,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 8.35,
+     "pct_time": 2.65,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 3.86
+    }
+   },
+   "isolated": {
+    "init_s": 425.2,
+    "did_not_run": null,
+    "universe": 1162,
+    "A": {
+     "selected": 97,
+     "files": 5,
+     "time_share": 0.0265,
+     "test_s": 4.65,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 8.35,
+     "pct_time": 2.65,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 5.67
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 440.7,
+   "at": "2026-12-21T07:26:32Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-2979::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-2979",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-2979::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 257.8,
+    "universe": 1162,
+    "A": {
+     "selected": 1162,
+     "files": 31,
+     "time_share": 1.0,
+     "test_s": 175.52,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 100.0,
+     "pct_time": 100.0,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 101.25
+    }
+   },
+   "isolated": {
+    "init_s": 425.2,
+    "did_not_run": null,
+    "universe": 1162,
+    "A": {
+     "selected": 1162,
+     "files": 31,
+     "time_share": 1.0,
+     "test_s": 175.52,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_data.py",
+      "tests/_core/test_groupby.py",
+      "tests/_core/test_moves.py",
+      "tests/_core/test_plot.py",
+      "tests/_core/test_properties.py",
+      "tests/_core/test_rules.py",
+      "tests/_core/test_scales.py",
+      "tests/_core/test_subplots.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_base.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py",
+      "tests/_stats/test_aggregation.py",
+      "tests/_stats/test_histogram.py",
+      "tests/_stats/test_regression.py",
+      "tests/test_algorithms.py",
+      "tests/test_axisgrid.py",
+      "tests/test_categorical.py",
+      "tests/test_core.py",
+      "tests/test_decorators.py",
+      "tests/test_distributions.py",
+      "tests/test_docstrings.py",
+      "tests/test_matrix.py",
+      "tests/test_miscplot.py",
+      "tests/test_palettes.py",
+      "tests/test_rcmod.py",
+      "tests/test_regression.py",
+      "tests/test_relational.py",
+      "tests/test_statistics.py",
+      "tests/test_utils.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 100.0,
+     "pct_time": 100.0,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 101.82
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 440.7,
+   "at": "2026-12-21T07:26:32Z",
+   "machine": "cloud"
+  },
+  "B3/mwaskom__seaborn-2979::test/20240728_sweagent_gpt4o": {
+   "bench": "B3",
+   "project": "mwaskom__seaborn",
+   "instance": "mwaskom__seaborn-2979",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "base_tree_equal_but": ".dc-engine/ (recorder files in the stored commit)",
+   "id": "mwaskom__seaborn-2979::test/20240728_sweagent_gpt4o",
+   "rows_file": "rows.w0.jsonl",
+   "env_copy": "swe/envcopies/mwaskom__seaborn__0.12.nriso",
+   "excluded_files": [],
+   "before": {
+    "init_s": 257.8,
+    "universe": 1162,
+    "A": {
+     "selected": 132,
+     "files": 6,
+     "time_share": 0.0295,
+     "test_s": 5.18,
+     "missed": [],
+     "missed_visible": []
+    },
+    "b3": {
+     "pct_tests": 11.36,
+     "pct_time": 2.95,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 3.42
+    }
+   },
+   "isolated": {
+    "init_s": 425.2,
+    "did_not_run": null,
+    "universe": 1162,
+    "A": {
+     "selected": 132,
+     "files": 6,
+     "time_share": 0.0295,
+     "test_s": 5.18,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "tests/_core/test_plot.py",
+      "tests/_core/test_subplots.py",
+      "tests/_marks/test_area.py",
+      "tests/_marks/test_bar.py",
+      "tests/_marks/test_dot.py",
+      "tests/_marks/test_line.py"
+     ]
+    },
+    "b3": {
+     "pct_tests": 11.36,
+     "pct_time": 2.95,
+     "all_broken_selected": true,
+     "any_broken_selected": true,
+     "none_broken_selected": false,
+     "e2e_pct": 4.6
+    }
+   },
+   "oom_kills": 0,
+   "wall_s_instance": 440.7,
+   "at": "2026-12-21T07:26:32Z",
+   "machine": "cloud"
+  }
+ }
+}

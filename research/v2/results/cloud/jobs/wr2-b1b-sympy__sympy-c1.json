@@ -1,0 +1,12 @@
+{
+ "key": "wr2-b1b-sympy__sympy-c1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T20:29:24Z",
+ "end": "2026-12-21T21:03:56Z",
+ "hours": 0.58,
+ "peak_gib": 3.59,
+ "cmd": "/usr/bin/taskset -c 12,13,14,15,28,29,30,31 /usr/bin/env WB_ROUND=2 WB_OUT=/home/cloud_valuerts/proviso-dev/research/v2/results/cloud/warm_base2/wr2-b1b-sympy__sympy-c1 WB_TREE=wr2-b1b-sympy__sympy-c1 WARM_SRC=/home/thnam/proviso-warm2/src WARM_SRC_COMMIT=fb7ac59b99a2 V26E_TEST_OUT=/home/thnam/proviso-work/v2/warm_base2/wr2-b1b-sympy__sympy-c1 RESCORE_RESULTS=/home/cloud_valuerts/proviso-dev/research/v2/results WB_IDS=sympy__sympy-22706,sympy__sympy-22934,sympy__sympy-22969,sympy__sympy-23117,sympy__sympy-23191,sympy__sympy-23262,sympy__sympy-23824,sympy__sympy-24102,sympy__sympy-24152,sympy__sympy-24353,sympy__sympy-24443,sympy__sympy-24661 /home/thnam/proviso-work/venv-v26/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/warm_replay.py b1b sympy__sympy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

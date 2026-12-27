@@ -1,0 +1,46 @@
+{
+ "written": "2026-12-06T06:02:35Z",
+ "unit": "b1",
+ "invocation": "a64bf53078e84d1da1d9858fe53d4e4e",
+ "unit_started": "Sat 2026-12-05 19:48:48 UTC",
+ "counters_since_unit_start": {
+  "pswpin": 883946,
+  "pgmajfault": 326558,
+  "some_us": 1326779,
+  "full_us": 1324789,
+  "swap_mb": 42
+ },
+ "rows_total": 19,
+ "rows_in_this_run": [
+  {
+   "rank": 15,
+   "id": "7b95e267c8",
+   "status": "ok",
+   "logged": "2026-12-05T22:15:58Z"
+  },
+  {
+   "rank": 16,
+   "id": "ebce1a5165",
+   "status": "ok",
+   "logged": "2026-12-06T00:41:24Z"
+  },
+  {
+   "rank": 17,
+   "id": "f26a7c27ed",
+   "status": "ok",
+   "logged": "2026-12-06T03:00:14Z"
+  },
+  {
+   "rank": 18,
+   "id": "fe060eb8c4",
+   "status": "ok",
+   "logged": "2026-12-06T05:25:54Z"
+  }
+ ],
+ "machine_since_boot": {
+  "boot": "2026-12-05T17:13:46Z",
+  "pswpin": 1582074,
+  "pswpout": 1623437
+ },
+ "per_pair": "not recoverable: no per-pair swap or stall counters were logged before 2026-12-06 (b1memfine.log has memory.current and worker RSS only)"
+}

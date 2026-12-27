@@ -1,0 +1,61 @@
+{
+ "lane": "b1-sqlalchemy",
+ "rows_file": "b1/sqlalchemy/rows.w0.jsonl",
+ "rule": "contended: every pair from rank 23 on (started 2026-12-06T14:46Z), including pairs written later and their suite-limit reruns",
+ "from_rank": 23,
+ "since": "2026-12-06T14:46Z",
+ "use": "absolute times (secs, base_s, universe_s, record_s, tool set-up and selection seconds, S/F run_s) of these rows are reported apart; shares computed from one plain run are kept",
+ "why": "From rank 23 the same tests ran slower: ms per test of the plain run at P went from 39-40 (ranks 20-22) to 53 (rank 23) and 61-63 (ranks 26-29) with the test count unchanged (27,725 at ranks 22 and 23). Not memory (no relation to the worker's memory at the pair's start or to stall time) and not a change in the tests. B3 worker 0 shared sqlalchemy's physical cores (CPU 3 from 2026-12-06 08:09Z, CPUs 2,4 from 2026-12-07 02:44Z); the held-out lane ran 2 workers from 2026-12-06 17:24Z. The jump itself at 14:46Z has no CPU event in the logs. B3 moved to CPUs 10,11 (core 5) on 2026-12-07 (user).",
+ "decided": "user, 2026-12-07",
+ "ids": [
+  {
+   "rank": 23,
+   "id": "8b3f58444cfc",
+   "status": "ok",
+   "secs": 10898.2,
+   "base_ms_per_test": 53.1
+  },
+  {
+   "rank": 24,
+   "id": "3c5e31f76855",
+   "status": "skip",
+   "secs": 1800.5,
+   "base_ms_per_test": null
+  },
+  {
+   "rank": 25,
+   "id": "baff8f671c24",
+   "status": "skip",
+   "secs": 1799.9,
+   "base_ms_per_test": null
+  },
+  {
+   "rank": 26,
+   "id": "1a0083657400",
+   "status": "ok",
+   "secs": 12818.2,
+   "base_ms_per_test": 61.6
+  },
+  {
+   "rank": 27,
+   "id": "0950f18cd301",
+   "status": "ok",
+   "secs": 12471.2,
+   "base_ms_per_test": 60.7
+  },
+  {
+   "rank": 28,
+   "id": "6dfabf42c6de",
+   "status": "ok",
+   "secs": 14822.5,
+   "base_ms_per_test": 62.7
+  },
+  {
+   "rank": 29,
+   "id": "529fa3520bcc",
+   "status": "ok",
+   "secs": 12535.2,
+   "base_ms_per_test": 62.6
+  }
+ ]
+}

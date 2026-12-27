@@ -1,0 +1,12 @@
+{
+ "key": "trace-identity-pvlib",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-20T12:10:38Z",
+ "end": "2026-12-20T12:12:23Z",
+ "hours": 0.03,
+ "peak_gib": 0.7,
+ "cmd": "/usr/bin/env TRACE10_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/trace10/identity-pvlib TRACE10_IDS=0b6e1690a600,1428b6b33b65,15d09111e219 TRACE10_TREE=tr10id V26E_TEST_OUT=/home/thnam/proviso-work/v2/trace10/te-test-out-identity RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/trace10.py b1 pvlib",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

@@ -1,0 +1,120 @@
+{
+ "old": "research/v2/b3.py",
+ "new": "/home/thnam/proviso-logs/bin/collectfix/b3.fix3.py",
+ "outputs": 40,
+ "differ": 2,
+ "changed": [
+  {
+   "case": "sphinx-doc__sphinx-10757::test/20240620_sweagent_claude3.5sonnet",
+   "file": "/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/b3/sphinx-doc__sphinx-10757/test-20240620_sweagent_claude3.5sonnet/A_outcomes.json.no-outcomes.txt",
+   "row_status": "harness",
+   "row_collect_failure": null,
+   "old": {
+    "stages": [
+     null,
+     null
+    ],
+    "caused": false
+   },
+   "new": {
+    "stages": [
+     "start-up",
+     "start-up"
+    ],
+    "caused": true
+   },
+   "last_line": "ImportError: Error importing plugin \"sphinx.testing.fixtures\": cannot import name 'SphinxTransform' from partially initialized module 'sphinx.transforms' (most likely due to a circular import) (/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w1/sphinx/transforms/__init__.py)",
+   "differs": true
+  },
+  {
+   "case": "sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+   "file": "/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/b3/sphinx-doc__sphinx-9602/verified-20250726_mini-v1.0.0_gemini-2.5-pro/A_outcomes.json.no-outcomes.txt",
+   "row_status": "harness",
+   "row_collect_failure": null,
+   "old": {
+    "stages": [
+     null,
+     null
+    ],
+    "caused": false
+   },
+   "new": {
+    "stages": [
+     "start-up",
+     "start-up"
+    ],
+    "caused": true
+   },
+   "last_line": "SyntaxError: invalid syntax",
+   "differs": true
+  }
+ ],
+ "shown": [
+  {
+   "case": "pytest-dev__pytest-11143::lite/20250515_codartai",
+   "file": "/home/thnam/proviso-work/v2/b3-pytest-dev__pytest/b3/pytest-dev__pytest-11143/lite-20250515_codartai/A_outcomes.json.no-outcomes.txt",
+   "row_status": "ok",
+   "row_collect_failure": "session",
+   "old": {
+    "stages": [
+     "start-up",
+     "start-up"
+    ],
+    "caused": true
+   },
+   "new": {
+    "stages": [
+     "start-up",
+     "start-up"
+    ],
+    "caused": true
+   },
+   "last_line": "NameError: name 'node' is not defined. Did you mean: 'None'?",
+   "differs": false
+  },
+  {
+   "case": "sphinx-doc__sphinx-10757::test/20240620_sweagent_claude3.5sonnet",
+   "file": "/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/b3/sphinx-doc__sphinx-10757/test-20240620_sweagent_claude3.5sonnet/A_outcomes.json.no-outcomes.txt",
+   "row_status": "harness",
+   "row_collect_failure": null,
+   "old": {
+    "stages": [
+     null,
+     null
+    ],
+    "caused": false
+   },
+   "new": {
+    "stages": [
+     "start-up",
+     "start-up"
+    ],
+    "caused": true
+   },
+   "last_line": "ImportError: Error importing plugin \"sphinx.testing.fixtures\": cannot import name 'SphinxTransform' from partially initialized module 'sphinx.transforms' (most likely due to a circular import) (/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/w1/sphinx/transforms/__init__.py)",
+   "differs": true
+  },
+  {
+   "case": "sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+   "file": "/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/b3/sphinx-doc__sphinx-9602/verified-20250726_mini-v1.0.0_gemini-2.5-pro/A_outcomes.json.no-outcomes.txt",
+   "row_status": "harness",
+   "row_collect_failure": null,
+   "old": {
+    "stages": [
+     null,
+     null
+    ],
+    "caused": false
+   },
+   "new": {
+    "stages": [
+     "start-up",
+     "start-up"
+    ],
+    "caused": true
+   },
+   "last_line": "SyntaxError: invalid syntax",
+   "differs": true
+  }
+ ]
+}

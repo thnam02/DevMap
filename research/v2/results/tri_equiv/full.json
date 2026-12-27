@@ -1,0 +1,153 @@
+{
+ "started": "2026-12-08T12:30:11Z",
+ "old": "b1_old.py",
+ "new": "b1_new.py",
+ "logs": 11136,
+ "logs_by_grep": 2,
+ "comparisons": 11369,
+ "differences": [],
+ "by_decision": {
+  "None": 10846,
+  "tool did not run": 418,
+  "did not run": 85
+ },
+ "big": [
+  {
+   "log": "/home/thnam/proviso-work/v2/b3-sympy__sympy/nr-logs/NameBDP_trees/NameBDP_trees_1796722960.82387.log",
+   "bytes": 1688001413,
+   "tree": "/home/thnam/proviso-work/v2/b3-sympy__sympy/trees/b1-nr-w0",
+   "old_by_grep": null,
+   "facts": {
+    "cr": 0,
+    "tree": true,
+    "interrupted": false,
+    "err": null,
+    "xargs": true,
+    "summary": true,
+    "crash": null,
+    "open_candidates": 0
+   }
+  },
+  {
+   "log": "/home/thnam/proviso-work/v2/b3-sympy__sympy/nr-logs/NameBDP_trees/NameBDP_trees_1796729853.3945785.log",
+   "bytes": 1688007275,
+   "tree": "/home/thnam/proviso-work/v2/b3-sympy__sympy/trees/b1-nr-w0",
+   "old_by_grep": null,
+   "facts": {
+    "cr": 0,
+    "tree": true,
+    "interrupted": false,
+    "err": null,
+    "xargs": true,
+    "summary": true,
+    "crash": null,
+    "open_candidates": 0
+   }
+  }
+ ],
+ "synthetic": {
+  "summary_spans_lines_match": {
+   "old": null,
+   "new": null,
+   "same": true
+  },
+  "summary_spans_lines_nomatch": {
+   "old": "did not run: its pytest run ended without a pytest summary (no kill for memory in the kernel log)",
+   "new": "did not run: its pytest run ended without a pytest summary (no kill for memory in the kernel log)",
+   "same": true
+  },
+  "two_open_candidates": {
+   "old": null,
+   "new": null,
+   "same": true
+  },
+  "closed_then_open_same_line": {
+   "old": null,
+   "new": null,
+   "same": true
+  },
+  "summary_single_line": {
+   "old": null,
+   "new": null,
+   "same": true
+  },
+  "summary_with_paren_single_line": {
+   "old": null,
+   "new": null,
+   "same": true
+  },
+  "no_summary": {
+   "old": "did not run: its pytest run ended without a pytest summary (no kill for memory in the kernel log)",
+   "new": "did not run: its pytest run ended without a pytest summary (no kill for memory in the kernel log)",
+   "same": true
+  },
+  "cr_line_breaks": {
+   "old": null,
+   "new": null,
+   "same": true
+  },
+  "cr_inside_open_paren": {
+   "old": null,
+   "new": null,
+   "same": true
+  },
+  "ansi_summary": {
+   "old": null,
+   "new": null,
+   "same": true
+  },
+  "error_first_line_only": {
+   "old": "tool did not run: its pytest run was interrupted at collection",
+   "new": "tool did not run: its pytest run was interrupted at collection",
+   "same": true
+  },
+  "error_second_line": {
+   "old": "tool did not run: its pytest run was interrupted at collection (tests/t.py: ImportError: no module)",
+   "new": "tool did not run: its pytest run was interrupted at collection (tests/t.py: ImportError: no module)",
+   "same": true
+  },
+  "crash_on_xargs_line_after": {
+   "old": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+   "new": "did not run: pytest-xdist: node down: Not properly terminated (no kill for memory in the kernel log)",
+   "same": true
+  },
+  "crash_on_xargs_line_before": {
+   "old": null,
+   "new": null,
+   "same": true
+  },
+  "crash_later": {
+   "old": "did not run: pytest-xdist: node down: worker crashed (no kill for memory in the kernel log)",
+   "new": "did not run: pytest-xdist: node down: worker crashed (no kill for memory in the kernel log)",
+   "same": true
+  },
+  "worker_crashed": {
+   "old": "did not run: pytest-xdist: worker 'gw3' crashed while running t.py::x (no kill for memory in the kernel log)",
+   "new": "did not run: pytest-xdist: worker 'gw3' crashed while running t.py::x (no kill for memory in the kernel log)",
+   "same": true
+  },
+  "summary_before_xargs_only": {
+   "old": "did not run: its pytest run ended without a pytest summary (no kill for memory in the kernel log)",
+   "new": "did not run: its pytest run ended without a pytest summary (no kill for memory in the kernel log)",
+   "same": true
+  },
+  "no_tree": {
+   "old": null,
+   "new": null,
+   "same": true
+  },
+  "no_trailing_newline": {
+   "old": null,
+   "new": null,
+   "same": true
+  },
+  "equals_inside_open_paren": {
+   "old": null,
+   "new": null,
+   "same": true
+  }
+ },
+ "logs_without_tree": 624,
+ "finished": "2026-12-08T12:49:49Z",
+ "n_differences": 0
+}

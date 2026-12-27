@@ -1,0 +1,302 @@
+{
+ "mode": "write",
+ "written": "2026-12-23T19:19:13Z",
+ "substituted": {
+  "B1 S": 378,
+  "B1 F": 378,
+  "B1b R": 131,
+  "B3 A": 173
+ },
+ "iso_not_usable": {
+  "B1 S": 30,
+  "B1 F": 30
+ },
+ "affected": {
+  "B1 S: same files": 254,
+  "B1 F: same files": 255,
+  "B1 S: single-process entry has no reference count": 19,
+  "B1 F: single-process entry has no reference count": 19,
+  "B1 S: superset of a safe selection": 24,
+  "B1 F: superset of a safe selection": 25,
+  "B1 S: files differ, not inferable": 79,
+  "B1 F: files differ, not inferable": 77,
+  "B1 S: subset of an unsafe selection (count: lower bound)": 2,
+  "B1 F: subset of an unsafe selection (count: lower bound)": 2,
+  "B1b R: single-process entry has no reference count": 131,
+  "B3 A: same files": 134,
+  "B3 A: files differ, not inferable": 32,
+  "B3 A: single-process entry has no reference count": 6,
+  "B3 A: superset of a safe selection": 1
+ },
+ "stored_equals_v26_row": {},
+ "r1_final": {
+  "projects": {
+   "dask": {
+    "counts": {
+     "commits": 50,
+     "r2_published_safe": 50,
+     "final_n": 49,
+     "final_safe": 46,
+     "final_single_n": 42,
+     "final_single_safe": 39,
+     "final_isolated_n": 7,
+     "final_isolated_safe": 7,
+     "final_no_selection": 1
+    },
+    "unsafe": [
+     {
+      "commit": "7073bd348ab1",
+      "mode": "single",
+      "missing_files": [
+       "dask/array/_array_expr/tests/test_collection.py",
+       "dask/array/tests/test_array_core.py",
+       "dask/array/tests/test_array_function.py",
+       "dask/array/tests/test_array_utils.py",
+       "dask/array/tests/test_atop.py",
+       "dask/array/tests/test_chunk.py",
+       "dask/array/tests/test_creation.py",
+       "dask/array/tests/test_dispatch.py",
+       "dask/array/tests/test_fft.py",
+       "dask/array/tests/test_gufunc.py"
+      ]
+     },
+     {
+      "commit": "7751beb21807",
+      "mode": "single",
+      "missing_files": [
+       "dask/array/tests/test_array_core.py",
+       "dask/array/tests/test_rechunk.py",
+       "dask/bag/tests/test_bag.py",
+       "dask/dataframe/dask_expr/io/tests/test_delayed.py",
+       "dask/dataframe/dask_expr/tests/test_align_partitions.py",
+       "dask/dataframe/dask_expr/tests/test_categorical.py",
+       "dask/dataframe/dask_expr/tests/test_concat.py",
+       "dask/dataframe/dask_expr/tests/test_core.py",
+       "dask/dataframe/dask_expr/tests/test_cumulative.py",
+       "dask/dataframe/dask_expr/tests/test_datetime.py"
+      ]
+     },
+     {
+      "commit": "9f2d9046a29c",
+      "mode": "single",
+      "missing_files": [
+       "dask/array/tests/test_array_core.py",
+       "dask/array/tests/test_rechunk.py",
+       "dask/bag/tests/test_bag.py",
+       "dask/dataframe/dask_expr/io/tests/test_delayed.py",
+       "dask/dataframe/dask_expr/io/tests/test_distributed.py",
+       "dask/dataframe/dask_expr/io/tests/test_from_pandas.py",
+       "dask/dataframe/dask_expr/io/tests/test_io.py",
+       "dask/dataframe/dask_expr/io/tests/test_parquet.py",
+       "dask/dataframe/dask_expr/tests/test_align_partitions.py",
+       "dask/dataframe/dask_expr/tests/test_categorical.py"
+      ]
+     }
+    ]
+   },
+   "loguru": {
+    "counts": {
+     "commits": 50,
+     "r2_published_safe": 50,
+     "final_n": 50,
+     "final_safe": 50,
+     "final_isolated_n": 50,
+     "final_isolated_safe": 50
+    },
+    "unsafe": []
+   },
+   "pvlib": {
+    "counts": {
+     "commits": 50,
+     "r2_published_safe": 50,
+     "final_n": 50,
+     "final_safe": 50,
+     "final_isolated_n": 50,
+     "final_isolated_safe": 50
+    },
+    "unsafe": []
+   },
+   "pylint": {
+    "counts": {
+     "commits": 50,
+     "r2_published_safe": 49,
+     "final_n": 50,
+     "final_safe": 49,
+     "final_single_n": 50,
+     "final_single_safe": 49
+    },
+    "unsafe": [
+     {
+      "commit": "7d6f3f230e03",
+      "mode": "single",
+      "missing_files": [
+       "tests/pyreverse/test_inspector.py",
+       "tests/pyreverse/test_main.py",
+       "tests/pyreverse/test_writer.py",
+       "tests/test_pylint_runners.py"
+      ]
+     }
+    ]
+   },
+   "seaborn": {
+    "counts": {
+     "commits": 50,
+     "r2_published_safe": 50,
+     "final_n": 50,
+     "final_safe": 50,
+     "final_isolated_n": 50,
+     "final_isolated_safe": 50
+    },
+    "unsafe": []
+   },
+   "sphinx": {
+    "counts": {
+     "commits": 50,
+     "r2_published_safe": 49,
+     "final_n": 50,
+     "final_safe": 47,
+     "final_isolated_n": 50,
+     "final_isolated_safe": 47
+    },
+    "unsafe": [
+     {
+      "commit": "342b30e1de39",
+      "mode": "isolated",
+      "missing_files": [
+       "tests/test_extensions/test_ext_inheritance_diagram.py"
+      ]
+     },
+     {
+      "commit": "c76c2ad63c17",
+      "mode": "isolated",
+      "missing_files": [
+       "tests/test_intl/test_intl.py"
+      ]
+     },
+     {
+      "commit": "f578eedb106f",
+      "mode": "isolated",
+      "missing_files": [
+       "tests/test_extensions/test_ext_inheritance_diagram.py"
+      ]
+     }
+    ]
+   },
+   "sympy": {
+    "counts": {
+     "commits": 50,
+     "r2_published_safe": 50,
+     "final_n": 50,
+     "final_safe": 43,
+     "final_single_n": 50,
+     "final_single_safe": 43
+    },
+    "unsafe": [
+     {
+      "commit": "09f466791138",
+      "mode": "single",
+      "missing_files": [
+       "sympy/plotting/pygletplot/tests/test_plotting.py"
+      ]
+     },
+     {
+      "commit": "13bb6ab638b2",
+      "mode": "single",
+      "missing_files": [
+       "sympy/geometry/tests/test_curve.py",
+       "sympy/series/tests/test_fourier.py",
+       "sympy/tensor/tests/test_tensor.py"
+      ]
+     },
+     {
+      "commit": "363f2937d49f",
+      "mode": "single",
+      "missing_files": [
+       "sympy/plotting/pygletplot/tests/test_plotting.py"
+      ]
+     },
+     {
+      "commit": "a96ca753d206",
+      "mode": "single",
+      "missing_files": [
+       "sympy/geometry/tests/test_curve.py",
+       "sympy/series/tests/test_fourier.py",
+       "sympy/tensor/tests/test_tensor.py"
+      ]
+     },
+     {
+      "commit": "d8c57107dfde",
+      "mode": "single",
+      "missing_files": [
+       "sympy/geometry/tests/test_curve.py",
+       "sympy/series/tests/test_fourier.py",
+       "sympy/tensor/tests/test_tensor.py"
+      ]
+     },
+     {
+      "commit": "f08d10cd2d88",
+      "mode": "single",
+      "missing_files": [
+       "sympy/core/tests/test_power.py"
+      ]
+     },
+     {
+      "commit": "fe5acc309a24",
+      "mode": "single",
+      "missing_files": [
+       "sympy/geometry/tests/test_curve.py",
+       "sympy/series/tests/test_fourier.py",
+       "sympy/tensor/tests/test_tensor.py"
+      ]
+     }
+    ]
+   },
+   "xarray": {
+    "counts": {
+     "commits": 50,
+     "r2_published_safe": 50,
+     "final_n": 50,
+     "final_safe": 47,
+     "final_single_n": 35,
+     "final_single_safe": 32,
+     "final_isolated_n": 15,
+     "final_isolated_safe": 15
+    },
+    "unsafe": [
+     {
+      "commit": "30743945538c",
+      "mode": "single",
+      "missing_files": [
+       "xarray/tests/test_dataarray.py"
+      ]
+     },
+     {
+      "commit": "516ec07ef222",
+      "mode": "single",
+      "missing_files": [
+       "xarray/tests/test_dataarray.py"
+      ]
+     },
+     {
+      "commit": "c43a3749b3ae",
+      "mode": "single",
+      "missing_files": [
+       "xarray/tests/test_dataarray.py"
+      ]
+     }
+    ]
+   }
+  },
+  "pooled": {
+   "commits": 400,
+   "r2_published_safe": 398,
+   "final_n": 399,
+   "final_safe": 382,
+   "final_single_n": 177,
+   "final_single_safe": 163,
+   "final_isolated_n": 222,
+   "final_isolated_safe": 219,
+   "final_no_selection": 1
+  }
+ }
+}

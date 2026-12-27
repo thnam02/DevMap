@@ -1,0 +1,12 @@
+{
+ "key": "b1ct-pylint-r17-nrek-a2",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T13:35:47Z",
+ "end": "2026-12-24T13:42:02Z",
+ "hours": 0.1,
+ "peak_gib": 1.36,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_TOOLS=namerts,ekstap B1_EKSTAP=1 B1C_ROUND=nrek PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NAMERTS_HOME=/home/cloud_valuerts/proviso-work/v2/NameRTS NAMERTS_WORKERS=1 NAMERTS_DEPS=/home/cloud_valuerts/proviso-work/v2/nr-deps-3.13 PROVISO_WORKERS=11 B1C_CPUS=1,3,5,8,9,10,11,12,13,14,15,17,19,21,24,25,26,27,28,29,30,31 /home/thnam/proviso-work/v2/nrbench-venvs/pylint/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c_tools.py pair pylint 17",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

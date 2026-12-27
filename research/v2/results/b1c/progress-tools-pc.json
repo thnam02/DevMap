@@ -1,0 +1,24 @@
+{
+ "at": "2026-12-27T04:55:52Z",
+ "projects": {
+  "sympy": {
+   "step4": true,
+   "pairs": 52,
+   "done_valuerts_testmon": 9,
+   "error_rows": 0,
+   "left_out": [],
+   "running": [],
+   "hours": 108.03
+  },
+  "dask": {
+   "step4": true,
+   "pairs": 58,
+   "done_valuerts_testmon": 11,
+   "error_rows": 0,
+   "left_out": [],
+   "running": [],
+   "hours": 54.71
+  }
+ },
+ "note": "pairs done per tool, faults and hours only; no tool comparison"
+}

@@ -1,0 +1,1682 @@
+===== 1. testmon selection run (pytest --co --testmon, as scored)
+tests/test_ext_napoleon/test_ext_napoleon_docstring.py::test_napoleon_and_autodoc_typehints_description_documented_params
+tests/test_ext_napoleon/test_ext_napoleon_docstring.py::test_napoleon_and_autodoc_typehints_description_all
+tests/test_ext_napoleon/test_ext_napoleon_docstring.py::test_napoleon_keyword_and_paramtype
+tests/test_highlighting.py::test_default_highlight
+tests/test_extensions/test_ext_doctest.py::test_reporting_with_autodoc
+tests/test_environment/test_environment_record_dependencies.py::test_record_dependencies_cleared
+tests/test_ext_autosummary/test_ext_autosummary_imports.py::test_autosummary_import_cycle
+tests/test_ext_autosummary/test_ext_autosummary_imports.py::test_autosummary_generate_prefixes
+tests/test_extensions/test_ext_apidoc.py::test_trailing_underscore
+tests/test_extensions/test_ext_apidoc.py::test_pep_0420_disabled_top_level_verify
+tests/test_extensions/test_ext_apidoc.py::test_pep_0420_enabled_separate
+tests/test_extensions/test_ext_apidoc.py::test_sphinx_extension
+tests/test_extensions/test_ext_apidoc.py::test_multibyte_parameters
+tests/test_extensions/test_ext_apidoc.py::test_simple
+tests/test_extensions/test_ext_apidoc.py::test_pep_0420_enabled
+tests/test_extensions/test_ext_coverage.py::test_coverage_ignore_pyobjects
+tests/test_builders/test_build_latex.py::test_duplicated_labels_before_module
+tests/test_ext_autosummary/test_ext_autosummary.py::test_import_by_name
+tests/test_ext_autosummary/test_ext_autosummary.py::test_mangle_signature
+tests/test_ext_autosummary/test_ext_autosummary.py::test_extract_summary
+tests/test_ext_autosummary/test_ext_autosummary.py::test_invalid_autosummary_generate
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_module_empty_all
+tests/test_ext_autosummary/test_ext_autosummary.py::test_generate_autosummary_docs_property
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_generate_overwrite2
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_generate_content_for_module_imported_members
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_generate_overwrite1
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_generate_content_for_module___all__
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_generate_content_for_module
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_imported_members
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_mock_imports
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_generate_content_for_module_skipped
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autogen
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_generate_content_for_module_imported_members_inherited_module
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autogen_remove_old
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_module_all
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_recursive_skips_mocked_modules
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_template
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_skip_member
+tests/test_ext_autosummary/test_ext_autosummary.py::test_escaping
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_recursive
+tests/test_ext_autosummary/test_ext_autosummary.py::test_empty_autosummary_generate
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_generate
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_latex_table_colspec
+tests/test_ext_autosummary/test_ext_autosummary.py::test_autosummary_filename_map
+tests/test_ext_autosummary/test_ext_autosummary.py::test_get_items_summary
+tests/test_builders/test_build_warnings.py::test_html_warnings_exception_on_warning
+tests/test_builders/test_build_warnings.py::test_texinfo_warnings
+tests/test_builders/test_build_warnings.py::test_latex_warnings
+tests/test_builders/test_build_warnings.py::test_html_warnings
+tests/test_search.py::test_stemmer
+tests/test_search.py::test_check_js_search_indexes[titles]
+tests/test_search.py::test_objects_are_escaped
+tests/test_intl/test_intl.py::test_additional_targets_should_not_be_translated
+tests/test_intl/test_intl.py::test_additional_targets_should_be_translated
+tests/test_builders/test_build_html.py::test_docutils_output[index.html-.//div[@class='citation']/span-Ref1]
+tests/test_builders/test_build_html.py::test_html_remove_sources_before_write_gh_issue_10786
+tests/test_builders/test_build_html_code.py::test_html_code_role
+tests/test_ext_autodoc/test_ext_autodoc_type_alias_nitpicky.py::test_type_alias_xref_resolution
+tests/test_theming/test_templating.py::test_autosummary_class_template_overloading
+tests/test_theming/test_templating.py::test_autosummary_context
+tests/test_theming/test_templating.py::test_layout_overloading
+tests/test_extensions/test_ext_viewcode.py::test_find_local_package_import_path
+tests/test_extensions/test_ext_viewcode.py::test_linkcode
+tests/test_extensions/test_ext_viewcode.py::test_viewcode
+tests/test_extensions/test_ext_viewcode.py::test_viewcode_linenos
+tests/test_builders/test_build_html_5_output.py::test_html5_output[images.html-.//img[@src='_images/img.png']-]
+tests/test_builders/test_build_gettext.py::test_build_gettext
+tests/test_builders/test_build_gettext.py::test_gettext_literalblock_additional
+tests/test_builders/test_incremental_reading.py::test_incremental_reading_for_missing_files
+tests/test_builders/test_incremental_reading.py::test_incremental_reading
+tests/test_builders/test_build_all.py::test_build_dirhtml
+tests/test_directives/test_directive_option.py::test_option_emphasise_placeholders_default
+tests/test_directives/test_directive_option.py::test_option_emphasise_placeholders
+
+==================================== ERRORS ====================================
+_________ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc.py __________
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc.py:30: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+__ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py ___
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py:13: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autoclass.py _____
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoclass.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autoclass.py:13: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+_____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autodata.py _____
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autodata.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autodata.py:15: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+___ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autofunction.py ___
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autofunction.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autofunction.py:18: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_automodule.py ____
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_automodule.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_automodule.py:15: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+___ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py ___
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py:13: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+_____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_configs.py ______
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_configs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_configs.py:14: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+______ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_events.py ______
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_events.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_events.py:11: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+_ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py _
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py:9: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+_ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_private_members.py __
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_private_members.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_private_members.py:9: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=============================== warnings summary ===============================
+../../../../../proviso-dev/research/v2/plug/collected.py:10
+  /home/thnam/proviso-dev/research/v2/plug/collected.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/thnam/proviso-work/v2/tmfl/collected_166266.json' mode='w' encoding='utf-8'>
+    json.dump([it.nodeid for it in session.items], open(os.environ["COLLECTED_OUT"], "w"))
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autoclass.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autodata.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autofunction.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_automodule.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_configs.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_events.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_private_members.py
+73/580 tests collected (507 deselected), 11 errors in 0.92s
+
+
+===== 2. control: pytest --co tests/test_ext_autodoc/test_ext_autodoc.py (no testmon)
+
+==================================== ERRORS ====================================
+_________ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc.py __________
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc.py:30: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.18s
+
+
+===== 2. control: pytest --co tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py (no testmon)
+
+==================================== ERRORS ====================================
+__ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py ___
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py:13: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.10s
+
+
+===== 2. control: pytest --co tests/test_ext_autodoc/test_ext_autodoc_autoclass.py (no testmon)
+
+==================================== ERRORS ====================================
+____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autoclass.py _____
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoclass.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autoclass.py:13: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autoclass.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.10s
+
+
+===== 2. control: pytest --co tests/test_ext_autodoc/test_ext_autodoc_autodata.py (no testmon)
+
+==================================== ERRORS ====================================
+_____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autodata.py _____
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autodata.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autodata.py:15: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autodata.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.10s
+
+
+===== 2. control: pytest --co tests/test_ext_autodoc/test_ext_autodoc_autofunction.py (no testmon)
+
+==================================== ERRORS ====================================
+___ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autofunction.py ___
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autofunction.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autofunction.py:18: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autofunction.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.10s
+
+
+===== 2. control: pytest --co tests/test_ext_autodoc/test_ext_autodoc_automodule.py (no testmon)
+
+==================================== ERRORS ====================================
+____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_automodule.py ____
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_automodule.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_automodule.py:15: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_automodule.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.10s
+
+
+===== 2. control: pytest --co tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py (no testmon)
+
+==================================== ERRORS ====================================
+___ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py ___
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py:13: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.10s
+
+
+===== 2. control: pytest --co tests/test_ext_autodoc/test_ext_autodoc_configs.py (no testmon)
+
+==================================== ERRORS ====================================
+_____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_configs.py ______
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_configs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_configs.py:14: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_configs.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.12s
+
+
+===== 2. control: pytest --co tests/test_ext_autodoc/test_ext_autodoc_events.py (no testmon)
+
+==================================== ERRORS ====================================
+______ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_events.py ______
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_events.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_events.py:11: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_events.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.09s
+
+
+===== 2. control: pytest --co tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py (no testmon)
+
+==================================== ERRORS ====================================
+_ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py _
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py:9: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.09s
+
+
+===== 2. control: pytest --co tests/test_ext_autodoc/test_ext_autodoc_private_members.py (no testmon)
+
+==================================== ERRORS ====================================
+_ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_private_members.py __
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_private_members.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_private_members.py:9: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_private_members.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 1 error in 0.11s
+
+
+===== 3. testmon's own run (pytest --testmon)
+...F........................................F....F..FF..F......FF..F.... [ 98%]
+.                                                                        [100%]
+==================================== ERRORS ====================================
+_________ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc.py __________
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc.py:30: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+__ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py ___
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py:13: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autoclass.py _____
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoclass.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autoclass.py:13: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+_____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autodata.py _____
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autodata.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autodata.py:15: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+___ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autofunction.py ___
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autofunction.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autofunction.py:18: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_automodule.py ____
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_automodule.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_automodule.py:15: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+___ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py ___
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py:13: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+_____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_configs.py ______
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_configs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_configs.py:14: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+______ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_events.py ______
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_events.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_events.py:11: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+_ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py _
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py:9: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+_ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_private_members.py __
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_private_members.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_private_members.py:9: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=================================== FAILURES ===================================
+____________________________ test_default_highlight ____________________________
+tests/test_highlighting.py:94: in test_default_highlight
+    assert ret == (
+E   assert '<div class=".../pre></div>\n' == '<div class=".../pre></div>\n'
+E     
+E     Skipping 78 identical leading characters in diff, use -v to show
+E     - lass="s2">&quot;Hello sphinx world&quot;</span>
+E     ?           ^^^^^^                  ^^^^^^
+E     + lass="s2">"Hello sphinx world"</span>
+E     ?           ^                  ^
+E       </pre></div>
+____________________________ test_get_items_summary ____________________________
+tests/test_ext_autosummary/test_ext_autosummary.py:205: in test_get_items_summary
+    assert autosummary_items[key][2] == expected, (
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'with_sentence'
+_________________________________ test_stemmer _________________________________
+tests/test_search.py:147: in test_stemmer
+    assert is_registered_term(searchindex, 'intern')
+E   AssertionError: assert False
+E    +  where False = is_registered_term({'alltitles': {'Stemmer': [[0, 'stemmer']], 'heading 1': [[2, None]], 'meta keywords': [[0, None]], 'textinheading': [...ains.changeset': 1, 'sphinx.domains.citation': 1, ...}, 'filenames': ['index.rst', 'nosearch.rst', 'tocitem.rst'], ...}, 'intern')
+----------------------------- Captured stdout call -----------------------------
+{'alltitles': {'Stemmer': [[0, 'stemmer']], 'heading 1': [[2, None]], 'meta keywords': [[0, None]], 'textinheading': [[2, 'textinheading']]}, 'docnames': ['index', 'nosearch', 'tocitem'], 'envversion': {'sphinx': 66, 'sphinx.domains.c': 3, 'sphinx.domains.changeset': 1, 'sphinx.domains.citation': 1, 'sphinx.domains.cpp': 9, 'sphinx.domains.index': 1, 'sphinx.domains.javascript': 3, 'sphinx.domains.math': 2, 'sphinx.domains.python': 4, 'sphinx.domains.rst': 2, 'sphinx.domains.std': 2}, 'filenames': ['index.rst', 'nosearch.rst', 'tocitem.rst'], 'indexentries': {}, 'objects': {}, 'objnames': {}, 'objtypes': {}, 'terms': {'bat': [0, 2], 'cas': 2, 'chinesetest': 2, 'faq': 2, 'findthiskey': 0, 'findthisstemmedkey': 0, 'head': 0, 'internat': 0, 'ipsum': 2, 'lorem': 2, 'notgerman': 0, 'rawword': 0, 'service部分': 2, 'textinhead': 0, 'thisonetoo': 0, 'thistoo': 0, '可以chinesetesttwo查看': 2, '可以查看': 2, '模块中': 2, '部分': 2}, 'titles': ['meta keywords', '', 'heading 1'], 'titleterms': {'head': 2, 'keyword': 0, 'meta': 0, 'stemmer': 0, 'textinhead': 2}}
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-thnam/pytest-24963/search
+# outdir: /tmp/pytest-of-thnam/pytest-24963/search/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/6083b5a55[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mall of 0 po files
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mall source files
+[01mupdating environment: [39;49;00m[new config] 3 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 33%] [35mindex[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35mnosearch[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mtocitem[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying static files... [39;49;00m
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/search/_build/html/_static/language_data.js
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/search/_build/html/_static/documentation_options.js
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/search/_build/html/_static/basic.css
+[01mcopying static files: [39;49;00mdone
+[01mcopying extra files... [39;49;00m
+[01mcopying extra files: [39;49;00mdone
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 33%] [32mindex[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32mnosearch[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mtocitem[39;49;00m
+
+[01mgenerating indices... [39;49;00mgenindex done
+[01mwriting additional pages... [39;49;00msearch done
+[01mdumping search index in English (code: en)... [39;49;00mdone
+[01mdumping object inventory... [39;49;00mdone
+[01mbuild succeeded, 2 warnings.[39;49;00m
+
+The HTML pages are in ../../../../../../../tmp/pytest-of-thnam/pytest-24963/search/_build/html.
+
+# warning: 
+[31m/tmp/pytest-of-thnam/pytest-24963/search/index.rst:20: ERROR: Error in "tip" directive:
+invalid option block.
+
+.. tip::
+   :class: no-search
+   bat cat [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/search/nosearch.rst: WARNING: document isn't included in any toctree [toc.not_included][39;49;00m
+
+_______________ test_additional_targets_should_not_be_translated _______________
+tests/test_intl/test_intl.py:1538: in test_additional_targets_should_not_be_translated
+    assert_count(expected_expr, result, 1)
+tests/test_intl/test_intl.py:97: in assert_count
+    assert len(re.findall(*find_pair)) == count, find_pair
+E   AssertionError: ('<span class="s1">&#39;result&#39;</span>', '<!DOCTYPE html>
+E     
+E     <html lang="xx" data-content_root="./">
+E       <head>
+E       ...     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.3.0+/6083b5a55.
+E         </div>
+E       </body>
+E     </html>')
+E   assert 0 == 1
+E    +  where 0 = len([])
+E    +    where [] = <function findall at 0x7feaf21987c0>(*('<span class="s1">&#39;result&#39;</span>', '<!DOCTYPE html>\n\n<html lang="xx" data-content_root="./">\n  <head>\n  ...     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.3.0+/6083b5a55.\n    </div>\n  </body>\n</html>'))
+E    +      where <function findall at 0x7feaf21987c0> = re.findall
+--------------------------- Captured stdout teardown ---------------------------
+# language: xx
+# locale_dirs: ['.']
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-thnam/pytest-24963/test_intl_basic
+# outdir: /tmp/pytest-of-thnam/pytest-24963/test_intl_basic/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/6083b5a55[39;49;00m
+[01mloading translations [xx]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 30 po files that are out of date
+[01mwriting output... [39;49;00m[  3%] [32mxx/LC_MESSAGES/bom.mo[39;49;00m
+[01mwriting output... [39;49;00m[  7%] [32mxx/LC_MESSAGES/markup.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 10%] [32mxx/LC_MESSAGES/label_target.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 13%] [32mxx/LC_MESSAGES/literalblock.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 17%] [32mxx/LC_MESSAGES/glossary_terms.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 20%] [32mxx/LC_MESSAGES/glossary_terms_inconsistency.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 23%] [32mxx/LC_MESSAGES/admonitions.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 27%] [32mxx/LC_MESSAGES/section.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 30%] [32mxx/LC_MESSAGES/footnote.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32mxx/LC_MESSAGES/figure.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 37%] [32mxx/LC_MESSAGES/docfields.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 40%] [32mxx/LC_MESSAGES/refs.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 43%] [32mxx/LC_MESSAGES/refs_python_domain.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 47%] [32mxx/LC_MESSAGES/table.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32mxx/LC_MESSAGES/index_entries.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 53%] [32mxx/LC_MESSAGES/raw.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 57%] [32mxx/LC_MESSAGES/external_links.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 60%] [32mxx/LC_MESSAGES/seealso.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 63%] [32mxx/LC_MESSAGES/refs_inconsistency.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32mxx/LC_MESSAGES/only.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 70%] [32mxx/LC_MESSAGES/translation_progress.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 73%] [32mxx/LC_MESSAGES/role_xref.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 77%] [32mxx/LC_MESSAGES/definition_terms.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 80%] [32mxx/LC_MESSAGES/versionchange.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mxx/LC_MESSAGES/topic.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 87%] [32mxx/LC_MESSAGES/noqa.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 90%] [32mxx/LC_MESSAGES/warnings.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 93%] [32mxx/LC_MESSAGES/index.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 97%] [32mxx/LC_MESSAGES/toctree.mo[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mxx/LC_MESSAGES/rubric.mo[39;49;00m
+
+[01mbuilding [html]: [39;49;00mtargets for 32 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 32 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[  3%] [35madmonitions[39;49;00m
+[01mreading sources... [39;49;00m[  6%] [35mbackslashes[39;49;00m
+[01mreading sources... [39;49;00m[  9%] [35mbom[39;49;00m
+[01mreading sources... [39;49;00m[ 12%] [35mdefinition_terms[39;49;00m
+[01mreading sources... [39;49;00m[ 16%] [35mdocfields[39;49;00m
+[01mreading sources... [39;49;00m[ 19%] [35mexternal_links[39;49;00m
+[01mreading sources... [39;49;00m[ 22%] [35mfigure[39;49;00m
+[01mreading sources... [39;49;00m[ 25%] [35mfootnote[39;49;00m
+[01mreading sources... [39;49;00m[ 28%] [35mglossary_terms[39;49;00m
+[01mreading sources... [39;49;00m[ 31%] [35mglossary_terms_inconsistency[39;49;00m
+[01mreading sources... [39;49;00m[ 34%] [35mindex[39;49;00m
+[01mreading sources... [39;49;00m[ 38%] [35mindex_entries[39;49;00m
+[01mreading sources... [39;49;00m[ 41%] [35mlabel_target[39;49;00m
+[01mreading sources... [39;49;00m[ 44%] [35mliteralblock[39;49;00m
+[01mreading sources... [39;49;00m[ 47%] [35mmarkup[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35mnoqa[39;49;00m
+[01mreading sources... [39;49;00m[ 53%] [35monly[39;49;00m
+[01mreading sources... [39;49;00m[ 56%] [35mraw[39;49;00m
+[01mreading sources... [39;49;00m[ 59%] [35mrefs[39;49;00m
+[01mreading sources... [39;49;00m[ 62%] [35mrefs_inconsistency[39;49;00m
+[01mreading sources... [39;49;00m[ 66%] [35mrefs_python_domain[39;49;00m
+[01mreading sources... [39;49;00m[ 69%] [35mrole_xref[39;49;00m
+[01mreading sources... [39;49;00m[ 72%] [35mrubric[39;49;00m
+[01mreading sources... [39;49;00m[ 75%] [35msection[39;49;00m
+[01mreading sources... [39;49;00m[ 78%] [35mseealso[39;49;00m
+[01mreading sources... [39;49;00m[ 81%] [35msubdir/index[39;49;00m
+[01mreading sources... [39;49;00m[ 84%] [35mtable[39;49;00m
+[01mreading sources... [39;49;00m[ 88%] [35mtoctree[39;49;00m
+[01mreading sources... [39;49;00m[ 91%] [35mtopic[39;49;00m
+[01mreading sources... [39;49;00m[ 94%] [35mtranslation_progress[39;49;00m
+[01mreading sources... [39;49;00m[ 97%] [35mversionchange[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwarnings[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/figure.txt: document is referenced in multiple toctrees: ['index', 'toctree'], selecting: toctree <- figure
+done
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying static files... [39;49;00m
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/test_intl_basic/_build/html/_static/language_data.js
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/test_intl_basic/_build/html/_static/documentation_options.js
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/test_intl_basic/_build/html/_static/basic.css
+[01mcopying static files: [39;49;00mdone
+[01mcopying extra files... [39;49;00m
+[01mcopying extra files: [39;49;00mdone
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[  3%] [32madmonitions[39;49;00m
+[01mwriting output... [39;49;00m[  6%] [32mbackslashes[39;49;00m
+[01mwriting output... [39;49;00m[  9%] [32mbom[39;49;00m
+[01mwriting output... [39;49;00m[ 12%] [32mdefinition_terms[39;49;00m
+[01mwriting output... [39;49;00m[ 16%] [32mdocfields[39;49;00m
+[01mwriting output... [39;49;00m[ 19%] [32mexternal_links[39;49;00m
+[01mwriting output... [39;49;00m[ 22%] [32mfigure[39;49;00m
+[01mwriting output... [39;49;00m[ 25%] [32mfootnote[39;49;00m
+[01mwriting output... [39;49;00m[ 28%] [32mglossary_terms[39;49;00m
+[01mwriting output... [39;49;00m[ 31%] [32mglossary_terms_inconsistency[39;49;00m
+[01mwriting output... [39;49;00m[ 34%] [32mindex[39;49;00m
+[01mwriting output... [39;49;00m[ 38%] [32mindex_entries[39;49;00m
+[01mwriting output... [39;49;00m[ 41%] [32mlabel_target[39;49;00m
+[01mwriting output... [39;49;00m[ 44%] [32mliteralblock[39;49;00m
+[01mwriting output... [39;49;00m[ 47%] [32mmarkup[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32mnoqa[39;49;00m
+[01mwriting output... [39;49;00m[ 53%] [32monly[39;49;00m
+[01mwriting output... [39;49;00m[ 56%] [32mraw[39;49;00m
+[01mwriting output... [39;49;00m[ 59%] [32mrefs[39;49;00m
+[01mwriting output... [39;49;00m[ 62%] [32mrefs_inconsistency[39;49;00m
+[01mwriting output... [39;49;00m[ 66%] [32mrefs_python_domain[39;49;00m
+[01mwriting output... [39;49;00m[ 69%] [32mrole_xref[39;49;00m
+[01mwriting output... [39;49;00m[ 72%] [32mrubric[39;49;00m
+[01mwriting output... [39;49;00m[ 75%] [32msection[39;49;00m
+[01mwriting output... [39;49;00m[ 78%] [32mseealso[39;49;00m
+[01mwriting output... [39;49;00m[ 81%] [32msubdir/index[39;49;00m
+[01mwriting output... [39;49;00m[ 84%] [32mtable[39;49;00m
+[01mwriting output... [39;49;00m[ 88%] [32mtoctree[39;49;00m
+[01mwriting output... [39;49;00m[ 91%] [32mtopic[39;49;00m
+[01mwriting output... [39;49;00m[ 94%] [32mtranslation_progress[39;49;00m
+[01mwriting output... [39;49;00m[ 97%] [32mversionchange[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwarnings[39;49;00m
+
+[01mgenerating indices... [39;49;00mgenindex done
+[01mwriting additional pages... [39;49;00mcontents search done
+[01mcopying images... [39;49;00m[ 50%] [33mi18n.png[39;49;00m
+[01mcopying images... [39;49;00m[100%] [33mimg.png[39;49;00m
+
+[01mdumping search index in English (code: en)... [39;49;00mdone
+[01mdumping object inventory... [39;49;00mdone
+[01mbuild succeeded, 24 warnings.[39;49;00m
+
+The HTML pages are in ../../../../../../../tmp/pytest-of-thnam/pytest-24963/test_intl_basic/_build/html.
+
+# warning: 
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/admonitions.txt:: WARNING: rST localisation for language "xx" not found. [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/admonitions.txt:: WARNING: Language "xx" not supported: Docutils-generated text will be in English. [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/glossary_terms_inconsistency.txt:6: WARNING: inconsistent term references in translated message. original: [':term:`Some term`', ':term:`Some other term`'], translated: [':term:`SOME NEW TERM`'] [i18n.inconsistent_references][39;49;00m
+[31m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/label_target.txt:41: ERROR: Duplicate target name, cannot be used as a unique reference: "duplicated sub section". [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/literalblock.txt:13: WARNING: Literal block expected; none found. [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/refs.txt:34: WARNING: inconsistent references in translated message. original: ['`Translation Tips`_'], translated: ['`TRANS <X TIPS_>`_', '`LATION <X TIPS_>`_'] [i18n.inconsistent_references][39;49;00m
+[91mWARNING: Invalid Babel locale: 'xx'. [i18n.babel][39;49;00m
+[91mWARNING: Invalid Babel locale: 'xx'. [i18n.babel][39;49;00m
+[91mWARNING: Invalid Babel locale: 'xx'. [i18n.babel][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/refs_inconsistency.txt:6: WARNING: inconsistent footnote references in translated message. original: ['[#]_'], translated: [] [i18n.inconsistent_references][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/refs_inconsistency.txt:6: WARNING: inconsistent footnote references in translated message. original: ['[100]_'], translated: [] [i18n.inconsistent_references][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/refs_inconsistency.txt:7: WARNING: inconsistent references in translated message. original: ['reference_'], translated: ['reference_', 'reference_'] [i18n.inconsistent_references][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/refs_inconsistency.txt:8: WARNING: inconsistent references in translated message. original: [], translated: ['`I18N WITH REFS INCONSISTENCY`_'] [i18n.inconsistent_references][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/warnings.txt:4:<translated>:1: WARNING: Inline literal start-string without end-string. [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/warnings.txt:4:<translated>:1: WARNING: Inline literal start-string without end-string. [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/admonitions.txt: WARNING: document isn't included in any toctree [toc.not_included][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/label_target.txt: WARNING: document isn't included in any toctree [toc.not_included][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/noqa.txt: WARNING: document isn't included in any toctree [toc.not_included][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/refs_python_domain.txt: WARNING: document isn't included in any toctree [toc.not_included][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/rubric.txt: WARNING: document isn't included in any toctree [toc.not_included][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/toctree.txt: WARNING: document isn't included in any toctree [toc.not_included][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/refs_inconsistency.txt:11: WARNING: Citation [ref2] is not referenced. [ref.citation][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/glossary_terms_inconsistency.txt:7:<translated>:1: WARNING: term not in glossary: 'TERM NOT IN GLOSSARY' [ref.term][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_intl_basic/refs_inconsistency.txt:6: WARNING: citation not found: ref3 [ref.ref][39;49;00m
+
+_________________ test_additional_targets_should_be_translated _________________
+tests/test_intl/test_intl.py:1629: in test_additional_targets_should_be_translated
+    assert_count(expected_expr, result, 1)
+tests/test_intl/test_intl.py:97: in assert_count
+    assert len(re.findall(*find_pair)) == count, find_pair
+E   AssertionError: ('<span class="s2">&quot;HTTPS://SPHINX-DOC.ORG&quot;</span>', '<!DOCTYPE html>
+E     
+E     <html lang="xx" data-content_root="...     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.3.0+/6083b5a55.
+E         </div>
+E       </body>
+E     </html>')
+E   assert 0 == 1
+E    +  where 0 = len([])
+E    +    where [] = <function findall at 0x7feaf21987c0>(*('<span class="s2">&quot;HTTPS://SPHINX-DOC.ORG&quot;</span>', '<!DOCTYPE html>\n\n<html lang="xx" data-content_root="...     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.3.0+/6083b5a55.\n    </div>\n  </body>\n</html>'))
+E    +      where <function findall at 0x7feaf21987c0> = re.findall
+--------------------------- Captured stdout teardown ---------------------------
+# language: xx
+# locale_dirs: ['.']
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated
+# outdir: /tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/6083b5a55[39;49;00m
+[01mloading translations [xx]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 30 po files that are out of date
+[01mwriting output... [39;49;00m[  3%] [32mxx/LC_MESSAGES/rubric.mo[39;49;00m
+[01mwriting output... [39;49;00m[  7%] [32mxx/LC_MESSAGES/figure.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 10%] [32mxx/LC_MESSAGES/refs.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 13%] [32mxx/LC_MESSAGES/docfields.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 17%] [32mxx/LC_MESSAGES/index.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 20%] [32mxx/LC_MESSAGES/role_xref.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 23%] [32mxx/LC_MESSAGES/translation_progress.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 27%] [32mxx/LC_MESSAGES/glossary_terms.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 30%] [32mxx/LC_MESSAGES/literalblock.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32mxx/LC_MESSAGES/index_entries.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 37%] [32mxx/LC_MESSAGES/definition_terms.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 40%] [32mxx/LC_MESSAGES/warnings.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 43%] [32mxx/LC_MESSAGES/label_target.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 47%] [32mxx/LC_MESSAGES/refs_python_domain.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32mxx/LC_MESSAGES/versionchange.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 53%] [32mxx/LC_MESSAGES/external_links.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 57%] [32mxx/LC_MESSAGES/footnote.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 60%] [32mxx/LC_MESSAGES/refs_inconsistency.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 63%] [32mxx/LC_MESSAGES/admonitions.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32mxx/LC_MESSAGES/only.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 70%] [32mxx/LC_MESSAGES/section.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 73%] [32mxx/LC_MESSAGES/bom.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 77%] [32mxx/LC_MESSAGES/raw.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 80%] [32mxx/LC_MESSAGES/markup.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 83%] [32mxx/LC_MESSAGES/noqa.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 87%] [32mxx/LC_MESSAGES/topic.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 90%] [32mxx/LC_MESSAGES/glossary_terms_inconsistency.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 93%] [32mxx/LC_MESSAGES/toctree.mo[39;49;00m
+[01mwriting output... [39;49;00m[ 97%] [32mxx/LC_MESSAGES/table.mo[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mxx/LC_MESSAGES/seealso.mo[39;49;00m
+
+[01mbuilding [html]: [39;49;00mtargets for 32 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 32 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[  3%] [35madmonitions[39;49;00m
+[01mreading sources... [39;49;00m[  6%] [35mbackslashes[39;49;00m
+[01mreading sources... [39;49;00m[  9%] [35mbom[39;49;00m
+[01mreading sources... [39;49;00m[ 12%] [35mdefinition_terms[39;49;00m
+[01mreading sources... [39;49;00m[ 16%] [35mdocfields[39;49;00m
+[01mreading sources... [39;49;00m[ 19%] [35mexternal_links[39;49;00m
+[01mreading sources... [39;49;00m[ 22%] [35mfigure[39;49;00m
+[01mreading sources... [39;49;00m[ 25%] [35mfootnote[39;49;00m
+[01mreading sources... [39;49;00m[ 28%] [35mglossary_terms[39;49;00m
+[01mreading sources... [39;49;00m[ 31%] [35mglossary_terms_inconsistency[39;49;00m
+[01mreading sources... [39;49;00m[ 34%] [35mindex[39;49;00m
+[01mreading sources... [39;49;00m[ 38%] [35mindex_entries[39;49;00m
+[01mreading sources... [39;49;00m[ 41%] [35mlabel_target[39;49;00m
+[01mreading sources... [39;49;00m[ 44%] [35mliteralblock[39;49;00m
+[01mreading sources... [39;49;00m[ 47%] [35mmarkup[39;49;00m
+[01mreading sources... [39;49;00m[ 50%] [35mnoqa[39;49;00m
+[01mreading sources... [39;49;00m[ 53%] [35monly[39;49;00m
+[01mreading sources... [39;49;00m[ 56%] [35mraw[39;49;00m
+[01mreading sources... [39;49;00m[ 59%] [35mrefs[39;49;00m
+[01mreading sources... [39;49;00m[ 62%] [35mrefs_inconsistency[39;49;00m
+[01mreading sources... [39;49;00m[ 66%] [35mrefs_python_domain[39;49;00m
+[01mreading sources... [39;49;00m[ 69%] [35mrole_xref[39;49;00m
+[01mreading sources... [39;49;00m[ 72%] [35mrubric[39;49;00m
+[01mreading sources... [39;49;00m[ 75%] [35msection[39;49;00m
+[01mreading sources... [39;49;00m[ 78%] [35mseealso[39;49;00m
+[01mreading sources... [39;49;00m[ 81%] [35msubdir/index[39;49;00m
+[01mreading sources... [39;49;00m[ 84%] [35mtable[39;49;00m
+[01mreading sources... [39;49;00m[ 88%] [35mtoctree[39;49;00m
+[01mreading sources... [39;49;00m[ 91%] [35mtopic[39;49;00m
+[01mreading sources... [39;49;00m[ 94%] [35mtranslation_progress[39;49;00m
+[01mreading sources... [39;49;00m[ 97%] [35mversionchange[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mwarnings[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/figure.txt: document is referenced in multiple toctrees: ['index', 'toctree'], selecting: toctree <- figure
+done
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying static files... [39;49;00m
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/_build/html/_static/language_data.js
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/_build/html/_static/documentation_options.js
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/_build/html/_static/basic.css
+[01mcopying static files: [39;49;00mdone
+[01mcopying extra files... [39;49;00m
+[01mcopying extra files: [39;49;00mdone
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[  3%] [32madmonitions[39;49;00m
+[01mwriting output... [39;49;00m[  6%] [32mbackslashes[39;49;00m
+[01mwriting output... [39;49;00m[  9%] [32mbom[39;49;00m
+[01mwriting output... [39;49;00m[ 12%] [32mdefinition_terms[39;49;00m
+[01mwriting output... [39;49;00m[ 16%] [32mdocfields[39;49;00m
+[01mwriting output... [39;49;00m[ 19%] [32mexternal_links[39;49;00m
+[01mwriting output... [39;49;00m[ 22%] [32mfigure[39;49;00m
+[01mwriting output... [39;49;00m[ 25%] [32mfootnote[39;49;00m
+[01mwriting output... [39;49;00m[ 28%] [32mglossary_terms[39;49;00m
+[01mwriting output... [39;49;00m[ 31%] [32mglossary_terms_inconsistency[39;49;00m
+[01mwriting output... [39;49;00m[ 34%] [32mindex[39;49;00m
+[01mwriting output... [39;49;00m[ 38%] [32mindex_entries[39;49;00m
+[01mwriting output... [39;49;00m[ 41%] [32mlabel_target[39;49;00m
+[01mwriting output... [39;49;00m[ 44%] [32mliteralblock[39;49;00m
+[01mwriting output... [39;49;00m[ 47%] [32mmarkup[39;49;00m
+[01mwriting output... [39;49;00m[ 50%] [32mnoqa[39;49;00m
+[01mwriting output... [39;49;00m[ 53%] [32monly[39;49;00m
+[01mwriting output... [39;49;00m[ 56%] [32mraw[39;49;00m
+[01mwriting output... [39;49;00m[ 59%] [32mrefs[39;49;00m
+[01mwriting output... [39;49;00m[ 62%] [32mrefs_inconsistency[39;49;00m
+[01mwriting output... [39;49;00m[ 66%] [32mrefs_python_domain[39;49;00m
+[01mwriting output... [39;49;00m[ 69%] [32mrole_xref[39;49;00m
+[01mwriting output... [39;49;00m[ 72%] [32mrubric[39;49;00m
+[01mwriting output... [39;49;00m[ 75%] [32msection[39;49;00m
+[01mwriting output... [39;49;00m[ 78%] [32mseealso[39;49;00m
+[01mwriting output... [39;49;00m[ 81%] [32msubdir/index[39;49;00m
+[01mwriting output... [39;49;00m[ 84%] [32mtable[39;49;00m
+[01mwriting output... [39;49;00m[ 88%] [32mtoctree[39;49;00m
+[01mwriting output... [39;49;00m[ 91%] [32mtopic[39;49;00m
+[01mwriting output... [39;49;00m[ 94%] [32mtranslation_progress[39;49;00m
+[01mwriting output... [39;49;00m[ 97%] [32mversionchange[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mwarnings[39;49;00m
+
+[01mgenerating indices... [39;49;00mgenindex done
+[01mwriting additional pages... [39;49;00mcontents search done
+[01mcopying images... [39;49;00m[ 50%] [33mimg.png[39;49;00m
+[01mcopying images... [39;49;00m[100%] [33mi18n.png[39;49;00m
+
+[01mdumping search index in English (code: en)... [39;49;00mdone
+[01mdumping object inventory... [39;49;00mdone
+[01mbuild succeeded, 22 warnings.[39;49;00m
+
+The HTML pages are in ../../../../../../../tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/_build/html.
+
+# warning: 
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/glossary_terms_inconsistency.txt:6: WARNING: inconsistent term references in translated message. original: [':term:`Some term`', ':term:`Some other term`'], translated: [':term:`SOME NEW TERM`'] [i18n.inconsistent_references][39;49;00m
+[31m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/label_target.txt:41: ERROR: Duplicate target name, cannot be used as a unique reference: "duplicated sub section". [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/literalblock.txt:13: WARNING: Literal block expected; none found. [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/refs.txt:34: WARNING: inconsistent references in translated message. original: ['`Translation Tips`_'], translated: ['`TRANS <X TIPS_>`_', '`LATION <X TIPS_>`_'] [i18n.inconsistent_references][39;49;00m
+[91mWARNING: Invalid Babel locale: 'xx'. [i18n.babel][39;49;00m
+[91mWARNING: Invalid Babel locale: 'xx'. [i18n.babel][39;49;00m
+[91mWARNING: Invalid Babel locale: 'xx'. [i18n.babel][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/refs_inconsistency.txt:6: WARNING: inconsistent footnote references in translated message. original: ['[#]_'], translated: [] [i18n.inconsistent_references][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/refs_inconsistency.txt:6: WARNING: inconsistent footnote references in translated message. original: ['[100]_'], translated: [] [i18n.inconsistent_references][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/refs_inconsistency.txt:7: WARNING: inconsistent references in translated message. original: ['reference_'], translated: ['reference_', 'reference_'] [i18n.inconsistent_references][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/refs_inconsistency.txt:8: WARNING: inconsistent references in translated message. original: [], translated: ['`I18N WITH REFS INCONSISTENCY`_'] [i18n.inconsistent_references][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/warnings.txt:4:<translated>:1: WARNING: Inline literal start-string without end-string. [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/warnings.txt:4:<translated>:1: WARNING: Inline literal start-string without end-string. [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/admonitions.txt: WARNING: document isn't included in any toctree [toc.not_included][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/label_target.txt: WARNING: document isn't included in any toctree [toc.not_included][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/noqa.txt: WARNING: document isn't included in any toctree [toc.not_included][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/refs_python_domain.txt: WARNING: document isn't included in any toctree [toc.not_included][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/rubric.txt: WARNING: document isn't included in any toctree [toc.not_included][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/toctree.txt: WARNING: document isn't included in any toctree [toc.not_included][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/refs_inconsistency.txt:11: WARNING: Citation [ref2] is not referenced. [ref.citation][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/glossary_terms_inconsistency.txt:7:<translated>:1: WARNING: term not in glossary: 'TERM NOT IN GLOSSARY' [ref.term][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_additional_targets_should_be_translated/refs_inconsistency.txt:6: WARNING: citation not found: ref3 [ref.ref][39;49;00m
+
+_____________________________ test_html_code_role ______________________________
+tests/test_builders/test_build_html_code.py:64: in test_html_code_role
+    assert (
+E   assert (('<p>Inline <code class="code highlight python docutils literal highlight-python">' + '<span class="k">def</span><span class="w"> </span><span class="nf">foo</span><span class="p">(</span><span class="mi"... <span class="o">+</span> <span class="s2">&quot;abc&quot;</span><span class="p">):</span> <span class="k">pass</span>') + '</code> code block</p>') in '<!DOCTYPE html>\n\n<html lang="en" data-content_root="./">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="v...      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.3.0+/6083b5a55.\n    </div>\n  </body>\n</html>'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-thnam/pytest-24963/reST-code-role
+# outdir: /tmp/pytest-of-thnam/pytest-24963/reST-code-role/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/6083b5a55[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mtargets for 1 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 1 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[100%] [35mindex[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying static files... [39;49;00m
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/reST-code-role/_build/html/_static/language_data.js
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/reST-code-role/_build/html/_static/documentation_options.js
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/reST-code-role/_build/html/_static/basic.css
+[01mcopying static files: [39;49;00mdone
+[01mcopying extra files... [39;49;00m
+[01mcopying extra files: [39;49;00mdone
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[100%] [32mindex[39;49;00m
+
+[01mgenerating indices... [39;49;00mgenindex done
+[01mwriting additional pages... [39;49;00msearch done
+[01mdumping search index in English (code: en)... [39;49;00mdone
+[01mdumping object inventory... [39;49;00mdone
+[01mbuild succeeded.[39;49;00m
+
+The HTML pages are in ../../../../../../../tmp/pytest-of-thnam/pytest-24963/reST-code-role/_build/html.
+
+# warning: 
+
+________________________________ test_viewcode _________________________________
+tests/test_extensions/test_ext_viewcode.py:86: in test_viewcode
+    result = check_viewcode_output(app)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_extensions/test_ext_viewcode.py:52: in check_viewcode_output
+    assert (
+E   assert '<span>    </span><span>&quot;&quot;&quot;this is Class1&quot;&quot;&quot;</span></div>\n' in '<!DOCTYPE html>\n\n<html lang="en" data-content_root="../../">\n  <head>\n    <meta charset="utf-8" />\n    <meta nam...      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.3.0+/6083b5a55.\n    </div>\n  </body>\n</html>'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-thnam/pytest-24963/ext-viewcode
+# outdir: /tmp/pytest-of-thnam/pytest-24963/ext-viewcode/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/6083b5a55[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mall of 0 po files
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mall source files
+[01mupdating environment: [39;49;00m[new config] 2 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 50%] [35mindex[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mobjects[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying static files... [39;49;00m
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/ext-viewcode/_build/html/_static/language_data.js
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/ext-viewcode/_build/html/_static/documentation_options.js
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/ext-viewcode/_build/html/_static/basic.css
+[01mcopying static files: [39;49;00mdone
+[01mcopying extra files... [39;49;00m
+[01mcopying extra files: [39;49;00mdone
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 50%] [32mindex[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mobjects[39;49;00m
+
+[01mgenerating indices... [39;49;00mgenindex py-modindex done
+[01mhighlighting module code... [39;49;00m[ 50%] [94mspam.mod1[39;49;00m
+[01mhighlighting module code... [39;49;00m[100%] [94mspam.mod2[39;49;00m
+
+[01mwriting additional pages... [39;49;00msearch done
+[01mdumping search index in English (code: en)... [39;49;00mdone
+[01mdumping object inventory... [39;49;00mdone
+[01mbuild succeeded, 11 warnings.[39;49;00m
+
+The HTML pages are in ../../../../../../../tmp/pytest-of-thnam/pytest-24963/ext-viewcode/_build/html.
+
+# warning: 
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/index.rst:23: WARNING: Object named 'func1' not found in include file _StrPath('/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/spam/__init__.py') [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/spam/mod1.py:docstring of spam.mod1.Class3:1: WARNING: duplicate object description of spam.mod3.Class3, other instance in index, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/spam/mod1.py:docstring of spam.mod1.Class3:1: WARNING: duplicate object description of spam.mod1.Class3, other instance in index, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/spam/mod1.py:docstring of spam.mod3.Class3.class_attr:1: WARNING: duplicate object description of spam.mod3.Class3.class_attr, other instance in index, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:84: WARNING: Error in declarator
+If declarator-id with parameters (e.g., 'void f(int arg)'):
+  Invalid C declaration: Expected identifier in nested name. [error at 18]
+    Sphinx_DoSomething()
+    ------------------^
+If parenthesis in noptr-declarator (e.g., 'void (*f(int arg))(double)'):
+  Error in declarator or parameters
+  Invalid C declaration: Expected identifier in nested name. [error at 19]
+    Sphinx_DoSomething()
+    -------------------^
+[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:86: WARNING: Error in declarator or parameters
+Invalid C declaration: Expected identifier in nested name. [error at 19]
+  SphinxStruct.member
+  -------------------^[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:92: WARNING: Error in declarator or parameters
+Invalid C declaration: Expected identifier in nested name. [error at 13]
+  sphinx_global
+  -------------^[39;49;00m
+[31m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:155: ERROR: Unknown directive type "userdesc".
+
+.. userdesc:: myobj:parameter
+
+   Description of userdesc. [docutils][39;49;00m
+[31m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:160: ERROR: Unknown interpreted text role "userdescrole". [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:166: WARNING: Too many template argument lists compared to parameter lists. Argument lists: 1, Parameter lists: 0, Extra empty parameters lists prepended: 1. Declaration:
+	n::Array<T, d>[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:117: WARNING: Unparseable C cross-reference: 'SphinxType *'
+Invalid C declaration: Expected end of definition. [error at 11]
+  SphinxType *
+  -----------^[39;49;00m
+
+____________________________ test_viewcode_linenos _____________________________
+tests/test_extensions/test_ext_viewcode.py:71: in test_viewcode_linenos
+    result = check_viewcode_output(app)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_extensions/test_ext_viewcode.py:52: in check_viewcode_output
+    assert (
+E   assert '<span>    </span><span>&quot;&quot;&quot;this is Class1&quot;&quot;&quot;</span></div>\n' in '<!DOCTYPE html>\n\n<html lang="en" data-content_root="../../">\n  <head>\n    <meta charset="utf-8" />\n    <meta nam...      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.3.0+/6083b5a55.\n    </div>\n  </body>\n</html>'
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-thnam/pytest-24963/ext-viewcode
+# outdir: /tmp/pytest-of-thnam/pytest-24963/ext-viewcode/_build/html
+# status: 
+[01mRunning Sphinx v8.3.0+/6083b5a55[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [mo]: [39;49;00mall of 0 po files
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mall source files
+[01mupdating environment: [39;49;00m[new config] 2 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[ 50%] [35mindex[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35mobjects[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying static files... [39;49;00m
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/ext-viewcode/_build/html/_static/language_data.js
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/ext-viewcode/_build/html/_static/documentation_options.js
+Writing evaluated template result to /tmp/pytest-of-thnam/pytest-24963/ext-viewcode/_build/html/_static/basic.css
+[01mcopying static files: [39;49;00mdone
+[01mcopying extra files... [39;49;00m
+[01mcopying extra files: [39;49;00mdone
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[ 50%] [32mindex[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32mobjects[39;49;00m
+
+[01mgenerating indices... [39;49;00mgenindex py-modindex done
+[01mhighlighting module code... [39;49;00m[ 50%] [94mspam.mod1[39;49;00m
+[01mhighlighting module code... [39;49;00m[100%] [94mspam.mod2[39;49;00m
+
+[01mwriting additional pages... [39;49;00msearch done
+[01mdumping search index in English (code: en)... [39;49;00mdone
+[01mdumping object inventory... [39;49;00mdone
+[01mbuild succeeded, 11 warnings.[39;49;00m
+
+The HTML pages are in ../../../../../../../tmp/pytest-of-thnam/pytest-24963/ext-viewcode/_build/html.
+
+# warning: 
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/index.rst:23: WARNING: Object named 'func1' not found in include file _StrPath('/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/spam/__init__.py') [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/spam/mod1.py:docstring of spam.mod1.Class3:1: WARNING: duplicate object description of spam.mod3.Class3, other instance in index, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/spam/mod1.py:docstring of spam.mod1.Class3:1: WARNING: duplicate object description of spam.mod1.Class3, other instance in index, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/spam/mod1.py:docstring of spam.mod3.Class3.class_attr:1: WARNING: duplicate object description of spam.mod3.Class3.class_attr, other instance in index, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:84: WARNING: Error in declarator
+If declarator-id with parameters (e.g., 'void f(int arg)'):
+  Invalid C declaration: Expected identifier in nested name. [error at 18]
+    Sphinx_DoSomething()
+    ------------------^
+If parenthesis in noptr-declarator (e.g., 'void (*f(int arg))(double)'):
+  Error in declarator or parameters
+  Invalid C declaration: Expected identifier in nested name. [error at 19]
+    Sphinx_DoSomething()
+    -------------------^
+[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:86: WARNING: Error in declarator or parameters
+Invalid C declaration: Expected identifier in nested name. [error at 19]
+  SphinxStruct.member
+  -------------------^[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:92: WARNING: Error in declarator or parameters
+Invalid C declaration: Expected identifier in nested name. [error at 13]
+  sphinx_global
+  -------------^[39;49;00m
+[31m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:155: ERROR: Unknown directive type "userdesc".
+
+.. userdesc:: myobj:parameter
+
+   Description of userdesc. [docutils][39;49;00m
+[31m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:160: ERROR: Unknown interpreted text role "userdescrole". [docutils][39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:166: WARNING: Too many template argument lists compared to parameter lists. Argument lists: 1, Parameter lists: 0, Extra empty parameters lists prepended: 1. Declaration:
+	n::Array<T, d>[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/ext-viewcode/objects.rst:117: WARNING: Unparseable C cross-reference: 'SphinxType *'
+Invalid C declaration: Expected end of definition. [error at 11]
+  SphinxType *
+  -----------^[39;49;00m
+
+_____________________ test_gettext_literalblock_additional _____________________
+tests/test_builders/test_build_gettext.py:301: in test_gettext_literalblock_additional
+    assert (app.outdir / 'literalblock.pot').is_file()
+E   AssertionError: assert False
+E    +  where False = is_file()
+E    +    where is_file = (_StrPath('/tmp/pytest-of-thnam/pytest-24963/gettext/_build/gettext') / 'literalblock.pot').is_file
+E    +      where _StrPath('/tmp/pytest-of-thnam/pytest-24963/gettext/_build/gettext') = <SphinxTestApp buildername='gettext'>.outdir
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: gettext
+# srcdir: /tmp/pytest-of-thnam/pytest-24963/gettext
+# outdir: /tmp/pytest-of-thnam/pytest-24963/gettext/_build/gettext
+# status: 
+[01mRunning Sphinx v8.3.0+/6083b5a55[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mbuilding [gettext]: [39;49;00mtargets for 3 template files
+[01mreading templates... [39;49;00m[ 33%] [35m/tmp/pytest-of-thnam/pytest-24963/gettext/_templates/contentssb.html[39;49;00m
+[01mreading templates... [39;49;00m[ 67%] [35m/tmp/pytest-of-thnam/pytest-24963/gettext/_templates/customsb.html[39;49;00m
+[01mreading templates... [39;49;00m[100%] [35m/tmp/pytest-of-thnam/pytest-24963/gettext/_templates/layout.html[39;49;00m
+
+[01mbuilding [gettext]: [39;49;00mall source files
+[01mupdating environment: [39;49;00m[new config] 15 added, 0 changed, 0 removed
+[01mreading sources... [39;49;00m[  7%] [35mautodoc[39;49;00m
+[01mreading sources... [39;49;00m[ 13%] [35mbom[39;49;00m
+[01mreading sources... [39;49;00m[ 20%] [35mextapi[39;49;00m
+[01mreading sources... [39;49;00m[ 27%] [35mextensions[39;49;00m
+[01mreading sources... [39;49;00m[ 33%] [35mfootnote[39;49;00m
+[01mreading sources... [39;49;00m[ 40%] [35mimages[39;49;00m
+[01mreading sources... [39;49;00m[ 47%] [35mincludes[39;49;00m
+[01mreading sources... [39;49;00m[ 53%] [35mindex[39;49;00m
+[01mreading sources... [39;49;00m[ 60%] [35mlists[39;49;00m
+[01mreading sources... [39;49;00m[ 67%] [35mmarkup[39;49;00m
+[01mreading sources... [39;49;00m[ 73%] [35mmath[39;49;00m
+[01mreading sources... [39;49;00m[ 80%] [35mobjects[39;49;00m
+[01mreading sources... [39;49;00m[ 87%] [35motherext[39;49;00m
+[01mreading sources... [39;49;00m[ 93%] [35msubdir/images[39;49;00m
+[01mreading sources... [39;49;00m[100%] [35msubdir/includes[39;49;00m
+
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying assets: [39;49;00mdone
+[01mwriting output... [39;49;00m[  7%] [32mautodoc[39;49;00m
+[01mwriting output... [39;49;00m[ 13%] [32mbom[39;49;00m
+[01mwriting output... [39;49;00m[ 20%] [32mextapi[39;49;00m
+[01mwriting output... [39;49;00m[ 27%] [32mextensions[39;49;00m
+[01mwriting output... [39;49;00m[ 33%] [32mfootnote[39;49;00m
+[01mwriting output... [39;49;00m[ 40%] [32mimages[39;49;00m
+[01mwriting output... [39;49;00m[ 47%] [32mincludes[39;49;00m
+[01mwriting output... [39;49;00m[ 53%] [32mindex[39;49;00m
+[01mwriting output... [39;49;00m[ 60%] [32mlists[39;49;00m
+[01mwriting output... [39;49;00m[ 67%] [32mmarkup[39;49;00m
+[01mwriting output... [39;49;00m[ 73%] [32mmath[39;49;00m
+[01mwriting output... [39;49;00m[ 80%] [32mobjects[39;49;00m
+[01mwriting output... [39;49;00m[ 87%] [32motherext[39;49;00m
+[01mwriting output... [39;49;00m[ 93%] [32msubdir/images[39;49;00m
+[01mwriting output... [39;49;00m[100%] [32msubdir/includes[39;49;00m
+
+[01mwriting message catalogs... [39;49;00m[  7%] [32mautodoc[39;49;00m
+[01mwriting message catalogs... [39;49;00m[ 13%] [32mbom[39;49;00m
+[01mwriting message catalogs... [39;49;00m[ 20%] [32mextapi[39;49;00m
+[01mwriting message catalogs... [39;49;00m[ 27%] [32mextensions[39;49;00m
+[01mwriting message catalogs... [39;49;00m[ 33%] [32mfootnote[39;49;00m
+[01mwriting message catalogs... [39;49;00m[ 40%] [32mimages[39;49;00m
+[01mwriting message catalogs... [39;49;00m[ 47%] [32mincludes[39;49;00m
+[01mwriting message catalogs... [39;49;00m[ 53%] [32mindex[39;49;00m
+[01mwriting message catalogs... [39;49;00m[ 60%] [32mlists[39;49;00m
+[01mwriting message catalogs... [39;49;00m[ 67%] [32mmarkup[39;49;00m
+[01mwriting message catalogs... [39;49;00m[ 73%] [32mmath[39;49;00m
+[01mwriting message catalogs... [39;49;00m[ 80%] [32mobjects[39;49;00m
+[01mwriting message catalogs... [39;49;00m[ 87%] [32motherext[39;49;00m
+[01mwriting message catalogs... [39;49;00m[ 93%] [32msubdir/images[39;49;00m
+[01mwriting message catalogs... [39;49;00m[100%] [32msubdir/includes[39;49;00m
+
+[01mbuild succeeded, 19 warnings.[39;49;00m
+
+The message catalogs are in ../../../../../../../tmp/pytest-of-thnam/pytest-24963/gettext/_build/gettext.
+
+# warning: 
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class:1: WARNING: duplicate object description of autodoc_target.Class, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.attr:1: WARNING: duplicate object description of autodoc_target.Class.attr, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.descr:1: WARNING: duplicate object description of autodoc_target.Class.descr, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.docattr:1: WARNING: duplicate object description of autodoc_target.Class.docattr, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.excludemeth:1: WARNING: duplicate object description of autodoc_target.Class.excludemeth, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.inst_attr_comment:1: WARNING: duplicate object description of autodoc_target.Class.inst_attr_comment, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.inst_attr_inline:1: WARNING: duplicate object description of autodoc_target.Class.inst_attr_inline, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.inst_attr_string:1: WARNING: duplicate object description of autodoc_target.Class.inst_attr_string, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.mdocattr:1: WARNING: duplicate object description of autodoc_target.Class.mdocattr, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.meth:1: WARNING: duplicate object description of autodoc_target.Class.meth, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.moore:1: WARNING: duplicate object description of autodoc_target.Class.moore, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.prop:1: WARNING: duplicate object description of autodoc_target.Class.prop, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.skipmeth:1: WARNING: duplicate object description of autodoc_target.Class.skipmeth, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.udocattr:1: WARNING: duplicate object description of autodoc_target.Class.udocattr, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.Class.docattr:1: WARNING: duplicate object description of autodoc_target.Class.docattr, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.InstAttCls:1: WARNING: duplicate object description of autodoc_target.InstAttCls, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.InstAttCls.ca1:1: WARNING: duplicate object description of autodoc_target.InstAttCls.ca1, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/test_build_html_output_docutils18/autodoc_target.py:docstring of autodoc_target.InstAttCls.ia1:1: WARNING: duplicate object description of autodoc_target.InstAttCls.ia1, other instance in autodoc, use :no-index: for one of them[39;49;00m
+[91m/tmp/pytest-of-thnam/pytest-24963/gettext/objects.txt:161: WARNING: Unparseable C cross-reference: 'SphinxType *'
+Invalid C declaration: Expected end of definition. [error at 11]
+  SphinxType *
+  -----------^[39;49;00m
+
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autoclass.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autodata.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autofunction.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_automodule.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_configs.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_events.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py
+ERROR tests/test_ext_autodoc/test_ext_autodoc_private_members.py
+FAILED tests/test_highlighting.py::test_default_highlight - assert '<div clas...
+FAILED tests/test_ext_autosummary/test_ext_autosummary.py::test_get_items_summary
+FAILED tests/test_search.py::test_stemmer - AssertionError: assert False
+FAILED tests/test_intl/test_intl.py::test_additional_targets_should_not_be_translated
+FAILED tests/test_intl/test_intl.py::test_additional_targets_should_be_translated
+FAILED tests/test_builders/test_build_html_code.py::test_html_code_role - ass...
+FAILED tests/test_extensions/test_ext_viewcode.py::test_viewcode - assert '<s...
+FAILED tests/test_extensions/test_ext_viewcode.py::test_viewcode_linenos - as...
+FAILED tests/test_builders/test_build_gettext.py::test_gettext_literalblock_additional
+9 failed, 64 passed, 507 deselected, 11 errors in 20.35s
+
+
+===== 4. ValueRTS's selected tests of tests/test_ext_autodoc/test_ext_autodoc.py run by node id: ['tests/test_ext_autodoc/test_ext_autodoc.py::test_abstractmethods', 'tests/test_ext_autodoc/test_ext_autodoc.py::test_attrgetter_using', 'tests/test_ext_autodoc/test_ext_autodoc.py::test_autoattribute_instance_attributes', 'tests/test_ext_autodoc/test_ext_autodoc.py::test_autoclass_instance_attributes', 'tests/test_ext_autodoc/test_ext_autodoc.py::test_autodoc']
+
+==================================== ERRORS ====================================
+_________ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc.py __________
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc.py:30: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc.py
+1 error in 0.15s
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc.py::test_abstractmethods
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc.py::test_attrgetter_using
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc.py::test_autoattribute_instance_attributes
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc.py::test_autoclass_instance_attributes
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc.py::test_autodoc
+
+
+===== 4. ValueRTS's selected tests of tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py run by node id: ['tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py::test_autoattribute', 'tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py::test_autoattribute_GenericAlias', 'tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py::test_autoattribute_hide_value', 'tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py::test_autoattribute_instance_variable', 'tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py::test_autoattribute_instance_variable_in_alias']
+
+==================================== ERRORS ====================================
+__ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py ___
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py:13: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py
+1 error in 0.06s
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py::test_autoattribute
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py::test_autoattribute_GenericAlias
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py::test_autoattribute_hide_value
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py::test_autoattribute_instance_variable
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoattribute.py::test_autoattribute_instance_variable_in_alias
+
+
+===== 4. ValueRTS's selected tests of tests/test_ext_autodoc/test_ext_autodoc_autoclass.py run by node id: ['tests/test_ext_autodoc/test_ext_autodoc_autoclass.py::test_autoattribute_NewType_class_level', 'tests/test_ext_autodoc/test_ext_autodoc_autoclass.py::test_autoattribute_TypeVar_module_level', 'tests/test_ext_autodoc/test_ext_autodoc_autoclass.py::test_autodata_NewType_module_level', 'tests/test_ext_autodoc/test_ext_autodoc_autoclass.py::test_autodata_TypeVar_class_level', 'tests/test_ext_autodoc/test_ext_autodoc_autoclass.py::test_autodoc_process_bases']
+
+==================================== ERRORS ====================================
+____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autoclass.py _____
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoclass.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autoclass.py:13: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autoclass.py
+1 error in 0.07s
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoclass.py::test_autoattribute_NewType_class_level
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoclass.py::test_autoattribute_TypeVar_module_level
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoclass.py::test_autodata_NewType_module_level
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoclass.py::test_autodata_TypeVar_class_level
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoclass.py::test_autodoc_process_bases
+
+
+===== 4. ValueRTS's selected tests of tests/test_ext_autodoc/test_ext_autodoc_autodata.py run by node id: ['tests/test_ext_autodoc/test_ext_autodoc_autodata.py::test_autodata', 'tests/test_ext_autodoc/test_ext_autodoc_autodata.py::test_autodata_GenericAlias', 'tests/test_ext_autodoc/test_ext_autodoc_autodata.py::test_autodata_hide_value', 'tests/test_ext_autodoc/test_ext_autodoc_autodata.py::test_autodata_novalue', 'tests/test_ext_autodoc/test_ext_autodoc_autodata.py::test_autodata_type_comment']
+
+==================================== ERRORS ====================================
+_____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autodata.py _____
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autodata.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autodata.py:15: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autodata.py
+1 error in 0.06s
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autodata.py::test_autodata
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autodata.py::test_autodata_GenericAlias
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autodata.py::test_autodata_hide_value
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autodata.py::test_autodata_novalue
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autodata.py::test_autodata_type_comment
+
+
+===== 4. ValueRTS's selected tests of tests/test_ext_autodoc/test_ext_autodoc_autofunction.py run by node id: ['tests/test_ext_autodoc/test_ext_autodoc_autofunction.py::test_async_generator', 'tests/test_ext_autodoc/test_ext_autodoc_autofunction.py::test_builtin_function', 'tests/test_ext_autodoc/test_ext_autodoc_autofunction.py::test_callable', 'tests/test_ext_autodoc/test_ext_autodoc_autofunction.py::test_cfunction', 'tests/test_ext_autodoc/test_ext_autodoc_autofunction.py::test_classes']
+
+==================================== ERRORS ====================================
+___ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autofunction.py ___
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autofunction.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autofunction.py:18: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autofunction.py
+1 error in 0.06s
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autofunction.py::test_async_generator
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autofunction.py::test_builtin_function
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autofunction.py::test_callable
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autofunction.py::test_cfunction
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autofunction.py::test_classes
+
+
+===== 4. ValueRTS's selected tests of tests/test_ext_autodoc/test_ext_autodoc_automodule.py run by node id: ['tests/test_ext_autodoc/test_ext_autodoc_automodule.py::test_automodule', 'tests/test_ext_autodoc/test_ext_autodoc_automodule.py::test_automodule_inherited_members', 'tests/test_ext_autodoc/test_ext_autodoc_automodule.py::test_automodule_special_members', 'tests/test_ext_autodoc/test_ext_autodoc_automodule.py::test_automodule_undoc_members', 'tests/test_ext_autodoc/test_ext_autodoc_automodule.py::test_empty_all']
+
+==================================== ERRORS ====================================
+____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_automodule.py ____
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_automodule.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_automodule.py:15: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_automodule.py
+1 error in 0.06s
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_automodule.py::test_automodule
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_automodule.py::test_automodule_inherited_members
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_automodule.py::test_automodule_special_members
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_automodule.py::test_automodule_undoc_members
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_automodule.py::test_empty_all
+
+
+===== 4. ValueRTS's selected tests of tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py run by node id: ['tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py::test_cached_properties', 'tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py::test_cached_properties_with_type_comment', 'tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py::test_class_properties', 'tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py::test_class_properties_with_type_comment', 'tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py::test_properties']
+
+==================================== ERRORS ====================================
+___ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py ___
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py:13: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py
+1 error in 0.06s
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py::test_cached_properties
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py::test_cached_properties_with_type_comment
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py::test_class_properties
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py::test_class_properties_with_type_comment
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_autoproperty.py::test_properties
+
+
+===== 4. ValueRTS's selected tests of tests/test_ext_autodoc/test_ext_autodoc_configs.py run by node id: ['tests/test_ext_autodoc/test_ext_autodoc_configs.py::test_autoclass_content_and_docstring_signature_both', 'tests/test_ext_autodoc/test_ext_autodoc_configs.py::test_autoclass_content_and_docstring_signature_class', 'tests/test_ext_autodoc/test_ext_autodoc_configs.py::test_autoclass_content_and_docstring_signature_init', 'tests/test_ext_autodoc/test_ext_autodoc_configs.py::test_autoclass_content_both', 'tests/test_ext_autodoc/test_ext_autodoc_configs.py::test_autoclass_content_class']
+
+==================================== ERRORS ====================================
+_____ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_configs.py ______
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_configs.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_configs.py:14: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_configs.py
+1 error in 0.08s
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_configs.py::test_autoclass_content_and_docstring_signature_both
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_configs.py::test_autoclass_content_and_docstring_signature_class
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_configs.py::test_autoclass_content_and_docstring_signature_init
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_configs.py::test_autoclass_content_both
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_configs.py::test_autoclass_content_class
+
+
+===== 4. ValueRTS's selected tests of tests/test_ext_autodoc/test_ext_autodoc_events.py run by node id: ['tests/test_ext_autodoc/test_ext_autodoc_events.py::test_between', 'tests/test_ext_autodoc/test_ext_autodoc_events.py::test_between_exclude', 'tests/test_ext_autodoc/test_ext_autodoc_events.py::test_cut_lines', 'tests/test_ext_autodoc/test_ext_autodoc_events.py::test_cut_lines_no_objtype', 'tests/test_ext_autodoc/test_ext_autodoc_events.py::test_process_docstring']
+
+==================================== ERRORS ====================================
+______ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_events.py ______
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_events.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_events.py:11: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_events.py
+1 error in 0.06s
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_events.py::test_between
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_events.py::test_between_exclude
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_events.py::test_cut_lines
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_events.py::test_cut_lines_no_objtype
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_events.py::test_process_docstring
+
+
+===== 4. ValueRTS's selected tests of tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py run by node id: ['tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py::test_preserve_defaults', 'tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py::test_preserve_defaults_special_constructs']
+
+==================================== ERRORS ====================================
+_ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py _
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py:9: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py
+1 error in 0.05s
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py::test_preserve_defaults
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py::test_preserve_defaults_special_constructs
+
+
+===== 4. ValueRTS's selected tests of tests/test_ext_autodoc/test_ext_autodoc_private_members.py run by node id: ['tests/test_ext_autodoc/test_ext_autodoc_private_members.py::test_private_attributes', 'tests/test_ext_autodoc/test_ext_autodoc_private_members.py::test_private_attributes_and_private_members', 'tests/test_ext_autodoc/test_ext_autodoc_private_members.py::test_private_field', 'tests/test_ext_autodoc/test_ext_autodoc_private_members.py::test_private_field_and_private_members', 'tests/test_ext_autodoc/test_ext_autodoc_private_members.py::test_private_members']
+
+==================================== ERRORS ====================================
+_ ERROR collecting tests/test_ext_autodoc/test_ext_autodoc_private_members.py __
+ImportError while importing test module '/home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_private_members.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/home/thnam/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ext_autodoc/test_ext_autodoc_private_members.py:9: in <module>
+    from tests.test_ext_autodoc.autodoc_util import do_autodoc
+tests/test_ext_autodoc/autodoc_util.py:14: in <module>
+    from sphinx.ext.autodoc.directive import DocumenterBridge
+E   ImportError: cannot import name 'DocumenterBridge' from 'sphinx.ext.autodoc.directive' (/home/thnam/proviso-work/v2/sphinx/trees/tmfl/sphinx/ext/autodoc/directive.py)
+=========================== short test summary info ============================
+ERROR tests/test_ext_autodoc/test_ext_autodoc_private_members.py
+1 error in 0.05s
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_private_members.py::test_private_attributes
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_private_members.py::test_private_attributes_and_private_members
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_private_members.py::test_private_field
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_private_members.py::test_private_field_and_private_members
+
+ERROR: found no collectors for /home/thnam/proviso-work/v2/sphinx/trees/tmfl/tests/test_ext_autodoc/test_ext_autodoc_private_members.py::test_private_members
+

@@ -1,0 +1,142 @@
+{
+ "project": "pvlib",
+ "tag": "v2.5.1",
+ "proviso": "proviso-v2.5.1",
+ "workers": 4,
+ "at": "2026-12-15T05:17:20Z",
+ "pairs": {
+  "b4916e11dd9a5cc3296ac8d6b7a8cbef5962bf02": {
+   "rank": 0,
+   "parent": "4b113ab852b31df67db5f830833111e1159f4a51",
+   "map_from_row": "map from valuerts-v2.5",
+   "recorded": true,
+   "record_s": 35.2,
+   "record_mono_s": 35.2,
+   "scenarios": {
+    "S": {
+     "proviso": {
+      "equal": true,
+      "selected": 143,
+      "stored_selected": 143,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    },
+    "F": {
+     "proviso": {
+      "equal": true,
+      "selected": 144,
+      "stored_selected": 144,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    }
+   },
+   "equal": true,
+   "map": "pvlib/b1/b4916e11dd9a/valuerts-v2.5.1/covmap.json"
+  },
+  "4b25801587251e75f6d759adeba90e62df3ef732": {
+   "rank": 1,
+   "parent": "b4916e11dd9a5cc3296ac8d6b7a8cbef5962bf02",
+   "map_from_row": "map from valuerts-v2.5",
+   "recorded": true,
+   "record_s": 32.6,
+   "record_mono_s": 32.6,
+   "scenarios": {
+    "S": {
+     "proviso": {
+      "equal": true,
+      "selected": 5,
+      "stored_selected": 5,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": 5,
+      "stored_selected": 5,
+      "only_new": [],
+      "only_stored": []
+     }
+    },
+    "F": {
+     "proviso": {
+      "equal": true,
+      "selected": 6,
+      "stored_selected": 6,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": 6,
+      "stored_selected": 6,
+      "only_new": [],
+      "only_stored": []
+     }
+    }
+   },
+   "equal": true,
+   "map": "pvlib/b1/4b2580158725/valuerts-v2.5.1/covmap.json"
+  },
+  "40a213b7417400e6c974c17115636d1a0312dbfd": {
+   "rank": 2,
+   "parent": "4b25801587251e75f6d759adeba90e62df3ef732",
+   "map_from_row": "map from valuerts-v2.5",
+   "recorded": true,
+   "record_s": 34.5,
+   "record_mono_s": 34.5,
+   "scenarios": {
+    "S": {
+     "proviso": {
+      "equal": true,
+      "selected": 1,
+      "stored_selected": 1,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": 1,
+      "stored_selected": 1,
+      "only_new": [],
+      "only_stored": []
+     }
+    },
+    "F": {
+     "proviso": {
+      "equal": true,
+      "selected": 2,
+      "stored_selected": 2,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": 2,
+      "stored_selected": 2,
+      "only_new": [],
+      "only_stored": []
+     }
+    }
+   },
+   "equal": true,
+   "map": "pvlib/b1/40a213b74174/valuerts-v2.5.1/covmap.json"
+  }
+ },
+ "verdict": "all equal"
+}

@@ -1,0 +1,282 @@
+{
+ "generated": "2026-12-24T03:16:20Z",
+ "script": "research/v2/tm_cwdguard_1224.py control",
+ "label": {
+  "cwdguard": true,
+  "date": "2026-12-24",
+  "tag": "cwdguard-20261224",
+  "proviso": {
+   "version": "2.3",
+   "commit": "a36ffe0eb513",
+   "tag": "proviso-v2.3.2",
+   "src_dirty": false
+  },
+  "harness_commit": "a6995037c",
+  "testmon": "pytest-testmon 2.2.0 (the environment's own)",
+  "plugin": "research/v2/plug/cwdguard.py",
+  "why": "testmon 2.2.0 crashes at a batch boundary when a test removes or changes the working directory and keeps a partial database (results/PAPER_CHECKS_1224_RUNS.md; TOOL_ADJUSTMENTS.md, user 2026-12-24)"
+ },
+ "a_datasette": {
+  "id": "05ca128c028627c2c43261832377b14ed2b23898",
+  "parent": "8614bb7779924d41148a676ea8f71ac77f3e72fc",
+  "collected_incl_skipped": 2853,
+  "recorded": 2853,
+  "plain_tests": 2798,
+  "plain_recorded": 2798,
+  "collected_not_recorded": 0,
+  "collected_not_recorded_examples": [],
+  "recorded_not_collected": 0,
+  "collected_minus_plain": 55,
+  "pytest_summary": {
+   "failed": 3,
+   "passed": 2774,
+   "skipped": 55,
+   "xfailed": 6,
+   "xpassed": 15
+  },
+  "exit": 1,
+  "internalerror": false,
+  "restores": {
+   "tests": 2853,
+   "restored_gone": 108,
+   "restored_changed": 49,
+   "first_gone": [
+    [
+     "tests/test_api.py::test_config_force_https_urls",
+     "call"
+    ],
+    [
+     "tests/test_cli.py::test_serve_with_inspect_file_prepopulates_table_counts_cache",
+     "call"
+    ],
+    [
+     "tests/test_facets.py::test_other_types_of_facet_in_metadata",
+     "call"
+    ],
+    [
+     "tests/test_facets.py::test_metadata_facet_ordering",
+     "call"
+    ],
+    [
+     "tests/test_html.py::test_static_mounts",
+     "call"
+    ]
+   ],
+   "first_changed": [
+    [
+     "tests/test_package.py::test_package_with_port",
+     "teardown",
+     "/dev/shm/pc1224tm/w0/tmp/pytest-of-thnam/pytest-0/runner0"
+    ],
+    [
+     "tests/test_package.py::test_package",
+     "teardown",
+     "/dev/shm/pc1224tm/w0/tmp/pytest-of-thnam/pytest-0/runner1"
+    ],
+    [
+     "tests/test_cli.py::test_inspect_cli_writes_to_file",
+     "teardown",
+     "/dev/shm/pc1224tm/w0/tmp/tmpyxfzo0xs"
+    ],
+    [
+     "tests/test_api.py::test_database_page_for_database_with_dot_in_name",
+     "teardown",
+     "/dev/shm/pc1224tm/w0/tmp/tmpyyg5spe6"
+    ],
+    [
+     "tests/test_api.py::test_sql_time_limit",
+     "teardown",
+     "/dev/shm/pc1224tm/w0/tmp/tmpvcsjzcyf"
+    ]
+   ]
+  },
+  "pass": true,
+  "record_s": 128.7,
+  "as_is_checks": {
+   "S": {
+    "result": "equal",
+    "rerun": 2846,
+    "stored": 2846,
+    "only_rerun": 0,
+    "only_stored": 0,
+    "examples": []
+   },
+   "F": {
+    "result": "equal",
+    "rerun": 2859,
+    "stored": 2859,
+    "only_rerun": 0,
+    "only_stored": 0,
+    "examples": []
+   }
+  },
+  "selected_old_new": {
+   "S": [
+    2791,
+    2122
+   ],
+   "F": [
+    2792,
+    2136
+   ]
+  }
+ },
+ "a_sphinx": {
+  "id": "sphinx-doc__sphinx-10021",
+  "version": "4.4",
+  "collected_incl_skipped": 1763,
+  "recorded": 1500,
+  "plain_tests": 1742,
+  "plain_recorded": 1479,
+  "collected_not_recorded": 263,
+  "collected_not_recorded_examples": [
+   "tests/test_pycode_ast.py::test_unparse['str'-'str']",
+   "tests/test_pycode_ast.py::test_unparse[()-()]",
+   "tests/test_pycode_ast.py::test_unparse[(1, 2, 3)-(1, 2, 3)]",
+   "tests/test_pycode_ast.py::test_unparse[(1,)-(1,)]",
+   "tests/test_pycode_ast.py::test_unparse[+ a-+ a]",
+   "tests/test_pycode_ast.py::test_unparse[- 1-- 1]",
+   "tests/test_pycode_ast.py::test_unparse[- a-- a]",
+   "tests/test_pycode_ast.py::test_unparse[a - b-a - b]",
+   "tests/test_pycode_ast.py::test_unparse[{1, 2, 3}-{1, 2, 3}]",
+   "tests/test_pycode_ast.py::test_unparse_None"
+  ],
+  "recorded_not_collected": 0,
+  "collected_minus_plain": 21,
+  "pytest_summary": {
+   "failed": 17,
+   "passed": 1710,
+   "skipped": 23,
+   "warnings": 1275
+  },
+  "exit": 3,
+  "internalerror": true,
+  "restores": {
+   "tests": 1750,
+   "restored_gone": 0,
+   "restored_changed": 0,
+   "first_gone": [],
+   "first_changed": []
+  },
+  "pass": false,
+  "record_s": 82.8,
+  "env_deps": {
+   "copy": "e38bdfbe52effa0c",
+   "row": "e38bdfbe52effa0c",
+   "same": true
+  },
+  "recording": {
+   "record_s": 82.8,
+   "exit": 3,
+   "summary_line": "17 failed, 1710 passed, 23 skipped, 1275 warnings in 81.77s (0:01:21)",
+   "summary": {
+    "failed": 17,
+    "passed": 1710,
+    "skipped": 23,
+    "warnings": 1275
+   },
+   "cwdguard": true,
+   "internalerror": true,
+   "restores": {
+    "tests": 1750,
+    "restored_gone": 0,
+    "restored_changed": 0,
+    "first_gone": [],
+    "first_changed": []
+   },
+   "internalerror_lines": "INTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/_pytest/main.py\", line 325, in _main\nINTERNALERROR>     config.hook.pytest_runtestloop(session=session)\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_hooks.py\", line 493, in __call__\nINTERNALERROR>     return self._hookexec(self.name, self._hookimpls, kwargs, firstresult)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_manager.py\", line 115, in _hookexec\nINTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_callers.py\", line 152, in _multicall\nINTERNALERROR>     return outcome.get_result()\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_result.py\", line 114, in get_result\nINTERNALERROR>     raise exc.with_traceback(exc.__traceback__)\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_callers.py\", line 77, in _multicall\nINTERNALERROR>     res = hook_impl.function(*args)\nINTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/_pytest/main.py\", line 350, in pytest_runtestloop\nINTERNALERROR>     item.config.hook.pytest_runtest_protocol(item=item, nextitem=nextitem)\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_hooks.py\", line 493, in __call__\nINTERNALERROR>     return self._hookexec(self.name, self._hookimpls, kwargs, firstresult)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_manager.py\", line 115, in _hookexec\nINTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_callers.py\", line 152, in _multicall\nINTERNALERROR>     return outcome.get_result()\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_result.py\", line 114, in get_result\nINTERNALERROR>     raise exc.with_traceback(exc.__traceback__)\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_callers.py\", line 77, in _multicall\nINTERNALERROR>     res = hook_impl.function(*args)\nINTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/_pytest/runner.py\", line 114, in pytest_runtest_protocol\nINTERNALERROR>     runtestprotocol(item, nextitem=nextitem)\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/_pytest/runner.py\", line 134, in runtestprotocol\nINTERNALERROR>     reports.append(call_and_report(item, \"teardown\", log, nextitem=nextitem))\nINTERNALERROR>                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/_pytest/runner.py\", line 226, in call_and_report\nINTERNALERROR>     hook.pytest_runtest_logreport(report=report)\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_hooks.py\", line 493, in __call__\nINTERNALERROR>     return self._hookexec(self.name, self._hookimpls, kwargs, firstresult)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_manager.py\", line 115, in _hookexec\nINTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_callers.py\", line 113, in _multicall\nINTERNALERROR>     raise exception.with_traceback(exception.__traceback__)\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_callers.py\", line 77, in _multicall\nINTERNALERROR>     res = hook_impl.function(*args)\nINTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/home/thnam/proviso-work/v2/swe/envs/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/testmon/pytest_testmon.py\", line 416, in pytest_runtest_logreport\nINTERNALERROR>     test_executions_fingerprints = self.testmon_data.get_tests_fingerprints(\nINTERNALERROR>                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/home/thnam/proviso-work/v2/swe/envs/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/testmon/testmon_core.py\", line 303, in get_tests_fingerprints\nINTERNALERROR>     module = self.source_tree.get_file(filename)\nINTERNALERROR>              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/home/thnam/proviso-work/v2/swe/envs/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/testmon/testmon_core.py\", line 93, in get_file\nINTERNALERROR>     ext=filename.rsplit(\".\", 1)[1],\nINTERNALERROR>         ~~~~~~~~~~~~~~~~~~~~~~~^^^\nINTERNALERROR> IndexError: list index out of range",
+   "stdout_tail": "INTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/_pytest/runner.py\", line 114, in pytest_runtest_protocol\nINTERNALERROR>     runtestprotocol(item, nextitem=nextitem)\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/_pytest/runner.py\", line 134, in runtestprotocol\nINTERNALERROR>     reports.append(call_and_report(item, \"teardown\", log, nextitem=nextitem))\nINTERNALERROR>                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/_pytest/runner.py\", line 226, in call_and_report\nINTERNALERROR>     hook.pytest_runtest_logreport(report=report)\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_hooks.py\", line 493, in __call__\nINTERNALERROR>     return self._hookexec(self.name, self._hookimpls, kwargs, firstresult)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_manager.py\", line 115, in _hookexec\nINTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\nINTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_callers.py\", line 113, in _multicall\nINTERNALERROR>     raise exception.with_traceback(exception.__traceback__)\nINTERNALERROR>   File \"/dev/shm/pc1224tm/w0/env/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/pluggy/_callers.py\", line 77, in _multicall\nINTERNALERROR>     res = hook_impl.function(*args)\nINTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/home/thnam/proviso-work/v2/swe/envs/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/testmon/pytest_testmon.py\", line 416, in pytest_runtest_logreport\nINTERNALERROR>     test_executions_fingerprints = self.testmon_data.get_tests_fingerprints(\nINTERNALERROR>                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/home/thnam/proviso-work/v2/swe/envs/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/testmon/testmon_core.py\", line 303, in get_tests_fingerprints\nINTERNALERROR>     module = self.source_tree.get_file(filename)\nINTERNALERROR>              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nINTERNALERROR>   File \"/home/thnam/proviso-work/v2/swe/envs/sphinx-doc__sphinx__4.4/lib/python3.12/site-packages/testmon/testmon_core.py\", line 93, in get_file\nINTERNALERROR>     ext=filename.rsplit(\".\", 1)[1],\nINTERNALERROR>         ~~~~~~~~~~~~~~~~~~~~~~~^^^\nINTERNALERROR> IndexError: list index out of range\n\n17 failed, 1710 passed, 23 skipped, 1275 warnings in 81.77s (0:01:21)",
+   "stderr_tail": ""
+  },
+  "tree": "fetched from b1b-sphinx-doc__sphinx/trees/mc",
+  "as_is_checks": {
+   "R": {
+    "result": "not checkable",
+    "why": "RuntimeError('testmon not valid: package list differs from its database: {\"result\": \"differs\", \"packages\": 32, \"in_env_not_db\": [\"Sphinx 4.4.dev20261224\"], \"in_db_not_env\": [\"Sphinx 4.4.dev20261128\"], \"python\": [\"3.12.16\", \"3.12.16\"]}')"
+   }
+  },
+  "selected_old_new": {
+   "R": [
+    1467,
+    1467
+   ]
+  }
+ },
+ "b_pvlib": {
+  "id": "0b6e1690a6007313a56f2963c03a615d97a9627e",
+  "parent": "c18c79670528172194608ca60f84e517350fb94e",
+  "stored_database": "pvlib/b1/0b6e1690a600/testmondata",
+  "recorded_new": 1433,
+  "recorded_stored": 1433,
+  "test_set_equal": true,
+  "only_new": [],
+  "only_stored": [],
+  "recording": {
+   "record_s": 55.5,
+   "exit": 1,
+   "summary_line": "5 failed, 1367 passed, 59 skipped, 2 xfailed, 35 warnings in 55.34s",
+   "summary": {
+    "failed": 5,
+    "passed": 1367,
+    "skipped": 59,
+    "xfailed": 2,
+    "warnings": 35
+   },
+   "cwdguard": true,
+   "internalerror": false,
+   "restores": {
+    "tests": 1433,
+    "restored_gone": 0,
+    "restored_changed": 0,
+    "first_gone": [],
+    "first_changed": []
+   }
+  },
+  "selections": {
+   "S": {
+    "new": 264,
+    "stored": 264,
+    "as_is_rerun": 264,
+    "new_equals_stored": true,
+    "new_equals_as_is_rerun": true,
+    "only_new": [],
+    "only_stored": [],
+    "entry_old_new": [
+     {
+      "selected": 259,
+      "files": 7,
+      "missed": []
+     },
+     {
+      "selected": 259,
+      "files": 7,
+      "missed": []
+     }
+    ]
+   },
+   "F": {
+    "new": 264,
+    "stored": 264,
+    "as_is_rerun": 264,
+    "new_equals_stored": true,
+    "new_equals_as_is_rerun": true,
+    "only_new": [],
+    "only_stored": [],
+    "entry_old_new": [
+     {
+      "selected": 259,
+      "files": 7,
+      "missed": []
+     },
+     {
+      "selected": 259,
+      "files": 7,
+      "missed": []
+     }
+    ]
+   }
+  },
+  "pass": true
+ },
+ "all_pass": false
+}

@@ -1,0 +1,133 @@
+{
+ "at": "2026-12-25T04:23:42Z",
+ "round": {
+  "name": "vt",
+  "tools": [
+   "testmon"
+  ]
+ },
+ "projects": {
+  "datasette": {
+   "pairs": 55,
+   "done_valuerts_testmon": 55,
+   "error_rows": 0,
+   "superseded_rows": 70,
+   "hours": 3.58,
+   "done_namerts_ekstap": 55,
+   "done_order_impacted": 55,
+   "later_round_error_rows": 0
+  },
+  "loguru": {
+   "pairs": 57,
+   "done_valuerts_testmon": 57,
+   "error_rows": 0,
+   "superseded_rows": 5,
+   "hours": 2.44,
+   "done_namerts_ekstap": 57,
+   "done_order_impacted": 57,
+   "later_round_error_rows": 0
+  },
+  "pvlib": {
+   "pairs": 55,
+   "done_valuerts_testmon": 55,
+   "error_rows": 0,
+   "superseded_rows": 1,
+   "hours": 3.67,
+   "done_namerts_ekstap": 55,
+   "done_order_impacted": 55,
+   "later_round_error_rows": 2
+  },
+  "pygments": {
+   "pairs": 57,
+   "done_valuerts_testmon": 57,
+   "error_rows": 0,
+   "superseded_rows": 2,
+   "hours": 9.93,
+   "done_namerts_ekstap": 57,
+   "done_order_impacted": 57,
+   "later_round_error_rows": 0
+  },
+  "pylint": {
+   "pairs": 52,
+   "done_valuerts_testmon": 52,
+   "error_rows": 0,
+   "superseded_rows": 13,
+   "hours": 8.56,
+   "done_namerts_ekstap": 52,
+   "done_order_impacted": 52,
+   "later_round_error_rows": 0
+  },
+  "seaborn": {
+   "pairs": 51,
+   "done_valuerts_testmon": 51,
+   "error_rows": 0,
+   "superseded_rows": 1,
+   "hours": 11.28,
+   "done_namerts_ekstap": 51,
+   "done_order_impacted": 51,
+   "later_round_error_rows": 1
+  },
+  "sqlglot": {
+   "pairs": 57,
+   "done_valuerts_testmon": 57,
+   "error_rows": 0,
+   "superseded_rows": 0,
+   "hours": 10.9,
+   "done_namerts_ekstap": 57,
+   "done_order_impacted": 57,
+   "later_round_error_rows": 2
+  },
+  "sympy": {
+   "pairs": 52,
+   "done_valuerts_testmon": 52,
+   "error_rows": 0,
+   "superseded_rows": 9,
+   "hours": 97.11,
+   "done_namerts_ekstap": 52,
+   "done_order_impacted": 52,
+   "later_round_error_rows": 0
+  },
+  "xarray": {
+   "pairs": 56,
+   "done_valuerts_testmon": 56,
+   "error_rows": 0,
+   "superseded_rows": 14,
+   "hours": 38.84,
+   "done_namerts_ekstap": 56,
+   "done_order_impacted": 56,
+   "later_round_error_rows": 0
+  },
+  "dask": {
+   "pairs": 58,
+   "done_valuerts_testmon": 58,
+   "error_rows": 0,
+   "superseded_rows": 19,
+   "hours": 41.18,
+   "done_namerts_ekstap": 58,
+   "done_order_impacted": 58,
+   "later_round_error_rows": 0
+  },
+  "sqlalchemy": {
+   "pairs": 56,
+   "done_valuerts_testmon": 56,
+   "error_rows": 0,
+   "superseded_rows": 56,
+   "hours": 10.31,
+   "done_namerts_ekstap": 56,
+   "done_order_impacted": 56,
+   "later_round_error_rows": 5
+  },
+  "sphinx": {
+   "pairs": 51,
+   "done_valuerts_testmon": 51,
+   "error_rows": 0,
+   "superseded_rows": 14,
+   "hours": 8.53,
+   "done_namerts_ekstap": 51,
+   "done_order_impacted": 51,
+   "later_round_error_rows": 3
+  }
+ },
+ "hours": 246.32,
+ "note": "pairs done per tool, faults and hours only; no comparison"
+}

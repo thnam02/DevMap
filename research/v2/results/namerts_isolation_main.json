@@ -1,0 +1,2873 @@
+{
+ "pool": "8",
+ "pairs": {
+  "B1/loguru/940b7cfea0be": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "940b7cfea0be455a3f060aaccd216871b41becd0",
+   "rank": 0,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "loguru/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 63.0,
+    "universe": 1446,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 419,
+     "files": 5,
+     "time_share": 0.4578,
+     "test_s": 28.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 66.1,
+    "did_not_run": null,
+    "universe": 1446,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 419,
+     "files": 5,
+     "time_share": 0.4578,
+     "test_s": 28.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 68.9,
+    "did_not_run": null,
+    "universe": 1446,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 419,
+     "files": 5,
+     "time_share": 0.4578,
+     "test_s": 28.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 139.2,
+   "at": "2026-12-16T07:21:48Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/loguru/dcf42d962567": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "dcf42d962567723c0195bb8b2bb6fd764ecf41ae",
+   "rank": 1,
+   "groups": [
+    "visible-rule miss",
+    "first 2 ok pairs"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 63.5,
+    "universe": 1446,
+    "S": {
+     "selected": 1418,
+     "files": 48,
+     "time_share": 0.9382,
+     "test_s": 57.96,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1418,
+     "files": 48,
+     "time_share": 0.9382,
+     "test_s": 57.96,
+     "missed": [
+      "tests/typesafety/test_logger.yml::invalid_add_argument"
+     ],
+     "missed_visible": [
+      "tests/typesafety/test_logger.yml::invalid_add_argument"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 68.5,
+    "did_not_run": null,
+    "universe": 1446,
+    "S": {
+     "selected": 1418,
+     "files": 48,
+     "time_share": 0.9382,
+     "test_s": 57.96,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1418,
+     "files": 48,
+     "time_share": 0.9382,
+     "test_s": 57.96,
+     "missed": [
+      "tests/typesafety/test_logger.yml::invalid_add_argument"
+     ],
+     "missed_visible": [
+      "tests/typesafety/test_logger.yml::invalid_add_argument"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 70.7,
+   "at": "2026-12-16T07:22:58Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/loguru/9311c763bb35": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "9311c763bb3528f87c3c5a13a25ec7387f2cc545",
+   "rank": 4,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 62.0,
+    "universe": 1443,
+    "S": {
+     "selected": 329,
+     "files": 12,
+     "time_share": 0.0772,
+     "test_s": 4.87,
+     "missed": [
+      "tests/test_pickling.py::test_pickling_file_handler",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[zip]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[10 days]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention1]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[10:00]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[200 MB]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[5 hours]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[daily]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation2]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation3]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation_function]"
+     ],
+     "missed_visible": [
+      "tests/test_pickling.py::test_pickling_file_handler",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[zip]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[10 days]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention1]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[10:00]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[200 MB]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[5 hours]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[daily]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation2]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation3]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation_function]"
+     ]
+    },
+    "F": {
+     "selected": 385,
+     "files": 14,
+     "time_share": 0.1025,
+     "test_s": 6.46,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 70.0,
+    "did_not_run": null,
+    "universe": 1443,
+    "S": {
+     "selected": 329,
+     "files": 12,
+     "time_share": 0.0772,
+     "test_s": 4.87,
+     "missed": [
+      "tests/test_pickling.py::test_pickling_file_handler",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[zip]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[10 days]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention1]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[10:00]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[200 MB]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[5 hours]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[daily]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation2]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation3]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation_function]"
+     ],
+     "missed_visible": [
+      "tests/test_pickling.py::test_pickling_file_handler",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+      "tests/test_pickling.py::test_pickling_file_handler_compression[zip]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[10 days]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention1]",
+      "tests/test_pickling.py::test_pickling_file_handler_retention[retention_function]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[1000]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[10:00]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[200 MB]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[5 hours]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[daily]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation2]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation3]",
+      "tests/test_pickling.py::test_pickling_file_handler_rotation[rotation_function]"
+     ]
+    },
+    "F": {
+     "selected": 385,
+     "files": 14,
+     "time_share": 0.1025,
+     "test_s": 6.46,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 72.1,
+   "at": "2026-12-16T07:24:10Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/loguru/a068c14ba6a5": {
+   "bench": "B1",
+   "project": "loguru",
+   "id": "a068c14ba6a5cdfb239b60e89e72262494ff653f",
+   "rank": 22,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "loguru/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 71.1,
+    "universe": 1529,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1,
+     "files": 1,
+     "time_share": 0.0129,
+     "test_s": 0.95,
+     "missed": [
+      "tests/typesafety/test_logger.yml::async_sink_options",
+      "tests/typesafety/test_logger.yml::await_completion",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=error]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=info]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=success]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=trace]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=warning]",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format='{message}',filter='module',context='fork']",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format=lambda r: '{message}\\n',filter=lambda r: True,context=get_context('fork')]",
+      "tests/typesafety/test_logger.yml::bind",
+      "tests/typesafety/test_logger.yml::catch_as_context_manager",
+      "tests/typesafety/test_logger.yml::configure_coroutine_handler",
+      "tests/typesafety/test_logger.yml::configure_file_handler",
+      "tests/typesafety/test_logger.yml::configure_stream_handler",
+      "tests/typesafety/test_logger.yml::contextualize",
+      "tests/typesafety/test_logger.yml::enable_and_disable_logger",
+      "tests/typesafety/test_logger.yml::file_sink_options",
+      "tests/typesafety/test_logger.yml::invalid_logged_object_formatting",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=123]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=dict(foo=456)]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=object()]",
+      "tests/typesafety/test_logger.yml::opt",
+      "tests/typesafety/test_logger.yml::patch",
+      "tests/typesafety/test_logger.yml::remove_sink",
+      "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
+      "tests/typesafety/test_logger.yml::using_log_function[level=30]",
+      "tests/typesafety/test_logger.yml::using_logging_arguments"
+     ],
+     "missed_visible": [
+      "tests/typesafety/test_logger.yml::async_sink_options",
+      "tests/typesafety/test_logger.yml::await_completion",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=error]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=info]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=success]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=trace]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=warning]",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format='{message}',filter='module',context='fork']",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format=lambda r: '{message}\\n',filter=lambda r: True,context=get_context('fork')]",
+      "tests/typesafety/test_logger.yml::bind",
+      "tests/typesafety/test_logger.yml::catch_as_context_manager",
+      "tests/typesafety/test_logger.yml::configure_coroutine_handler",
+      "tests/typesafety/test_logger.yml::configure_file_handler",
+      "tests/typesafety/test_logger.yml::configure_stream_handler",
+      "tests/typesafety/test_logger.yml::contextualize",
+      "tests/typesafety/test_logger.yml::enable_and_disable_logger",
+      "tests/typesafety/test_logger.yml::file_sink_options",
+      "tests/typesafety/test_logger.yml::invalid_logged_object_formatting",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=123]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=dict(foo=456)]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=object()]",
+      "tests/typesafety/test_logger.yml::opt",
+      "tests/typesafety/test_logger.yml::patch",
+      "tests/typesafety/test_logger.yml::remove_sink",
+      "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
+      "tests/typesafety/test_logger.yml::using_log_function[level=30]",
+      "tests/typesafety/test_logger.yml::using_logging_arguments"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 74.1,
+    "did_not_run": null,
+    "universe": 1529,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1,
+     "files": 1,
+     "time_share": 0.0129,
+     "test_s": 0.95,
+     "missed": [
+      "tests/typesafety/test_logger.yml::async_sink_options",
+      "tests/typesafety/test_logger.yml::await_completion",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=error]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=info]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=success]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=trace]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=warning]",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format='{message}',filter='module',context='fork']",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format=lambda r: '{message}\\n',filter=lambda r: True,context=get_context('fork')]",
+      "tests/typesafety/test_logger.yml::bind",
+      "tests/typesafety/test_logger.yml::catch_as_context_manager",
+      "tests/typesafety/test_logger.yml::configure_coroutine_handler",
+      "tests/typesafety/test_logger.yml::configure_file_handler",
+      "tests/typesafety/test_logger.yml::configure_stream_handler",
+      "tests/typesafety/test_logger.yml::contextualize",
+      "tests/typesafety/test_logger.yml::enable_and_disable_logger",
+      "tests/typesafety/test_logger.yml::file_sink_options",
+      "tests/typesafety/test_logger.yml::invalid_logged_object_formatting",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=123]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=dict(foo=456)]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=object()]",
+      "tests/typesafety/test_logger.yml::opt",
+      "tests/typesafety/test_logger.yml::patch",
+      "tests/typesafety/test_logger.yml::remove_sink",
+      "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
+      "tests/typesafety/test_logger.yml::using_log_function[level=30]",
+      "tests/typesafety/test_logger.yml::using_logging_arguments"
+     ],
+     "missed_visible": [
+      "tests/typesafety/test_logger.yml::async_sink_options",
+      "tests/typesafety/test_logger.yml::await_completion",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=critical]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=debug]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=error]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=exception]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=info]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=success]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=trace]",
+      "tests/typesafety/test_logger.yml::basic_logger_usage[method=warning]",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format='{message}',filter='module',context='fork']",
+      "tests/typesafety/test_logger.yml::basic_sink_options[format=lambda r: '{message}\\n',filter=lambda r: True,context=get_context('fork')]",
+      "tests/typesafety/test_logger.yml::bind",
+      "tests/typesafety/test_logger.yml::catch_as_context_manager",
+      "tests/typesafety/test_logger.yml::configure_coroutine_handler",
+      "tests/typesafety/test_logger.yml::configure_file_handler",
+      "tests/typesafety/test_logger.yml::configure_stream_handler",
+      "tests/typesafety/test_logger.yml::contextualize",
+      "tests/typesafety/test_logger.yml::enable_and_disable_logger",
+      "tests/typesafety/test_logger.yml::file_sink_options",
+      "tests/typesafety/test_logger.yml::invalid_logged_object_formatting",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=123]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=dict(foo=456)]",
+      "tests/typesafety/test_logger.yml::logging_non_string[message=object()]",
+      "tests/typesafety/test_logger.yml::opt",
+      "tests/typesafety/test_logger.yml::patch",
+      "tests/typesafety/test_logger.yml::remove_sink",
+      "tests/typesafety/test_logger.yml::using_log_function[level='INFO']",
+      "tests/typesafety/test_logger.yml::using_log_function[level=30]",
+      "tests/typesafety/test_logger.yml::using_logging_arguments"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 75.9,
+   "at": "2026-12-16T07:25:26Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pvlib/b4916e11dd9a": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "b4916e11dd9a5cc3296ac8d6b7a8cbef5962bf02",
+   "rank": 0,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 47.1,
+    "universe": 1375,
+    "S": {
+     "selected": 159,
+     "files": 1,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 159,
+     "files": 1,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 46.0,
+    "did_not_run": null,
+    "universe": 1375,
+    "S": {
+     "selected": 159,
+     "files": 1,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 159,
+     "files": 1,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 59.7,
+    "did_not_run": null,
+    "universe": 1375,
+    "S": {
+     "selected": 159,
+     "files": 1,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 159,
+     "files": 1,
+     "time_share": 0.0429,
+     "test_s": 1.93,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 112.6,
+   "at": "2026-12-16T07:27:20Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pvlib/4b2580158725": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "4b25801587251e75f6d759adeba90e62df3ef732",
+   "rank": 1,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 47.4,
+    "universe": 1372,
+    "S": {
+     "selected": 13,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 13,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 59.1,
+    "did_not_run": null,
+    "universe": 1372,
+    "S": {
+     "selected": 13,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 13,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 63.4,
+   "at": "2026-12-16T07:28:23Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pvlib/ae7de9738e97": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "ae7de9738e9714c5a87faece94f5f202486499ce",
+   "rank": 3,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 46.8,
+    "universe": 1374,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated"
+     ],
+     "missed_visible": [
+      "tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated"
+     ]
+    },
+    "F": {
+     "selected": 24,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 58.7,
+    "did_not_run": null,
+    "universe": 1374,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated"
+     ],
+     "missed_visible": [
+      "tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated"
+     ]
+    },
+    "F": {
+     "selected": 24,
+     "files": 1,
+     "time_share": 0.0003,
+     "test_s": 0.02,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 61.9,
+   "at": "2026-12-16T07:29:25Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pvlib/c18c79670528": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "c18c79670528172194608ca60f84e517350fb94e",
+   "rank": 6,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pvlib/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 56.0,
+    "universe": 1370,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated"
+     ],
+     "missed_visible": [
+      "tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated"
+     ]
+    },
+    "F": {
+     "selected": 280,
+     "files": 1,
+     "time_share": 0.0108,
+     "test_s": 0.62,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 60.2,
+    "did_not_run": null,
+    "universe": 1370,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated"
+     ],
+     "missed_visible": [
+      "tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated"
+     ]
+    },
+    "F": {
+     "selected": 280,
+     "files": 1,
+     "time_share": 0.0108,
+     "test_s": 0.62,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 63.7,
+   "at": "2026-12-16T07:30:29Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pvlib/258f78f61c3c": {
+   "bench": "B1",
+   "project": "pvlib",
+   "id": "258f78f61c3c47dbf2ed8b12d997f0c08d3fedb6",
+   "rank": 46,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pvlib/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 51.0,
+    "universe": 1425,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/iotools/test_psm3.py"
+     ],
+     "missed_visible": [
+      "tests/iotools/test_psm3.py"
+     ]
+    },
+    "F": {
+     "selected": 161,
+     "files": 2,
+     "time_share": 0.0516,
+     "test_s": 2.86,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 65.9,
+    "did_not_run": null,
+    "universe": 1425,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/iotools/test_psm3.py"
+     ],
+     "missed_visible": [
+      "tests/iotools/test_psm3.py"
+     ]
+    },
+    "F": {
+     "selected": 161,
+     "files": 2,
+     "time_share": 0.0516,
+     "test_s": 2.86,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 69.8,
+   "at": "2026-12-16T07:31:39Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/seaborn/238603658164": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "23860365816440b050e9211e1c395a966de3c403",
+   "rank": 0,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 354.1,
+    "universe": 2238,
+    "S": {
+     "selected": 1437,
+     "files": 11,
+     "time_share": 0.8127,
+     "test_s": 224.1,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1437,
+     "files": 11,
+     "time_share": 0.8127,
+     "test_s": 224.1,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 202.4,
+    "did_not_run": null,
+    "universe": 2238,
+    "S": {
+     "selected": 1437,
+     "files": 11,
+     "time_share": 0.8127,
+     "test_s": 224.1,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1437,
+     "files": 11,
+     "time_share": 0.8127,
+     "test_s": 224.1,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 198.9,
+    "did_not_run": null,
+    "universe": 2238,
+    "S": {
+     "selected": 1437,
+     "files": 11,
+     "time_share": 0.8127,
+     "test_s": 224.1,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1437,
+     "files": 11,
+     "time_share": 0.8127,
+     "test_s": 224.1,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 408.1,
+   "at": "2026-12-16T07:38:28Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/seaborn/af613f1db95e": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "af613f1db95e2ebc02810a985723f7fab19ff01c",
+   "rank": 1,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 353.4,
+    "universe": 2239,
+    "S": {
+     "selected": 1171,
+     "files": 5,
+     "time_share": 0.7798,
+     "test_s": 217.49,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1171,
+     "files": 5,
+     "time_share": 0.7798,
+     "test_s": 217.49,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 195.6,
+    "did_not_run": null,
+    "universe": 2239,
+    "S": {
+     "selected": 1171,
+     "files": 5,
+     "time_share": 0.7798,
+     "test_s": 217.49,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1171,
+     "files": 5,
+     "time_share": 0.7798,
+     "test_s": 217.49,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 201.9,
+   "at": "2026-12-16T07:41:50Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/seaborn/3d3d715989d1": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "3d3d715989d1a9cecc2b08fb23c695b6bb686754",
+   "rank": 6,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "seaborn/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 349.5,
+    "universe": 2288,
+    "S": {
+     "selected": 1829,
+     "files": 18,
+     "time_share": 0.9554,
+     "test_s": 229.25,
+     "missed": [
+      "tests/test_decorators.py"
+     ],
+     "missed_visible": [
+      "tests/test_decorators.py"
+     ]
+    },
+    "F": {
+     "selected": 1830,
+     "files": 18,
+     "time_share": 0.9554,
+     "test_s": 229.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 190.4,
+    "did_not_run": null,
+    "universe": 2288,
+    "S": {
+     "selected": 1829,
+     "files": 18,
+     "time_share": 0.9554,
+     "test_s": 229.25,
+     "missed": [
+      "tests/test_decorators.py"
+     ],
+     "missed_visible": [
+      "tests/test_decorators.py"
+     ]
+    },
+    "F": {
+     "selected": 1830,
+     "files": 18,
+     "time_share": 0.9554,
+     "test_s": 229.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 194.6,
+   "at": "2026-12-16T07:45:04Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/seaborn/03d703b80f0f": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "03d703b80f0fcc20a037d476af0d1fb25b5f3870",
+   "rank": 38,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "seaborn/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 290.7,
+    "universe": 2358,
+    "S": {
+     "selected": 865,
+     "files": 4,
+     "time_share": 0.5881,
+     "test_s": 164.42,
+     "missed": [
+      "tests/test_statistics.py"
+     ],
+     "missed_visible": [
+      "tests/test_statistics.py"
+     ]
+    },
+    "F": {
+     "selected": 937,
+     "files": 5,
+     "time_share": 0.6097,
+     "test_s": 170.45,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 203.9,
+    "did_not_run": null,
+    "universe": 2358,
+    "S": {
+     "selected": 865,
+     "files": 4,
+     "time_share": 0.5881,
+     "test_s": 164.42,
+     "missed": [
+      "tests/test_statistics.py"
+     ],
+     "missed_visible": [
+      "tests/test_statistics.py"
+     ]
+    },
+    "F": {
+     "selected": 937,
+     "files": 5,
+     "time_share": 0.6097,
+     "test_s": 170.45,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 209.6,
+   "at": "2026-12-16T07:48:34Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/seaborn/785708f4a4b5": {
+   "bench": "B1",
+   "project": "seaborn",
+   "id": "785708f4a4b5a4497958fa611df78da96b311879",
+   "rank": 43,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "seaborn/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 280.1,
+    "universe": 2366,
+    "S": {
+     "selected": 1790,
+     "files": 15,
+     "time_share": 0.9107,
+     "test_s": 238.29,
+     "missed": [
+      "tests/_core/test_properties.py"
+     ],
+     "missed_visible": [
+      "tests/_core/test_properties.py"
+     ]
+    },
+    "F": {
+     "selected": 2038,
+     "files": 17,
+     "time_share": 0.9389,
+     "test_s": 245.66,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 207.2,
+    "did_not_run": null,
+    "universe": 2366,
+    "S": {
+     "selected": 1790,
+     "files": 15,
+     "time_share": 0.9107,
+     "test_s": 238.29,
+     "missed": [
+      "tests/_core/test_properties.py"
+     ],
+     "missed_visible": [
+      "tests/_core/test_properties.py"
+     ]
+    },
+    "F": {
+     "selected": 2038,
+     "files": 17,
+     "time_share": 0.9389,
+     "test_s": 245.66,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 214.2,
+   "at": "2026-12-16T07:52:08Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sphinx/342b30e1de39": {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "342b30e1de39074496f870803e7aceeab580be98",
+   "rank": 0,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "sphinx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 107.7,
+    "universe": 2315,
+    "S": {
+     "selected": 727,
+     "files": 16,
+     "time_share": 0.5805,
+     "test_s": 31.98,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 733,
+     "files": 17,
+     "time_share": 0.5806,
+     "test_s": 31.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 139.1,
+    "did_not_run": null,
+    "universe": 2315,
+    "S": {
+     "selected": 727,
+     "files": 16,
+     "time_share": 0.5805,
+     "test_s": 31.98,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 733,
+     "files": 17,
+     "time_share": 0.5806,
+     "test_s": 31.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 182.8,
+    "did_not_run": null,
+    "universe": 2315,
+    "S": {
+     "selected": 753,
+     "files": 21,
+     "time_share": 0.6116,
+     "test_s": 33.69,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 759,
+     "files": 22,
+     "time_share": 0.6117,
+     "test_s": 33.69,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 352.1,
+   "at": "2026-12-16T09:41:55Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sphinx/f265d50a14e9": {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "f265d50a14e90435a66f8ff1b793fc211b8263be",
+   "rank": 1,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "sphinx/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 107.6,
+    "universe": 2318,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 179.3,
+    "did_not_run": null,
+    "universe": 2318,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 187.0,
+   "at": "2026-12-16T09:45:02Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sphinx/dcfaa98e8072": {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "dcfaa98e80727418b3f5ad631ecdf82507180584",
+   "rank": 22,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "sphinx/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 117.2,
+    "universe": 2330,
+    "S": {
+     "selected": 697,
+     "files": 30,
+     "time_share": 0.6203,
+     "test_s": 43.13,
+     "missed": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ]
+    },
+    "F": {
+     "selected": 697,
+     "files": 30,
+     "time_share": 0.6203,
+     "test_s": 43.13,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 184.4,
+    "did_not_run": null,
+    "universe": 2330,
+    "S": {
+     "selected": 719,
+     "files": 34,
+     "time_share": 0.6463,
+     "test_s": 44.94,
+     "missed": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ]
+    },
+    "F": {
+     "selected": 719,
+     "files": 34,
+     "time_share": 0.6463,
+     "test_s": 44.94,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 198.3,
+   "at": "2026-12-16T09:48:21Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sphinx/1156555fcc63": {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "1156555fcc63a065424ee5718ea037884745943a",
+   "rank": 26,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "sphinx/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 106.5,
+    "universe": 2330,
+    "S": {
+     "selected": 1866,
+     "files": 96,
+     "time_share": 0.957,
+     "test_s": 58.03,
+     "missed": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ]
+    },
+    "F": {
+     "selected": 1866,
+     "files": 96,
+     "time_share": 0.957,
+     "test_s": 58.03,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 178.9,
+    "did_not_run": null,
+    "universe": 2330,
+    "S": {
+     "selected": 1881,
+     "files": 98,
+     "time_share": 0.9712,
+     "test_s": 58.89,
+     "missed": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ]
+    },
+    "F": {
+     "selected": 1881,
+     "files": 98,
+     "time_share": 0.9712,
+     "test_s": 58.89,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 192.5,
+   "at": "2026-12-16T09:51:33Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sphinx/fdf5411c1c32": {
+   "bench": "B1",
+   "project": "sphinx",
+   "id": "fdf5411c1c329c8242eef939dfc639e03f1ba42c",
+   "rank": 33,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "sphinx/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 128.4,
+    "universe": 2330,
+    "S": {
+     "selected": 697,
+     "files": 30,
+     "time_share": 0.6079,
+     "test_s": 42.09,
+     "missed": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ]
+    },
+    "F": {
+     "selected": 697,
+     "files": 30,
+     "time_share": 0.6079,
+     "test_s": 42.09,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 174.3,
+    "did_not_run": null,
+    "universe": 2330,
+    "S": {
+     "selected": 719,
+     "files": 34,
+     "time_share": 0.6323,
+     "test_s": 43.79,
+     "missed": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc/test_ext_autodoc_importer.py::test_import_native_module_stubs"
+     ]
+    },
+    "F": {
+     "selected": 719,
+     "files": 34,
+     "time_share": 0.6323,
+     "test_s": 43.79,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 190.3,
+   "at": "2026-12-16T09:54:43Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/datasette/a8e13cc489b4": {
+   "bench": "B1",
+   "project": "datasette",
+   "id": "a8e13cc489b41f2f9a5aa691f5eb1bedf99a0e0b",
+   "rank": 0,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "datasette/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 257.7,
+    "universe": 2844,
+    "S": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.033,
+     "test_s": 4.59,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.033,
+     "test_s": 4.59,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 187.2,
+    "did_not_run": null,
+    "universe": 2844,
+    "S": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.033,
+     "test_s": 4.59,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.033,
+     "test_s": 4.59,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 152.0,
+    "did_not_run": null,
+    "universe": 2844,
+    "S": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.033,
+     "test_s": 4.59,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 33,
+     "files": 1,
+     "time_share": 0.033,
+     "test_s": 4.59,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 350.1,
+   "at": "2026-12-16T10:00:36Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/datasette/c435a8003069": {
+   "bench": "B1",
+   "project": "datasette",
+   "id": "c435a800306987ef1d034f84f685b826153b55a5",
+   "rank": 1,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "datasette/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 256.7,
+    "universe": 2844,
+    "S": {
+     "selected": 1636,
+     "files": 27,
+     "time_share": 0.7316,
+     "test_s": 101.7,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1636,
+     "files": 27,
+     "time_share": 0.7316,
+     "test_s": 101.7,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 212.0,
+    "did_not_run": null,
+    "universe": 2844,
+    "S": {
+     "selected": 1640,
+     "files": 28,
+     "time_share": 0.7327,
+     "test_s": 101.85,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1640,
+     "files": 28,
+     "time_share": 0.7327,
+     "test_s": 101.85,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 220.5,
+   "at": "2026-12-16T10:04:17Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/a43b45dcf081": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "a43b45dcf081b6010c6ab4428f149f7f6d2499c4",
+   "rank": 0,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 14.5,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 26.8,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 36.3,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 77.4,
+   "at": "2026-12-16T10:05:37Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/d8f14cb39502": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "d8f14cb395026abb288db38839f57499cba695e0",
+   "rank": 1,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "pygments/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 14.7,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 37.5,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 44.3,
+   "at": "2026-12-16T10:06:21Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/6a62df1d1fc7": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "6a62df1d1fc77af7e9fc61325ef376297cadffbb",
+   "rank": 5,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 20.8,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/vim/phpcomplete.vim::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/vim/phpcomplete.vim::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 38.1,
+    "did_not_run": null,
+    "universe": 5343,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/vim/phpcomplete.vim::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/vim/phpcomplete.vim::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 44.8,
+   "at": "2026-12-16T10:07:06Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/7a45519e886f": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7a45519e886fb5bda97830535720c7a56d9bf150",
+   "rank": 15,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 17.7,
+    "universe": 5322,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/snippets/kusto/test_kusto.txt::"
+     ],
+     "missed_visible": [
+      "tests/snippets/kusto/test_kusto.txt::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 35.6,
+    "did_not_run": null,
+    "universe": 5322,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/snippets/kusto/test_kusto.txt::"
+     ],
+     "missed_visible": [
+      "tests/snippets/kusto/test_kusto.txt::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 42.4,
+   "at": "2026-12-16T10:07:48Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/9c436b34ccaf": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "9c436b34ccafdf9376527f66c6e587ffe0d1b84c",
+   "rank": 23,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 20.4,
+    "universe": 5308,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/go/generics.go::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/go/generics.go::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 35.8,
+    "did_not_run": null,
+    "universe": 5308,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/go/generics.go::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/go/generics.go::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 42.8,
+   "at": "2026-12-16T10:08:31Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/7c1961504980": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "7c1961504980a2a60a79e7aa84265ce4a2ca5f49",
+   "rank": 33,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 21.3,
+    "universe": 5305,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/fstar/example.fst::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/fstar/example.fst::"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 37.8,
+    "did_not_run": null,
+    "universe": 5305,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/fstar/example.fst::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/fstar/example.fst::"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 45.2,
+   "at": "2026-12-16T10:09:16Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/c97c0b54f58d": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "c97c0b54f58d496e34f4b37eb9d0c482e79e21b3",
+   "rank": 35,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 20.8,
+    "universe": 5302,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_html_formatter.py::test_correct_output"
+     ],
+     "missed_visible": [
+      "tests/test_html_formatter.py::test_correct_output"
+     ]
+    },
+    "F": {
+     "selected": 22,
+     "files": 1,
+     "time_share": 0.0078,
+     "test_s": 0.08,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 36.6,
+    "did_not_run": null,
+    "universe": 5302,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_html_formatter.py::test_correct_output"
+     ],
+     "missed_visible": [
+      "tests/test_html_formatter.py::test_correct_output"
+     ]
+    },
+    "F": {
+     "selected": 22,
+     "files": 1,
+     "time_share": 0.0078,
+     "test_s": 0.08,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 42.9,
+   "at": "2026-12-16T10:09:59Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/dab45b6e440a": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "dab45b6e440a4b3bd05439b425858d94ddb4a5d8",
+   "rank": 39,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 18.2,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/swift/test.swift::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/swift/test.swift::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 36.4,
+    "did_not_run": null,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/swift/test.swift::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/swift/test.swift::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 42.9,
+   "at": "2026-12-16T10:10:42Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/pygments/ba6c1d6d6c15": {
+   "bench": "B1",
+   "project": "pygments",
+   "id": "ba6c1d6d6c1545b383e74c0d8eed9cc5ca780c6c",
+   "rank": 42,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "pygments/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 22.2,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/vim/phpcomplete.vim::",
+      "tests/examplefiles/vim/vimrc::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/vim/phpcomplete.vim::",
+      "tests/examplefiles/vim/vimrc::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 38.9,
+    "did_not_run": null,
+    "universe": 5301,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/examplefiles/vim/phpcomplete.vim::",
+      "tests/examplefiles/vim/vimrc::"
+     ],
+     "missed_visible": [
+      "tests/examplefiles/vim/phpcomplete.vim::",
+      "tests/examplefiles/vim/vimrc::"
+     ]
+    },
+    "F": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 46.3,
+   "at": "2026-12-16T10:11:29Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sqlglot/7f1cf60c8848": {
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "7f1cf60c884868a295f76dfd42745b931dd9cfbb",
+   "rank": 0,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "sqlglot/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 68.8,
+    "universe": 1321,
+    "S": {
+     "selected": 662,
+     "files": 12,
+     "time_share": 0.9232,
+     "test_s": 36.59,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 680,
+     "files": 13,
+     "time_share": 0.9248,
+     "test_s": 36.66,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "as_is_check": {
+    "init_s": 112.9,
+    "did_not_run": null,
+    "universe": 1321,
+    "S": {
+     "selected": 662,
+     "files": 12,
+     "time_share": 0.9232,
+     "test_s": 36.59,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 680,
+     "files": 13,
+     "time_share": 0.9248,
+     "test_s": 36.66,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 138.7,
+    "did_not_run": null,
+    "universe": 1321,
+    "S": {
+     "selected": 1208,
+     "files": 35,
+     "time_share": 0.995,
+     "test_s": 39.44,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1208,
+     "files": 35,
+     "time_share": 0.995,
+     "test_s": 39.44,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 296.0,
+   "at": "2026-12-16T10:16:27Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sqlglot/f2b81bfb2d2c": {
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "f2b81bfb2d2cf5b14b01be5211e022b23b6bec19",
+   "rank": 1,
+   "groups": [
+    "first 2 ok pairs"
+   ],
+   "rows_file": "sqlglot/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 68.4,
+    "universe": 1321,
+    "S": {
+     "selected": 1076,
+     "files": 28,
+     "time_share": 0.9833,
+     "test_s": 38.13,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1076,
+     "files": 28,
+     "time_share": 0.9833,
+     "test_s": 38.13,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 146.3,
+    "did_not_run": null,
+    "universe": 1321,
+    "S": {
+     "selected": 1005,
+     "files": 27,
+     "time_share": 0.976,
+     "test_s": 37.84,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1005,
+     "files": 27,
+     "time_share": 0.976,
+     "test_s": 37.84,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 172.0,
+   "at": "2026-12-16T10:19:19Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sqlglot/f5dd70bff7eb": {
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "f5dd70bff7ebce048d6bdd3f782328104c6c119d",
+   "rank": 8,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "sqlglot/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 88.1,
+    "universe": 1314,
+    "S": {
+     "selected": 845,
+     "files": 19,
+     "time_share": 0.9474,
+     "test_s": 52.32,
+     "missed": [
+      "tests/test_build.py::TestBuild::test_build"
+     ],
+     "missed_visible": [
+      "tests/test_build.py::TestBuild::test_build"
+     ]
+    },
+    "F": {
+     "selected": 846,
+     "files": 20,
+     "time_share": 0.9493,
+     "test_s": 52.42,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 173.0,
+    "did_not_run": null,
+    "universe": 1314,
+    "S": {
+     "selected": 1201,
+     "files": 35,
+     "time_share": 0.9955,
+     "test_s": 54.98,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 1201,
+     "files": 35,
+     "time_share": 0.9955,
+     "test_s": 54.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 206.0,
+   "at": "2026-12-16T10:22:45Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1/sqlglot/cb5d8da1bac8": {
+   "bench": "B1",
+   "project": "sqlglot",
+   "id": "cb5d8da1bac8eafb2b64618ff205dddbe53664f7",
+   "rank": 52,
+   "groups": [
+    "visible-rule miss"
+   ],
+   "rows_file": "sqlglot/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "before": {
+    "init_s": 75.1,
+    "universe": 1293,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/dialects/test_snowflake.py::TestSnowflake::test_regexp_functions"
+     ],
+     "missed_visible": [
+      "tests/dialects/test_snowflake.py::TestSnowflake::test_regexp_functions"
+     ]
+    },
+    "F": {
+     "selected": 101,
+     "files": 1,
+     "time_share": 0.0247,
+     "test_s": 0.82,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "isolated": {
+    "init_s": 162.5,
+    "did_not_run": null,
+    "universe": 1293,
+    "S": {
+     "selected": 47,
+     "files": 1,
+     "time_share": 0.0094,
+     "test_s": 0.31,
+     "missed": [
+      "tests/dialects/test_snowflake.py::TestSnowflake::test_regexp_functions"
+     ],
+     "missed_visible": [
+      "tests/dialects/test_snowflake.py::TestSnowflake::test_regexp_functions"
+     ]
+    },
+    "F": {
+     "selected": 148,
+     "files": 2,
+     "time_share": 0.0341,
+     "test_s": 1.13,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 190.0,
+   "at": "2026-12-16T10:25:55Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-10353": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10353",
+   "version": "5.0",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 95.1,
+    "universe": 1746,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ],
+     "missed_visible": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ]
+    }
+   },
+   "as_is_check": {
+    "init_s": 135.7,
+    "did_not_run": null,
+    "universe": 1746,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ],
+     "missed_visible": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 142.9,
+    "did_not_run": null,
+    "universe": 1746,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ],
+     "missed_visible": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 292.9,
+   "at": "2026-12-16T10:30:51Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-10551": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10551",
+   "version": "5.1",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 108.7,
+    "universe": 1759,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ],
+     "missed_visible": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 141.4,
+    "did_not_run": null,
+    "universe": 1759,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ],
+     "missed_visible": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 148.0,
+   "at": "2026-12-16T10:33:19Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-11502": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11502",
+   "version": "7.1",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 172.1,
+    "universe": 1850,
+    "R": {
+     "selected": 53,
+     "files": 3,
+     "time_share": 0.0291,
+     "test_s": 2.5,
+     "missed": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ],
+     "missed_visible": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 151.0,
+    "did_not_run": null,
+    "universe": 1850,
+    "R": {
+     "selected": 53,
+     "files": 3,
+     "time_share": 0.0291,
+     "test_s": 2.5,
+     "missed": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ],
+     "missed_visible": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 156.6,
+   "at": "2026-12-16T10:35:55Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-11503": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11503",
+   "version": "7.1",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 174.6,
+    "universe": 1854,
+    "R": {
+     "selected": 1131,
+     "files": 33,
+     "time_share": 0.8747,
+     "test_s": 80.03,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 149.5,
+    "did_not_run": null,
+    "universe": 1854,
+    "R": {
+     "selected": 1131,
+     "files": 33,
+     "time_share": 0.8747,
+     "test_s": 80.03,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 155.3,
+   "at": "2026-12-16T10:38:31Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-11544": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11544",
+   "version": "7.1",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 155.1,
+    "universe": 1885,
+    "R": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.0497,
+     "test_s": 3.75,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 150.5,
+    "did_not_run": null,
+    "universe": 1885,
+    "R": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.0497,
+     "test_s": 3.75,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 156.5,
+   "at": "2026-12-16T10:41:07Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-9658": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9658",
+   "version": "4.3",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1660,
+    "R": {
+     "selected": 867,
+     "files": 25,
+     "time_share": 0.474,
+     "missed": [
+      "tests/test_util_typing.py::test_restify_mock"
+     ],
+     "missed_visible": [
+      "tests/test_util_typing.py::test_restify_mock"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 129.1,
+    "did_not_run": null,
+    "universe": 1660,
+    "R": {
+     "selected": 877,
+     "files": 27,
+     "time_share": 0.4869,
+     "test_s": 29.2,
+     "missed": [
+      "tests/test_util_typing.py::test_restify_mock"
+     ],
+     "missed_visible": [
+      "tests/test_util_typing.py::test_restify_mock"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 135.0,
+   "at": "2026-12-16T10:43:22Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  },
+  "B1b/sphinx-doc__sphinx-9987": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-9987",
+   "version": "4.4",
+   "groups": [
+    "visible-rule miss"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "8"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 109.7,
+    "universe": 1725,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method"
+     ],
+     "missed_visible": [
+      "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method"
+     ]
+    }
+   },
+   "isolated": {
+    "init_s": 151.0,
+    "did_not_run": null,
+    "universe": 1725,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method"
+     ],
+     "missed_visible": [
+      "tests/test_pycode.py::test_ModuleAnalyzer_find_attr_docs_for_posonlyargs_method"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 156.4,
+   "at": "2026-12-16T10:45:58Z",
+   "timing_note": "ran beside: NameRTS's isolation run shared the machine with the held-out and B3 lanes (user, 2026-12-07); its set-up times are not comparable with a run alone; what ran beside it: overnight/main_overlap.json and the run's log line"
+  }
+ }
+}

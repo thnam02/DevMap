@@ -1,0 +1,976 @@
+{
+ "pool": "2",
+ "pairs": {
+  "HO/fsspec/8d90f41a2738": {
+   "bench": "held-out",
+   "project": "fsspec",
+   "id": "8d90f41a27382cdedcb462d2dd7bb5a6fbc4a2c6",
+   "rank": 2,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "fsspec/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 66.8,
+    "universe": 3577,
+    "S": {
+     "selected": 943,
+     "files": 8,
+     "time_share": 0.4094,
+     "test_s": 12.36,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 943,
+     "files": 8,
+     "time_share": 0.4094,
+     "test_s": 12.36,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 140.4,
+    "did_not_run": null,
+    "universe": 3577,
+    "S": {
+     "selected": 1318,
+     "files": 11,
+     "time_share": 0.4265,
+     "test_s": 12.88,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_cached.py",
+      "fsspec/implementations/tests/test_github_listing.py",
+      "fsspec/implementations/tests/test_github_pagination.py",
+      "fsspec/implementations/tests/test_github_paths.py",
+      "fsspec/implementations/tests/test_http.py",
+      "fsspec/implementations/tests/test_http_stream.py",
+      "fsspec/implementations/tests/test_ia.py",
+      "fsspec/implementations/tests/test_reference.py",
+      "fsspec/tests/test_caches.py",
+      "fsspec/tests/test_generic.py",
+      "fsspec/tests/test_spec.py"
+     ]
+    },
+    "F": {
+     "selected": 1318,
+     "files": 11,
+     "time_share": 0.4265,
+     "test_s": 12.88,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_cached.py",
+      "fsspec/implementations/tests/test_github_listing.py",
+      "fsspec/implementations/tests/test_github_pagination.py",
+      "fsspec/implementations/tests/test_github_paths.py",
+      "fsspec/implementations/tests/test_http.py",
+      "fsspec/implementations/tests/test_http_stream.py",
+      "fsspec/implementations/tests/test_ia.py",
+      "fsspec/implementations/tests/test_reference.py",
+      "fsspec/tests/test_caches.py",
+      "fsspec/tests/test_generic.py",
+      "fsspec/tests/test_spec.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 149.3,
+   "at": "2026-12-23T17:40:19Z",
+   "machine": "cloud"
+  },
+  "HO/fsspec/4c8972943323": {
+   "bench": "held-out",
+   "project": "fsspec",
+   "id": "4c8972943323a2a7ba99f34782c73f6dceb17558",
+   "rank": 6,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "fsspec/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 71.3,
+    "universe": 3521,
+    "S": {
+     "selected": 197,
+     "files": 1,
+     "time_share": 0.1574,
+     "test_s": 4.68,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 197,
+     "files": 1,
+     "time_share": 0.1574,
+     "test_s": 4.68,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 147.9,
+    "did_not_run": null,
+    "universe": 3521,
+    "S": {
+     "selected": 277,
+     "files": 2,
+     "time_share": 0.1581,
+     "test_s": 4.7,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_cached.py",
+      "fsspec/tests/test_core.py"
+     ]
+    },
+    "F": {
+     "selected": 277,
+     "files": 2,
+     "time_share": 0.1581,
+     "test_s": 4.7,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_cached.py",
+      "fsspec/tests/test_core.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 158.3,
+   "at": "2026-12-23T17:42:57Z",
+   "machine": "cloud"
+  },
+  "HO/fsspec/cf6f1e7dc373": {
+   "bench": "held-out",
+   "project": "fsspec",
+   "id": "cf6f1e7dc3735e751c7614a6b21b85fb83c165dd",
+   "rank": 10,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "fsspec/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 69.2,
+    "universe": 3515,
+    "S": {
+     "selected": 2180,
+     "files": 18,
+     "time_share": 0.7253,
+     "test_s": 21.45,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 2180,
+     "files": 18,
+     "time_share": 0.7253,
+     "test_s": 21.45,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 146.2,
+    "did_not_run": null,
+    "universe": 3515,
+    "S": {
+     "selected": 2407,
+     "files": 19,
+     "time_share": 0.7299,
+     "test_s": 21.59,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_archive.py",
+      "fsspec/implementations/tests/test_asyn_wrapper.py",
+      "fsspec/implementations/tests/test_cached.py",
+      "fsspec/implementations/tests/test_dirfs.py",
+      "fsspec/implementations/tests/test_gist_unit.py",
+      "fsspec/implementations/tests/test_http.py",
+      "fsspec/implementations/tests/test_http_sync.py",
+      "fsspec/implementations/tests/test_ia.py",
+      "fsspec/implementations/tests/test_local.py",
+      "fsspec/implementations/tests/test_memory.py",
+      "fsspec/implementations/tests/test_reference.py",
+      "fsspec/implementations/tests/test_tar.py",
+      "fsspec/implementations/tests/test_zip.py",
+      "fsspec/tests/test_api.py",
+      "fsspec/tests/test_async.py",
+      "fsspec/tests/test_generic.py",
+      "fsspec/tests/test_mapping.py",
+      "fsspec/tests/test_spec.py",
+      "fsspec/tests/test_utils.py"
+     ]
+    },
+    "F": {
+     "selected": 2407,
+     "files": 19,
+     "time_share": 0.7299,
+     "test_s": 21.59,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_archive.py",
+      "fsspec/implementations/tests/test_asyn_wrapper.py",
+      "fsspec/implementations/tests/test_cached.py",
+      "fsspec/implementations/tests/test_dirfs.py",
+      "fsspec/implementations/tests/test_gist_unit.py",
+      "fsspec/implementations/tests/test_http.py",
+      "fsspec/implementations/tests/test_http_sync.py",
+      "fsspec/implementations/tests/test_ia.py",
+      "fsspec/implementations/tests/test_local.py",
+      "fsspec/implementations/tests/test_memory.py",
+      "fsspec/implementations/tests/test_reference.py",
+      "fsspec/implementations/tests/test_tar.py",
+      "fsspec/implementations/tests/test_zip.py",
+      "fsspec/tests/test_api.py",
+      "fsspec/tests/test_async.py",
+      "fsspec/tests/test_generic.py",
+      "fsspec/tests/test_mapping.py",
+      "fsspec/tests/test_spec.py",
+      "fsspec/tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 157.1,
+   "at": "2026-12-23T17:45:34Z",
+   "machine": "cloud"
+  },
+  "HO/fsspec/9b5f9f0d1771": {
+   "bench": "held-out",
+   "project": "fsspec",
+   "id": "9b5f9f0d17716251941e2b925c8c9591d524b571",
+   "rank": 14,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "fsspec/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 68.2,
+    "universe": 3498,
+    "S": {
+     "selected": 675,
+     "files": 4,
+     "time_share": 0.1868,
+     "test_s": 5.41,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 675,
+     "files": 4,
+     "time_share": 0.1868,
+     "test_s": 5.41,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 154.8,
+    "did_not_run": null,
+    "universe": 3498,
+    "S": {
+     "selected": 698,
+     "files": 5,
+     "time_share": 0.1894,
+     "test_s": 5.49,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_archive.py",
+      "fsspec/implementations/tests/test_asyn_wrapper.py",
+      "fsspec/implementations/tests/test_dirfs.py",
+      "fsspec/implementations/tests/test_tar.py",
+      "fsspec/implementations/tests/test_tar_find.py"
+     ]
+    },
+    "F": {
+     "selected": 698,
+     "files": 5,
+     "time_share": 0.1894,
+     "test_s": 5.49,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_archive.py",
+      "fsspec/implementations/tests/test_asyn_wrapper.py",
+      "fsspec/implementations/tests/test_dirfs.py",
+      "fsspec/implementations/tests/test_tar.py",
+      "fsspec/implementations/tests/test_tar_find.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 165.1,
+   "at": "2026-12-23T17:48:19Z",
+   "machine": "cloud"
+  },
+  "HO/fsspec/51e838fe800f": {
+   "bench": "held-out",
+   "project": "fsspec",
+   "id": "51e838fe800f9f50c7914db316e8fea08f52b3cd",
+   "rank": 18,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "fsspec/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 69.4,
+    "universe": 3472,
+    "S": {
+     "selected": 220,
+     "files": 2,
+     "time_share": 0.0633,
+     "test_s": 1.84,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 220,
+     "files": 2,
+     "time_share": 0.0633,
+     "test_s": 1.84,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 149.7,
+    "did_not_run": null,
+    "universe": 3472,
+    "S": {
+     "selected": 220,
+     "files": 2,
+     "time_share": 0.0633,
+     "test_s": 1.84,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_http.py",
+      "fsspec/implementations/tests/test_http_sync.py"
+     ]
+    },
+    "F": {
+     "selected": 220,
+     "files": 2,
+     "time_share": 0.0633,
+     "test_s": 1.84,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_http.py",
+      "fsspec/implementations/tests/test_http_sync.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 160.8,
+   "at": "2026-12-23T17:51:00Z",
+   "machine": "cloud"
+  },
+  "HO/fsspec/9fa501a4e540": {
+   "bench": "held-out",
+   "project": "fsspec",
+   "id": "9fa501a4e540f24ca00d39a633e68f20f3e4566a",
+   "rank": 22,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "fsspec/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 67.8,
+    "universe": 3466,
+    "S": {
+     "selected": 229,
+     "files": 1,
+     "time_share": 0.0053,
+     "test_s": 0.16,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 229,
+     "files": 1,
+     "time_share": 0.0053,
+     "test_s": 0.16,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 156.1,
+    "did_not_run": null,
+    "universe": 3466,
+    "S": {
+     "selected": 229,
+     "files": 1,
+     "time_share": 0.0053,
+     "test_s": 0.16,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/tests/test_caches.py"
+     ]
+    },
+    "F": {
+     "selected": 229,
+     "files": 1,
+     "time_share": 0.0053,
+     "test_s": 0.16,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/tests/test_caches.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 166.5,
+   "at": "2026-12-23T17:53:47Z",
+   "machine": "cloud"
+  },
+  "HO/fsspec/6278e1e488e1": {
+   "bench": "held-out",
+   "project": "fsspec",
+   "id": "6278e1e488e10e069ae0760692faef7bbef137e5",
+   "rank": 26,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "fsspec/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 68.0,
+    "universe": 3429,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 362,
+     "files": 2,
+     "time_share": 0.0497,
+     "test_s": 1.44,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 150.7,
+    "did_not_run": null,
+    "universe": 3429,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 362,
+     "files": 2,
+     "time_share": 0.0497,
+     "test_s": 1.44,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_http.py",
+      "fsspec/tests/test_caches.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 161.7,
+   "at": "2026-12-23T17:56:28Z",
+   "machine": "cloud"
+  },
+  "HO/fsspec/e87faad3705e": {
+   "bench": "held-out",
+   "project": "fsspec",
+   "id": "e87faad3705edf436ab7012fd1595e02a303f223",
+   "rank": 30,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "fsspec/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 66.7,
+    "universe": 3427,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 145.0,
+    "did_not_run": null,
+    "universe": 3427,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_dask.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 153.8,
+   "at": "2026-12-23T17:59:02Z",
+   "machine": "cloud"
+  },
+  "HO/fsspec/ee067dc09bc7": {
+   "bench": "held-out",
+   "project": "fsspec",
+   "id": "ee067dc09bc7f94810ceca9a00ee5b63ba190cbc",
+   "rank": 34,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "fsspec/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 66.8,
+    "universe": 3399,
+    "S": {
+     "selected": 2108,
+     "files": 16,
+     "time_share": 0.7026,
+     "test_s": 20.33,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 2108,
+     "files": 16,
+     "time_share": 0.7026,
+     "test_s": 20.33,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 143.7,
+    "did_not_run": null,
+    "universe": 3399,
+    "S": {
+     "selected": 2406,
+     "files": 18,
+     "time_share": 0.7343,
+     "test_s": 21.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_archive.py",
+      "fsspec/implementations/tests/test_asyn_wrapper.py",
+      "fsspec/implementations/tests/test_cached.py",
+      "fsspec/implementations/tests/test_dirfs.py",
+      "fsspec/implementations/tests/test_http.py",
+      "fsspec/implementations/tests/test_http_sync.py",
+      "fsspec/implementations/tests/test_local.py",
+      "fsspec/implementations/tests/test_memory.py",
+      "fsspec/implementations/tests/test_reference.py",
+      "fsspec/implementations/tests/test_tar.py",
+      "fsspec/implementations/tests/test_zip.py",
+      "fsspec/tests/test_api.py",
+      "fsspec/tests/test_async.py",
+      "fsspec/tests/test_core.py",
+      "fsspec/tests/test_generic.py",
+      "fsspec/tests/test_mapping.py",
+      "fsspec/tests/test_spec.py",
+      "fsspec/tests/test_utils.py"
+     ]
+    },
+    "F": {
+     "selected": 2406,
+     "files": 18,
+     "time_share": 0.7343,
+     "test_s": 21.25,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_archive.py",
+      "fsspec/implementations/tests/test_asyn_wrapper.py",
+      "fsspec/implementations/tests/test_cached.py",
+      "fsspec/implementations/tests/test_dirfs.py",
+      "fsspec/implementations/tests/test_http.py",
+      "fsspec/implementations/tests/test_http_sync.py",
+      "fsspec/implementations/tests/test_local.py",
+      "fsspec/implementations/tests/test_memory.py",
+      "fsspec/implementations/tests/test_reference.py",
+      "fsspec/implementations/tests/test_tar.py",
+      "fsspec/implementations/tests/test_zip.py",
+      "fsspec/tests/test_api.py",
+      "fsspec/tests/test_async.py",
+      "fsspec/tests/test_core.py",
+      "fsspec/tests/test_generic.py",
+      "fsspec/tests/test_mapping.py",
+      "fsspec/tests/test_spec.py",
+      "fsspec/tests/test_utils.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 153.4,
+   "at": "2026-12-23T18:01:35Z",
+   "machine": "cloud"
+  },
+  "HO/fsspec/0cb6da13ca4e": {
+   "bench": "held-out",
+   "project": "fsspec",
+   "id": "0cb6da13ca4e330566ac8f18470649656db03c63",
+   "rank": 38,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "fsspec/rows.w2.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 65.2,
+    "universe": 3394,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 139.8,
+    "did_not_run": null,
+    "universe": 3394,
+    "S": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": []
+    },
+    "F": {
+     "selected": 0,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_jupyter.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 148.1,
+   "at": "2026-12-23T18:04:04Z",
+   "machine": "cloud"
+  },
+  "HO/fsspec/5fa73770cba4": {
+   "bench": "held-out",
+   "project": "fsspec",
+   "id": "5fa73770cba460db4a363139996b080eb1e2509e",
+   "rank": 42,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "fsspec/rows.w0.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 68.8,
+    "universe": 3364,
+    "S": {
+     "selected": 520,
+     "files": 4,
+     "time_share": 0.1695,
+     "test_s": 4.93,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 520,
+     "files": 4,
+     "time_share": 0.1695,
+     "test_s": 4.93,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 126.8,
+    "did_not_run": null,
+    "universe": 3364,
+    "S": {
+     "selected": 520,
+     "files": 4,
+     "time_share": 0.1695,
+     "test_s": 4.93,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_asyn_wrapper.py",
+      "fsspec/implementations/tests/test_cached.py",
+      "fsspec/implementations/tests/test_dirfs.py",
+      "fsspec/implementations/tests/test_reference.py"
+     ]
+    },
+    "F": {
+     "selected": 520,
+     "files": 4,
+     "time_share": 0.1695,
+     "test_s": 4.93,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_asyn_wrapper.py",
+      "fsspec/implementations/tests/test_cached.py",
+      "fsspec/implementations/tests/test_dirfs.py",
+      "fsspec/implementations/tests/test_reference.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 134.9,
+   "at": "2026-12-23T18:06:18Z",
+   "machine": "cloud"
+  },
+  "HO/fsspec/c8638eb2dbae": {
+   "bench": "held-out",
+   "project": "fsspec",
+   "id": "c8638eb2dbaede548e052179822e4236cb20bf04",
+   "rank": 46,
+   "groups": [
+    "full rerun"
+   ],
+   "rows_file": "fsspec/rows.w1.jsonl",
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "before": {
+    "init_s": 68.0,
+    "universe": 3349,
+    "S": {
+     "selected": 471,
+     "files": 3,
+     "time_share": 0.1925,
+     "test_s": 5.58,
+     "missed": [],
+     "missed_visible": []
+    },
+    "F": {
+     "selected": 471,
+     "files": 3,
+     "time_share": 0.1925,
+     "test_s": 5.58,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "network": {
+    "mode": "offline",
+    "namespace": "NETNS2",
+    "command": "unshare -rnm sh -c 'ip link set lo up && ip link add nsdrop type dummy && ip addr add 192.0.2.1/32 dev nsdrop && ip link set nsdrop up && ip route add 240.0.0.0/4 dev nsdrop && mount --bind \"$1\" /etc/hosts && shift && exec \"$@\"' sh /home/cloud_valuerts/proviso-work/v2/heldout/netns-hosts",
+    "HELDOUT_NETNS": "2",
+    "why": "as every held-out run (heldout_b1.py; user, 2026-12-06 and 2026-12-23)"
+   },
+   "isolated": {
+    "init_s": 131.8,
+    "did_not_run": null,
+    "universe": 3349,
+    "S": {
+     "selected": 899,
+     "files": 9,
+     "time_share": 0.2601,
+     "test_s": 7.54,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_cached.py",
+      "fsspec/implementations/tests/test_http.py",
+      "fsspec/implementations/tests/test_http_sync.py",
+      "fsspec/implementations/tests/test_reference.py",
+      "fsspec/implementations/tests/test_tar.py",
+      "fsspec/implementations/tests/test_zip.py",
+      "fsspec/tests/test_api.py",
+      "fsspec/tests/test_caches.py",
+      "fsspec/tests/test_core.py"
+     ]
+    },
+    "F": {
+     "selected": 899,
+     "files": 9,
+     "time_share": 0.2601,
+     "test_s": 7.54,
+     "missed": [],
+     "missed_visible": [],
+     "selected_files": [
+      "fsspec/implementations/tests/test_cached.py",
+      "fsspec/implementations/tests/test_http.py",
+      "fsspec/implementations/tests/test_http_sync.py",
+      "fsspec/implementations/tests/test_reference.py",
+      "fsspec/implementations/tests/test_tar.py",
+      "fsspec/implementations/tests/test_zip.py",
+      "fsspec/tests/test_api.py",
+      "fsspec/tests/test_caches.py",
+      "fsspec/tests/test_core.py"
+     ]
+    }
+   },
+   "oom_kills": 0,
+   "wall_s": 142.8,
+   "at": "2026-12-23T18:08:41Z",
+   "machine": "cloud"
+  }
+ }
+}

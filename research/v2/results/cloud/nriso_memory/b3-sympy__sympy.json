@@ -1,0 +1,24 @@
+{
+ "bench": "B3",
+ "project": "sympy__sympy",
+ "chunk": "all",
+ "pair_ids": "all",
+ "status": "isolation not run (cost)",
+ "decided": "user, 2026-12-22: a NameRTS isolation job the memory guard has stopped three times is left out, recorded with its peak memory and the number of stops; the stored single-process rows for its pairs, labelled",
+ "machine": "cloud",
+ "stops_detail": [
+  "2026-12-22T22:21:15Z cj-nriso-b3-sympy__sympy-c0: B1C RULE: MemAvailable 24 GiB, under 25"
+ ],
+ "stops": 3,
+ "peak_mib_seen": 64408,
+ "peak_gib_seen": 62.9,
+ "why": "peak 62.9 GiB measured before its last stop, of 125 GiB on the machine; it was stopped by the memory guard 3 times; running it alone would have held up the other jobs",
+ "counted_stops_detail": [
+  "2026-12-22T12:03:06Z memguard: DEADLOCK: every NameRTS job frozen, MemAvailable 13 GiB (line 16) for 10 min: cj-nriso-b3-sympy__sympy-c0 stopped and requeued",
+  "2026-12-22T12:34:32Z memguard: B1C RULE: cj-nriso-b3-sympy__sympy-c0 stopped and requeued: b1ct-sqlalchemy-r0-a1 waits for a slot (MemAvailable 8 GiB)",
+  "2026-12-22T22:21:15Z memguard: LEFT OUT (cost): cj-nriso-b3-sympy__sympy-c0 stopped, not requeued: memory guard stop 3 of job b3-sympy__sympy (rule: 3), peak 62 GiB; B1C RULE: MemAvailable 24 GiB, under 25"
+ ],
+ "uncounted_stops": 5,
+ "note_stops_detail": "stops_detail as memguard.sh wrote it holds only the last stop; counted_stops_detail (added by Claude from memguard.log) lists every counted stop of the job since 2026-12-22T11:19:09Z",
+ "peaks_note": "peak_gib_seen is the stopped unit's peak only"
+}

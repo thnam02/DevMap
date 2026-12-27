@@ -1,0 +1,12 @@
+{
+ "key": "wb-b1b-sympy__sympy",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T12:35:13Z",
+ "end": "2026-12-21T14:10:21Z",
+ "hours": 1.59,
+ "peak_gib": 5.13,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/thnam/proviso-work/v2-swecopy2 WB_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/warm_base/b1b-sympy__sympy WB_TREE=wbc WARM_SRC=/home/thnam/proviso-warm/src WARM_SRC_COMMIT=534ba2341b7a V26E_TEST_OUT=/home/thnam/proviso-work/v2/warm_base/te-test-out-b1b-sympy__sympy RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/warm_replay.py b1b sympy__sympy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

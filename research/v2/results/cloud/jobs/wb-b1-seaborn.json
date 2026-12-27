@@ -1,0 +1,12 @@
+{
+ "key": "wb-b1-seaborn",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T11:54:59Z",
+ "end": "2026-12-21T12:20:16Z",
+ "hours": 0.42,
+ "peak_gib": 0.75,
+ "cmd": "/usr/bin/env WB_IDS=d00a27df7501,a8b6cac4c829,877ca7c0d516,acbb9cf8d447,2a469a2f5f3b,ea51c41b51e3,aa3da42a006e,9a2196d42a53,7e3da70b6b33,2bb945c01ad0,03d703b80f0f,056413d7393e,cfa74b4c1ab0,2c115ed7626a,45a098fd254b,785708f4a4b5,7aed2a044ce2,d767578eceaf,f0b48e891a1b,385e54676ca1,5023f2ee885a,eb0b5cc1c331 WB_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/warm_base/b1-seaborn WB_TREE=wbc WARM_SRC=/home/thnam/proviso-warm/src WARM_SRC_COMMIT=534ba2341b7a V26E_TEST_OUT=/home/thnam/proviso-work/v2/warm_base/te-test-out-b1-seaborn RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/warm_replay.py b1 seaborn",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

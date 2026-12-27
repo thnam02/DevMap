@@ -1,0 +1,632 @@
+{
+ "written": "2026-12-17T14:48:51Z",
+ "n": 608,
+ "projects": [
+  "dask",
+  "datasette",
+  "loguru",
+  "pvlib",
+  "pygments",
+  "pylint",
+  "seaborn",
+  "sphinx",
+  "sqlalchemy",
+  "sqlglot",
+  "sympy",
+  "xarray"
+ ],
+ "overall": {
+  "n": 608,
+  "vr_median": 0.3543,
+  "tm_median": 0.2362,
+  "median_diff": 0.0237,
+  "lower": 261,
+  "higher": 347,
+  "p_raw": 0.0003077099291126173,
+  "rank_biserial": 0.1689
+ },
+ "per_project": {
+  "dask": {
+   "n": 50,
+   "vr_median": 0.2671,
+   "tm_median": 0.2165,
+   "median_diff": 0.0663,
+   "lower": 11,
+   "higher": 39,
+   "p_raw": 0.003099259960384515,
+   "rank_biserial": 0.4729,
+   "provisional": 8,
+   "vr_sel_source": [
+    "the row's own cold call (its B1 run on v2.5.1)"
+   ],
+   "map": {
+    "v2.5.1 (the row's own run)": 50
+   },
+   "tm_sel_source": [
+    "the row's own testmon selection call (its B1 run on v2.5.1)"
+   ],
+   "vr_sel_s_median": 1.69,
+   "tm_sel_s_median": 7.745
+  },
+  "datasette": {
+   "n": 52,
+   "vr_median": 0.6424,
+   "tm_median": 1.0062,
+   "median_diff": -0.372,
+   "lower": 48,
+   "higher": 4,
+   "p_raw": 2.890312417445782e-09,
+   "rank_biserial": -0.9463,
+   "provisional": 0,
+   "vr_sel_source": [
+    "TOOL_COST main-slice run (one pair, applied to every pair)"
+   ],
+   "map": {
+    "v2.5.1 (recorded in the redo)": 27,
+    "v2.5 redo map (same recorder), selected by v2.5.1": 25
+   },
+   "tm_sel_source": [
+    "the stored row's testmon selection call (B1's own run)"
+   ],
+   "vr_sel_s_median": 0.5,
+   "tm_sel_s_median": 5.5
+  },
+  "loguru": {
+   "n": 50,
+   "vr_median": 0.1648,
+   "tm_median": 0.8304,
+   "median_diff": -0.0133,
+   "lower": 29,
+   "higher": 21,
+   "p_raw": 0.08401577354329604,
+   "rank_biserial": -0.2816,
+   "provisional": 0,
+   "vr_sel_source": [
+    "gap run (main slice, second quiet window; median of its 3 measured pairs, applied to every pair)"
+   ],
+   "map": {
+    "v2.5 redo map (same recorder), selected by v2.5.1": 50
+   },
+   "tm_sel_source": [
+    "the stored row's testmon selection call (B1's own run)"
+   ],
+   "vr_sel_s_median": 0.23,
+   "tm_sel_s_median": 1.145
+  },
+  "pvlib": {
+   "n": 50,
+   "vr_median": 0.0227,
+   "tm_median": 0.0568,
+   "median_diff": -0.0215,
+   "lower": 46,
+   "higher": 4,
+   "p_raw": 8.306394309630221e-07,
+   "rank_biserial": -0.8008,
+   "provisional": 0,
+   "vr_sel_source": [
+    "gap run (main slice, second quiet window; median of its 3 measured pairs, applied to every pair)"
+   ],
+   "map": {
+    "v2.5 redo map (same recorder), selected by v2.5.1": 50
+   },
+   "tm_sel_source": [
+    "the stored row's testmon selection call (B1's own run)"
+   ],
+   "vr_sel_s_median": 0.95,
+   "tm_sel_s_median": 1.89
+  },
+  "pygments": {
+   "n": 52,
+   "vr_median": 0.9049,
+   "tm_median": 0.2052,
+   "median_diff": 0.6962,
+   "lower": 0,
+   "higher": 52,
+   "p_raw": 3.503864964208263e-10,
+   "rank_biserial": 1.0,
+   "provisional": 0,
+   "vr_sel_source": [
+    "gap run (main slice, second quiet window; median of its 3 measured pairs, applied to every pair)"
+   ],
+   "map": {
+    "v2.5 redo map (same recorder), selected by v2.5.1": 52
+   },
+   "tm_sel_source": [
+    "the stored row's testmon selection call (B1's own run)"
+   ],
+   "vr_sel_s_median": 11.12,
+   "tm_sel_s_median": 1.93
+  },
+  "pylint": {
+   "n": 50,
+   "vr_median": 0.2452,
+   "tm_median": 0.4123,
+   "median_diff": 0.1159,
+   "lower": 9,
+   "higher": 41,
+   "p_raw": 0.011200519477185367,
+   "rank_biserial": 0.4086,
+   "provisional": 0,
+   "vr_sel_source": [
+    "gap run (main slice, second quiet window; median of its 3 measured pairs, applied to every pair)"
+   ],
+   "map": {
+    "v2.5 redo map (same recorder), selected by v2.5.1": 50
+   },
+   "tm_sel_source": [
+    "the stored row's testmon selection call (B1's own run)"
+   ],
+   "vr_sel_s_median": 5.43,
+   "tm_sel_s_median": 1.9449999999999998
+  },
+  "seaborn": {
+   "n": 50,
+   "vr_median": 0.1568,
+   "tm_median": 0.2757,
+   "median_diff": 0.0219,
+   "lower": 17,
+   "higher": 33,
+   "p_raw": 0.8632650227005474,
+   "rank_biserial": 0.029,
+   "provisional": 0,
+   "vr_sel_source": [
+    "gap run (main slice, second quiet window; median of its 3 measured pairs, applied to every pair)"
+   ],
+   "map": {
+    "v2.5.1 (recorded in the redo)": 50
+   },
+   "tm_sel_source": [
+    "the stored row's testmon selection call (B1's own run)"
+   ],
+   "vr_sel_s_median": 9.45,
+   "tm_sel_s_median": 3.19
+  },
+  "sphinx": {
+   "n": 50,
+   "vr_median": 0.4713,
+   "tm_median": 0.215,
+   "median_diff": 0.2033,
+   "lower": 13,
+   "higher": 37,
+   "p_raw": 0.00010867611974241242,
+   "rank_biserial": 0.6063,
+   "provisional": 28,
+   "vr_sel_source": [
+    "the row's own cold call (its B1 run on v2.5.1)"
+   ],
+   "map": {
+    "v2.5.1 (the row's own run)": 50
+   },
+   "tm_sel_source": [
+    "the row's own testmon selection call (its B1 run on v2.5.1)"
+   ],
+   "vr_sel_s_median": 14.02,
+   "tm_sel_s_median": 1.775
+  },
+  "sqlalchemy": {
+   "n": 52,
+   "vr_median": 0.0366,
+   "tm_median": 0.3993,
+   "median_diff": -0.0283,
+   "lower": 38,
+   "higher": 14,
+   "p_raw": 0.0001260700201157784,
+   "rank_biserial": -0.611,
+   "provisional": 52,
+   "vr_sel_source": [
+    "the row's own cold call (its B1 run on v2.5.1)"
+   ],
+   "map": {
+    "v2.5.1 (the row's own run)": 52
+   },
+   "tm_sel_source": [
+    "the row's own testmon selection call (its B1 run on v2.5.1)"
+   ],
+   "vr_sel_s_median": 11.774999999999999,
+   "tm_sel_s_median": 115.785
+  },
+  "sqlglot": {
+   "n": 52,
+   "vr_median": 1.0243,
+   "tm_median": 0.5067,
+   "median_diff": 0.2772,
+   "lower": 6,
+   "higher": 46,
+   "p_raw": 4.8719817962508685e-05,
+   "rank_biserial": 0.6473,
+   "provisional": 0,
+   "vr_sel_source": [
+    "TOOL_COST main-slice run (one pair, applied to every pair)"
+   ],
+   "map": {
+    "v2.5 redo map (same recorder), selected by v2.5.1": 52
+   },
+   "tm_sel_source": [
+    "the stored row's testmon selection call (B1's own run)"
+   ],
+   "vr_sel_s_median": 15.6,
+   "tm_sel_s_median": 2.1799999999999997
+  },
+  "sympy": {
+   "n": 50,
+   "vr_median": 0.1153,
+   "tm_median": 0.0625,
+   "median_diff": 0.0242,
+   "lower": 17,
+   "higher": 33,
+   "p_raw": 0.0006715891126169993,
+   "rank_biserial": 0.5388,
+   "provisional": 2,
+   "vr_sel_source": [
+    "TOOL_COST main-slice run (one pair, applied to every pair)",
+    "the redo row's own cold call (valuerts_only redo)"
+   ],
+   "map": {
+    "v2.5.1 (recorded in the redo)": 50
+   },
+   "tm_sel_source": [
+    "the stored row's testmon selection call (B1's own run)"
+   ],
+   "vr_sel_s_median": 55.07,
+   "tm_sel_s_median": 33.685
+  },
+  "xarray": {
+   "n": 50,
+   "vr_median": 0.2377,
+   "tm_median": 0.216,
+   "median_diff": -0.0101,
+   "lower": 27,
+   "higher": 23,
+   "p_raw": 0.2954728324166016,
+   "rank_biserial": 0.1718,
+   "provisional": 50,
+   "vr_sel_source": [
+    "the row's own cold call (its B1 run on v2.5.1)"
+   ],
+   "map": {
+    "v2.5.1 (the row's own run)": 50
+   },
+   "tm_sel_source": [
+    "the row's own testmon selection call (its B1 run on v2.5.1)"
+   ],
+   "vr_sel_s_median": 2.95,
+   "tm_sel_s_median": 11.275
+  }
+ },
+ "no_v251_map": [
+  "datasette",
+  "loguru",
+  "pvlib",
+  "pygments",
+  "pylint",
+  "sqlglot"
+ ],
+ "substituted": [
+  "datasette",
+  "loguru",
+  "pvlib",
+  "pygments",
+  "pylint",
+  "seaborn",
+  "sqlglot",
+  "sympy"
+ ],
+ "affected": [
+  "datasette",
+  "loguru",
+  "pvlib",
+  "pygments",
+  "pylint",
+  "seaborn",
+  "sqlglot",
+  "sympy"
+ ],
+ "without_no_map": {
+  "n": 302,
+  "vr_median": 0.2261,
+  "tm_median": 0.2052,
+  "median_diff": 0.0212,
+  "lower": 123,
+  "higher": 179,
+  "p_raw": 0.0025400607420569135,
+  "rank_biserial": 0.2004
+ },
+ "without_no_map_and_provisional": {
+  "n": 162,
+  "vr_median": 0.2133,
+  "tm_median": 0.1813,
+  "median_diff": 0.0263,
+  "lower": 46,
+  "higher": 116,
+  "p_raw": 2.2801625748237407e-07,
+  "rank_biserial": 0.4688
+ },
+ "without_substituted": {
+  "n": 202,
+  "vr_median": 0.3344,
+  "tm_median": 0.2218,
+  "median_diff": 0.0079,
+  "lower": 89,
+  "higher": 113,
+  "p_raw": 0.08593260583128282,
+  "rank_biserial": 0.1393
+ },
+ "without_affected": {
+  "n": 202,
+  "vr_median": 0.3344,
+  "tm_median": 0.2218,
+  "median_diff": 0.0079,
+  "lower": 89,
+  "higher": 113,
+  "p_raw": 0.08593260583128282,
+  "rank_biserial": 0.1393
+ },
+ "without_provisional": {
+  "n": 468,
+  "vr_median": 0.3631,
+  "tm_median": 0.2311,
+  "median_diff": 0.0306,
+  "lower": 184,
+  "higher": 284,
+  "p_raw": 7.590677387524088e-06,
+  "rank_biserial": 0.2388
+ },
+ "without_affected_and_provisional": {
+  "n": 64,
+  "vr_median": 0.3534,
+  "tm_median": 0.2023,
+  "median_diff": 0.0774,
+  "lower": 12,
+  "higher": 52,
+  "p_raw": 2.3425175662917673e-06,
+  "rank_biserial": 0.6788
+ },
+ "gap_entries_not_used": {
+  "B1/datasette/a8e13cc489b4@20261211-tmp-on-disk": {
+   "project": "datasette",
+   "not_used": "slowed by the temporary-file location: e2e_main.sh gave the unit TMPDIR=/tmp (the root ext4 disk), where B1 ran datasette with TMPDIR on tmpfs (/dev/shm) for its per-test SQLite databases; universe run 1,704-1,995 s against B1's ~285 s base and 139 s universe for the same pairs. Kept, not used; measured again in the second quiet window (user, 2026-12-11)"
+  },
+  "B1/datasette/c435a8003069@20261211-tmp-on-disk": {
+   "project": "datasette",
+   "not_used": "slowed by the temporary-file location: e2e_main.sh gave the unit TMPDIR=/tmp (the root ext4 disk), where B1 ran datasette with TMPDIR on tmpfs (/dev/shm) for its per-test SQLite databases; universe run 1,704-1,995 s against B1's ~285 s base and 139 s universe for the same pairs. Kept, not used; measured again in the second quiet window (user, 2026-12-11)"
+  },
+  "B1/datasette/95dc7f90701e@20261211-tmp-on-disk": {
+   "project": "datasette",
+   "not_used": "slowed by the temporary-file location: e2e_main.sh gave the unit TMPDIR=/tmp (the root ext4 disk), where B1 ran datasette with TMPDIR on tmpfs (/dev/shm) for its per-test SQLite databases; universe run 1,704-1,995 s against B1's ~285 s base and 139 s universe for the same pairs. Kept, not used; measured again in the second quiet window (user, 2026-12-11)"
+  }
+ },
+ "toolcost": {
+  "pylint.json": {
+   "where": "side lane (1 CPU, 2 GB)",
+   "status": "done",
+   "pair": "0a1044b1d06c",
+   "tmpdir": null
+  },
+  "datasette.json": {
+   "where": "main slice (no limit below the guard)",
+   "status": "done",
+   "pair": "a8e13cc489b4",
+   "tmpdir": null
+  },
+  "dask.json": {
+   "where": "main slice (no limit below the guard)",
+   "status": "done",
+   "pair": "8639b6e7edbb",
+   "tmpdir": null
+  },
+  "sqlalchemy.json": {
+   "where": "main slice (no limit below the guard)",
+   "status": "done",
+   "pair": "10f4d1e2d706",
+   "tmpdir": null
+  },
+  "loguru.json": {
+   "where": "side lane (1 CPU, 2 GB)",
+   "status": "done",
+   "pair": "940b7cfea0be",
+   "tmpdir": null
+  },
+  "pygments.json": {
+   "where": "side lane (1 CPU, 2 GB)",
+   "status": "done",
+   "pair": "a43b45dcf081",
+   "tmpdir": null
+  },
+  "sympy.json": {
+   "where": "main slice (no limit below the guard)",
+   "status": "done",
+   "pair": "d854b099d01c",
+   "tmpdir": null
+  },
+  "xarray.json": {
+   "where": "main slice (no limit below the guard)",
+   "status": "done",
+   "pair": "97fb90b2711c",
+   "tmpdir": null
+  },
+  "seaborn.json": {
+   "where": "side lane (1 CPU, 2 GB)",
+   "status": "done",
+   "pair": "238603658164",
+   "tmpdir": null
+  },
+  "pvlib.json": {
+   "where": "side lane (1 CPU, 2 GB)",
+   "status": "done",
+   "pair": "b4916e11dd9a",
+   "tmpdir": null
+  },
+  "datasette.side-error.json": {
+   "where": "side lane (1 CPU, 2 GB)",
+   "status": "done",
+   "pair": "a8e13cc489b4",
+   "tmpdir": null
+  },
+  "sqlglot.json": {
+   "where": "main slice (no limit below the guard)",
+   "status": "done",
+   "pair": "7f1cf60c8848",
+   "tmpdir": null
+  },
+  "xarray.multicpu-crashed.json": {
+   "where": "main slice (no limit below the guard)",
+   "status": "done",
+   "pair": "97fb90b2711c",
+   "tmpdir": null
+  },
+  "sqlglot.side-killed.json": {
+   "where": "side lane (1 CPU, 2 GB)",
+   "status": "killed",
+   "pair": "7f1cf60c8848",
+   "tmpdir": null
+  },
+  "sphinx.json": {
+   "where": "side lane (1 CPU, 2 GB)",
+   "status": "done",
+   "pair": "342b30e1de39",
+   "tmpdir": null
+  }
+ },
+ "provisional_rows": [
+  "sympy cf7fec37fe80",
+  "sympy d10bf4a174b2",
+  "sphinx 342b30e1de39",
+  "sphinx c76c2ad63c17",
+  "sphinx f578eedb106f",
+  "sphinx 046151a2d5ae",
+  "sphinx 99e5ccb22f60",
+  "sphinx 10a7a6c56919",
+  "sphinx e281d26b5e7f",
+  "sphinx 2e8cedb8b616",
+  "sphinx a4a8accbd5c5",
+  "sphinx b5870e6904d4",
+  "sphinx f265d50a14e9",
+  "sphinx 9664829e1baa",
+  "sphinx 44a98961b281",
+  "sphinx 5e0b3ef9e17b",
+  "sphinx 8923f086769e",
+  "sphinx f224e043bc42",
+  "sphinx f1941789674e",
+  "sphinx dcfaa98e8072",
+  "sphinx ff3e1d23e308",
+  "sphinx 11a0ddca44fe",
+  "sphinx 8dd7a23feceb",
+  "sphinx 2b5c693c86cf",
+  "sphinx f3e8999a5336",
+  "sphinx ad3f3cc062ed",
+  "sphinx 4c89a82c1db1",
+  "sphinx c58caeffd71a",
+  "sphinx 3dec8620aea3",
+  "sphinx 1156555fcc63",
+  "xarray 97fb90b2711c",
+  "xarray f95bd2d3bc55",
+  "xarray 5c396407ef01",
+  "xarray 8796d55a8506",
+  "xarray f1738a0d276b",
+  "xarray c19aa4faf678",
+  "xarray 4d0300e00c5f",
+  "xarray 24e83ac253d2",
+  "xarray 99a1ad2144cf",
+  "xarray 5f47a0398665",
+  "xarray c12edb2bc2ab",
+  "xarray df42715238c0",
+  "xarray 28a6b63a0c8b",
+  "xarray 5e4e18f15477",
+  "xarray 7a654ad54af9",
+  "xarray 6a7844eecba7",
+  "xarray 293297d23abf",
+  "xarray 0d81d7a2b450",
+  "xarray 94a79577d7af",
+  "xarray 3a75f6f9266d",
+  "xarray 129d9af573e9",
+  "xarray e71bb1234a74",
+  "xarray 5d5bc5b25739",
+  "xarray 7ea28b17bce0",
+  "xarray 55dc766fbee1",
+  "xarray f77862414d7d",
+  "xarray e243e2bee8d8",
+  "xarray 516ec07ef222",
+  "xarray 0a4b378b70ab",
+  "xarray ad258338eaf9",
+  "xarray c1928469e177",
+  "xarray a8de733b0ab9",
+  "xarray e2842aa6c56d",
+  "xarray 29b9f5a6e9c1",
+  "xarray 4de728171e72",
+  "xarray 90ee30943aed",
+  "xarray edf47aa3e3ed",
+  "xarray 1a734b783972",
+  "xarray 35f34a5c0d6b",
+  "xarray 3679a5df71cc",
+  "xarray d85185bc8cf2",
+  "xarray c43a3749b3ae",
+  "xarray 30743945538c",
+  "xarray 02e3ca2d0f6b",
+  "xarray 57b3c175452e",
+  "xarray fa03b5b4ae95",
+  "xarray fb49a3b0a832",
+  "xarray 5ce69b2b9938",
+  "xarray d6fae2e860f1",
+  "xarray 63b0742c4fc8",
+  "dask 8639b6e7edbb",
+  "dask cf5bf12850c3",
+  "dask 285c96f9f4a3",
+  "dask 5aaeb8cbed2e",
+  "dask 0194ef495f50",
+  "dask 267272a71604",
+  "dask 14f5a90e5628",
+  "dask f704b959d251",
+  "sqlalchemy 10f4d1e2d706",
+  "sqlalchemy 69e49c9c07e4",
+  "sqlalchemy a4ceb755ab60",
+  "sqlalchemy cab7d900f624",
+  "sqlalchemy 6721d16d5ff2",
+  "sqlalchemy ca87553c6aa3",
+  "sqlalchemy 8301becbe64b",
+  "sqlalchemy cf951a246eab",
+  "sqlalchemy 93b3ac6aba15",
+  "sqlalchemy c106d6c487b1",
+  "sqlalchemy 092caa5d1b80",
+  "sqlalchemy ac3deaea1e2f",
+  "sqlalchemy 2f1c80e3cde1",
+  "sqlalchemy a38c6af9ca88",
+  "sqlalchemy 91c835abb27b",
+  "sqlalchemy 7b95e267c867",
+  "sqlalchemy ebce1a5165cd",
+  "sqlalchemy f26a7c27ed04",
+  "sqlalchemy fe060eb8c4d4",
+  "sqlalchemy f46ead8007f8",
+  "sqlalchemy d1e074bd960d",
+  "sqlalchemy cc5822a8e57c",
+  "sqlalchemy 744da52d0432",
+  "sqlalchemy 8b3f58444cfc",
+  "sqlalchemy 3c5e31f76855",
+  "sqlalchemy baff8f671c24",
+  "sqlalchemy 1a0083657400",
+  "sqlalchemy 0950f18cd301",
+  "sqlalchemy 6dfabf42c6de",
+  "sqlalchemy 529fa3520bcc",
+  "sqlalchemy ad395ad4998d",
+  "sqlalchemy b4e04dc28f8e",
+  "sqlalchemy 8b7ea7057608",
+  "sqlalchemy b82b06649735",
+  "sqlalchemy ae11d4307920",
+  "sqlalchemy a9956b1ab725",
+  "sqlalchemy 3e4da2348053",
+  "sqlalchemy 890d62f4337f",
+  "sqlalchemy 049ed1db162a",
+  "sqlalchemy e8d9f495b637",
+  "sqlalchemy f1693787ade6",
+  "sqlalchemy 35d6f4a44537",
+  "sqlalchemy 6e52e0f409f7",
+  "sqlalchemy 0649a731b14f",
+  "sqlalchemy 36e47d3a2818",
+  "sqlalchemy beed51293294",
+  "sqlalchemy 1c1e43c0e522",
+  "sqlalchemy f981f2edcc29",
+  "sqlalchemy 6f8998793074",
+  "sqlalchemy bc8982869d88",
+  "sqlalchemy 3c689822e227",
+  "sqlalchemy 749086adb0cc"
+ ]
+}

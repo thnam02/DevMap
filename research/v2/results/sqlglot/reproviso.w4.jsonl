@@ -37,3 +37,94 @@
 {"id": "realeval:b3b6c57cea", "proviso": {"selected": 283, "time_share": 0.1247, "missed": [], "selection_s": 0.18, "reason": null}, "format": 13}
 {"id": "realeval:afd6b69462", "proviso": {"selected": 345, "time_share": 0.9004, "missed": [], "selection_s": 1.71, "reason": null}, "format": 13}
 {"id": "realeval:4b84b4d4f3", "proviso": {"selected": 9, "time_share": 0.0087, "missed": [], "selection_s": 1.68, "reason": null}, "format": 13}
+{"id": "select:function:sqlglot/generators/sqlite.py:334", "proviso": {"selected": 2, "time_share": 0.0078, "missed": [], "selection_s": 0.13, "reason": null}, "format": 16}
+{"id": "select:class:sqlglot/expressions/math.py:114", "proviso": {"selected": 4, "time_share": 0.0269, "missed": [], "selection_s": 1.78, "reason": null}, "format": 16}
+{"id": "select:module:sqlglot/executor/env.py:268", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.71, "reason": null}, "format": 16}
+{"id": "select:function:sqlglot/parser.py:5944", "proviso": {"selected": 1164, "time_share": 1.0, "missed": [], "selection_s": 0.24, "reason": "your edited functions run in 98% of the test time"}, "format": 16}
+{"id": "select:class:sqlglot/generators/redshift.py:88", "proviso": {"selected": 83, "time_share": 0.0738, "missed": [], "selection_s": 1.88, "reason": null}, "format": 16}
+{"id": "select:module:sqlglot/expressions/core.py:2491", "proviso": {"selected": 1091, "time_share": 0.9993, "missed": [], "selection_s": 1.99, "reason": null}, "format": 16}
+{"id": "select:function:sqlglot/generator.py:4862", "proviso": {"selected": 813, "time_share": 0.2012, "missed": [], "selection_s": 0.24, "reason": null}, "format": 16}
+{"id": "select:class:sqlglot/dialects/exasol.py:20", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.64, "reason": null}, "format": 16}
+{"id": "select:module:sqlglot/executor/env.py:259", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.83, "reason": null}, "format": 16}
+{"id": "realeval:6de29fdce7", "proviso": {"selected": 1157, "time_share": 1.0, "missed": [], "selection_s": 0.48, "reason": "your edited functions run in 96% of the test time"}, "format": 16}
+{"id": "realeval:b3b6c57cea", "proviso": {"selected": 283, "time_share": 0.1247, "missed": [], "selection_s": 0.12, "reason": null}, "format": 16}
+{"id": "realeval:afd6b69462", "proviso": {"selected": 345, "time_share": 0.9004, "missed": [], "selection_s": 2.02, "reason": null}, "format": 16}
+{"id": "realeval:4b84b4d4f3", "proviso": {"selected": 9, "time_share": 0.0087, "missed": [], "selection_s": 2.75, "reason": null}, "format": 16}
+{"id": "select:function:sqlglot/generators/sqlite.py:334", "proviso": {"selected": 2, "time_share": 0.0078, "missed": [], "selection_s": 0.16, "reason": null}, "format": 17}
+{"id": "select:class:sqlglot/expressions/math.py:114", "proviso": {"selected": 4, "time_share": 0.0269, "missed": [], "selection_s": 1.85, "reason": null}, "format": 17}
+{"id": "select:module:sqlglot/executor/env.py:268", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.87, "reason": null}, "format": 17}
+{"id": "select:function:sqlglot/parser.py:5944", "proviso": {"selected": 1164, "time_share": 1.0, "missed": [], "selection_s": 0.22, "reason": "your edited functions run in 98% of the test time"}, "format": 17}
+{"id": "select:class:sqlglot/generators/redshift.py:88", "proviso": {"selected": 83, "time_share": 0.0738, "missed": [], "selection_s": 2.31, "reason": null}, "format": 17}
+{"id": "select:module:sqlglot/expressions/core.py:2491", "proviso": {"selected": 1091, "time_share": 0.9993, "missed": [], "selection_s": 2.37, "reason": null}, "format": 17}
+{"id": "select:function:sqlglot/generator.py:4862", "proviso": {"selected": 813, "time_share": 0.2012, "missed": [], "selection_s": 0.24, "reason": null}, "format": 17}
+{"id": "select:class:sqlglot/dialects/exasol.py:20", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.85, "reason": null}, "format": 17}
+{"id": "select:module:sqlglot/executor/env.py:259", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.81, "reason": null}, "format": 17}
+{"id": "realeval:6de29fdce7", "proviso": {"selected": 1157, "time_share": 1.0, "missed": [], "selection_s": 0.55, "reason": "your edited functions run in 96% of the test time"}, "format": 17}
+{"id": "realeval:b3b6c57cea", "proviso": {"selected": 283, "time_share": 0.1247, "missed": [], "selection_s": 0.13, "reason": null}, "format": 17}
+{"id": "realeval:afd6b69462", "proviso": {"selected": 345, "time_share": 0.9004, "missed": [], "selection_s": 2.34, "reason": null}, "format": 17}
+{"id": "realeval:4b84b4d4f3", "proviso": {"selected": 9, "time_share": 0.0087, "missed": [], "selection_s": 2.18, "reason": null}, "format": 17}
+{"id": "select:function:sqlglot/generators/sqlite.py:334", "proviso": {"selected": 2, "time_share": 0.0078, "missed": [], "selection_s": 0.18, "reason": null}, "format": 20}
+{"id": "select:class:sqlglot/expressions/math.py:114", "proviso": {"selected": 4, "time_share": 0.0269, "missed": [], "selection_s": 1.43, "reason": null}, "format": 20}
+{"id": "select:module:sqlglot/executor/env.py:268", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.4, "reason": null}, "format": 20}
+{"id": "select:function:sqlglot/parser.py:5944", "proviso": {"selected": 1164, "time_share": 1.0, "missed": [], "selection_s": 1.53, "reason": "your edited functions run in 98% of the test time"}, "format": 20}
+{"id": "select:class:sqlglot/generators/redshift.py:88", "proviso": {"selected": 83, "time_share": 0.0738, "missed": [], "selection_s": 1.5, "reason": null}, "format": 20}
+{"id": "select:module:sqlglot/expressions/core.py:2491", "proviso": {"selected": 1091, "time_share": 0.9993, "missed": [], "selection_s": 1.87, "reason": null}, "format": 20}
+{"id": "select:function:sqlglot/generator.py:4862", "proviso": {"selected": 813, "time_share": 0.2012, "missed": [], "selection_s": 1.17, "reason": null}, "format": 20}
+{"id": "select:class:sqlglot/dialects/exasol.py:20", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.4, "reason": null}, "format": 20}
+{"id": "select:module:sqlglot/executor/env.py:259", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.98, "reason": null}, "format": 20}
+{"id": "realeval:6de29fdce7", "proviso": {"selected": 1157, "time_share": 1.0, "missed": [], "selection_s": 3.77, "reason": "your edited functions run in 96% of the test time"}, "format": 20}
+{"id": "realeval:b3b6c57cea", "proviso": {"selected": 283, "time_share": 0.1247, "missed": [], "selection_s": 0.23, "reason": null}, "format": 20}
+{"id": "realeval:afd6b69462", "proviso": {"selected": 345, "time_share": 0.9004, "missed": [], "selection_s": 1.7, "reason": null}, "format": 20}
+{"id": "realeval:4b84b4d4f3", "proviso": {"selected": 9, "time_share": 0.0087, "missed": [], "selection_s": 1.9, "reason": null}, "format": 20}
+{"id": "select:function:sqlglot/generators/sqlite.py:334", "proviso": {"selected": 2, "time_share": 0.0078, "missed": [], "selection_s": 0.16, "reason": null}, "format": 21}
+{"id": "select:class:sqlglot/expressions/math.py:114", "proviso": {"selected": 4, "time_share": 0.0269, "missed": [], "selection_s": 1.44, "reason": null}, "format": 21}
+{"id": "select:module:sqlglot/executor/env.py:268", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.4, "reason": null}, "format": 21}
+{"id": "select:function:sqlglot/parser.py:5944", "proviso": {"selected": 1164, "time_share": 1.0, "missed": [], "selection_s": 1.4, "reason": "your edited functions run in 97% of the test time"}, "format": 21}
+{"id": "select:class:sqlglot/generators/redshift.py:88", "proviso": {"selected": 83, "time_share": 0.0738, "missed": [], "selection_s": 1.52, "reason": null}, "format": 21}
+{"id": "select:module:sqlglot/expressions/core.py:2491", "proviso": {"selected": 1091, "time_share": 0.9993, "missed": [], "selection_s": 1.73, "reason": null}, "format": 21}
+{"id": "select:function:sqlglot/generator.py:4862", "proviso": {"selected": 813, "time_share": 0.2012, "missed": [], "selection_s": 1.13, "reason": null}, "format": 21}
+{"id": "select:class:sqlglot/dialects/exasol.py:20", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.39, "reason": null}, "format": 21}
+{"id": "select:module:sqlglot/executor/env.py:259", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.65, "reason": null}, "format": 21}
+{"id": "realeval:6de29fdce7", "proviso": {"selected": 1157, "time_share": 1.0, "missed": [], "selection_s": 3.81, "reason": "your edited functions run in 97% of the test time"}, "format": 21}
+{"id": "realeval:b3b6c57cea", "proviso": {"selected": 283, "time_share": 0.1247, "missed": [], "selection_s": 0.23, "reason": null}, "format": 21}
+{"id": "realeval:afd6b69462", "proviso": {"selected": 345, "time_share": 0.9004, "missed": [], "selection_s": 2.44, "reason": null}, "format": 21}
+{"id": "realeval:4b84b4d4f3", "proviso": {"selected": 9, "time_share": 0.0087, "missed": [], "selection_s": 2.24, "reason": null}, "format": 21}
+{"id": "select:function:sqlglot/generators/sqlite.py:334", "proviso": {"selected": 2, "time_share": 0.0078, "missed": [], "selection_s": 0.2, "reason": null}, "format": 22}
+{"id": "select:class:sqlglot/expressions/math.py:114", "proviso": {"selected": 4, "time_share": 0.0269, "missed": [], "selection_s": 1.47, "reason": null}, "format": 22}
+{"id": "select:module:sqlglot/executor/env.py:268", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.41, "reason": null}, "format": 22}
+{"id": "select:function:sqlglot/parser.py:5944", "proviso": {"selected": 1164, "time_share": 1.0, "missed": [], "selection_s": 1.46, "reason": "your edited functions run in 97% of the test time"}, "format": 22}
+{"id": "select:class:sqlglot/generators/redshift.py:88", "proviso": {"selected": 83, "time_share": 0.0738, "missed": [], "selection_s": 1.6, "reason": null}, "format": 22}
+{"id": "select:module:sqlglot/expressions/core.py:2491", "proviso": {"selected": 1087, "time_share": 0.9992, "missed": [], "selection_s": 1.75, "reason": null}, "format": 22}
+{"id": "select:function:sqlglot/generator.py:4862", "proviso": {"selected": 813, "time_share": 0.2012, "missed": [], "selection_s": 1.2, "reason": null}, "format": 22}
+{"id": "select:class:sqlglot/dialects/exasol.py:20", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.48, "reason": null}, "format": 22}
+{"id": "select:module:sqlglot/executor/env.py:259", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.43, "reason": null}, "format": 22}
+{"id": "realeval:6de29fdce7", "proviso": {"selected": 1157, "time_share": 1.0, "missed": [], "selection_s": 2.69, "reason": "your edited functions run in 97% of the test time"}, "format": 22}
+{"id": "realeval:b3b6c57cea", "proviso": {"selected": 283, "time_share": 0.1247, "missed": [], "selection_s": 0.27, "reason": null}, "format": 22}
+{"id": "realeval:afd6b69462", "proviso": {"selected": 152, "time_share": 0.0723, "missed": [], "selection_s": 1.58, "reason": null}, "format": 22}
+{"id": "realeval:4b84b4d4f3", "proviso": {"selected": 9, "time_share": 0.0087, "missed": [], "selection_s": 1.4, "reason": null}, "format": 22}
+{"id": "select:function:sqlglot/generators/sqlite.py:334", "proviso": {"selected": 2, "time_share": 0.0078, "missed": [], "selection_s": 0.21, "reason": null}, "format": "22/2.2"}
+{"id": "select:class:sqlglot/expressions/math.py:114", "proviso": {"selected": 4, "time_share": 0.0269, "missed": [], "selection_s": 1.42, "reason": null}, "format": "22/2.2"}
+{"id": "select:module:sqlglot/executor/env.py:268", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.32, "reason": null}, "format": "22/2.2"}
+{"id": "select:function:sqlglot/parser.py:5944", "proviso": {"selected": 1164, "time_share": 1.0, "missed": [], "selection_s": 1.62, "reason": "your edited functions run in 97% of the test time"}, "format": "22/2.2"}
+{"id": "select:class:sqlglot/generators/redshift.py:88", "proviso": {"selected": 83, "time_share": 0.0738, "missed": [], "selection_s": 1.54, "reason": null}, "format": "22/2.2"}
+{"id": "select:module:sqlglot/expressions/core.py:2491", "proviso": {"selected": 1087, "time_share": 0.9992, "missed": [], "selection_s": 1.83, "reason": null}, "format": "22/2.2"}
+{"id": "select:function:sqlglot/generator.py:4862", "proviso": {"selected": 813, "time_share": 0.2012, "missed": [], "selection_s": 1.33, "reason": null}, "format": "22/2.2"}
+{"id": "select:class:sqlglot/dialects/exasol.py:20", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.53, "reason": null}, "format": "22/2.2"}
+{"id": "select:module:sqlglot/executor/env.py:259", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 2.44, "reason": null}, "format": "22/2.2"}
+{"id": "realeval:6de29fdce7", "proviso": {"selected": 1157, "time_share": 1.0, "missed": [], "selection_s": 4.67, "reason": "your edited functions run in 97% of the test time"}, "format": "22/2.2"}
+{"id": "realeval:b3b6c57cea", "proviso": {"selected": 283, "time_share": 0.1247, "missed": [], "selection_s": 0.57, "reason": null}, "format": "22/2.2"}
+{"id": "realeval:afd6b69462", "proviso": {"selected": 152, "time_share": 0.0723, "missed": [], "selection_s": 3.02, "reason": null}, "format": "22/2.2"}
+{"id": "realeval:4b84b4d4f3", "proviso": {"selected": 9, "time_share": 0.0087, "missed": [], "selection_s": 1.55, "reason": null}, "format": "22/2.2"}
+{"id": "select:function:sqlglot/generators/sqlite.py:334", "proviso": {"selected": 2, "time_share": 0.0078, "missed": [], "selection_s": 0.2, "reason": null}, "format": "23/2.3"}
+{"id": "select:class:sqlglot/expressions/math.py:114", "proviso": {"selected": 4, "time_share": 0.0269, "missed": [], "selection_s": 1.42, "reason": null}, "format": "23/2.3"}
+{"id": "select:module:sqlglot/executor/env.py:268", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.36, "reason": null}, "format": "23/2.3"}
+{"id": "select:function:sqlglot/parser.py:5944", "proviso": {"selected": 1164, "time_share": 1.0, "missed": [], "selection_s": 1.7, "reason": "your edited functions run in 98% of the test time"}, "format": "23/2.3"}
+{"id": "select:class:sqlglot/generators/redshift.py:88", "proviso": {"selected": 83, "time_share": 0.0738, "missed": [], "selection_s": 1.52, "reason": null}, "format": "23/2.3"}
+{"id": "select:module:sqlglot/expressions/core.py:2491", "proviso": {"selected": 1087, "time_share": 0.9992, "missed": [], "selection_s": 1.68, "reason": null}, "format": "23/2.3"}
+{"id": "select:function:sqlglot/generator.py:4862", "proviso": {"selected": 813, "time_share": 0.2012, "missed": [], "selection_s": 1.41, "reason": null}, "format": "23/2.3"}
+{"id": "select:class:sqlglot/dialects/exasol.py:20", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.44, "reason": null}, "format": "23/2.3"}
+{"id": "select:module:sqlglot/executor/env.py:259", "proviso": {"selected": 1, "time_share": 0.0078, "missed": [], "selection_s": 1.67, "reason": null}, "format": "23/2.3"}
+{"id": "realeval:6de29fdce7", "proviso": {"selected": 1157, "time_share": 1.0, "missed": [], "selection_s": 5.47, "reason": "your edited functions run in 97% of the test time"}, "format": "23/2.3"}
+{"id": "realeval:b3b6c57cea", "proviso": {"selected": 283, "time_share": 0.1247, "missed": [], "selection_s": 0.3, "reason": null}, "format": "23/2.3"}
+{"id": "realeval:afd6b69462", "proviso": {"selected": 152, "time_share": 0.0723, "missed": [], "selection_s": 2.5, "reason": null}, "format": "23/2.3"}
+{"id": "realeval:4b84b4d4f3", "proviso": {"selected": 9, "time_share": 0.0087, "missed": [], "selection_s": 1.82, "reason": null}, "format": "23/2.3"}

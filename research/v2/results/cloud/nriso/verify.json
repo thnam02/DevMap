@@ -1,0 +1,60 @@
+{
+ "at": "2026-12-21T12:29:18Z",
+ "jobs": [
+  {
+   "job": "nriso-b1-sqlglot",
+   "record": "success",
+   "given": 52,
+   "rows": 52,
+   "errors": 0,
+   "missing": [],
+   "missing_n": 0,
+   "decided": null,
+   "other_entries_in_file": 312
+  },
+  {
+   "job": "nriso-b1b-mwaskom__seaborn",
+   "record": "success",
+   "given": 9,
+   "rows": 9,
+   "errors": 0,
+   "missing": [],
+   "missing_n": 0,
+   "decided": null,
+   "other_entries_in_file": 364
+  },
+  {
+   "job": "nriso-b1b-pydata__xarray",
+   "record": "success",
+   "given": 37,
+   "rows": 37,
+   "errors": 0,
+   "missing": [],
+   "missing_n": 0,
+   "decided": null,
+   "other_entries_in_file": 0
+  },
+  {
+   "job": "nriso-b3-mwaskom__seaborn",
+   "record": "success",
+   "given": 31,
+   "rows": 31,
+   "errors": 0,
+   "missing": [],
+   "missing_n": 0,
+   "decided": null,
+   "other_entries_in_file": 356
+  },
+  {
+   "job": "nriso-b3-pallets__flask",
+   "record": "success",
+   "given": 8,
+   "rows": 8,
+   "errors": 0,
+   "missing": [],
+   "missing_n": 0,
+   "decided": null,
+   "other_entries_in_file": 356
+  }
+ ]
+}

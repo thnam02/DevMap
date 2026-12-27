@@ -1,0 +1,79 @@
+{
+ "at": "2026-12-21T03:53:04Z",
+ "root_a": "/home/thnam/proviso-work/v2",
+ "root_b": "/home/thnam/proviso-work/v2-swecopy2",
+ "repos": {
+  "sphinx-doc__sphinx": {
+   "row": "sphinx-doc__sphinx-10021::test/20240620_sweagent_claude3.5sonnet",
+   "instance": "sphinx-doc__sphinx-10021",
+   "env": "sphinx-doc__sphinx__4.4",
+   "files": [
+    "tests/test_domain_py.py",
+    "tests/test_ext_autodoc_configs.py"
+   ],
+   "equal": true,
+   "tests_a": 75,
+   "tests_b": 75,
+   "rc_a": 0,
+   "rc_b": 0
+  },
+  "mwaskom__seaborn": {
+   "row": "mwaskom__seaborn-2813::test/20240820_honeycomb",
+   "instance": "mwaskom__seaborn-2813",
+   "env": "mwaskom__seaborn__0.12",
+   "files": [
+    "seaborn/tests/test_statistics.py"
+   ],
+   "equal": true,
+   "tests_a": 57,
+   "tests_b": 57,
+   "rc_a": 0,
+   "rc_b": 0
+  },
+  "pydata__xarray": {
+   "row": "pydata__xarray-4759::test/20240620_sweagent_claude3.5sonnet",
+   "instance": "pydata__xarray-4759",
+   "env": "pydata__xarray__0.12",
+   "files": [
+    "xarray/tests/test_concat.py",
+    "xarray/tests/test_dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_utils.py",
+    "xarray/tests/test_variable.py"
+   ],
+   "equal": true,
+   "tests_a": 2364,
+   "tests_b": 2364,
+   "rc_a": 0,
+   "rc_b": 0
+  },
+  "sympy__sympy": {
+   "row": "sympy__sympy-20741::test/20240620_sweagent_claude3.5sonnet",
+   "instance": "sympy__sympy-20741",
+   "env": "sympy__sympy__1.8",
+   "files": [
+    "sympy/matrices/expressions/tests/test_matexpr.py",
+    "sympy/printing/tests/test_str.py"
+   ],
+   "equal": true,
+   "tests_a": 135,
+   "tests_b": 135,
+   "rc_a": 0,
+   "rc_b": 0
+  },
+  "pytest-dev__pytest": {
+   "row": "pytest-dev__pytest-11143::lite/20250515_codartai",
+   "instance": "pytest-dev__pytest-11143",
+   "env": "pytest-dev__pytest__8.0",
+   "files": [
+    "testing/test_assertrewrite.py"
+   ],
+   "equal": true,
+   "tests_a": 115,
+   "tests_b": 115,
+   "rc_a": 0,
+   "rc_b": 0
+  }
+ },
+ "equal": true
+}

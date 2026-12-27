@@ -22,6 +22,19 @@ class Task:
     regression_tests: list[str] | str = field(default_factory=list)
     setup: str = ""
     fix_commit: str = ""
+    # an existing interpreter whose packages the run environment inherits (a prepared SWE-bench environment): the
+    # run venv is built from it with --system-site-packages and the project is linked, not installed
+    python: str = ""
+    # files a real install would generate, written into the run's copy before setup (pytest's src/_pytest/_version.py:
+    # pytest imports it, and setuptools-scm writes it only at install time); {relative path: content}
+    files: dict[str, str] = field(default_factory=dict)
+    # the hidden tests come only from test_patch, applied to the base version (SWE-bench): never from a commit after
+    # the base in the source clone, which for such tasks is unrelated history
+    test_patch_only: bool = False
+    # replay tasks: a patch applied to the run's copy before the agent starts (an earlier attempt the agent continues
+    # from, left uncommitted), and the name of the impact/ assets folder when several tasks share one (default: id)
+    start_patch: str = ""
+    assets: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -48,6 +61,11 @@ class Task:
             regression_tests=regr if isinstance(regr, str) else [str(x) for x in regr],
             setup=str(data.get("setup") or ""),
             fix_commit=str(data.get("fix_commit") or ""),
+            python=str(data.get("python") or ""),
+            files={str(k): str(v) for k, v in (data.get("files") or {}).items()},
+            test_patch_only=bool(data.get("test_patch_only")),
+            start_patch=str(data.get("start_patch") or ""),
+            assets=str(data.get("assets") or ""),
         )
 
 

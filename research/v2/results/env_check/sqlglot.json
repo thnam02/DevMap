@@ -1,0 +1,24 @@
+{
+ "project": "sqlglot",
+ "commit": "7f1cf60c884868a295f76dfd42745b931dd9cfbb",
+ "env": {
+  "python": "3.12.16",
+  "packages": 86,
+  "hash": "7c1d39129f10abf7"
+ },
+ "collect_s": 2.6,
+ "test_files": 55,
+ "tests": 1324,
+ "files_failing_to_collect": 0,
+ "files_skipped_at_collection": 0,
+ "missing_modules": [],
+ "failed": {},
+ "skipped": {},
+ "run_s": 76.2,
+ "run_exit": 1,
+ "run_summary": "2 failed, 1324 passed, 20615 subtests passed in 77.85s (0:01:17)",
+ "run_completed": true,
+ "skipped_at_run": 0,
+ "skip_reasons": {},
+ "skip_missing_modules": []
+}

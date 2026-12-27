@@ -1,0 +1,12 @@
+{
+ "key": "nriso-heldout-fsspec-c2",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-23T17:37:49Z",
+ "end": "2026-12-23T18:08:51Z",
+ "hours": 0.52,
+ "peak_gib": 3.73,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-fsspec.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-fsspec-c2.json NRISO_IDS=8d90f41a2738,4c8972943323,cf6f1e7dc373,9b5f9f0d1771,51e838fe800f,9fa501a4e540,6278e1e488e1,e87faad3705e,ee067dc09bc7,0cb6da13ca4e,5fa73770cba4,c8638eb2dbae, NRISO_TREE=nriso-c2 NRISO_ASIS=0 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/fsspec/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout fsspec",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

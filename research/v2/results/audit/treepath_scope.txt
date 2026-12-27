@@ -1,0 +1,7 @@
+1. B1 pylint v2.5.1 redo: scenario rows with tree-path tests counted as missing: 86 | with tests the tool did not select: 78
+   proviso: rows 78, over-count per row Counter({11: 56, 10: 14, 2: 4, 3: 4}), selected mean 387.3 -> 377.3, time share mean 30.036% -> 29.420%, median 14.440% -> 13.770%, max row change 2.780 pt, missed among them 0
+   traditional: rows 44, over-count per row Counter({11: 38, 3: 4, 10: 2}), selected mean 295.5 -> 285.3, time share mean 25.236% -> 24.532%, median 18.105% -> 16.455%, max row change 2.740 pt, missed among them 0
+2. v2.3.2 pylint rows checked: Counter({'B1': 50, 'B1b': 44, 'B3': 34}) | map tree != plain tree: [] | errors: 9
+3. B3 ok rows whose base commit is not the instance map's: 31 Counter({'sympy__sympy': 25, 'sphinx-doc__sphinx': 5, 'pydata__xarray': 1}) counted: 23
+proviso: all B1 v2.5.1 rows 812: mean 35.179 -> 35.119, median 15.720 -> 15.720 | pylint 100: mean 41.829 -> 41.349, median 32.525 -> 31.945
+traditional: all B1 v2.5.1 rows 812: mean 75.464 -> 75.426, median 100.000 -> 100.000 | pylint 100: mean 66.364 -> 66.054, median 100.000 -> 100.000

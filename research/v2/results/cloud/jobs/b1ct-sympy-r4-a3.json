@@ -1,0 +1,12 @@
+{
+ "key": "b1ct-sympy-r4-a3",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T09:49:46Z",
+ "end": "2026-12-24T10:13:03Z",
+ "hours": 0.39,
+ "peak_gib": 2.96,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_TOOLS= PROVISO_WORKERS=11 B1C_CPUS=0,1,2,3,4,5,6,7,16,17,18,19 /home/thnam/proviso-work/v2/nrbench-venvs/sympy/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c_tools.py pair sympy 4",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

@@ -21,6 +21,10 @@ the input came from (e.g. a MySQL input run as StarRocks) are reported once.
 from __future__ import annotations
 
 import ast
+import collections
+import contextlib
+import copy
+import types
 import functools
 import glob
 import hashlib
@@ -35,6 +39,26 @@ import xml.etree.ElementTree as ET
 from typing import Any
 
 STATE_DIR = ".dc-engine"
+
+
+# Ablation switches (evaluation only; unset = the normal behaviour). PROVISO_OFF is a comma-separated list of parts to
+# turn off: snapshot (no import-time comparison: a statement edit selects the tests that ran any code of its file),
+# docs (docstring/format-only function edits count as edits), hints (names in annotations count as reads), callers
+# (special methods seed the caller step), bindings (import bindings are read anywhere), newfiles (a new or deleted
+# source file runs the full suite), conftest (edits to shared test code select nothing beyond themselves, as in v1),
+# byname (v2.1: changed functions found from changed line numbers only), config (v2.1: pytest configuration files
+# are not looked at), data (v2.2: changed non-Python files are not looked at), syntax (v2.2.1: a changed file that no
+# longer parses is not looked at), files (v2.3: per-test file records not used: a data-file change runs the full suite
+# as in v2.2);
+# recorder parts (subprocess, mp, fixtures, setup) are read by covplugin at recording time. PROVISO_MODE=traditional:
+# a change to code that runs at import selects every test (all tests run it), and docstring edits count: the classic
+# "every test that executes changed code" rule.
+def _off(part: str) -> bool:
+    return part in {x.strip() for x in os.environ.get("PROVISO_OFF", "").split(",") if x.strip()}
+
+
+def _traditional() -> bool:
+    return os.environ.get("PROVISO_MODE", "") == "traditional"
 RIPPLE_MAX_ITEMS = 5
 
 # --------------------------------------------------------------------------- change -> code units
@@ -83,6 +107,109 @@ def _units(path: str, src: str) -> tuple[list[tuple[str, int, int, bool]], list[
                             walk(sub, prefix)
     walk(tree.body, "")
     return units, classes
+
+
+def _changed_by_name(path: str, old_src: str, new_src: str) -> set[tuple[str, int]]:
+    """(v2.1) Base functions whose code differs in the working tree, matched by qualified name. Line numbers alone
+    misplace some edits: git places an inserted block that starts with a blank line after the blank line that ends
+    a method, so the lines next to the insertion point are the blank line and the NEXT method's `def`; a deleted
+    `def` line turns its body into the end of the method above; a second definition of a method appended to a class
+    replaces the first. Comparing each function's code by name credits the function that actually changed. A name
+    defined a different number of times (a redefinition) credits every base definition of it."""
+    old_units, _ = _units(path, old_src)
+    new_units, _ = _units(path, new_src)
+    if not old_units or not new_units:
+        return set()
+    old_lines, new_lines = old_src.splitlines(), new_src.splitlines()
+
+    def by_name(units, lines):
+        out: dict[str, list[tuple[int, str]]] = {}
+        for name, start, end, is_func in units:
+            if is_func:
+                text = "\n".join(l.rstrip() for l in lines[start - 1:end])
+                out.setdefault(name, []).append((start, text))
+        return out
+    old, new = by_name(old_units, old_lines), by_name(new_units, new_lines)
+    hit: set[tuple[str, int]] = set()
+    for name, defs in old.items():
+        if name not in new:
+            continue   # deleted or renamed: the line-based mapping credits it (its old lines changed)
+        if len(defs) != len(new[name]):
+            hit |= {(path, start) for start, _ in defs}
+            continue
+        hit |= {(path, start) for (start, text), (_, ntext) in zip(defs, new[name]) if text != ntext}
+    return hit
+
+
+_PYTEST_CONFIGS = {"pytest.ini": None, ".pytest.ini": None, "pytest.toml": None, ".pytest.toml": None,
+                   "tox.ini": ("ini", "pytest"), "setup.cfg": ("ini", "tool:pytest"),
+                   "pyproject.toml": ("toml", "tool.pytest")}
+
+
+def _pytest_config_change(root: str) -> str | None:
+    """(v2.1) A pytest configuration file added, deleted, renamed or edited where pytest reads it (its options apply
+    to every test: an `addopts = --import-mode=prepend` changes how every test imports), as its path, or None.
+    pytest.ini, .pytest.ini, pytest.toml and .pytest.toml count whole; tox.ini, setup.cfg and pyproject.toml only
+    their pytest section ([pytest], [tool:pytest], [tool.pytest] including ini_options). Any directory counts:
+    pytest takes the first configuration file above the tests it runs."""
+    specs = [f":(glob)**/{n}" for n in _PYTEST_CONFIGS]
+    prefix = _git(root, "rev-parse", "--show-prefix").strip()   # git prints paths from the repository's top
+    entries: list[tuple[str, list[str]]] = []   # (status letter, [path(s) from the top])
+    # against the base commit (committed edits count too: v2.2), renames detected; then untracked files
+    d = subprocess.run(["git", "diff", "--name-status", "-z", "-M", _BASE, "--", *specs], cwd=root,
+                       capture_output=True, text=True)
+    if d.returncode != 0:
+        return None
+    fields = d.stdout.split("\0")
+    i = 0
+    while i < len(fields):
+        code = fields[i]
+        i += 1
+        if not code:
+            continue
+        n = 2 if code[0] in "RC" else 1
+        entries.append((code[0], fields[i:i + n][::-1]))   # a rename/copy lists old then new: report the new path
+        i += n
+    st = subprocess.run(["git", "status", "--porcelain", "-z", "-uall", "--", *specs], cwd=root,
+                        capture_output=True, text=True)
+    entries += [("?", [e[3:]]) for e in st.stdout.split("\0") if e.startswith("??")]
+    for code, paths in entries:
+        for top_rel in paths:
+            name = os.path.basename(top_rel)
+            if name not in _PYTEST_CONFIGS:
+                continue
+            rel = top_rel[len(prefix):] if prefix and top_rel.startswith(prefix) else top_rel
+            kind = _PYTEST_CONFIGS[name]
+            if kind is None or code in "RC":
+                return rel
+            old = "" if code in "?A" else _git(root, "show", f"{_BASE}:{top_rel}")
+            path = os.path.join(root, rel)
+            try:
+                new = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
+            except (OSError, UnicodeDecodeError):
+                return rel
+            if _config_section(old, *kind) != _config_section(new, *kind):
+                return rel
+    return None
+
+
+def _config_section(text: str, fmt: str, section: str):
+    """The pytest section of a configuration file's text (None when absent; the raw text when it does not parse)."""
+    if not text.strip():
+        return None
+    try:
+        if fmt == "toml":
+            import tomllib
+            node = tomllib.loads(text)
+            for part in section.split("."):
+                node = node.get(part) if isinstance(node, dict) else None
+            return node
+        import configparser
+        cp = configparser.RawConfigParser(strict=False, interpolation=None)
+        cp.read_string(text)
+        return dict(cp.items(section)) if cp.has_section(section) else None
+    except Exception:  # noqa: BLE001  (an unparsable file: any edit counts)
+        return text
 
 
 def _changed_old_lines(diff: str) -> dict[str, set[int]]:
@@ -164,9 +291,27 @@ class _DepView:
         return bool(v.get("always")) or any(self.fx.get(k, (None, None, False))[2] for k in v.get("fx", ()))
 
 
+_TEST_SUPPORT_DIRS = {"testing", "testutils", "test_utils", "_testing"}
+
+
+def _is_test_support(p: str) -> bool:
+    """Test-support code shipped inside the package (pylint/testutils, sympy/testing): helpers for tests, not package
+    state. Left out of the import-time snapshot (pylint's builds a whole linter at import, too large to fingerprint);
+    statement-level edits to it select the tests that ran its code instead."""
+    return any(part in _TEST_SUPPORT_DIRS for part in p.split("/")[:-1])
+
+
+def _snapshot_files(covmap: dict) -> list[str]:
+    return sorted(f for f in map_files(covmap) if not _is_test_path(f) and not _is_test_support(f))
+
+
 def packages(covmap: dict) -> list[str]:
     return sorted({f.split("/", 1)[0] for f in map_files(covmap)})
 
+
+# The Proviso version these selection rules belong to (evaluation rows record it; the dependency maps' format is
+# importstate.FORMAT, which a selection-only change leaves as it is).
+VERSION = "2.3"
 
 IMPORT_STATE_MAX_NAMES = 200
 EARLY_FULL_SHARE = 0.9  # run everything without a snapshot when edited functions reach this share of test time
@@ -175,7 +320,7 @@ EARLY_FULL_SHARE = 0.9  # run everything without a snapshot when edited function
 def _head_cached(root: str, kind: str, files: list[str], compute):
     """compute(root, files), cached in STATE_DIR per base commit (both analyses below read only HEAD's sources, so
     their result is fixed for an agent session; without the cache every selection re-parses the whole package)."""
-    head = _git(root, "rev-parse", "HEAD").strip()
+    head = _git(root, "rev-parse", _BASE).strip()
     key = hashlib.sha1(json.dumps([head, sorted(files)]).encode()).hexdigest()
     path = os.path.join(root, STATE_DIR, f"{kind}.json")
     try:
@@ -194,9 +339,26 @@ def _head_cached(root: str, kind: str, files: list[str], compute):
 
 
 def _name_index(root: str, files: list[str]) -> dict[tuple[str, int], set[str]]:
-    rows = _head_cached(root, "names_index2", files, lambda r, fs: [[f, ln, sorted(ns)] for (f, ln), ns in
+    rows = _head_cached(root, "names_index3" + ("-hints" if _off("hints") else ""), files, lambda r, fs: [[f, ln, sorted(ns)] for (f, ln), ns in
                                                                    _name_index_uncached(r, fs).items()])
     return {(f, ln): set(ns) for f, ln, ns in rows}
+
+
+def _annotations(node) -> list:
+    """The annotation expressions a node carries (function parameters and return, annotated assignments inside
+    functions; class-level annotations are left alone: dataclasses and the like read them at import)."""
+    out = []
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+        a = node.args
+        for arg in a.posonlyargs + a.args + a.kwonlyargs + [x for x in (a.vararg, a.kwarg) if x]:
+            if arg.annotation is not None:
+                out.append(arg.annotation)
+        if getattr(node, "returns", None) is not None:
+            out.append(node.returns)
+        for sub in ast.walk(node):
+            if isinstance(sub, ast.AnnAssign) and sub is not node:
+                out.append(sub.annotation)
+    return out
 
 
 def _name_index_uncached(root: str, files: list[str]) -> dict[tuple[str, int], set[str]]:
@@ -206,9 +368,13 @@ def _name_index_uncached(root: str, files: list[str]) -> dict[tuple[str, int], s
     idx: dict[tuple[str, int], set[str]] = {}
     for f in files:
         try:
-            tree = ast.parse(_git(root, "show", f"HEAD:{f}"))
+            tree = ast.parse(_git(root, "show", f"{_BASE}:{f}"))
         except SyntaxError:
             continue
+        # names inside type annotations are not read when the code runs (`x: Optional[int]`, `-> Union[A, B]`):
+        # modernising them (Optional[X] -> X | None, dropping a typing import) changes no behaviour
+        in_annotation = set() if _off("hints") else \
+            {id(sub) for node in ast.walk(tree) for ann in _annotations(node) for sub in ast.walk(ann)}
         for node in ast.walk(tree):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
                 start = min([d.lineno for d in getattr(node, "decorator_list", [])] + [node.lineno])
@@ -217,6 +383,8 @@ def _name_index_uncached(root: str, files: list[str]) -> dict[tuple[str, int], s
                     names.add(node.name)  # a test that ran the base `m` on a subclass now runs the subclass's `m`
                     names.add("def:" + node.name)
                 for sub in ast.walk(node):
+                    if id(sub) in in_annotation:
+                        continue
                     if isinstance(sub, ast.Call):
                         fn = sub.func
                         nm = fn.id if isinstance(fn, ast.Name) else fn.attr if isinstance(fn, ast.Attribute) else None
@@ -340,13 +508,48 @@ def _new_top_level_defs(root: str, files: set[str]) -> set[str]:
         return defs, other
     out: set[str] = set()
     for f in files:
-        old_defs, old_other = bound(_git(root, "show", f"HEAD:{f}"))
+        old_defs, old_other = bound(_git(root, "show", f"{_BASE}:{f}"))
         try:
             new_defs, _ = bound(open(os.path.join(root, f), encoding="utf-8").read())
         except OSError:
             continue
         out |= new_defs - old_defs - old_other
     return out
+
+
+def _import_bindings(root: str, files: set[str]) -> dict[str, set[str]]:
+    """{file: names bound by top-level import statements, in the base or the working tree}. Such a binding in module
+    A (`import warnings`, `from .tools import deprecated`) is read by A's own code; other modules have their own
+    bindings, so when it changes or disappears only A's readers count (pvlib: a removed `import warnings` had selected
+    every function anywhere that mentions `warnings`)."""
+    def bound(src: str) -> set[str]:
+        try:
+            tree = ast.parse(src)
+        except SyntaxError:
+            return set()
+        out = set()
+        for node in tree.body:
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                out.update((a.asname or a.name).split(".")[0] for a in node.names)
+        return out
+    res: dict[str, set[str]] = {}
+    for f in files:
+        names = bound(_git(root, "show", f"{_BASE}:{f}"))
+        try:
+            names |= bound(open(os.path.join(root, f), encoding="utf-8").read())
+        except OSError:
+            pass
+        res[f] = names
+    return res
+
+
+def _key_module_file(key: str, prefix: str, known: set[str]) -> str | None:
+    """'pkg.mod:name' -> 'pkg/mod.py' or 'pkg/mod/__init__.py', whichever is a known file."""
+    mod = key.split(":", 1)[0].replace(".", "/")
+    for f in (f"{prefix}{mod}.py", f"{prefix}{mod}/__init__.py"):
+        if f in known:
+            return f
+    return None
 
 
 def _computed_lookup_patterns(root: str, files: list[str]) -> set[tuple[str, str]]:
@@ -361,7 +564,7 @@ def _computed_lookup_patterns_uncached(root: str, files: list[str]) -> set[tuple
     pats: set[tuple[str, str]] = set()
     for f in files:
         try:
-            tree = ast.parse(_git(root, "show", f"HEAD:{f}"))
+            tree = ast.parse(_git(root, "show", f"{_BASE}:{f}"))
         except SyntaxError:
             continue
         for node in ast.walk(tree):
@@ -406,18 +609,42 @@ def _layout_prefix(files) -> str:
     return layout_prefix(files)
 
 
-def _import_state_effect(root: str, covmap: dict, python: str, changed_files: set[str]
+def _module_of(path: str, prefix: str = "") -> str | None:
+    """'pkg/sub/mod.py' -> 'pkg.sub.mod' ('pkg/sub/__init__.py' -> 'pkg.sub'), the layout prefix ('src/') removed."""
+    if not path.endswith(".py"):
+        return None
+    if prefix and path.startswith(prefix):
+        path = path[len(prefix):]
+    mod = path[:-3].replace("/", ".")
+    return mod[:-9] if mod.endswith(".__init__") else mod
+
+
+def _import_state_effect(root: str, covmap: dict, python: str, changed_files: set[str], gone: list[str] = ()
                          ) -> tuple[set[str] | None, set[str], dict]:
     """Keys ('module:Name' or 'module:Class.attr') whose import-time values the working tree changes (empty: no
     import-time effect; None: unknown), and classes to treat as edited (they gained an attribute that is looked up
     by computed name, or their bases changed)."""
     from . import importstate
-    files = sorted(f for f in map_files(covmap) if not _is_test_path(f))
-    base = importstate.base_snapshot(root, files, python, os.path.join(root, STATE_DIR, "importstate_base.json"))
+    files = _snapshot_files(covmap)
+    base = importstate.base_snapshot(root, files, python, os.path.join(root, STATE_DIR, "importstate_base.json"),
+                                     rev=_BASE)
     cur = importstate.snapshot(root, files, python) if base is not None else None
     if base is None or cur is None:
         return None, set(), {"reason": "could not compare import-time state"}
+    importstate.keep_clean_snapshot(root, files, python, cur, os.path.join(root, STATE_DIR, "importstate_cur.json"))
     d = importstate.diff(base, cur, _new_top_level_defs(root, changed_files))
+    # values of a module the base did not have (a new source file): new, so no existing code reads them
+    base_mods = {k.split(":", 1)[0] for k in base["state"]}
+    d["changed"] = [k for k in d["changed"] if k.split(":", 1)[0] in base_mods]
+    d["added_class_attrs"] = [k for k in d["added_class_attrs"] if k.split(":", 1)[0] in base_mods]
+    # a module the change deletes cannot import and its values disappear; that is the deletion itself (its users are
+    # selected by the caller), unlike an existing module that stops importing
+    prefix0 = _layout_prefix(files)
+    gone_mods = {m for m in (_module_of(g, prefix0) for g in gone) if m}
+    if gone_mods:
+        inside = lambda m: any(m == g or m.startswith(g + ".") for g in gone_mods)
+        d["errors"] = [m for m in d["errors"] if not inside(m)]
+        d["changed"] = [k for k in d["changed"] if not inside(k.split(":", 1)[0])]
     if d["errors"]:
         return None, set(), {"reason": f"module {d['errors'][0]} no longer imports"}
     names = set(d["changed"])
@@ -433,7 +660,193 @@ def _import_state_effect(root: str, covmap: dict, python: str, changed_files: se
     return names, gained, {"import_state_changed": d["changed"][:200], "import_state_n": len(d["changed"])}
 
 
+# (v2.2) the commit the change is measured from: the one the coverage map was recorded at (its "__base__" entry),
+# not whatever HEAD is now. An agent that commits its work (or a tool that does it for it) moves HEAD; measured from
+# HEAD, the committed edits would vanish and nothing would be selected. Maps without the entry (older ones) use HEAD.
+_BASE = "HEAD"
+
+
+def map_base(root: str, covmap: dict) -> tuple[str | None, str]:
+    """(revision to compare with, why): the map's recorded commit when it is HEAD or an ancestor of HEAD; None when
+    the map was recorded on a commit outside the current history (a rebase, another branch): its line numbers and
+    records no longer describe this code."""
+    commit = ((covmap.get("__base__") or {}).get("commit") or "").strip()
+    if not commit:
+        return "HEAD", "the map records no commit: compared with HEAD"
+    if subprocess.run(["git", "-C", root, "cat-file", "-e", f"{commit}^{{commit}}"], capture_output=True).returncode:
+        return None, f"the dependency map was recorded at commit {commit[:10]}, which this repository does not have"
+    if subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", commit, "HEAD"],
+                      capture_output=True).returncode:
+        # the same code under another commit (re-created, amended without changes, rebased onto itself): HEAD
+        if _git(root, "rev-parse", f"{commit}^{{tree}}").strip() == _git(root, "rev-parse", "HEAD^{tree}").strip():
+            return "HEAD", "the map's commit has the same code as HEAD"
+        return None, f"the dependency map was recorded at commit {commit[:10]}, which is not in the current history"
+    return commit, ""
+
+
+@contextlib.contextmanager
+def _measured_from(base: str):
+    """Within the block, every read of the original code (git show / diff / archive) uses base."""
+    global _BASE
+    prev, _BASE = _BASE, base
+    try:
+        yield
+    finally:
+        _BASE = prev
+
+
 def selection(root: str, covmap: dict, python: str | None = None) -> tuple[list[str] | None, dict]:
+    """Test node ids to run for the change since the map's commit, or None for the full suite (see _selection)."""
+    base, why = map_base(root, covmap)
+    if base is None:
+        return None, {"reason": why}
+    with _measured_from(base):
+        return _selection(root, covmap, python)
+
+
+def _changed_paths(root: str, paths: list[str]) -> list[tuple[str, str]]:
+    """(status letter, path) of every file that differs from the base commit under paths: committed or not, staged
+    or not (git diff against the base, renames as a deletion and an addition), and untracked files ('?')."""
+    out = []
+    for line in _git(root, "diff", "--name-status", "--no-renames", _BASE, "--", *paths).splitlines():
+        code, _, path = line.partition("\t")
+        if path:
+            out.append((code[:1], path))
+    seen = {p for _, p in out}
+    for line in _git(root, "status", "--porcelain", "-uall", "--", *paths).splitlines():
+        if line.startswith("??") and line[3:] not in seen:
+            out.append(("?", line[3:]))
+    return out
+
+
+def _unparsable_change(root: str, changed: list[tuple[str, str]], test_files: set[str]) -> str | None:
+    """(v2.2.1) The first changed Python file (package code, conftest, test helpers) that parsed at the base commit and
+    no longer parses, or a new one that does not parse: every test that imports it fails, whatever it ran, and an
+    edit inside a function body never reaches the import-time comparison (it runs only when import-time code
+    changed). Test files themselves are left out: an edited test file runs anyway. A file the analysing interpreter
+    could not parse at the base either (newer syntax) is not a change."""
+    import warnings
+    for code, path in changed:
+        base = os.path.basename(path)
+        if not path.endswith(".py") or code == "D" or path in test_files or base.startswith("test_") \
+                or base.endswith("_test.py"):
+            continue
+        try:
+            new = open(os.path.join(root, path), "rb").read()
+        except OSError:
+            continue
+
+        def parses(src) -> bool:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                try:
+                    ast.parse(src, filename=path)
+                    return True
+                except (SyntaxError, ValueError):
+                    return False
+        if parses(new):
+            continue
+        if code in "?A":
+            return path
+        old = subprocess.run(["git", "-C", root, "show", f"{_BASE}:{path}"], capture_output=True).stdout
+        if parses(old):
+            return path
+    return None
+
+
+# (v2.2) files in the package that are not Python (JSON, YAML, templates, data): code reads them while it runs. (v2.3)
+# The recorder notes which test reads which file; a change selects those tests (_data_readers). Byte-code and editor
+# files do not count.
+_NOT_DATA = (".pyc", ".pyo", ".pyd", ".so", ".dll", ".dylib", ".pyi", ".swp", ".orig", ".rej", ".bak", ".tmp", ".log", "~")
+
+
+def _data_changes(changed: list[tuple[str, str]], test_files: set[str]) -> list[tuple[str, str]]:
+    """The changed files that code or tests may read while they run: not Python, not a stub, not byte-code or an
+    editor/patch leftover, not a hidden file, and not itself a test (data files that are tests run themselves).
+    Test data (fixtures, golden files, sphinx test roots) counts: tests read it."""
+    out = []
+    for code, path in changed:
+        base = os.path.basename(path)
+        if path.endswith(".py") or path in test_files or path.endswith(_NOT_DATA) or "/__pycache__/" in f"/{path}" \
+                or base.startswith(".") or ".egg-info" in path:
+            continue
+        out.append((code, path))
+    return out
+
+
+def _data_file_change(changed: list[tuple[str, str]], test_files: set[str]) -> str | None:
+    found = _data_changes(changed, test_files)
+    return found[0][1] if found else None
+
+
+def _data_readers(covmap: dict, changes: list[tuple[str, str]], code: bool = False
+                  ) -> tuple[set[str], set[str], str | None, list[str]]:
+    """(v2.3) The tests that read the changed files, from the files each test opened and the directories it listed
+    while recorded (its own call and every fixture, import and session record it is linked to). A file added or
+    removed also reaches the tests that listed a directory above it. Returns (tests, test files to run whole, a reason
+    to run the full suite instead, notes):
+      read while the package is imported           -> full suite (every test imports it)
+      read while pytest sets up or collects (conftest code, collection hooks: the "<session>" record)
+                                                   -> full suite (it may decide which tests exist)
+      read while a test module is imported (parametrisation from files)
+                                                   -> that whole test file (new or renamed cases have no id yet)
+      no test read it, a new untracked file        -> nothing (a lock file, an editor backup, a scratch file)
+      no test read it, under a test directory      -> nothing (test data no test uses)
+      no test read it, tracked, in the package     -> full suite (package data the code may read in a way not
+                                                      recorded: from C, from another process)
+    code=True: Python files that tests read as data (pylint's functional-test inputs, inspect.getsource). Only their
+    readers are added: whether the code itself runs is decided by the coverage rules, so none of the full-suite rules
+    applies."""
+    glob = covmap.get("__global__") or {}
+    gfiles, gdirs = set(glob.get("files") or ()), set(glob.get("dirs") or ())
+    fx = covmap.get("__fixtures__") or {}
+    fx_files = {k: set(r.get("files") or ()) for k, r in fx.items() if r.get("files")}
+    fx_dirs = {k: set(r.get("dirs") or ()) for k, r in fx.items() if r.get("dirs")}
+
+    def under(path, dirs):
+        return any(d in (".", "") or path == d or path.startswith(d.rstrip("/") + "/") for d in dirs)
+    out, whole, notes = set(), set(), []
+    for st, path in changes:
+        listing = st in "?AD"   # added or removed: a directory listing above it sees the difference
+
+        def reads(files, dirs):
+            return path in files or (listing and under(path, dirs))
+        if not code and reads(gfiles, gdirs):
+            return set(), set(), f"a file read while the package is imported changed ({path})", notes
+        if not code and reads(fx_files.get("<session>", ()), fx_dirs.get("<session>", ())):
+            return set(), set(), f"a file read while pytest collects or sets up the tests changed ({path})", notes
+        hit, files_hit = set(), set()
+        for k in set(fx_files) | set(fx_dirs):
+            if k.startswith("<import>@") and reads(fx_files.get(k, ()), fx_dirs.get(k, ())):
+                files_hit.add(k[len("<import>@"):])
+        for node, v in tests_of(covmap).items():
+            if node.split("::", 1)[0] in files_hit:
+                continue
+            if reads(set(v.get("files") or ()), v.get("dirs") or ()):
+                hit.add(node)
+                continue
+            for k in v.get("fx", ()):
+                if reads(fx_files.get(k, ()), fx_dirs.get(k, ())):
+                    hit.add(node)
+                    break
+        if not code and not hit and not files_hit and st != "?" and not _is_test_path(path):
+            return set(), set(), f"a file in the package changed that no recorded test read ({path})", notes
+        if hit or files_hit:
+            notes.append(f"{path}: {len(hit)} test(s) read it"
+                         + (f", read while collecting {', '.join(sorted(files_hit))}" if files_hit else ""))
+        elif not code:
+            notes.append(f"{path}: no test read it")
+        out |= hit
+        whole |= files_hit
+    return out, whole, None, notes
+
+
+def _code_reads(changed: list[tuple[str, str]], test_files: set[str]) -> list[tuple[str, str]]:
+    """(v2.3) Changed Python files that are not collected test modules: tests may read them as data."""
+    return [(c, p) for c, p in changed if p.endswith(".py") and p not in test_files]
+
+
+def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list[str] | None, dict]:
     """Test node ids to run for the current change, or None for the full suite. Second value: why.
 
     function edits    tests whose base coverage reaches the function
@@ -447,20 +860,51 @@ def selection(root: str, covmap: dict, python: str | None = None) -> tuple[list[
     dep = _DepView(covmap)
     if not pk:
         return None, {"reason": "empty coverage map"}
-    diff = _git(root, "diff", "-U0", "HEAD", "--", *pk)
+    diff = _git(root, "diff", "-U0", _BASE, "--", *pk)
     extra_dirs = ["tests"] if os.path.isdir(os.path.join(root, "tests")) else []
-    status = _git(root, "status", "--porcelain", "-uall", "--", *pk, *extra_dirs)
-    new_src = [l[3:] for l in status.splitlines() if l.startswith("??") and not _is_test_path(l[3:])
-               and l.endswith(".py")]
-    if new_src:
-        return None, {"reason": f"new source file {new_src[0]}"}
+    if os.path.isfile(os.path.join(root, "conftest.py")) or "conftest.py" in _git(root, "ls-files", "conftest.py"):
+        extra_dirs.append("conftest.py")  # a root conftest's fixtures are shared by every test
+    changed = _changed_paths(root, [*pk, *extra_dirs])
+    # porcelain-like lines ("XY path") for the code below: "?? path" untracked, "A  path" added since the base, ...
+    status = "\n".join(("?? " if c == "?" else f"{c}  ") + p for c, p in changed)
+    new_src = [p for c, p in changed if c in "?A" and not _is_test_path(p) and p.endswith(".py")]
+    gone_src = [p for c, p in changed if c == "D" and not _is_test_path(p) and p.endswith(".py")]
+    test_files = {n.split("::", 1)[0] for n in tests_of(covmap)}
+    broken = None if _off("syntax") else _unparsable_change(root, changed, test_files)
+    if broken:
+        return None, {"reason": f"{broken} no longer parses: every test that imports it fails"}
+    data_changes = [] if (_off("data") or _traditional()) else _data_changes(changed, test_files)
+    data_sel: set[str] = set()
+    data_whole: set[str] = set()
+    data_notes: list[str] = []
+    file_records = not _off("files") and bool((covmap.get("__global__") or {}).get("file_records"))
+    if data_changes:
+        if not file_records:
+            # a map recorded without file records (before v2.3): which test reads a data file is unknown
+            return None, {"reason": f"a file the code may read changed ({data_changes[0][1]}): not tracked per test"}
+        data_sel, data_whole, data_full, data_notes = _data_readers(covmap, data_changes)
+        if data_full:
+            return None, {"reason": data_full}
+    if file_records and not _traditional():
+        code_sel, code_whole, _, code_notes = _data_readers(covmap, _code_reads(changed, test_files), code=True)
+        data_sel |= code_sel
+        data_whole |= code_whole
+        data_notes += code_notes
+    # a new source file changes existing code only through what importing it does (a registration, a patched
+    # value), which the import-time comparison below sees; its own definitions are new, so nothing existing reads them
+    if (new_src or gone_src) and (_off("newfiles") or _traditional() or _off("snapshot")):
+        return None, {"reason": f"new or deleted source file {(new_src or gone_src)[0]}"}
+    cfg = None if _off("config") else _pytest_config_change(root)
+    if cfg:
+        return None, {"reason": f"pytest's configuration changed ({cfg})"}
     funcs: set[tuple[str, int]] = set()
     module_level: set[str] = set()
     class_names: set[str] = set()
+    support_edits: set[str] = set()   # test-support files with statement-level edits
     for f, lines in _changed_old_lines(diff).items():
         if _is_test_path(f):
             continue  # edited tests run themselves (below)
-        src = _git(root, "show", f"HEAD:{f}")
+        src = _git(root, "show", f"{_BASE}:{f}")
         units, cls = _units(f, src)
         for ln in lines:
             inner = [u for u in units if u[1] <= ln <= u[2]]
@@ -468,9 +912,26 @@ def selection(root: str, covmap: dict, python: str | None = None) -> tuple[list[
             if best is not None and best[3]:
                 funcs.add((f, best[1]))
                 continue
+            if _is_test_support(f):
+                # test-support code is not in the snapshot: every test that ran code of this file
+                funcs |= {tuple(x) for v in dep.tests.values() for x in v.get("funcs", []) if x[0] == f} | \
+                    {k for r in dep.fx.values() for k in r[0] if k[0] == f}
+                support_edits.add(f)   # and the tests that name a changed value of it (below)
+                continue
             # statements in a class body or at module level run at import: their effect is read off the
             # import-time state below
             module_level.add(f)
+        if not _off("byname") and os.path.isfile(os.path.join(root, f)):
+            try:
+                cur = open(os.path.join(root, f), encoding="utf-8").read()
+            except (OSError, UnicodeDecodeError):
+                cur = None
+            if cur is not None:
+                funcs |= _changed_by_name(f, src, cur)
+    # an edit that leaves a function's code as it was (docstrings, comments, formatting) changes no behaviour; only its
+    # __doc__ differs, so tests that read docstrings still run it (below)
+    doc_only, format_only = (set(), set()) if (_off("docs") or _traditional()) else _docstring_only_edits(root, funcs)
+    funcs -= doc_only | format_only
     # the edited functions alone already reach nearly all of the test time: the selection can only grow from here
     # (import-time readers are added, never removed), so run the full suite and skip the import-time snapshot
     if funcs and EARLY_FULL_SHARE < 1:
@@ -484,24 +945,46 @@ def selection(root: str, covmap: dict, python: str | None = None) -> tuple[list[
     if funcs:
         # functions that run while the package is imported, as recorded by the base snapshot itself (v2): an edit to
         # one can change import-time state however the test runner happened to import the package
+        # (an import-only pass: no fingerprints, so plain function edits do not pay for a full snapshot)
         from . import importstate
-        files_all = sorted(f for f in map_files(covmap) if not _is_test_path(f))
-        base = importstate.base_snapshot(root, files_all, python, os.path.join(root, STATE_DIR, "importstate_base.json"))
-        glob_funcs |= {tuple(x) for x in (base or {}).get("import_funcs", [])}
+        imp = importstate.import_funcs_of(root, _snapshot_files(covmap), python,
+                                          os.path.join(root, STATE_DIR, "import_funcs.json"), rev=_BASE)
+        glob_funcs |= {tuple(x) for x in (imp or [])}
     hit_global = sorted(funcs & glob_funcs)
     why: dict[str, Any] = {"functions": len(funcs), "files": sorted(module_level),
                            "changed_functions": sorted([f, ln] for f, ln in funcs)}
     read_names: set[str] = set()
-    if hit_global or module_level:
+    if (hit_global or module_level) and _traditional():
+        # every test imports the package, so every test executes code that runs at import
+        return None, {**why, "reason": "code that runs at import changed (traditional mode)"}
+    if (hit_global or module_level) and _off("snapshot"):
+        # without the import-time comparison: the tests that ran any code of the files edited at module level
+        files_hit = module_level | {f for f, _ in hit_global}
+        funcs |= {tuple(x) for v in dep.tests.values() for x in v.get("funcs", []) if x[0] in files_hit} | \
+            {k for r in dep.fx.values() for k in r[0] if k[0] in files_hit}
+        hit_global, module_level = [], set()
+        why["snapshot_off_files"] = sorted(files_hit)
+    if new_src:
+        why["new_source_files"] = sorted(new_src)
+    if hit_global or module_level or new_src:
         names, gained, info = _import_state_effect(root, covmap, python,
-                                                   {f for f in _changed_old_lines(diff) if not _is_test_path(f)})
+                                                   {f for f in _changed_old_lines(diff) if not _is_test_path(f)}
+                                                   | set(new_src), gone=gone_src)
         why.update(info)
         if names is None:
             return None, why
         if len({k.rsplit(".", 1)[-1].rsplit(":", 1)[-1] for k in names}) > IMPORT_STATE_MAX_NAMES:
             return None, {**why, "reason": f"your change alters {len(names)} values computed at import time"}
-        read_names = names
+        read_names = set(names)
         class_names |= gained
+        # a deleted module: code that still reaches it by name (a lazy `from .x import y`, `pkg.x.f()`) and tests
+        # naming it; its own functions were edited away (selected above) and importers that break fail the snapshot
+        for g in gone_src:
+            mod = _module_of(g, _layout_prefix(map_files(covmap)))
+            if mod and "." in mod:
+                read_names.add(f"{mod.rsplit('.', 1)[0]}:{mod.rsplit('.', 1)[1]}")
+        if gone_src:
+            why["deleted_source_files"] = sorted(gone_src)
     # a changed value is read by code that names it; a class attribute only through that class or a subclass,
     # so its readers count only in tests that use the class
     readers_any: set[tuple[str, int]] = set()
@@ -517,35 +1000,52 @@ def selection(root: str, covmap: dict, python: str | None = None) -> tuple[list[
                 by_name.setdefault(n, set()).add(fl)
         def_name = {fl: n[4:] for fl, ns in idx.items() for n in ns if n.startswith("def:")}
 
-        def readers_of(attr: str) -> set[tuple[str, int]]:
+        def readers_of(attr: str, only_file: str | None = None) -> set[tuple[str, int]]:
             # code that names the value, plus the callers of that code: a reader's result is often computed once
             # and cached (e.g. a dispatch table built from TRANSFORMS on first use), after which only its caller
             # runs, so the coverage map credits the reader to whichever test happened to run first
             direct = set(by_name.get(attr, set()))
+            if only_file is not None:  # an import binding: read only by its own module's code
+                direct = {fl for fl in direct if fl[0] == only_file}
             # names bound at import from the value (aliases), and their aliases in turn: their users read it too
+            # (for an import binding, only within its own module: other modules have their own bindings, whose
+            # changes the snapshot reports under their own keys)
+            here = (lambda fl: fl[0] == only_file) if only_file is not None else (lambda fl: True)
             seen_alias, frontier = set(), {attr}
             for _ in range(3):
-                new = {n[7:] for name in frontier for fl in by_name.get(name, ()) for n in idx.get(fl, ())
+                new = {n[7:] for name in frontier for fl in by_name.get(name, ()) if here(fl) for n in idx.get(fl, ())
                        if n.startswith("assign:")} - seen_alias - {attr}
                 if not new:
                     break
                 seen_alias |= new
                 for t in new:
-                    direct |= by_name.get(t, set())
+                    direct |= {fl for fl in by_name.get(t, set()) if here(fl)}
                 frontier = new
-            calls = {"call:" + def_name[fl] for fl in direct if fl in def_name}
+            # (not for special methods: `__init__` is called through its class, and matching every
+            # `super().__init__()` call by that name would select nearly everything; coverage already credits a base
+            # __init__ to each test that runs it)
+            calls = {"call:" + def_name[fl] for fl in direct if fl in def_name
+                     and (_off("callers") or not (def_name[fl].startswith("__") and def_name[fl].endswith("__")))}
             callers = {fl for c in calls for fl in by_name.get(c, set())}
             return direct | callers
 
         prefix = _layout_prefix(map_files(covmap))
+        changed_src = {f for f in _changed_old_lines(diff) if not _is_test_path(f)}
+        bindings = _import_bindings(root, changed_src)
         for key in read_names:
             cls = _key_class(key, prefix)
             attr = key.rsplit(":", 1)[1].rsplit(".", 1)[-1]
-            fl = readers_of(attr)
             if cls is None:
+                kf = _key_module_file(key, prefix, set(bindings))
+                if kf is not None and attr in bindings[kf] and not _off("bindings"):
+                    # an import binding: only its own module reads it (and the callers of that code)
+                    readers_any |= readers_of(attr, only_file=kf)
+                    continue
+                fl = readers_of(attr)
                 readers_any |= fl
                 test_attrs_any.add(attr)
             else:
+                fl = readers_of(attr)
                 for c in {cls, cls.replace("/__init__.py:", ".py:")}:
                     readers_cls.setdefault(c, set()).update(fl)
                     test_attrs_cls.setdefault(c, set()).add(attr)
@@ -578,8 +1078,401 @@ def selection(root: str, covmap: dict, python: str | None = None) -> tuple[list[
     test_files = {n.split("::", 1)[0] for n in tests_of(covmap)}
     extra = sorted({t for t in touched_tests if t.endswith(".py") or t in test_files})
     why["agent_tests"] = extra
+    # shared test code: fixtures in conftest.py, other conftest code, helper modules in test directories
+    shared, shared_why = (set(), []) if _off("conftest") else \
+        _shared_test_code_tests(root, covmap, touched_tests, test_files)
+    # test-support modules in the package: a changed constant or class is read by tests that run none of the
+    # module's functions (`from pkg.testing import TIMEOUT`), so tests whose file names a changed value are added
+    naming = _Naming(root)
+    if new_src:
+        # tests that find modules by walking the package (pkgutil, importlib) may pick the new one up
+        finders = {n for n in tests_of(covmap) if naming.mentions(
+            n.split("::", 1)[0], {"walk_packages", "iter_modules", "import_module", "__import__", "pkgutil"})}
+        shared |= finders
+        shared_why.append(f"new source file(s) {', '.join(sorted(new_src)[:3])}: {len(finders)} test(s) that "
+                          f"discover modules")
+    if doc_only:
+        doc_readers = {n for n in tests_of(covmap) if dep.reaches(n, doc_only, "funcs")
+                       and naming.mentions(n.split("::", 1)[0], {"__doc__", "doctest", "getdoc"})}
+        shared |= doc_readers
+        shared_why.append(f"{len(doc_only)} function(s) with docstring/format-only edits: "
+                          f"{len(doc_readers)} test(s) that read docstrings")
+    for f in sorted(support_edits):
+        names, unnamed = _changed_top_names(_git(root, "show", f"{_BASE}:{f}"), _read(root, f))
+        stem = f.rsplit("/", 1)[-1][:-3]
+        if names is None or unnamed:   # unparsable, or a changed statement that binds no name: the module itself
+            names = (names or set()) | {stem if stem != "__init__" else f.rsplit("/", 2)[-2]}
+        if names:
+            hit = {n for n in tests_of(covmap) if naming.mentions(n.split("::", 1)[0], names)}
+            shared |= hit
+            shared_why.append(f"{f}: tests naming {', '.join(sorted(names)[:8])}")
+    if data_notes:
+        shared |= data_sel
+        shared_why.extend(data_notes)
+    if data_whole:   # test files whose collection read a changed file: run whole (new cases have no id yet)
+        extra = sorted(set(extra) | data_whole)
+        why["agent_tests"] = extra
+        shared = {n for n in shared if n.split("::", 1)[0] not in data_whole}
+        sel = [n for n in sel if n.split("::", 1)[0] not in data_whole]
+    if shared_why:
+        why["shared_test_code"] = shared_why
     _flush_file_names()
-    return sorted(set(sel)) + extra, why
+    return sorted(set(sel) | shared) + extra, why
+
+
+def _strip_docstrings(node):
+    """A copy of a definition without the docstrings of it and of the definitions inside it."""
+    node = copy.deepcopy(node)
+    for n in ast.walk(node):
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.body and \
+                isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant) and \
+                isinstance(n.body[0].value.value, str):
+            n.body = n.body[1:] or [ast.Pass()]
+    return node
+
+
+def _func_code(src: str) -> dict[tuple[str, int], tuple[int, str, str]]:
+    """{(qualified function name, n-th definition of that name): (first line incl. decorators, code without
+    docstrings, code with them)}; comments and formatting are not part of the syntax tree, so they never count. (v2.1)
+    A name defined more than once in a scope (property getter and setter, overloads, if/else branches, a method
+    defined again) keeps every definition."""
+    try:
+        tree = ast.parse(src)
+    except SyntaxError:
+        return {}
+    out: dict[tuple[str, int], tuple[int, str, str]] = {}
+    seen: collections.Counter = collections.Counter()
+
+    def walk(body, prefix):
+        for node in body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                start = min([d.lineno for d in node.decorator_list] + [node.lineno])
+                seen[prefix + node.name] += 1
+                out[(prefix + node.name, seen[prefix + node.name])] = (start, ast.dump(_strip_docstrings(node)),
+                                                                       ast.dump(node))
+            elif isinstance(node, ast.ClassDef):
+                walk(node.body, prefix + node.name + ".")
+            else:
+                for field in ("body", "orelse", "finalbody"):
+                    sub = getattr(node, field, None)
+                    if isinstance(sub, list):
+                        walk(sub, prefix)
+                for hnd in getattr(node, "handlers", None) or []:
+                    walk(hnd.body, prefix)
+    walk(tree.body, "")
+    return out
+
+
+def _docstring_only_edits(root: str, funcs: set[tuple[str, int]]) -> tuple[set, set]:
+    """The edited functions whose code is unchanged apart from docstrings, comments and formatting: (those whose
+    docstrings changed, those where only comments or formatting did)."""
+    doc, fmt = set(), set()
+    for f in {f for f, _ in funcs}:
+        old, new = _func_code(_git(root, "show", f"{_BASE}:{f}")), _func_code(_read(root, f))
+        by_start = {v[0]: (key, v) for key, v in old.items()}
+        n_old = collections.Counter(q for q, _ in old)
+        n_new = collections.Counter(q for q, _ in new)
+        for g, ln in funcs:
+            if g == f and ln in by_start:
+                key, (_, code, full) = by_start[ln]
+                # a name defined a different number of times (a definition added or removed: the later one wins) is
+                # never a docstring/format-only edit; otherwise each definition is compared with its counterpart
+                if n_old[key[0]] == n_new[key[0]] and key in new and new[key][1] == code:
+                    (fmt if new[key][2] == full else doc).add((g, ln))
+    return doc, fmt
+
+
+def _read(root: str, path: str) -> str:
+    try:
+        return open(os.path.join(root, path), encoding="utf-8").read()
+    except OSError:
+        return ""
+
+
+class _Naming:
+    """Whether a test file names any of some identifiers (whole words), with file contents cached."""
+
+    def __init__(self, root: str):
+        self.root, self.src = root, {}
+
+    def mentions(self, test_file: str, names: set[str]) -> bool:
+        if test_file not in self.src:
+            self.src[test_file] = _read(self.root, test_file)
+        return any(re.search(rf"\b{re.escape(n)}\b", self.src[test_file]) for n in names)
+
+
+def _bound_names(node) -> set[str]:
+    """Names a top-level statement binds (definitions, assignment targets, imports, also inside if/try blocks)."""
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+        return {node.name}
+    out: set[str] = set()
+    for x in ast.walk(node):
+        if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store):
+            out.add(x.id)
+        elif isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            out.add(x.name)
+        elif isinstance(x, (ast.Import, ast.ImportFrom)):
+            out.update((a.asname or a.name).split(".")[0] for a in x.names)
+    return out
+
+
+def _refs(node) -> set[str]:
+    """Names a definition uses, parameters included (a fixture requests another fixture by parameter name)."""
+    return {x.id for x in ast.walk(node) if isinstance(x, ast.Name)} | \
+        {x.attr for x in ast.walk(node) if isinstance(x, ast.Attribute)} | \
+        {x.arg for x in ast.walk(node) if isinstance(x, ast.arg)}
+
+
+def _change_closure(tree, changed: set[str]) -> set[str]:
+    """`changed` plus the module's own top-level definitions that refer to a changed name, transitively (a helper
+    calling a changed helper, a fixture calling either)."""
+    refs: dict[str, set[str]] = {}
+    for node in tree.body:
+        r = _refs(node)
+        for b in _bound_names(node):
+            refs.setdefault(b, set()).update(r)
+    out, grew = set(changed), True
+    while grew:
+        grew = False
+        for b, r in refs.items():
+            if b not in out and r & out:
+                out.add(b)
+                grew = True
+    return out
+
+
+def _changed_top_names(old_src: str, new_src: str) -> tuple[set[str] | None, bool]:
+    """(top-level names whose binding statements changed or disappeared, with the module's own definitions that refer
+    to them; whether a changed statement binds no name at all, e.g. a registration call). (None, True) if either
+    version does not parse."""
+    def index(src):
+        tree = ast.parse(src)
+        by_name: dict[str, list[str]] = {}
+        unnamed: list[str] = []
+        for node in tree.body:
+            if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
+                continue   # a docstring
+            names = _bound_names(node)
+            for n in names:
+                by_name.setdefault(n, []).append(ast.dump(node))
+            if not names:
+                unnamed.append(ast.dump(node))
+        return tree, by_name, unnamed
+    try:
+        (_, o, ou), (nt, n, nu) = index(old_src), index(new_src)
+    except (SyntaxError, ValueError):
+        return None, True
+    changed = {k for k, v in o.items() if n.get(k) != v}
+    # an import binding is only a means: the definitions using it count (closure), not every test naming `os`
+    only_imports = {k for k, v in {**o, **n}.items()
+                    if all(d.startswith(("Import(", "ImportFrom(")) for d in o.get(k, []) + n.get(k, []))}
+    return _change_closure(nt, changed) - only_imports, sorted(ou) != sorted(nu)
+
+
+def _flat_statements(body) -> tuple[list, list]:
+    """The statements of a module with if/try/with blocks opened up (a fixture defined under `if sys.version_info`
+    is compared like any other), and the blocks' own conditions as (description, statements inside the block)."""
+    stmts, guards = [], []
+    for node in body:
+        if isinstance(node, (ast.If, ast.While)):
+            g = type(node).__name__ + ":" + ast.dump(node.test)
+        elif isinstance(node, ast.Try) or type(node).__name__ == "TryStar":
+            g = "Try:" + ",".join(ast.dump(h.type) if h.type else "*" for h in node.handlers)
+        elif isinstance(node, (ast.With, ast.AsyncWith)):
+            g = "With:" + ",".join(ast.dump(it) for it in node.items)
+        else:
+            stmts.append(node)
+            continue
+        inner, inner_guards = [], []
+        for field in ("body", "orelse", "finalbody"):
+            sub = getattr(node, field, None)
+            if isinstance(sub, list):
+                s2, g2 = _flat_statements(sub)
+                inner += s2
+                inner_guards += g2
+        for hnd in getattr(node, "handlers", None) or []:
+            s2, g2 = _flat_statements(hnd.body)
+            inner += s2
+            inner_guards += g2
+        stmts += inner
+        guards.append((g, inner + [x for gg in inner_guards for x in gg[1]]))
+        guards += inner_guards
+    return stmts, guards
+
+
+_PURE_CALLS = ("pytest.", "os.environ.get", "os.getenv", "os.path.", "Version", "version.parse", "parse_version",
+               "packaging.version.", "Path", "pathlib.Path", "importlib.util.find_spec", "str", "int", "float", "bool",
+               "tuple", "list", "dict", "set", "frozenset", "len", "sorted", "shutil.which", "sys.platform.startswith")
+
+
+def _inert(expr) -> bool:
+    """An expression without side effects worth tracking: literals, names, attribute and item access, operators, and
+    calls of a few pure constructors (pytest.mark.skipif(...), pytest.param(...), Version(...), os.environ.get(...))."""
+    for sub in ast.walk(expr):
+        if isinstance(sub, ast.Call):
+            try:
+                name = ast.unparse(sub.func)
+            except Exception:  # noqa: BLE001
+                return False
+            if not any(name == p or (p.endswith(".") and name.startswith(p)) for p in _PURE_CALLS):
+                return False
+        elif isinstance(sub, (ast.Lambda, ast.NamedExpr, ast.Await, ast.Yield, ast.YieldFrom)):
+            return False
+    return True
+
+
+def _new_definition(node, old_names: set[str], old_imported: set[str] = frozenset()) -> bool:
+    """A statement that only defines something new: binds at least one name the base did not bind (none of them
+    special to pytest) from inert expressions (`requires_x = pytest.mark.skipif(not HAS_X, reason=...)`)."""
+    if isinstance(node, ast.Pass) or (isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant)):
+        return True
+    if isinstance(node, (ast.Import, ast.ImportFrom)):
+        # an added import changes nothing existing, unless it rebinds a name that was something else
+        return not _bound_names(node) & (old_names - old_imported)
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+        names = _bound_names(node)
+        return bool(names) and not names & old_names and not any(n.startswith(("pytest_", "collect_ignore"))
+                                                                  for n in names)
+    if isinstance(node, (ast.Assign, ast.AnnAssign)) and node.value is not None:
+        names = _bound_names(node)
+        return bool(names) and not names & old_names and \
+            not any(n.startswith(("pytest_", "collect_ignore")) for n in names) and _inert(node.value) and \
+            all(isinstance(t, (ast.Name, ast.Tuple, ast.List)) for t in (node.targets if isinstance(node, ast.Assign)
+                                                                        else [node.target]))
+    return False
+
+
+def _test_code_changes(root: str, path: str) -> tuple[set[str], set[str], bool, set[str]]:
+    """What an edit to shared test code (a conftest.py or a helper module) changes, by comparing its top-level
+    definitions in the base and the working tree (blocks such as `if sys.version_info ...:` opened up): (changed
+    fixtures, changed other functions/classes, whether other module-level code or a block condition changed, names
+    whose import was removed). New definitions and added imports change nothing existing (tests using them were edited
+    and run anyway: loguru added two helpers to its conftest); a removed import changes the definitions that use it."""
+    def parse(src: str):
+        try:
+            tree = ast.parse(src)
+        except SyntaxError:
+            return None
+        stmts, guards = _flat_statements(tree.body)
+        defs: dict[str, tuple[str, bool]] = {}
+        # a block is identified by its condition and what it guards (pvlib has several `try: ... except KeyError:`)
+        # (definitions inside count by name, not body: an edited fixture under `if sys.version_info` is compared as
+        # a fixture, below, and leaves its block unchanged)
+        def ident(x):
+            if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                return "def:" + x.name
+            return ast.dump(x)
+        other: list = [(g + "|" + "|".join(ident(x) for x in inner), inner) for g, inner in guards]
+        imports: dict[str, set[str]] = {}
+        for node in stmts:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                fixture = any("fixture" in ast.unparse(d) for d in getattr(node, "decorator_list", []))
+                name = node.name
+                for d in getattr(node, "decorator_list", []):
+                    if isinstance(d, ast.Call):
+                        for kw in d.keywords:
+                            if kw.arg == "name" and isinstance(kw.value, ast.Constant):
+                                name = kw.value.value
+                hook = name.startswith("pytest_")  # hooks act on every test
+                dump = ast.dump(_strip_docstrings(node))
+                defs[name] = (dump, fixture and not hook)
+                if hook:
+                    other.append((dump, [node]))
+            elif isinstance(node, (ast.Import, ast.ImportFrom)):
+                imports[ast.dump(node)] = {(a.asname or a.name).split(".")[0] for a in node.names}
+            elif isinstance(node, ast.Pass):
+                continue
+            elif not (isinstance(node, ast.Expr) and isinstance(getattr(node, "value", None), ast.Constant)):
+                other.append((ast.dump(node), [node]))   # module-level statements (docstrings aside)
+        names = {n for node in stmts for n in _bound_names(node)}
+        return defs, other, imports, names
+    old_src = _git(root, "show", f"{_BASE}:{path}")
+    new_src = _read(root, path)
+    old, new = parse(old_src) if old_src else None, parse(new_src) if new_src else None
+    if old is None or new is None:   # a new, deleted or unparsable file: assume it affects everything below it
+        return set(), set(), True, set()
+    (od, oo, oi, onames), (nd, no, ni, _) = old, new
+    fixtures = {n for n, (dump, fx) in od.items() if fx and nd.get(n, (None,))[0] != dump}
+    helpers = {n for n, (dump, fx) in od.items() if not fx and nd.get(n, (None,))[0] != dump}
+    # module-level code: a removed or changed statement (or block condition) counts; an added one only if it does more
+    # than define something new (pvlib adds `requires_ecmwf_credentials = pytest.mark.skipif(...)` blocks)
+    old_dumps = collections.Counter(d for d, _ in oo)
+    new_dumps = collections.Counter(d for d, _ in no)
+    removed_other = old_dumps - new_dumps
+    surplus = new_dumps - old_dumps
+    added_other = []
+    for d, inner in no:   # only the surplus copies of a statement are new
+        if surplus[d] > 0:
+            surplus[d] -= 1
+            added_other.append((d, inner))
+    imported = set().union(*oi.values()) if oi else set()
+    module_level = bool(removed_other) or any(not all(_new_definition(x, onames, imported) for x in inner)
+                                              for _, inner in added_other)
+    still = set().union(*ni.values()) if ni else set()
+    removed = {n for d in set(oi) - set(ni) for n in oi[d]} - still
+    return fixtures, helpers, module_level, removed
+
+
+def _shared_test_code_tests(root: str, covmap: dict, touched: list[str], test_files: set[str]) -> tuple[set, list]:
+    """Tests reached by edits to shared test code (a conftest.py, or a helper module in a test directory that is not a
+    test module itself). A changed fixture: the tests that used it (fixture records are keyed
+    "<conftest dir>::<name>@..."). A changed helper function or class: tests whose test file names it, and users of
+    fixtures in the same file that name it. Other module-level changes (settings, hooks): every test below the
+    directory. New definitions change nothing."""
+    nodes = list(tests_of(covmap))
+    out: set[str] = set()
+    why: list[str] = []
+    file_src: dict[str, str] = {}
+
+    def mentions(test_file: str, names: set[str]) -> bool:
+        if test_file not in file_src:
+            try:
+                file_src[test_file] = open(os.path.join(root, test_file), encoding="utf-8").read()
+            except OSError:
+                file_src[test_file] = ""
+        return any(re.search(rf"\b{re.escape(n)}\b", file_src[test_file]) for n in names)
+
+    for t in touched:
+        if not t.endswith(".py"):
+            continue
+        base = t.rsplit("/", 1)[-1]
+        if base != "conftest.py" and (t in test_files or base.startswith("test_") or base.endswith("_test.py")):
+            continue   # a test module: runs itself
+        d = t.rsplit("/", 1)[0] if "/" in t else ""
+        below = [n for n in nodes if not d or n.startswith(d + "/")]
+        fixtures, helpers, module_level, removed = _test_code_changes(root, t)
+        if module_level:
+            out.update(below)
+            why.append(f"{t}: every test below {d or 'the root'}")
+            continue
+        if helpers or fixtures or removed:
+            # definitions of this file that use a changed one or a removed import, transitively, are changed in effect
+            # (a fixture calling a helper that calls the edited helper)
+            try:
+                stmts, _ = _flat_statements(ast.parse(_read(root, t)).body)
+            except (SyntaxError, ValueError):
+                out.update(below)
+                continue
+            is_fx = {node.name: any("fixture" in ast.unparse(x) for x in node.decorator_list) for node in stmts
+                     if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))}
+            seeds = fixtures | helpers | removed
+            for name in _change_closure(types.SimpleNamespace(body=stmts), seeds) - seeds:
+                (fixtures if is_fx.get(name) else helpers).add(name)
+        if fixtures and base == "conftest.py":
+            prefixes = tuple(f"{d}::{x}@" for x in fixtures)
+            users = {n for n in below if any(k.startswith(prefixes) for k in covmap[n].get("fx", []))}
+            # a map recorded before every used fixture was kept has no keys for fixtures that ran no package code:
+            # then the tests whose file names the fixture
+            unknown = {x for x in fixtures
+                       if not any(k.startswith(f"{d}::{x}@") for n in below for k in covmap[n].get("fx", []))}
+            if unknown:
+                users |= {n for n in below if mentions(n.split("::", 1)[0], unknown)}
+            out.update(users)
+            why.append(f"{t}: tests using fixture(s) {', '.join(sorted(fixtures))}")
+        if helpers:
+            out.update(n for n in below if mentions(n.split("::", 1)[0], helpers))
+            why.append(f"{t}: tests naming {', '.join(sorted(helpers))}")
+    return out, why
 
 
 # --------------------------------------------------------------------------- interception
@@ -613,21 +1506,47 @@ def _broad_targets(seg: str) -> list[str] | None:
         # directories and whole test files; explicit test ids (file::test) are the agent's own choice
         return "::" not in t and not t.startswith(("2>", ">", "|")) and t != "2>&1"
 
-    if "pytest" in " ".join(toks[:4]):
-        i = next(i for i, t in enumerate(toks) if "pytest" in t)
+    # the program the segment runs: past VAR=value assignments and wrappers (timeout 600, env, uv run, ...). It must be
+    # pytest itself (pytest, .../bin/pytest, python -m pytest); a path that merely contains "pytest" is not
+    # (`git -C .../pytest diff --stat` once gave the targets "diff" and "status")
+    k = 0
+    while k < len(toks):
+        t = toks[k]
+        if re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", t) or t in ("env", "time", "nice", "caffeinate", "command"):
+            k += 1
+        elif t in ("timeout", "gtimeout") and k + 1 < len(toks):
+            k += 2
+        elif t in ("uv", "poetry", "pdm", "hatch", "conda") and k + 1 < len(toks) and toks[k + 1] == "run":
+            k += 2
+        else:
+            break
+    start = None
+    if k < len(toks):
+        prog = os.path.basename(toks[k])
+        if prog in ("pytest", "py.test"):
+            start = k
+        elif (prog.startswith("python") and k + 2 < len(toks) and toks[k + 1] == "-m"
+              and toks[k + 2] in ("pytest", "py.test")):
+            start = k + 1
+    if start is not None:
+        i = start + 1 if toks[start] == "-m" else start
         rest = toks[i + 1:]
         targets, skip = [], False
         for t in rest:
             if skip:
                 skip = False
                 continue
+            if t in (">", ">>", "<", "&>", "|", "|&") or t.startswith((">", "1>", "2>", "&>", "<", "|")):
+                break  # a redirection or pipe: what follows is not a test target
+            if any(c in t for c in "$`*?{}~"):
+                return None  # left for the shell to expand: not rewritten, the agent's command runs as written
             if t in ("-k", "--deselect", "-m"):
                 return None  # filtered runs are already narrow
             if t in ("-p", "-c", "--ignore", "-n", "--tb", "--maxfail", "-o", "--junitxml", "-W", "--rootdir",
                      "--durations", "--timeout"):
                 skip = True
                 continue
-            if t.startswith("-") or t.startswith(("2>", ">", "|")) or t == "2>&1":
+            if t.startswith("-"):
                 continue
             targets.append(t)
         return targets if all(dir_like(t) for t in targets) else None
@@ -725,6 +1644,17 @@ def pytest_runtest_logreport(report):
 def pytest_collectreport(report):
     if report.failed:
         _res[report.nodeid] = False
+def pytest_collection_modifyitems(config, items):
+    path = os.environ.get("DC_SELECT")
+    if not path:
+        return
+    want = set(open(path, encoding="utf-8").read().splitlines())
+    keep = [i for i in items if i.nodeid in want or i.nodeid.split("::")[0] in want]
+    kept = {id(i) for i in keep}
+    gone = [i for i in items if id(i) not in kept]
+    if gone:
+        config.hook.pytest_deselected(items=gone)
+    items[:] = keep
 def pytest_sessionfinish(session, exitstatus):
     json.dump(_res, open(os.environ["DC_OUTCOMES"], "w"))
 '''
@@ -741,14 +1671,20 @@ def _pytest(root: str, python: str, args: list[str], argfile_name: str) -> tuple
         os.remove(out)
     cmd = [python, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "dc_outcomes", "--tb=short", "--no-header",
            "-rN", "--continue-on-collection-errors"]
-    if len(args) > 200:
+    env = dict(os.environ)
+    env.pop("DC_SELECT", None)
+    if any("::" in a for a in args):
+        # selected test ids go in a file the outcome plugin reads, with pytest given only the test files. pytest
+        # before 8.2 has no @argfile (it took "@file" for a path, ran nothing and exited 4), and one id pytest cannot
+        # find (a parametrized id the agent's edit renamed) stops pytest from running any of them (exit 4)
         argfile = os.path.join(d, argfile_name)
+        ids = [a for a in args if not a.startswith("-")]
         with open(argfile, "w", encoding="utf-8") as fh:
-            fh.write("\n".join(args))
-        cmd.append(f"@{argfile}")
+            fh.write("\n".join(ids))
+        env["DC_SELECT"] = argfile
+        cmd += [a for a in args if a.startswith("-")] + sorted({a.split("::", 1)[0] for a in ids})
     else:
         cmd += args
-    env = dict(os.environ)
     env["PYTHONPATH"] = d + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
     env["DC_OUTCOMES"] = out
     r = subprocess.run(cmd, cwd=root, capture_output=True, text=True, env=env)
@@ -756,7 +1692,11 @@ def _pytest(root: str, python: str, args: list[str], argfile_name: str) -> tuple
         res = json.load(open(out))
     except (OSError, ValueError):
         res = {}
-    return res, r.stdout
+    _pytest.returncode = r.returncode
+    return res, r.stdout + (("\n" + r.stderr) if r.stderr.strip() else "")
+
+
+_pytest.returncode = 0
 
 
 def _collect(root: str, python: str, targets: list[str]) -> list[str] | None:
@@ -773,7 +1713,7 @@ def _subclasses(root: str, files: list[str]) -> dict[str, set[str]]:
     bases: dict[str, set[str]] = {}
     for f in files:
         try:
-            tree = ast.parse(_git(root, "show", f"HEAD:{f}"))
+            tree = ast.parse(_git(root, "show", f"{_BASE}:{f}"))
         except SyntaxError:
             continue
         for node in ast.walk(tree):
@@ -798,12 +1738,18 @@ def _subclasses(root: str, files: list[str]) -> dict[str, set[str]]:
 def impact_report(root: str, covmap: dict, why: dict, selected: list[str] | None, max_items: int = 6) -> list[str]:
     """What the change affects, for the agent: edited functions, import-time values that changed (and the classes
     that inherit a changed class attribute), and which tests depend on it. Empty if there is nothing to say."""
+    base, _ = map_base(root, covmap)
+    with _measured_from(base or "HEAD"):
+        return _impact_report(root, covmap, why, selected, max_items)
+
+
+def _impact_report(root: str, covmap: dict, why: dict, selected: list[str] | None, max_items: int = 6) -> list[str]:
     lines: list[str] = []
     funcs = [tuple(x) for x in why.get("changed_functions", [])]
     if funcs:
         names = []
         for f, ln in funcs[:max_items]:
-            units, _ = _units(f, _git(root, "show", f"HEAD:{f}"))
+            units, _ = _units(f, _git(root, "show", f"{_BASE}:{f}"))
             nm = next((u[0] for u in units if u[1] == ln), f"{f}:{ln}")
             names.append(f"{nm} ({f})")
         more = f" and {len(funcs) - max_items} more" if len(funcs) > max_items else ""
@@ -850,14 +1796,20 @@ def _report_enabled(root: str) -> bool:
         return True
 
 
-def run_selected(root: str, python: str, targets: list[str] | None = None, maxfail: int | None = None) -> str:
+def run_selected(root: str, python: str, targets: list[str] | None = None, maxfail: int | None = None,
+                 force_full: bool = False) -> str:
     """Run what the agent asked for (targets: directories relative to the repository root; [] = the default suite),
-    restricted to the tests the change can affect. Tests the coverage map does not know always run."""
+    restricted to the tests the change can affect. Tests the coverage map does not know always run.
+    force_full: run everything in scope (the full-suite check the agent study compares against), reported the same
+    way."""
     targets = targets or []
     covmap = _asset(root, "covmap.json") or {}
     base_fail = set(_asset(root, "base_failures.json") or [])
     t0 = time.time()
-    sel, why = selection(root, covmap, python) if covmap else (None, {"reason": "no coverage map"})
+    if force_full:
+        sel, why = None, {"reason": "the full suite (check when the agent finishes)"}
+    else:
+        sel, why = selection(root, covmap, python) if covmap else (None, {"reason": "no coverage map"})
     where = " ".join(targets) if targets else "the test suite"
     collected = _collect(root, python, targets) if sel is not None else None
     if sel is not None and collected is None:
@@ -878,6 +1830,17 @@ def run_selected(root: str, python: str, targets: list[str] | None = None, maxfa
                     "none of them can change outcome; nothing to run.")
         res, stdout = _pytest(root, python, ([f"--maxfail={maxfail}"] if maxfail else []) + run, "impact-args.txt")
     secs = time.time() - t0
+    rc = _pytest.returncode
+    if not res or rc in (2, 3, 4) and not any(res.values()):
+        # pytest ran none of the tests: it was interrupted, could not load (a broken conftest, plugin or pytest
+        # itself) or was given a path that does not exist. Never report that as "no new failures".
+        lines = stdout.strip().splitlines()
+        errs = [l for l in lines if re.match(r"\s*(E\s|ERROR|error:|ImportError|ModuleNotFoundError|INTERNALERROR)",
+                                            l)][:15]
+        tail = "\n".join((errs + ["..."] if errs else []) + lines[-30:])
+        _log_run(root, 0, n_scope, secs, ["<pytest did not run>"], why)
+        return (f"[Proviso] pytest did not run the tests in {where} (exit code {rc}); no test result was produced, "
+                "so nothing is known about whether your change broke anything. pytest's output:\n" + tail)
     failing = sorted(n for n, ok in res.items() if not ok)
     new = [n for n in failing if n not in base_fail and n.split("::")[0] not in base_fail]
     old = [n for n in failing if n not in new]
@@ -896,7 +1859,10 @@ def run_selected(root: str, python: str, targets: list[str] | None = None, maxfa
         pass
     if new:
         lines.append(f"NEW failures ({len(new)}), not failing before your change:")
-        lines += [f"  - {n}" for n in new[:15]]
+        lines += [f"  - {n or '(the test session itself: a conftest.py, plugin or pytest configuration failed to load)'}"
+                  for n in new[:15]]
+        if "" in new:
+            lines.append("pytest's output:\n" + "\n".join(stdout.strip().splitlines()[-30:]))
         details = _failure_details(stdout, new)
         if details:
             lines.append(details)
@@ -927,6 +1893,48 @@ def _failure_details(out: str, new: list[str]) -> str:
     if cur and buf:
         keep.append("\n".join(buf[:25]))
     return "\n".join(keep[:5])[:6000]
+
+
+GATE_MAX_BLOCKS = 2
+GATE_HEAD = ("Before you finish, the project's tests were run to check that your changes did not break anything "
+             "that worked before. Fix the new failures below (or, if a test's expectation is now wrong, explain why), "
+             "then finish.\n\n")
+
+
+def gate(payload: dict[str, Any], root: str, cfg: dict[str, Any]) -> dict[str, Any]:
+    """The check when the agent finishes (Claude Code Stop hook). cfg["gate"]: "full" runs the whole suite,
+    "proviso" only the tests the change can affect, anywhere in the project. New failures (not failing at the base)
+    block the stop and go back to the agent, at most GATE_MAX_BLOCKS times; anything else lets it finish."""
+    from .proviso import load_state, log_event, save_state
+    mode = cfg.get("gate")
+    if mode not in ("full", "proviso"):
+        mode = os.environ.get("DC_GATE", "")
+        if mode not in ("full", "proviso"):
+            return {}
+        # the settings file was not found where the check looked: say so, and check anyway (with no dependency map
+        # Proviso's selection falls back to the full suite, so the check stays safe)
+        log_event(root, {"event": "gate_settings_missing", "mode": mode, "root": root,
+                         "cwd": str(payload.get("cwd") or ""),
+                         "state_dir": os.path.isdir(os.path.join(root, STATE_DIR))})
+    st = load_state(root)
+    blocks = int(st.get("gate_blocks", 0))
+    dirty = [l for l in _git(root, "status", "--porcelain").splitlines() if ".dc-engine" not in l]
+    if not dirty:
+        log_event(root, {"event": "gate", "mode": mode, "result": "no-change", "secs": 0})
+        return {}
+    if blocks >= GATE_MAX_BLOCKS:
+        log_event(root, {"event": "gate", "mode": mode, "result": "block-limit", "secs": 0})
+        return {}
+    t0 = time.time()
+    text = run_selected(root, cfg.get("python") or sys.executable, [], None, force_full=(mode == "full"))
+    secs = round(time.time() - t0, 1)
+    failed = "NEW failures" in text or "did not run the tests" in text
+    log_event(root, {"event": "gate", "mode": mode, "result": "block" if failed else "pass", "secs": secs})
+    if not failed:
+        return {}
+    st["gate_blocks"] = blocks + 1
+    save_state(root, st)
+    return {"decision": "block", "reason": GATE_HEAD + text}
 
 
 def _log_run(root, ran, total, secs, new, why):
@@ -1150,6 +2158,14 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     root = a.root or _git(os.getcwd(), "rev-parse", "--show-toplevel").strip() or os.getcwd()
     rel = [os.path.relpath(os.path.join(os.getcwd(), t), root) for t in a.targets]
+    if any(r.startswith("..") or not os.path.exists(os.path.join(root, r)) for r in rel):
+        # a target outside the project, or one that does not exist here: Proviso steps aside and pytest runs the
+        # agent's targets as written, so the agent sees pytest's own answer
+        cmd = [a.python or sys.executable, "-m", "pytest", *a.targets]
+        if a.maxfail:
+            cmd.insert(3, f"--maxfail={a.maxfail}")
+        sys.stdout.flush()
+        os.execv(cmd[0], cmd)
     rel = [t for t in rel if t != "."]
     text = run_selected(root, a.python, rel, a.maxfail)
     print(text)

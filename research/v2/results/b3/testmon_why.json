@@ -1,0 +1,817 @@
+{
+ "written": "2026-12-08T02:16Z",
+ "cases": {
+  "sphinx-doc__sphinx-10323::verified/20250112_ugaiforge": {
+   "broken": 2,
+   "universe": 1739,
+   "valuerts": {
+    "selected": 46,
+    "pct_tests": 2.65,
+    "missed": 1,
+    "changed_functions": 2,
+    "import_state_changed": 0,
+    "full": false
+   },
+   "testmon": {
+    "selected": 321,
+    "pct_tests": 18.46,
+    "missed": 1
+   },
+   "reused_a_build": {
+    "marked": 1,
+    "unmarked": 0,
+    "unmarked_detail": {}
+   },
+   "causes": {
+    "shared build, marked": 1,
+    "shared build, unmarked": 0,
+    "cross-file state": 0,
+    "name lookup": 0
+   },
+   "kinds": [
+    "function body"
+   ],
+   "changes": {
+    "sphinx/directives/code.py": [
+     "function body"
+    ]
+   }
+  },
+  "sphinx-doc__sphinx-10323::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20": {
+   "broken": 49,
+   "universe": 1739,
+   "valuerts": {
+    "selected": 49,
+    "pct_tests": 2.82,
+    "missed": 27,
+    "changed_functions": 2,
+    "import_state_changed": 0,
+    "full": false
+   },
+   "testmon": {
+    "selected": 1525,
+    "pct_tests": 87.69,
+    "missed": 0
+   },
+   "reused_a_build": {
+    "marked": 13,
+    "unmarked": 11,
+    "unmarked_detail": {
+     "test-root reuse": 11
+    }
+   },
+   "causes": {
+    "shared build, marked": 13,
+    "shared build, unmarked": 11,
+    "cross-file state": 0,
+    "name lookup": 3
+   },
+   "kinds": [
+    "function body",
+    "function or method added or removed"
+   ],
+   "changes": {
+    "conf.py": [
+     "outside the package (not imported by the tests)"
+    ],
+    "sphinx/directives/code.py": [
+     "function body",
+     "function or method added or removed",
+     "added LiteralIncludeReader.end_filter.prepend_filter",
+     "removed LiteralIncludeReader.prepend_filter"
+    ],
+    "test_literalinclude.py": [
+     "outside the package (not imported by the tests)"
+    ]
+   },
+   "testmon_link": {
+    "<module>@sphinx/directives/code.py": 27
+   },
+   "testmon_link_examples": {
+    "<module>@sphinx/directives/code.py": "tests/test_build_html.py::test_html5_output[includes.html-expect12]"
+   },
+   "testmon_blocks": {
+    "sphinx/directives/code.py": {
+     "blocks": 19,
+     "blocks_after": 19,
+     "invalidated": 3,
+     "module_block_changed": true
+    }
+   }
+  },
+  "sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano": {
+   "broken": 81,
+   "universe": 1747,
+   "valuerts": {
+    "selected": 350,
+    "pct_tests": 20.03,
+    "missed": 27,
+    "changed_functions": 45,
+    "import_state_changed": 0,
+    "full": false
+   },
+   "testmon": {
+    "selected": 597,
+    "pct_tests": 34.17,
+    "missed": 27
+   },
+   "reused_a_build": {
+    "marked": 27,
+    "unmarked": 0,
+    "unmarked_detail": {}
+   },
+   "causes": {
+    "shared build, marked": 27,
+    "shared build, unmarked": 0,
+    "cross-file state": 0,
+    "name lookup": 0
+   },
+   "kinds": [
+    "function body"
+   ],
+   "changes": {
+    "sphinx/transforms/post_transforms/code.py": [
+     "function body"
+    ],
+    "sphinx/writers/html.py": [
+     "function body"
+    ],
+    "sphinx/writers/html5.py": [
+     "function body"
+    ],
+    "sphinx/writers/latex.py": [
+     "function body"
+    ],
+    "sphinx/writers/manpage.py": [
+     "function body"
+    ],
+    "sphinx/writers/texinfo.py": [
+     "function body"
+    ],
+    "sphinx/writers/text.py": [
+     "function body"
+    ]
+   }
+  },
+  "sphinx-doc__sphinx-10449::verified/20240918_lingma-agent_lingma-swe-gpt-72b": {
+   "broken": 600,
+   "universe": 1746,
+   "valuerts": {
+    "selected": 126,
+    "pct_tests": 7.22,
+    "missed": 481,
+    "changed_functions": 2,
+    "import_state_changed": 0,
+    "full": false
+   },
+   "testmon": {
+    "selected": 843,
+    "pct_tests": 48.28,
+    "missed": 0
+   },
+   "reused_a_build": {
+    "marked": 177,
+    "unmarked": 292,
+    "unmarked_detail": {
+     "test-root reuse": 287,
+     "test_build_all partial reuse": 5
+    }
+   },
+   "causes": {
+    "shared build, marked": 0,
+    "shared build, unmarked": 0,
+    "cross-file state": 3,
+    "name lookup": 478
+   },
+   "kinds": [
+    "function body",
+    "signature",
+    "module fails on later import"
+   ],
+   "changes": {
+    "sphinx/ext/autodoc/__init__.py": [
+     "function body"
+    ],
+    "sphinx/ext/autodoc/typehints.py": [
+     "function body",
+     "module fails on later import",
+     "signature",
+     "signature augment_descriptions_with_types",
+     "augment_descriptions_with_types: Config not bound when the module is imported"
+    ]
+   },
+   "testmon_link": {
+    "<module>@sphinx/ext/autodoc/typehints.py": 430,
+    "<module>@sphinx/ext/autodoc/typehints.py + add_content@sphinx/ext/autodoc/__init__.py": 2,
+    "testmon's reason not recorded (its stored record holds only its own test file)": 49
+   },
+   "testmon_link_examples": {
+    "<module>@sphinx/ext/autodoc/typehints.py": "tests/test_api_translator.py::test_html_translator",
+    "<module>@sphinx/ext/autodoc/typehints.py + add_content@sphinx/ext/autodoc/__init__.py": "tests/test_ext_apidoc.py::test_multibyte_parameters",
+    "testmon's reason not recorded (its stored record holds only its own test file)": "tests/test_templating.py::test_autosummary_class_template_overloading"
+   },
+   "testmon_blocks": {
+    "sphinx/ext/autodoc/__init__.py": {
+     "blocks": 160,
+     "blocks_after": 160,
+     "invalidated": 1,
+     "module_block_changed": false
+    },
+    "sphinx/ext/autodoc/typehints.py": {
+     "blocks": 7,
+     "blocks_after": 7,
+     "invalidated": 2,
+     "module_block_changed": true
+    }
+   }
+  },
+  "sphinx-doc__sphinx-10449::verified/20241120_artemis_agent": {
+   "broken": 119,
+   "universe": 1746,
+   "valuerts": {
+    "selected": 199,
+    "pct_tests": 11.4,
+    "missed": 2,
+    "changed_functions": 1,
+    "import_state_changed": 0,
+    "full": false
+   },
+   "testmon": {
+    "selected": 482,
+    "pct_tests": 27.61,
+    "missed": 2
+   },
+   "reused_a_build": {
+    "marked": 2,
+    "unmarked": 0,
+    "unmarked_detail": {}
+   },
+   "causes": {
+    "shared build, marked": 2,
+    "shared build, unmarked": 0,
+    "cross-file state": 0,
+    "name lookup": 0
+   },
+   "kinds": [
+    "function body"
+   ],
+   "changes": {
+    "sphinx/ext/autodoc/__init__.py": [
+     "function body"
+    ]
+   }
+  },
+  "sphinx-doc__sphinx-10451::lite/20240723_marscode-agent-dev": {
+   "broken": 147,
+   "universe": 1747,
+   "valuerts": {
+    "selected": 184,
+    "pct_tests": 10.53,
+    "missed": 2,
+    "changed_functions": 1,
+    "import_state_changed": 0,
+    "full": false
+   },
+   "testmon": {
+    "selected": 467,
+    "pct_tests": 26.73,
+    "missed": 2
+   },
+   "reused_a_build": {
+    "marked": 2,
+    "unmarked": 0,
+    "unmarked_detail": {}
+   },
+   "causes": {
+    "shared build, marked": 2,
+    "shared build, unmarked": 0,
+    "cross-file state": 0,
+    "name lookup": 0
+   },
+   "kinds": [
+    "function body"
+   ],
+   "changes": {
+    "sphinx/ext/autodoc/__init__.py": [
+     "function body"
+    ]
+   }
+  },
+  "sphinx-doc__sphinx-10673::verified/20250110_blackboxai_agent_v1.1": {
+   "broken": 17,
+   "universe": 1803,
+   "valuerts": {
+    "selected": 814,
+    "pct_tests": 45.15,
+    "missed": 4,
+    "changed_functions": 6,
+    "import_state_changed": 3,
+    "full": false
+   },
+   "testmon": {
+    "selected": 1554,
+    "pct_tests": 86.19,
+    "missed": 0
+   },
+   "reused_a_build": {
+    "marked": 4,
+    "unmarked": 0,
+    "unmarked_detail": {}
+   },
+   "causes": {
+    "shared build, marked": 4,
+    "shared build, unmarked": 0,
+    "cross-file state": 0,
+    "name lookup": 0
+   },
+   "kinds": [
+    "function body",
+    "function or method added or removed",
+    "other"
+   ],
+   "changes": {
+    "sphinx/environment/__init__.py": [
+     "function body",
+     "function or method added or removed",
+     "added BuildEnvironment._get_special_page_doctree"
+    ],
+    "sphinx/environment/adapters/toctree.py": [
+     "function body",
+     "function or method added or removed",
+     "other",
+     "added create_special_page_toc",
+     "added get_special_page_title",
+     "added is_special_page",
+     "module-level statements"
+    ],
+    "sphinx/environment/collectors/toctree.py": [
+     "other",
+     "module-level statements"
+    ]
+   },
+   "testmon_link": {
+    "<module>@sphinx/environment/__init__.py + <module>@sphinx/environment/collectors/toctree.py": 4
+   },
+   "testmon_link_examples": {
+    "<module>@sphinx/environment/__init__.py + <module>@sphinx/environment/collectors/toctree.py": "tests/test_build_html.py::test_html5_output[index.html-expect142]"
+   },
+   "testmon_blocks": {
+    "sphinx/environment/__init__.py": {
+     "blocks": 32,
+     "blocks_after": 33,
+     "invalidated": 10,
+     "module_block_changed": true
+    },
+    "sphinx/environment/adapters/toctree.py": {
+     "blocks": 10,
+     "blocks_after": 13,
+     "invalidated": 10,
+     "module_block_changed": true
+    },
+    "sphinx/environment/collectors/toctree.py": {
+     "blocks": 18,
+     "blocks_after": 18,
+     "invalidated": 1,
+     "module_block_changed": true
+    }
+   }
+  },
+  "sphinx-doc__sphinx-10673::verified/20250410_cortexa": {
+   "broken": 279,
+   "universe": 1803,
+   "valuerts": {
+    "selected": 146,
+    "pct_tests": 8.1,
+    "missed": 244,
+    "changed_functions": 1,
+    "import_state_changed": 0,
+    "full": false
+   },
+   "testmon": {
+    "selected": 453,
+    "pct_tests": 25.12,
+    "missed": 248
+   },
+   "reused_a_build": {
+    "marked": 192,
+    "unmarked": 52,
+    "unmarked_detail": {
+     "test-root reuse": 51,
+     "directory first read under a shared_result key": 1
+    }
+   },
+   "causes": {
+    "shared build, marked": 192,
+    "shared build, unmarked": 52,
+    "cross-file state": 0,
+    "name lookup": 0
+   },
+   "kinds": [
+    "function body"
+   ],
+   "changes": {
+    "sphinx/directives/other.py": [
+     "function body"
+    ]
+   }
+  },
+  "sphinx-doc__sphinx-10673::verified/20251201_mini-v1.17.1_glm-4.6": {
+   "broken": 35,
+   "universe": 1803,
+   "valuerts": {
+    "selected": 199,
+    "pct_tests": 11.04,
+    "missed": 21,
+    "changed_functions": 2,
+    "import_state_changed": 0,
+    "full": false
+   },
+   "testmon": {
+    "selected": 507,
+    "pct_tests": 28.12,
+    "missed": 21
+   },
+   "reused_a_build": {
+    "marked": 21,
+    "unmarked": 0,
+    "unmarked_detail": {}
+   },
+   "causes": {
+    "shared build, marked": 21,
+    "shared build, unmarked": 0,
+    "cross-file state": 0,
+    "name lookup": 0
+   },
+   "kinds": [
+    "function body"
+   ],
+   "changes": {
+    "sphinx/directives/other.py": [
+     "function body"
+    ],
+    "sphinx/environment/adapters/toctree.py": [
+     "function body"
+    ]
+   }
+  },
+  "sphinx-doc__sphinx-10807::test/20240620_sweagent_claude3.5sonnet": {
+   "broken": 286,
+   "universe": 1803,
+   "valuerts": {
+    "selected": 150,
+    "pct_tests": 8.32,
+    "missed": 193,
+    "changed_functions": 2,
+    "import_state_changed": 3,
+    "full": false
+   },
+   "testmon": {
+    "selected": 888,
+    "pct_tests": 49.25,
+    "missed": 0
+   },
+   "reused_a_build": {
+    "marked": 177,
+    "unmarked": 16,
+    "unmarked_detail": {
+     "test_build_all partial reuse": 5,
+     "test-root reuse": 11
+    }
+   },
+   "causes": {
+    "shared build, marked": 177,
+    "shared build, unmarked": 16,
+    "cross-file state": 0,
+    "name lookup": 0
+   },
+   "kinds": [
+    "function body",
+    "function or method added or removed",
+    "class attribute"
+   ],
+   "changes": {
+    "sphinx/ext/autodoc/__init__.py": [
+     "class attribute",
+     "function body",
+     "function or method added or removed",
+     "added ModuleDocumenter.add_content",
+     "removed ModuleDocumenter.resolve_name",
+     "class attributes ModuleDocumenter"
+    ]
+   },
+   "testmon_link": {
+    "<module>@sphinx/ext/autodoc/__init__.py": 193
+   },
+   "testmon_link_examples": {
+    "<module>@sphinx/ext/autodoc/__init__.py": "tests/test_build.py::test_build_all[linkcheck]"
+   },
+   "testmon_blocks": {
+    "sphinx/ext/autodoc/__init__.py": {
+     "blocks": 160,
+     "blocks_after": 160,
+     "invalidated": 3,
+     "module_block_changed": true
+    }
+   }
+  },
+  "sphinx-doc__sphinx-10807::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022": {
+   "broken": 150,
+   "universe": 1803,
+   "valuerts": {
+    "selected": 207,
+    "pct_tests": 11.48,
+    "missed": 1,
+    "changed_functions": 1,
+    "import_state_changed": 1,
+    "full": false
+   },
+   "testmon": {
+    "selected": 1556,
+    "pct_tests": 86.3,
+    "missed": 0
+   },
+   "reused_a_build": {
+    "marked": 1,
+    "unmarked": 0,
+    "unmarked_detail": {}
+   },
+   "causes": {
+    "shared build, marked": 1,
+    "shared build, unmarked": 0,
+    "cross-file state": 0,
+    "name lookup": 0
+   },
+   "kinds": [
+    "function body",
+    "class attribute"
+   ],
+   "changes": {
+    "sphinx/domains/python.py": [
+     "class attribute",
+     "class attributes PyModule"
+    ],
+    "sphinx/ext/autodoc/__init__.py": [
+     "function body"
+    ]
+   },
+   "testmon_link": {
+    "<module>@sphinx/domains/python.py": 1
+   },
+   "testmon_link_examples": {
+    "<module>@sphinx/domains/python.py": "tests/test_build_html.py::test_html5_output[autodoc.html-expect28]"
+   },
+   "testmon_blocks": {
+    "sphinx/domains/python.py": {
+     "blocks": 61,
+     "blocks_after": 61,
+     "invalidated": 1,
+     "module_block_changed": true
+    },
+    "sphinx/ext/autodoc/__init__.py": {
+     "blocks": 160,
+     "blocks_after": 160,
+     "invalidated": 1,
+     "module_block_changed": false
+    }
+   }
+  },
+  "sphinx-doc__sphinx-11510::verified/20250822_mini-v1.9.1_glm-4.5": {
+   "broken": 225,
+   "universe": 2008,
+   "valuerts": {
+    "selected": 154,
+    "pct_tests": 7.67,
+    "missed": 198,
+    "changed_functions": 7,
+    "import_state_changed": 10,
+    "full": false
+   },
+   "testmon": {
+    "selected": 1682,
+    "pct_tests": 83.76,
+    "missed": 0
+   },
+   "reused_a_build": {
+    "marked": 185,
+    "unmarked": 12,
+    "unmarked_detail": {
+     "test-root reuse": 9,
+     "directory first read under a shared_result key": 3
+    }
+   },
+   "causes": {
+    "shared build, marked": 185,
+    "shared build, unmarked": 12,
+    "cross-file state": 0,
+    "name lookup": 1
+   },
+   "kinds": [
+    "function body",
+    "function or method added or removed",
+    "class attribute",
+    "other"
+   ],
+   "changes": {
+    "conf.py": [
+     "outside the package (not imported by the tests)"
+    ],
+    "my-extension.py": [
+     "outside the package (not imported by the tests)"
+    ],
+    "sphinx/directives/other.py": [
+     "class attribute",
+     "function body",
+     "function or method added or removed",
+     "other",
+     "added SeeAlso.run",
+     "class attributes HList",
+     "base classes or decorators SeeAlso",
+     "class attributes SeeAlso",
+     "class attributes TabularColumns"
+    ]
+   },
+   "testmon_link": {
+    "<module>@sphinx/directives/other.py + setup@sphinx/directives/other.py": 198
+   },
+   "testmon_link_examples": {
+    "<module>@sphinx/directives/other.py + setup@sphinx/directives/other.py": "tests/test_build_gettext.py::test_build_single_pot"
+   },
+   "testmon_blocks": {
+    "sphinx/directives/other.py": {
+     "blocks": 12,
+     "blocks_after": 13,
+     "invalidated": 10,
+     "module_block_changed": true
+    }
+   }
+  },
+  "sphinx-doc__sphinx-9591::verified/20250528_patchpilot_Co-PatcheR": {
+   "broken": 208,
+   "universe": 1649,
+   "valuerts": {
+    "selected": 19,
+    "pct_tests": 1.15,
+    "missed": 196,
+    "changed_functions": 1,
+    "import_state_changed": 0,
+    "full": false
+   },
+   "testmon": {
+    "selected": 185,
+    "pct_tests": 11.22,
+    "missed": 198
+   },
+   "reused_a_build": {
+    "marked": 178,
+    "unmarked": 16,
+    "unmarked_detail": {
+     "test_build_all partial reuse": 5,
+     "test-root reuse": 11
+    }
+   },
+   "causes": {
+    "shared build, marked": 178,
+    "shared build, unmarked": 16,
+    "cross-file state": 2,
+    "name lookup": 0
+   },
+   "kinds": [
+    "function body"
+   ],
+   "changes": {
+    "sphinx/domains/python.py": [
+     "function body"
+    ]
+   }
+  },
+  "sphinx-doc__sphinx-9591::verified/20250726_mini-v1.0.0_o3-2025-04-16": {
+   "broken": 24,
+   "universe": 1649,
+   "valuerts": {
+    "selected": 89,
+    "pct_tests": 5.4,
+    "missed": 1,
+    "changed_functions": 2,
+    "import_state_changed": 0,
+    "full": false
+   },
+   "testmon": {
+    "selected": 251,
+    "pct_tests": 15.22,
+    "missed": 1
+   },
+   "reused_a_build": {
+    "marked": 1,
+    "unmarked": 0,
+    "unmarked_detail": {}
+   },
+   "causes": {
+    "shared build, marked": 1,
+    "shared build, unmarked": 0,
+    "cross-file state": 0,
+    "name lookup": 0
+   },
+   "kinds": [
+    "function body"
+   ],
+   "changes": {
+    "sphinx/domains/python.py": [
+     "function body"
+    ]
+   }
+  },
+  "sphinx-doc__sphinx-9698::verified/20240918_lingma-agent_lingma-swe-gpt-7b": {
+   "broken": 209,
+   "universe": 1661,
+   "valuerts": {
+    "selected": 20,
+    "pct_tests": 1.2,
+    "missed": 196,
+    "changed_functions": 1,
+    "import_state_changed": 0,
+    "full": false
+   },
+   "testmon": {
+    "selected": 190,
+    "pct_tests": 11.44,
+    "missed": 198
+   },
+   "reused_a_build": {
+    "marked": 178,
+    "unmarked": 16,
+    "unmarked_detail": {
+     "test_build_all partial reuse": 5,
+     "test-root reuse": 11
+    }
+   },
+   "causes": {
+    "shared build, marked": 178,
+    "shared build, unmarked": 16,
+    "cross-file state": 2,
+    "name lookup": 0
+   },
+   "kinds": [
+    "function body"
+   ],
+   "changes": {
+    "sphinx/domains/python.py": [
+     "function body"
+    ]
+   }
+  },
+  "sphinx-doc__sphinx-9902::test/20240820_honeycomb": {
+   "broken": 163,
+   "universe": 1707,
+   "valuerts": {
+    "selected": 101,
+    "pct_tests": 5.92,
+    "missed": 121,
+    "changed_functions": 3,
+    "import_state_changed": 0,
+    "full": false
+   },
+   "testmon": {
+    "selected": 1443,
+    "pct_tests": 84.53,
+    "missed": 0
+   },
+   "reused_a_build": {
+    "marked": 121,
+    "unmarked": 0,
+    "unmarked_detail": {}
+   },
+   "causes": {
+    "shared build, marked": 121,
+    "shared build, unmarked": 0,
+    "cross-file state": 0,
+    "name lookup": 0
+   },
+   "kinds": [
+    "function body",
+    "signature"
+   ],
+   "changes": {
+    "sphinx/domains/python.py": [
+     "function body",
+     "signature",
+     "signature PythonDomain.find_obj",
+     "signature PythonDomain.resolve_xref"
+    ]
+   },
+   "testmon_link": {
+    "<module>@sphinx/domains/python.py": 121
+   },
+   "testmon_link_examples": {
+    "<module>@sphinx/domains/python.py": "tests/test_build_html.py::test_html5_output[genindex.html-expect156]"
+   },
+   "testmon_blocks": {
+    "sphinx/domains/python.py": {
+     "blocks": 64,
+     "blocks_after": 64,
+     "invalidated": 4,
+     "module_block_changed": true
+    }
+   }
+  }
+ }
+}

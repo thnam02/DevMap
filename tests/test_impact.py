@@ -107,6 +107,39 @@ class Selection(unittest.TestCase):
         self.edit("return w * h", "return w + h")
         self.assertEqual(self.sel()[0], ["t::area"])
 
+    # v2.1: edits that line numbers alone misplace (found on SWE-bench agent patches)
+    def test_lines_appended_after_a_blank_line_credit_the_method_above(self):
+        # git places the block after the blank line that ends area(): the lines next to the insertion point are
+        # that blank line and label's `def` (seaborn-3069)
+        self.edit("        return w * h\n\n", "        return w * h\n\n        w = h\n        h = w\n\n")
+        sel, why = self.sel()
+        self.assertIn("t::area", sel)
+
+    def test_second_definition_appended_to_a_class_replaces_the_method(self):
+        # a later `def area` in the class body replaces the original (flask-5014)
+        self.edit("\nclass Sub(Calc):", "    def area(self, w, h):\n        return 0\n\n\nclass Sub(Calc):")
+        self.assertIn("t::area", self.sel()[0])
+
+    def test_deleted_def_line_makes_its_body_part_of_the_method_above(self):
+        # deleting `def label(...)` leaves its body at the end of area() (pytest-11178)
+        self.edit("    def label(self, x):\n", "")
+        self.assertIn("t::area", self.sel()[0])
+
+    def test_pytest_configuration_change_runs_the_full_suite(self):
+        open(os.path.join(self.root, "pytest.ini"), "w").write("[pytest]\naddopts = --import-mode=prepend\n")
+        sel, why = self.sel()
+        self.assertIsNone(sel)
+        self.assertIn("pytest.ini", why["reason"])
+
+    def test_configuration_file_edit_outside_the_pytest_section_selects_nothing(self):
+        open(os.path.join(self.root, "setup.cfg"), "w").write("[metadata]\nname = pkg\n")
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "add", "."], cwd=self.root, check=True)
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "c"], cwd=self.root)
+        open(os.path.join(self.root, "setup.cfg"), "w").write("[metadata]\nname = pkg2\n")
+        self.assertEqual(self.sel()[0], [])
+        open(os.path.join(self.root, "setup.cfg"), "w").write("[metadata]\nname = pkg\n[tool:pytest]\naddopts = -x\n")
+        self.assertIsNone(self.sel()[0])
+
     def test_class_attribute_selects_its_readers_among_users_of_the_class(self):
         self.edit('MODE = "x"', 'MODE = "y"')
         sel, why = self.sel()
@@ -144,14 +177,193 @@ class Selection(unittest.TestCase):
         self.assertIsNone(sel)
         self.assertIn("no longer imports", why["reason"])
 
-    def test_new_source_file_falls_back_to_full_suite(self):
-        open(os.path.join(self.root, "pkg", "new.py"), "w").write("x = 1\n")
+    def test_new_source_file_nothing_imports_selects_nothing(self):
+        open(os.path.join(self.root, "pkg", "new.py"), "w").write("x = 1\n\ndef helper():\n    return 2\n")
         sel, why = self.sel()
-        self.assertIsNone(sel)
-        self.assertIn("new source file", why["reason"])
+        self.assertEqual(sel, [])
+        self.assertEqual(why["new_source_files"], ["pkg/new.py"])
+
+    def test_new_source_file_imported_by_the_package_selects_readers_of_what_it_changes(self):
+        # the new module registers itself into an existing table at import: readers of TABLE are affected
+        open(os.path.join(self.root, "pkg", "plugin.py"), "w").write(
+            "from pkg import calc\n\ncalc.TABLE['b'] = 2\n\ndef extra():\n    return 1\n")
+        open(os.path.join(self.root, "pkg", "__init__.py"), "w").write("from pkg import plugin\n")
+        sel, why = self.sel()
+        self.assertEqual(sel, ["t::helper"])
+
+    def test_new_source_file_selects_tests_that_discover_modules(self):
+        open(os.path.join(self.root, "tests", "test_calc.py"), "w").write(
+            "import pkgutil, pkg\n\ndef test_mode():\n    assert list(pkgutil.iter_modules(pkg.__path__))\n")
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qam", "t"], cwd=self.root)
+        open(os.path.join(self.root, "pkg", "new.py"), "w").write("x = 1\n")
+        self.assertEqual(self.sel()[0], ["tests/test_calc.py::test_mode"])
+
+    def test_annotation_only_mention_is_not_a_read(self):
+        # TABLE appears only in an annotation of area(): changing TABLE does not change what area() does
+        self.edit("def area(self, w, h):", "def area(self, w: TABLE, h):")
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qam", "a"], cwd=self.root)
+        self.edit('TABLE = {"a": 1}', 'TABLE = {"a": 2}')
+        self.assertEqual(self.sel()[0], ["t::helper"])
+
+    def test_deleted_module_selects_its_users_not_the_full_suite(self):
+        open(os.path.join(self.root, "pkg", "extra.py"), "w").write("def run():\n    return 1\n")
+        open(os.path.join(self.root, "tests", "test_extra.py"), "w").write(
+            "from pkg import extra\n\ndef test_run():\n    assert extra.run()\n")
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "add", "-A"], cwd=self.root)
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "e"], cwd=self.root)
+        self.cov["tests/test_extra.py::test_run"] = {"funcs": [["pkg/extra.py", 1]], "time": 1.0}
+        os.remove(os.path.join(self.root, "pkg", "extra.py"))
+        sel, why = self.sel()
+        self.assertEqual(sel, ["tests/test_extra.py::test_run"])
+        self.assertEqual(why["deleted_source_files"], ["pkg/extra.py"])
 
     def test_no_change_selects_nothing(self):
         self.assertEqual(self.sel()[0], [])
+
+
+class SharedTestCode(unittest.TestCase):
+    """Edits to test infrastructure (conftest.py fixtures, helper modules) reach the tests that use it."""
+
+    CONFTEST = textwrap.dedent('''\
+        import pytest
+
+        MARK = 1
+
+
+        @pytest.fixture
+        def db():
+            return {"rows": 1}
+
+
+        @pytest.fixture
+        def clock():
+            return 0
+    ''')
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="impact-fx-")
+        os.makedirs(os.path.join(self.root, "pkg"))
+        os.makedirs(os.path.join(self.root, "tests", "sub"))
+        open(os.path.join(self.root, "pkg", "__init__.py"), "w").write("def f():\n    return 1\n")
+        open(os.path.join(self.root, "tests", "conftest.py"), "w").write(self.CONFTEST)
+        open(os.path.join(self.root, "tests", "helpers.py"), "w").write("def make():\n    return 1\n")
+        for name in ("test_a.py", "test_b.py", "sub/test_c.py"):
+            open(os.path.join(self.root, "tests", name), "w").write("def test_x():\n    pass\n")
+        g = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=self.root,
+                                      capture_output=True)
+        g("init", "-q"); g("add", "-A"); g("commit", "-qm", "b")
+        fx = lambda name, node: f"tests::{name}@{node}[0]"
+        self.cov = {"tests/test_a.py::test_x": {"funcs": [["pkg/__init__.py", 1]], "fx": [fx("db", "tests/test_a.py::test_x")]},
+                    "tests/test_b.py::test_x": {"funcs": [["pkg/__init__.py", 1]], "fx": [fx("clock", "tests/test_b.py::test_x")]},
+                    "tests/sub/test_c.py::test_x": {"funcs": [["pkg/__init__.py", 1]], "fx": []},
+                    "__fixtures__": {fx("db", "tests/test_a.py::test_x"): {"funcs": [], "classes": [], "always": False},
+                                     fx("clock", "tests/test_b.py::test_x"): {"funcs": [], "classes": [], "always": False}}}
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def edit(self, rel, old, new):
+        p = os.path.join(self.root, rel)
+        text = open(p).read()
+        assert old in text
+        open(p, "w").write(text.replace(old, new))
+
+    def files(self):
+        sel, _ = I.selection(self.root, self.cov, sys.executable)
+        return sorted({n.split("::", 1)[0] for n in sel})
+
+    def test_fixture_edit_selects_tests_using_the_fixture(self):
+        self.edit("tests/conftest.py", 'return {"rows": 1}', 'return {"rows": 2}')
+        self.assertEqual(self.files(), ["tests/conftest.py", "tests/test_a.py"])
+
+    def test_module_level_conftest_edit_selects_every_test_below_it(self):
+        self.edit("tests/conftest.py", "MARK = 1", "MARK = 2")
+        self.assertEqual(self.files(), ["tests/conftest.py", "tests/sub/test_c.py", "tests/test_a.py", "tests/test_b.py"])
+
+    def test_helper_function_edit_selects_tests_naming_it(self):
+        open(os.path.join(self.root, "tests", "test_a.py"), "w").write(
+            "from tests.helpers import make\n\ndef test_x():\n    assert make()\n")
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qam", "u"], cwd=self.root)
+        self.edit("tests/helpers.py", "return 1", "return 2")
+        self.assertEqual(self.files(), ["tests/helpers.py", "tests/test_a.py"])
+
+    def test_module_level_helper_edit_selects_every_test_below_it(self):
+        # a statement with a side effect (not a new definition)
+        self.edit("tests/helpers.py", "def make():", "import sys\nsys.path.insert(0, 'x')\n\n\ndef make():")
+        self.assertEqual(self.files(), ["tests/helpers.py", "tests/sub/test_c.py", "tests/test_a.py", "tests/test_b.py"])
+
+    def test_new_skip_marker_in_conftest_selects_nothing_more(self):
+        # pvlib adds `requires_x = pytest.mark.skipif(...)` (in try blocks) for new tests; existing tests cannot use it
+        self.edit("tests/conftest.py", "MARK = 1", "MARK = 1\n\ntry:\n    import json\n    HAS_X = True\n"
+                  "except ImportError:\n    HAS_X = False\n\nrequires_x = pytest.mark.skipif(not HAS_X, reason='x')")
+        self.assertEqual(self.files(), ["tests/conftest.py"])
+
+    def test_new_block_shaped_like_an_existing_one_selects_nothing_more(self):
+        g = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=self.root)
+        block = "try:\n    import json\n    HAS_{0} = True\nexcept ImportError:\n    HAS_{0} = False\n"
+        self.edit("tests/conftest.py", "MARK = 1", "MARK = 1\n\n" + block.format("A"))
+        g("commit", "-qam", "a")
+        self.edit("tests/conftest.py", "MARK = 1", "MARK = 1\n\n" + block.format("B"))
+        self.assertEqual(self.files(), ["tests/conftest.py"])
+
+    def test_changed_module_level_value_in_conftest_selects_every_test_below_it(self):
+        self.edit("tests/conftest.py", "MARK = 1", "MARK = 1\nMARK = 3")
+        self.assertEqual(len(self.files()), 4)
+
+    def test_new_helper_in_conftest_selects_nothing_more(self):
+        # loguru added two helper functions to its conftest; existing tests cannot use them
+        self.edit("tests/conftest.py", "MARK = 1", "MARK = 1\n\n\ndef new_loop():\n    return None")
+        self.assertEqual(self.files(), ["tests/conftest.py"])
+
+    def test_helper_used_by_a_fixture_selects_the_fixture_users(self):
+        self.edit("tests/conftest.py", "MARK = 1",
+                  "MARK = 1\n\n\ndef rows():\n    return 1")
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qam", "h"], cwd=self.root)
+        self.edit("tests/conftest.py", 'return {"rows": 1}', 'return {"rows": rows()}')
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qam", "h2"], cwd=self.root)
+        self.edit("tests/conftest.py", "def rows():\n    return 1", "def rows():\n    return 2")
+        self.assertEqual(self.files(), ["tests/conftest.py", "tests/test_a.py"])
+
+    def test_helper_two_calls_away_from_a_fixture_selects_the_fixture_users(self):
+        g = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=self.root)
+        self.edit("tests/conftest.py", "MARK = 1",
+                  "MARK = 1\n\n\ndef base():\n    return 1\n\n\ndef rows():\n    return base()")
+        self.edit("tests/conftest.py", 'return {"rows": 1}', 'return {"rows": rows()}')
+        g("commit", "-qam", "h")
+        self.edit("tests/conftest.py", "def base():\n    return 1", "def base():\n    return 2")
+        self.assertEqual(self.files(), ["tests/conftest.py", "tests/test_a.py"])
+
+    def test_fixture_under_a_version_check_is_compared_like_any_other(self):
+        g = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=self.root)
+        self.edit("tests/conftest.py", "@pytest.fixture\ndef clock():\n    return 0",
+                  "import sys\nif sys.version_info >= (3, 0):\n    @pytest.fixture\n    def clock():\n        return 0")
+        g("commit", "-qam", "v")
+        self.edit("tests/conftest.py", "        return 0", "        return 1")
+        self.assertEqual(self.files(), ["tests/conftest.py", "tests/test_b.py"])
+        self.edit("tests/conftest.py", "(3, 0)", "(3, 1)")   # the condition itself: every test below
+        self.assertEqual(len(self.files()), 4)
+
+    def test_removed_import_changes_only_the_definitions_using_it(self):
+        g = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=self.root)
+        self.edit("tests/conftest.py", "import pytest", "import pytest\nfrom collections import OrderedDict")
+        self.edit("tests/conftest.py", 'return {"rows": 1}', 'return OrderedDict(rows=1)')
+        g("commit", "-qam", "i")
+        self.edit("tests/conftest.py", "from collections import OrderedDict", "from collections import OrderedDict as OD")
+        self.edit("tests/conftest.py", 'return OrderedDict(rows=1)', 'return OD(rows=1)')
+        self.assertEqual(self.files(), ["tests/conftest.py", "tests/test_a.py"])
+
+    def test_root_conftest_fixture_edit_selects_its_users(self):
+        open(os.path.join(self.root, "conftest.py"), "w").write("import pytest\n\n\n@pytest.fixture\ndef cfg():\n    return 1\n")
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "add", "-A"], cwd=self.root)
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "c"], cwd=self.root)
+        self.cov["tests/test_b.py::test_x"]["fx"].append("::cfg@tests/test_b.py::test_x[0]")
+        self.cov["__fixtures__"]["::cfg@tests/test_b.py::test_x[0]"] = {"funcs": [], "classes": [], "always": False}
+        self.edit("conftest.py", "return 1", "return 2")
+        self.assertEqual(self.files(), ["conftest.py", "tests/test_b.py"])
+
+    def test_edited_test_module_runs_itself_only(self):
+        self.edit("tests/test_a.py", "pass", "assert True")
+        self.assertEqual(self.files(), ["tests/test_a.py"])
 
 
 class Runner(unittest.TestCase):
@@ -250,5 +462,284 @@ class Hooks(unittest.TestCase):
         self.assertIn("dc_engine.impact run", out["hookSpecificOutput"]["updatedInput"]["command"])
 
 
+
+class TestSupportCode(unittest.TestCase):
+    """Test helpers shipped in the package (pkg/testing) are not snapshotted; edits to their module-level code select
+    the tests that ran their code."""
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="impact-ts-")
+        os.makedirs(os.path.join(self.root, "pkg", "testing"))
+        os.makedirs(os.path.join(self.root, "tests"))
+        open(os.path.join(self.root, "pkg", "__init__.py"), "w").write("def f():\n    return 1\n")
+        open(os.path.join(self.root, "pkg", "testing", "__init__.py"), "w").write("")
+        open(os.path.join(self.root, "pkg", "testing", "helpers.py"), "w").write(
+            "LINTER = object()\n\n\ndef make():\n    return LINTER\n")
+        open(os.path.join(self.root, "tests", "test_a.py"), "w").write("def test_x():\n    pass\n")
+        g = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=self.root,
+                                      capture_output=True)
+        g("init", "-q"); g("add", "-A"); g("commit", "-qm", "b")
+        self.cov = {"tests/test_a.py::test_x": {"funcs": [["pkg/testing/helpers.py", 4]]},
+                    "tests/test_a.py::test_y": {"funcs": [["pkg/__init__.py", 1]]}}
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def test_support_module_statement_edit_selects_its_users(self):
+        p = os.path.join(self.root, "pkg", "testing", "helpers.py")
+        open(p, "w").write(open(p).read().replace("LINTER = object()", "LINTER = object()\nEXTRA = 2"))
+        sel, why = I.selection(self.root, self.cov, sys.executable)
+        self.assertEqual(sel, ["tests/test_a.py::test_x"])
+        self.assertNotIn("reason", why)
+
+
+    def test_support_constant_edit_selects_tests_naming_it(self):
+        # a test reading a constant of the support module runs none of its functions
+        open(os.path.join(self.root, "tests", "test_b.py"), "w").write(
+            "from pkg.testing.helpers import TIMEOUT\n\ndef test_t():\n    assert TIMEOUT\n")
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "add", "-A"], cwd=self.root)
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "t"], cwd=self.root)
+        p = os.path.join(self.root, "pkg", "testing", "helpers.py")
+        open(p, "w").write("TIMEOUT = 5\n" + open(p).read())
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qam", "c"], cwd=self.root)
+        self.cov["tests/test_b.py::test_t"] = {"funcs": [["pkg/__init__.py", 1]]}
+        open(p, "w").write(open(p).read().replace("TIMEOUT = 5", "TIMEOUT = 0"))
+        sel, why = I.selection(self.root, self.cov, sys.executable)
+        self.assertEqual(sorted(sel), ["tests/test_a.py::test_x", "tests/test_b.py::test_t"])
+
+    def test_changed_top_names(self):
+        old = "import os\nX = 1\nY = 2\n\ndef f():\n    return X\n\ndef g():\n    return os.sep\n"
+        names, unnamed = I._changed_top_names(old, old.replace("X = 1", "X = 3"))
+        self.assertEqual((names, unnamed), ({"X", "f"}, False))
+        names, unnamed = I._changed_top_names(old, old.replace("import os\n", ""))
+        self.assertEqual(names, {"g"})   # the removed import itself is not a name tests are searched for
+        self.assertEqual(I._changed_top_names(old, old + "register(f)\n")[1], True)
+        self.assertEqual(I._changed_top_names(old, "def ("), (None, True))
+
+
+class SubprocessRule(unittest.TestCase):
+    """Starting a subprocess marks a test 'always selected' only when the subprocess can run the package's code."""
+
+    def test_external_tool_does_not_mark_always_but_python_does(self):
+        from dc_engine import record as REC
+        root = tempfile.mkdtemp(prefix="impact-sub-")
+        self.addCleanup(shutil.rmtree, root, True)
+        os.makedirs(os.path.join(root, "pkg"))
+        os.makedirs(os.path.join(root, "tests"))
+        open(os.path.join(root, "pkg", "__init__.py"), "w").write("def f():\n    return 1\n")
+        open(os.path.join(root, "tests", "test_s.py"), "w").write(textwrap.dedent('''\
+            import subprocess, sys
+            import pkg
+
+            import pytest
+
+            @pytest.fixture
+            def clock():
+                return 0
+
+            @pytest.fixture
+            def broken():
+                raise RuntimeError("setup fails in this environment")
+
+            def test_broken_setup(broken):
+                pass
+
+            @pytest.mark.skip(reason="not here")
+            def test_skipped():
+                pass
+
+            def test_git(clock):
+                subprocess.run(["git", "--version"], capture_output=True)
+                assert pkg.f() == 1
+
+            def test_python():
+                subprocess.run([sys.executable, "-c", "pass"], capture_output=True)
+
+            def test_shell():
+                subprocess.run("true && true", shell=True)
+
+            def _child():
+                pass
+
+            def test_mp():
+                import multiprocessing
+                p = multiprocessing.get_context("spawn").Process(target=_child)
+                p.start(); p.join()
+        '''))
+        env = {**os.environ, "PYTHONPATH": root}
+        cov = REC.record(root, "pkg", os.path.join(root, "cov.json"), sys.executable, ["tests"], 1, "", [], env)
+        self.assertFalse(cov["tests/test_s.py::test_git"]["always"])
+        self.assertTrue(cov["tests/test_s.py::test_shell"]["always"])
+        self.assertTrue(cov["tests/test_s.py::test_mp"]["always"])
+        # a test whose setup fails has no record: it is kept and always selected; a skipped test is not
+        self.assertTrue(cov["tests/test_s.py::test_broken_setup"]["always"])
+        self.assertNotIn("tests/test_s.py::test_skipped", cov)
+        # a fixture that runs no package code is still listed for the tests that use it
+        self.assertTrue(any(k.startswith("tests/test_s.py::clock@") for k in cov["tests/test_s.py::test_git"]["fx"]))
+        self.assertTrue(cov["tests/test_s.py::test_python"]["always"])
+
+
+class ImportBindings(unittest.TestCase):
+    """An import binding that changes or disappears in one module is read only by that module's code."""
+
+    def test_removed_import_selects_only_its_own_module(self):
+        root = tempfile.mkdtemp(prefix="impact-imp-")
+        self.addCleanup(shutil.rmtree, root, True)
+        os.makedirs(os.path.join(root, "pkg"))
+        open(os.path.join(root, "pkg", "__init__.py"), "w").write("")
+        a_src = "import warnings\n\n\ndef old():\n    warnings.warn('x')\n\n\ndef keep():\n    return 1\n"
+        open(os.path.join(root, "pkg", "a.py"), "w").write(a_src)
+        open(os.path.join(root, "pkg", "b.py"), "w").write("import warnings\n\n\ndef g():\n    warnings.warn('y')\n")
+        g = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=root,
+                                      capture_output=True)
+        g("init", "-q"); g("add", "-A"); g("commit", "-qm", "b")
+        cov = {"t::a_keep": {"funcs": [["pkg/a.py", 8]]}, "t::b": {"funcs": [["pkg/b.py", 4]]}}
+        # remove the import and its only user from a.py
+        open(os.path.join(root, "pkg", "a.py"), "w").write("\n\n\ndef keep():\n    return 1\n")
+        sel, why = I.selection(root, cov, sys.executable)
+        self.assertNotIn("t::b", sel or ["<all>"])
+
+    def test_import_binding_aliases_stay_in_its_module_and_init_callers_do_not_spread(self):
+        # pylint: `from typing import Callable` -> `from collections.abc import Callable` in pkg/typing_.py; another
+        # module merely holds the string "Callable" in a table read by an __init__ that every class's
+        # super().__init__() calls: none of that reads the changed binding
+        root = tempfile.mkdtemp(prefix="impact-alias-")
+        self.addCleanup(shutil.rmtree, root, True)
+        os.makedirs(os.path.join(root, "pkg"))
+        open(os.path.join(root, "pkg", "__init__.py"), "w").write("")
+        t_src = "from typing import Callable\n\nHook = Callable[[int], None]\n"
+        open(os.path.join(root, "pkg", "typing_.py"), "w").write(t_src)
+        open(os.path.join(root, "pkg", "std.py"), "w").write(
+            "DEPRECATED = {'typing': ['Callable']}\n\n\nclass Base:\n    def __init__(self):\n"
+            "        self.d = DEPRECATED\n\n\nclass Child(Base):\n    def __init__(self):\n"
+            "        super().__init__()\n")
+        g = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=root,
+                                      capture_output=True)
+        g("init", "-q"); g("add", "-A"); g("commit", "-qm", "b")
+        cov = {"t::child": {"funcs": [["pkg/std.py", 10]]}, "t::base": {"funcs": [["pkg/std.py", 5]]},
+               "t::typing": {"funcs": [["pkg/typing_.py", 1]]}}
+        open(os.path.join(root, "pkg", "typing_.py"), "w").write(t_src.replace("typing import", "collections.abc import"))
+        sel, why = I.selection(root, cov, sys.executable)
+        self.assertNotIn("t::child", sel or ["<all>"])
+        self.assertNotIn("t::base", sel or ["<all>"])
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class LaunchRule(unittest.TestCase):
+    def test_runs_project_code(self):
+        from dc_engine import covplugin as C
+        self.assertFalse(C._runs_project_code(["git", "log"]))
+        self.assertFalse(C._runs_project_code("git status"))
+        # platform.architecture() at pytest-benchmark's session start: Python is an argument, not the program
+        self.assertFalse(C._runs_project_code(["file", "-b", "/usr/bin/python3.13"]))
+        self.assertFalse(C._runs_project_code(["nice", "-n", "5", "git", "gc"]))
+        self.assertTrue(C._runs_project_code(["timeout", "10", "python", "-c", "1"]))
+        self.assertTrue(C._runs_project_code(["bash", "run.sh"]))
+        self.assertTrue(C._runs_project_code(["./run_tests.sh"]))
+        self.assertTrue(C._runs_project_code("cd x && git log"))
+        self.assertTrue(C._runs_project_code(["env", "A=1", "python3", "-c", "1"]))
+        self.assertTrue(C._runs_project_code([sys.executable, "-c", "1"]))
+
+
+class DocstringOnlyEdits(unittest.TestCase):
+    """A function edit that changes only its docstring, comments or formatting changes no behaviour."""
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="impact-doc-")
+        os.makedirs(os.path.join(self.root, "pkg"))
+        os.makedirs(os.path.join(self.root, "tests"))
+        open(os.path.join(self.root, "pkg", "__init__.py"), "w").write(
+            'def f(x):\n    """Double x."""\n    return 2 * x\n')
+        open(os.path.join(self.root, "tests", "test_a.py"), "w").write("def test_f():\n    pass\n")
+        open(os.path.join(self.root, "tests", "test_doc.py"), "w").write(
+            "import pkg\n\ndef test_doc():\n    assert pkg.f.__doc__\n")
+        g = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=self.root,
+                                      capture_output=True)
+        g("init", "-q"); g("add", "-A"); g("commit", "-qm", "b")
+        self.cov = {"tests/test_a.py::test_f": {"funcs": [["pkg/__init__.py", 1]]},
+                    "tests/test_doc.py::test_doc": {"funcs": [["pkg/__init__.py", 1]]}}
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def write(self, text):
+        open(os.path.join(self.root, "pkg", "__init__.py"), "w").write(text)
+        return I.selection(self.root, self.cov, sys.executable)[0]
+
+    def test_docstring_edit_runs_only_docstring_readers(self):
+        self.assertEqual(self.write('def f(x):\n    """Return 2x."""\n    return 2 * x\n'),
+                         ["tests/test_doc.py::test_doc"])
+
+    def test_comment_and_formatting_edit_runs_nothing(self):
+        self.assertEqual(self.write('def f(x):\n    """Double x."""\n    # twice\n    return 2*x\n'),
+                         ["tests/test_doc.py::test_doc"][:0])
+
+    def test_code_edit_still_runs_its_tests(self):
+        self.assertEqual(sorted(self.write('def f(x):\n    """Double x."""\n    return 3 * x\n')),
+                         ["tests/test_a.py::test_f", "tests/test_doc.py::test_doc"])
+
+
+class AblationSwitches(unittest.TestCase):
+    """PROVISO_OFF / PROVISO_MODE turn one part off for the ablation; unset, nothing changes."""
+
+    def setUp(self):
+        self.sel_case = Selection("test_no_change_selects_nothing")
+        self.sel_case.setUp()
+        self.addCleanup(self.sel_case.tearDown)
+
+    def run_with(self, env, edit=None, new_file=None):
+        from unittest import mock
+        c = self.sel_case
+        if edit:
+            c.edit(*edit)
+        if new_file:
+            open(os.path.join(c.root, "pkg", new_file), "w").write("x = 1\n")
+        with mock.patch.dict(os.environ, env, clear=False):
+            return c.sel()
+
+    def test_traditional_mode_runs_everything_when_import_time_code_changes(self):
+        sel, why = self.run_with({"PROVISO_MODE": "traditional"}, edit=('MODE = "x"', 'MODE = "y"'))
+        self.assertIsNone(sel)
+        self.assertIn("traditional", why["reason"])
+
+    def test_default_is_unchanged(self):
+        sel, why = self.run_with({}, edit=('MODE = "x"', 'MODE = "y"'))
+        self.assertIsNotNone(sel)
+
+    def test_snapshot_off_selects_tests_that_ran_code_of_the_file(self):
+        sel, why = self.run_with({"PROVISO_OFF": "snapshot"}, edit=("UNUSED = 1", "UNUSED = 2"))
+        self.assertEqual(sorted(sel), ["t::area", "t::helper", "t::label", "t::sub_label"])
+
+    def test_newfiles_off_runs_everything_for_a_new_file(self):
+        sel, why = self.run_with({"PROVISO_OFF": "newfiles"}, new_file="new.py")
+        self.assertIsNone(sel)
+
+    def test_docs_off_counts_docstring_edits(self):
+        sel, _ = self.run_with({"PROVISO_OFF": "docs"}, edit=("def helper():", 'def helper():\n    """Doc."""'))
+        self.assertEqual(sel, ["t::helper"])
+        sel, _ = self.run_with({}, edit=('"""Doc."""', '"""Doc!"""'))
+        self.assertEqual(sel, [])
+
+
+class RecordFileTimeout(unittest.TestCase):
+    def test_slow_file_is_kept_as_always_selected(self):
+        from dc_engine import record as REC
+        root = tempfile.mkdtemp(prefix="impact-to-")
+        self.addCleanup(shutil.rmtree, root, True)
+        os.makedirs(os.path.join(root, "pkg"))
+        os.makedirs(os.path.join(root, "tests"))
+        open(os.path.join(root, "pkg", "__init__.py"), "w").write("def f():\n    return 1\n")
+        open(os.path.join(root, "tests", "test_fast.py"), "w").write("import pkg\n\ndef test_a():\n    assert pkg.f()\n")
+        open(os.path.join(root, "tests", "test_slow.py"), "w").write(
+            "import time\n\ndef test_b():\n    time.sleep(30)\n\ndef test_c():\n    pass\n")
+        old = REC.FILE_TIMEOUT
+        REC.FILE_TIMEOUT = 5
+        self.addCleanup(setattr, REC, "FILE_TIMEOUT", old)
+        cov = REC.record(root, "pkg", os.path.join(root, "cov.json"), sys.executable, ["tests"], 2, "", [],
+                         {**os.environ, "PYTHONPATH": root})
+        self.assertFalse(cov["tests/test_fast.py::test_a"]["always"])
+        self.assertTrue(cov["tests/test_slow.py::test_b"]["always"])
+        self.assertTrue(cov["tests/test_slow.py::test_c"]["unrecorded"])

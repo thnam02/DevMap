@@ -1,0 +1,142 @@
+{
+ "project": "pygments",
+ "tag": "v2.5.1",
+ "proviso": "proviso-v2.5.1",
+ "workers": 4,
+ "at": "2026-12-15T05:10:17Z",
+ "pairs": {
+  "a43b45dcf081b6010c6ab4428f149f7f6d2499c4": {
+   "rank": 0,
+   "parent": "d8f14cb395026abb288db38839f57499cba695e0",
+   "map_from_row": "map from valuerts-v2.5",
+   "recorded": true,
+   "record_s": 127.5,
+   "record_mono_s": 127.5,
+   "scenarios": {
+    "S": {
+     "proviso": {
+      "equal": true,
+      "selected": 3,
+      "stored_selected": 3,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    },
+    "F": {
+     "proviso": {
+      "equal": true,
+      "selected": 3,
+      "stored_selected": 3,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    }
+   },
+   "equal": true,
+   "map": "pygments/b1/a43b45dcf081/valuerts-v2.5.1/covmap.json"
+  },
+  "d8f14cb395026abb288db38839f57499cba695e0": {
+   "rank": 1,
+   "parent": "19c581704c466cde59fd1a49e04c3424449110f3",
+   "map_from_row": "map from valuerts-v2.5",
+   "recorded": true,
+   "record_s": 120.7,
+   "record_mono_s": 120.7,
+   "scenarios": {
+    "S": {
+     "proviso": {
+      "equal": true,
+      "selected": 7,
+      "stored_selected": 7,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    },
+    "F": {
+     "proviso": {
+      "equal": true,
+      "selected": 7,
+      "stored_selected": 7,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    }
+   },
+   "equal": true,
+   "map": "pygments/b1/d8f14cb39502/valuerts-v2.5.1/covmap.json"
+  },
+  "19c581704c466cde59fd1a49e04c3424449110f3": {
+   "rank": 2,
+   "parent": "9992e0992ad273565f19ffb1b4c9cae96cd8dd00",
+   "map_from_row": "map from valuerts-v2.5",
+   "recorded": true,
+   "record_s": 120.6,
+   "record_mono_s": 120.6,
+   "scenarios": {
+    "S": {
+     "proviso": {
+      "equal": true,
+      "selected": 8,
+      "stored_selected": 8,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    },
+    "F": {
+     "proviso": {
+      "equal": true,
+      "selected": 8,
+      "stored_selected": 8,
+      "only_new": [],
+      "only_stored": []
+     },
+     "traditional": {
+      "equal": true,
+      "selected": null,
+      "stored_selected": null,
+      "only_new": [],
+      "only_stored": []
+     }
+    }
+   },
+   "equal": true,
+   "map": "pygments/b1/19c581704c46/valuerts-v2.5.1/covmap.json"
+  }
+ },
+ "verdict": "all equal"
+}

@@ -1,0 +1,130 @@
+{
+ "project": "datasette",
+ "b1_rank": 0,
+ "id": "a8e13cc489b41f2f9a5aa691f5eb1bedf99a0e0b",
+ "parent": "c435a800306987ef1d034f84f685b826153b55a5",
+ "tools": [
+  "ekstap",
+  "namerts"
+ ],
+ "error": null,
+ "compare": {
+  "S ekstap": {
+   "smoke": {
+    "selected": 2844,
+    "files": 84,
+    "error": null
+   },
+   "stored_b1": {
+    "selected": 2844,
+    "files": 84,
+    "error": null
+   },
+   "same": true
+  },
+  "S namerts": {
+   "smoke": {
+    "selected": 33,
+    "files": 1,
+    "error": null
+   },
+   "stored_b1": {
+    "selected": 33,
+    "files": 1,
+    "error": null
+   },
+   "same": true
+  },
+  "F ekstap": {
+   "smoke": {
+    "selected": 2844,
+    "files": 84,
+    "error": null
+   },
+   "stored_b1": {
+    "selected": 2844,
+    "files": 84,
+    "error": null
+   },
+   "same": true
+  },
+  "F namerts": {
+   "smoke": {
+    "selected": 33,
+    "files": 1,
+    "error": null
+   },
+   "stored_b1": {
+    "selected": 33,
+    "files": 1,
+    "error": null
+   },
+   "same": true
+  }
+ },
+ "all_same": true,
+ "secs": 7263.7,
+ "stored_b1": {
+  "namerts_init_s": 257.7,
+  "ekstap_init_s": 192.2,
+  "secs": 1369.4
+ },
+ "run": {
+  "namerts_init_s": 1525.4,
+  "ekstap_init_s": 1494.0,
+  "record_s": 0.9,
+  "base_s": 1259.7,
+  "tools_available": {
+   "testmon": false,
+   "namerts": true,
+   "tdad": false,
+   "ekstap": true
+  },
+  "status": "ok",
+  "warm_base": {
+   "recording": null,
+   "selections": 12,
+   "checked_every_selection": true,
+   "first": {
+    "scenario": "S",
+    "mode": null,
+    "cache_present": false,
+    "same_context": null,
+    "differs": [],
+    "deleted": [],
+    "samples": 0,
+    "base": "not needed"
+   },
+   "first_selection_read_cache": false,
+   "first_by_scenario": {
+    "S": {
+     "scenario": "S",
+     "mode": null,
+     "cache_present": false,
+     "same_context": null,
+     "differs": [],
+     "deleted": [],
+     "samples": 0,
+     "base": "not needed"
+    },
+    "F": {
+     "scenario": "F",
+     "mode": null,
+     "cache_present": false,
+     "same_context": null,
+     "differs": [],
+     "deleted": [],
+     "samples": 0,
+     "base": "not needed"
+    }
+   },
+   "context_differs": false,
+   "differs": [],
+   "base_deleted": false,
+   "mismatches": []
+  }
+ },
+ "machine": "cloud",
+ "tag": "proviso-v2.6.2",
+ "at": "2026-12-23T07:35:20Z"
+}

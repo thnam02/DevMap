@@ -1,0 +1,1192 @@
+{
+ "written": "2026-12-17T14:55:09Z",
+ "entries": [
+  {
+   "pair": "dask 14f5a90e5628 F",
+   "map": "dask/b1/14f5a90e5628/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 131,
+   "stored_skipped_func": 44,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 44,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 44
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "dask 9606e8806110 F",
+   "map": "dask/b1/9606e8806110/covmap.json",
+   "changed_funcs": 8,
+   "doc_format_only_funcs": 1,
+   "ref": 200,
+   "stored_skipped_func": 16,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 16,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 16
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 16,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 16
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    }
+   }
+  },
+  {
+   "pair": "dask 9606e8806110 S",
+   "map": "dask/b1/9606e8806110/covmap.json",
+   "changed_funcs": 8,
+   "doc_format_only_funcs": 1,
+   "ref": 218,
+   "stored_skipped_func": 16,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 16,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 16
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 16,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 16
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    }
+   }
+  },
+  {
+   "pair": "dask f1595e9338bd F",
+   "map": "dask/b1/f1595e9338bd/covmap.json",
+   "changed_funcs": 9,
+   "doc_format_only_funcs": 2,
+   "ref": 2342,
+   "stored_skipped_func": 15,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 15,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 15
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "datasette b80535c48a21 S",
+   "map": "datasette/b1/b80535c48a21/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 1,
+   "stored_skipped_func": 1,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "datasette d9457d782e0f F",
+   "map": "datasette/b1/d9457d782e0f/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 3,
+   "ref": 2,
+   "stored_skipped_func": 2,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 2,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 2
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "loguru 2e789f7a4bc8 S",
+   "map": "loguru/b1/2e789f7a4bc8/valuerts-v2.5/covmap.json",
+   "changed_funcs": 43,
+   "doc_format_only_funcs": 32,
+   "ref": 1230,
+   "stored_skipped_func": 1021,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1021,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1021
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 175,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 175
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    }
+   }
+  },
+  {
+   "pair": "loguru 2f7007afcba2 F",
+   "map": "loguru/b1/2f7007afcba2/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 138,
+   "stored_skipped_func": 30,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 30,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 30
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 30,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 30
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    }
+   }
+  },
+  {
+   "pair": "loguru 2f7007afcba2 S",
+   "map": "loguru/b1/2f7007afcba2/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 138,
+   "stored_skipped_func": 30,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 30,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 30
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 30,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 30
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    }
+   }
+  },
+  {
+   "pair": "loguru 31d02f046d45 F",
+   "map": "loguru/b1/31d02f046d45/valuerts-v2.5/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 4,
+   "ref": 1004,
+   "stored_skipped_func": 1004,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1004,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1004
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "loguru 8a4e85993a64 S",
+   "map": "loguru/b1/8a4e85993a64/valuerts-v2.5/covmap.json",
+   "changed_funcs": 36,
+   "doc_format_only_funcs": 35,
+   "ref": 952,
+   "stored_skipped_func": 915,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 915,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 915
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "loguru 92952b912c6e F",
+   "map": "loguru/b1/92952b912c6e/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 1118,
+   "stored_skipped_func": 1033,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1033,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1033
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "loguru 92952b912c6e S",
+   "map": "loguru/b1/92952b912c6e/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 1171,
+   "stored_skipped_func": 1033,
+   "failing": 2,
+   "failing_in_ref": 2,
+   "proviso": {
+    "skipped": 1033,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1033
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "loguru 940b7cfea0be S",
+   "map": "loguru/b1/940b7cfea0be/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 88,
+   "stored_skipped_func": 88,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 88,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 88
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 31,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 31
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    }
+   }
+  },
+  {
+   "pair": "loguru ab794fe877ae S",
+   "map": "loguru/b1/ab794fe877ae/valuerts-v2.5/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 35,
+   "stored_skipped_func": 35,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 35,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 35
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "pvlib 2093264f6f5e F",
+   "map": "pvlib/b1/2093264f6f5e/valuerts-v2.5/covmap.json",
+   "changed_funcs": 7,
+   "doc_format_only_funcs": 1,
+   "ref": 2,
+   "stored_skipped_func": 2,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 2,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 2
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "pvlib 258f78f61c3c S",
+   "map": "pvlib/b1/258f78f61c3c/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 7,
+   "stored_skipped_func": 3,
+   "failing": 1,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 3,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 3
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 4,
+    "classes": {
+     "other": 4
+    },
+    "failing_skipped": {},
+    "examples": {
+     "other": []
+    }
+   }
+  },
+  {
+   "pair": "pvlib 47b8df2ad5fc F",
+   "map": "pvlib/b1/47b8df2ad5fc/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 93,
+   "stored_skipped_func": 93,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 93,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 93
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "pvlib 47b8df2ad5fc S",
+   "map": "pvlib/b1/47b8df2ad5fc/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 246,
+   "stored_skipped_func": 99,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 99,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 99
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "pvlib 5953f82f30df F",
+   "map": "pvlib/b1/5953f82f30df/valuerts-v2.5/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 3,
+   "ref": 71,
+   "stored_skipped_func": 60,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 60,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 60
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "pvlib 5953f82f30df S",
+   "map": "pvlib/b1/5953f82f30df/valuerts-v2.5/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 3,
+   "ref": 130,
+   "stored_skipped_func": 95,
+   "failing": 2,
+   "failing_in_ref": 2,
+   "proviso": {
+    "skipped": 95,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 95
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "pvlib 90af1f286f6e S",
+   "map": "pvlib/b1/90af1f286f6e/valuerts-v2.5/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 3,
+   "ref": 4,
+   "stored_skipped_func": 4,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 4,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 4
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "pylint 21cf77eb4e4c F",
+   "map": "pylint/b1/21cf77eb4e4c/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 2,
+   "ref": 110,
+   "stored_skipped_func": 106,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 107,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 107
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 109,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 109
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    }
+   }
+  },
+  {
+   "pair": "pylint 21cf77eb4e4c S",
+   "map": "pylint/b1/21cf77eb4e4c/valuerts-v2.5/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 2,
+   "ref": 110,
+   "stored_skipped_func": 106,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 107,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 107
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 109,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 109
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    }
+   }
+  },
+  {
+   "pair": "pylint 8d4c687fc411 F",
+   "map": "pylint/b1/8d4c687fc411/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 758,
+   "stored_skipped_func": 11,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 11,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 11
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 3,
+    "classes": {
+     "changed lines not reached (testmon's recorded blocks unchanged)": 3
+    },
+    "failing_skipped": {},
+    "examples": {
+     "changed lines not reached (testmon's recorded blocks unchanged)": []
+    }
+   }
+  },
+  {
+   "pair": "pylint c66868215665 S",
+   "map": "pylint/b1/c66868215665/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 5,
+   "doc_format_only_funcs": 2,
+   "ref": 839,
+   "stored_skipped_func": 36,
+   "failing": 28,
+   "failing_in_ref": 28,
+   "proviso": {
+    "skipped": 36,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 36
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "seaborn 5023f2ee885a S",
+   "map": "seaborn/b1/5023f2ee885a/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 291,
+   "stored_skipped_func": 226,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 226,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 226
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "seaborn d00a27df7501 F",
+   "map": "seaborn/b1/d00a27df7501/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 42,
+   "doc_format_only_funcs": 4,
+   "ref": 272,
+   "stored_skipped_func": 15,
+   "failing": 2,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 15,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 15
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "seaborn d00a27df7501 S",
+   "map": "seaborn/b1/d00a27df7501/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 42,
+   "doc_format_only_funcs": 4,
+   "ref": 1805,
+   "stored_skipped_func": 27,
+   "failing": 2,
+   "failing_in_ref": 1,
+   "proviso": {
+    "skipped": 27,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 27
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 159,
+    "classes": {
+     "other": 136,
+     "reached only through a fixture record": 23
+    },
+    "failing_skipped": {},
+    "examples": {
+     "other": [],
+     "reached only through a fixture record": []
+    }
+   }
+  },
+  {
+   "pair": "sphinx 342b30e1de39 S",
+   "map": "sphinx/b1/342b30e1de39/covmap.json",
+   "changed_funcs": 20,
+   "doc_format_only_funcs": 9,
+   "ref": 1535,
+   "stored_skipped_func": 908,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 908,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 908
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 9,
+    "classes": {
+     "changed lines not reached (testmon's recorded blocks unchanged)": 9
+    },
+    "failing_skipped": {},
+    "examples": {
+     "changed lines not reached (testmon's recorded blocks unchanged)": []
+    }
+   }
+  },
+  {
+   "pair": "sphinx 8dd7a23feceb F",
+   "map": "sphinx/b1/8dd7a23feceb/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 253,
+   "stored_skipped_func": 223,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 223,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 223
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "sphinx f3e8999a5336 S",
+   "map": "sphinx/b1/f3e8999a5336/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 249,
+   "stored_skipped_func": 1,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 7,
+    "classes": {
+     "changed lines not reached (testmon's recorded blocks unchanged)": 7
+    },
+    "failing_skipped": {},
+    "examples": {
+     "changed lines not reached (testmon's recorded blocks unchanged)": []
+    }
+   }
+  },
+  {
+   "pair": "sqlalchemy 8b7ea7057608 S",
+   "map": "sqlalchemy/b1/8b7ea7057608/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 4,
+   "stored_skipped_func": 4,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 4,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 4
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "sqlalchemy a38c6af9ca88 F",
+   "map": "sqlalchemy/b1/a38c6af9ca88/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 2499,
+   "stored_skipped_func": 49,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 49,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 49
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "sqlalchemy a38c6af9ca88 S",
+   "map": "sqlalchemy/b1/a38c6af9ca88/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 1,
+   "ref": 2569,
+   "stored_skipped_func": 49,
+   "failing": 3,
+   "failing_in_ref": 3,
+   "proviso": {
+    "skipped": 49,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 49
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "sqlglot 8a713b6e4969 S",
+   "map": "sqlglot/b1/8a713b6e4969/valuerts-v2.5/covmap.json",
+   "changed_funcs": 1,
+   "doc_format_only_funcs": 1,
+   "ref": 110,
+   "stored_skipped_func": 110,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 110,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 110
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  },
+  {
+   "pair": "sympy 2149e26627df S",
+   "map": "sympy/b1/2149e26627df/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 921,
+   "stored_skipped_func": 1,
+   "failing": 1,
+   "failing_in_ref": 1,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 120,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1,
+     "changed lines not reached (testmon's recorded blocks unchanged)": 119
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": [],
+     "changed lines not reached (testmon's recorded blocks unchanged)": []
+    }
+   }
+  },
+  {
+   "pair": "sympy 4a092029634b S",
+   "map": "sympy/b1/4a092029634b/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 4,
+   "doc_format_only_funcs": 1,
+   "ref": 596,
+   "stored_skipped_func": 589,
+   "failing": 1,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 589,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 589
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 166,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 162,
+     "other": 4
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": [],
+     "other": []
+    }
+   }
+  },
+  {
+   "pair": "sympy 8fcd3ac17435 S",
+   "map": "sympy/b1/8fcd3ac17435/valuerts-v2.5.1/covmap.json",
+   "changed_funcs": 2,
+   "doc_format_only_funcs": 1,
+   "ref": 18,
+   "stored_skipped_func": 1,
+   "failing": 4,
+   "failing_in_ref": 3,
+   "proviso": {
+    "skipped": 1,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 1,
+    "classes": {
+     "changed lines not reached (testmon's recorded blocks unchanged)": 1
+    },
+    "failing_skipped": {},
+    "examples": {
+     "changed lines not reached (testmon's recorded blocks unchanged)": []
+    }
+   }
+  },
+  {
+   "pair": "xarray 30743945538c S",
+   "map": "xarray/b1/30743945538c/covmap.json",
+   "changed_funcs": 3,
+   "doc_format_only_funcs": 2,
+   "ref": 2970,
+   "stored_skipped_func": 120,
+   "failing": 0,
+   "failing_in_ref": 0,
+   "proviso": {
+    "skipped": 120,
+    "classes": {
+     "no compiled change (docstrings, comments, formatting)": 120
+    },
+    "failing_skipped": {},
+    "examples": {
+     "no compiled change (docstrings, comments, formatting)": []
+    },
+    "other_examples": []
+   },
+   "testmon": {
+    "skipped": 0,
+    "classes": {},
+    "failing_skipped": {},
+    "examples": {}
+   }
+  }
+ ],
+ "totals": {
+  "proviso": {
+   "pairs_with_a_skip": 40,
+   "tests_skipped": 8223,
+   "tests_by_class": {
+    "no compiled change (docstrings, comments, formatting)": 8223
+   },
+   "pairs_by_class": {
+    "no compiled change (docstrings, comments, formatting)": 40
+   },
+   "failing_skipped_by_class": {}
+  },
+  "testmon": {
+   "pairs_with_a_skip": 16,
+   "tests_skipped": 985,
+   "tests_by_class": {
+    "no compiled change (docstrings, comments, formatting)": 679,
+    "other": 144,
+    "changed lines not reached (testmon's recorded blocks unchanged)": 139,
+    "reached only through a fixture record": 23
+   },
+   "pairs_by_class": {
+    "no compiled change (docstrings, comments, formatting)": 10,
+    "other": 3,
+    "changed lines not reached (testmon's recorded blocks unchanged)": 5,
+    "reached only through a fixture record": 1
+   },
+   "failing_skipped_by_class": {}
+  }
+ },
+ "with_failing": 10,
+ "failing_in_ref": 40,
+ "mismatch": [
+  "pylint 21cf77eb4e4c F: 107 against stored 106",
+  "pylint 21cf77eb4e4c S: 107 against stored 106"
+ ],
+ "match_stored": 38
+}

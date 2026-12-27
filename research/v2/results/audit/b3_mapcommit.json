@@ -1,0 +1,336 @@
+[
+ {
+  "repo": "pydata__xarray",
+  "instance": "pydata__xarray-6744",
+  "row_base": "c6b7fc45487affc7e8d1afb1af6f05689e9c97c2",
+  "map_base": "416eccfb5f4ed02cd74d69c0f6f8dca6e075424d",
+  "rows": [
+   "pydata__xarray-6744::verified/20241001_nfactorial"
+  ],
+  "counted": 1,
+  "git_dir": "/home/thnam/proviso-work/v2/b3-pydata__xarray/trees/v26",
+  "files": [
+   ".dc-engine/import_funcs.json",
+   ".dc-engine/record_times.json"
+  ],
+  "stat": " 2 files changed, 2 insertions(+)",
+  "same_parents": true,
+  "parents": [
+   "7cc6cc991e586a6158bb656b8001234ccda25407"
+  ],
+  "other_files": [],
+  "verdict": "passes",
+  "why": "differ only in tool cache files (.dc-engine/), same parents"
+ },
+ {
+  "repo": "sphinx-doc__sphinx",
+  "instance": "sphinx-doc__sphinx-11445",
+  "row_base": "aee8cdd3fd632aa708e1418053bb3adf06963f8f",
+  "map_base": "716af20936d7005a672db71bf115b625501431f5",
+  "rows": [
+   "sphinx-doc__sphinx-11445::lite/20241117_moatless_claude-3.5-sonnet-20241022"
+  ],
+  "counted": 0,
+  "git_dir": "/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/v26",
+  "files": [
+   ".dc-engine/importstate_base.json",
+   ".dc-engine/record_times.json"
+  ],
+  "stat": " 2 files changed, 1 insertion(+), 1 deletion(-)",
+  "same_parents": true,
+  "parents": [
+   "71db08c05197545944949d5aa76cd340e7143627"
+  ],
+  "other_files": [],
+  "verdict": "passes",
+  "why": "differ only in tool cache files (.dc-engine/), same parents"
+ },
+ {
+  "repo": "sphinx-doc__sphinx",
+  "instance": "sphinx-doc__sphinx-9602",
+  "row_base": "bc06b5bf117cd505d947c0e8ad2fbc57125cc9f3",
+  "map_base": "1d9ce4db30df901af6f1a6f602cea00135be9f96",
+  "rows": [
+   "sphinx-doc__sphinx-9602::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+   "sphinx-doc__sphinx-9602::test/20250227_sweagent-claude-3-7-20250219",
+   "sphinx-doc__sphinx-9602::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+   "sphinx-doc__sphinx-9602::verified/20251124_mini-v1.16.0_claude-opus-4-5-20251101"
+  ],
+  "counted": 4,
+  "git_dir": "/home/thnam/proviso-work/v2/b3-sphinx-doc__sphinx/trees/v26",
+  "files": [
+   ".dc-engine/file_names2.json",
+   ".dc-engine/importstate_base.json",
+   ".dc-engine/names_index3.json",
+   ".dc-engine/record_times.json"
+  ],
+  "stat": " 4 files changed, 4 deletions(-)",
+  "same_parents": true,
+  "parents": [
+   "6c38f68dae221e8cfc70c137974b8b88bd3baaab"
+  ],
+  "other_files": [],
+  "verdict": "passes",
+  "why": "differ only in tool cache files (.dc-engine/), same parents"
+ },
+ {
+  "repo": "sympy__sympy",
+  "instance": "sympy__sympy-21379",
+  "row_base": "bd213c39a5fd73104098d2f2f816c22313e4efe7",
+  "map_base": "0bdb8ab94dcec5ffa58f4e71588be7f6a9ffe3fb",
+  "rows": [
+   "sympy__sympy-21379::verified/20240820_epam-ai-run-gpt-4o",
+   "sympy__sympy-21379::verified/20241202_amazon-q-developer-agent-20241202-dev",
+   "sympy__sympy-21379::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+   "sympy__sympy-21379::verified/20251209_mini-v1.17.2_devstral-small-2512"
+  ],
+  "counted": 3,
+  "git_dir": "/home/thnam/proviso-work/v2/b3-sympy__sympy/trees/v26",
+  "files": [
+   ".dc-engine/file_names2.json",
+   ".dc-engine/import_funcs.json",
+   ".dc-engine/importstate_base.json",
+   ".dc-engine/names_index3.json"
+  ],
+  "stat": " 4 files changed, 2 insertions(+), 2 deletions(-)",
+  "same_parents": true,
+  "parents": [
+   "624217179aaf8d094e6ff75b7493ad1ee47599b0"
+  ],
+  "other_files": [],
+  "verdict": "passes",
+  "why": "differ only in tool cache files (.dc-engine/), same parents"
+ },
+ {
+  "repo": "sympy__sympy",
+  "instance": "sympy__sympy-21596",
+  "row_base": "d4aa9bc288b6538c2ca2a2cae6582bb07e3f4c68",
+  "map_base": "d1fd526da8b848c3cf1b88f1edb50c7d2b7af4cc",
+  "rows": [
+   "sympy__sympy-21596::verified/20241023_emergent"
+  ],
+  "counted": 1,
+  "git_dir": "/home/thnam/proviso-work/v2/b3-sympy__sympy/trees/v26",
+  "files": [
+   ".dc-engine/import_funcs.json",
+   ".dc-engine/importstate_base.json",
+   ".dc-engine/record_times.json"
+  ],
+  "stat": " 3 files changed, 3 insertions(+)",
+  "same_parents": true,
+  "parents": [
+   "110997fe18b9f7d5ba7d22f624d156a29bf40759"
+  ],
+  "other_files": [],
+  "verdict": "passes",
+  "why": "differ only in tool cache files (.dc-engine/), same parents"
+ },
+ {
+  "repo": "sympy__sympy",
+  "instance": "sympy__sympy-22402",
+  "row_base": "1343aec2b0b602cc5195ffa846d99ea444215376",
+  "map_base": "99715f7609f149541bee3f9abf661304a33e708b",
+  "rows": [
+   "sympy__sympy-22402::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022"
+  ],
+  "counted": 1,
+  "git_dir": "/home/thnam/proviso-work/v2/b3-sympy__sympy/trees/v26",
+  "files": [
+   ".dc-engine/file_names2.json",
+   ".dc-engine/import_funcs.json",
+   ".dc-engine/importstate_base.json",
+   ".dc-engine/lookup_patterns.json",
+   ".dc-engine/names_index3.json"
+  ],
+  "stat": " 5 files changed, 5 deletions(-)",
+  "same_parents": true,
+  "parents": [
+   "3241ed16de45c67fa5ec50ecd0b77a712b1ae5f9"
+  ],
+  "other_files": [],
+  "verdict": "passes",
+  "why": "differ only in tool cache files (.dc-engine/), same parents"
+ },
+ {
+  "repo": "sympy__sympy",
+  "instance": "sympy__sympy-22456",
+  "row_base": "d082687cf11139879f9ce3a6c007eb00bda41b60",
+  "map_base": "d43a5ed6135c82fa2a920ca65853512f3459b57c",
+  "rows": [
+   "sympy__sympy-22456::verified/20240612_MASAI_gpt4o",
+   "sympy__sympy-22456::verified/20250214_agentless_lite_o3_mini",
+   "sympy__sympy-22456::verified/20250522_tools_claude-4-opus"
+  ],
+  "counted": 2,
+  "git_dir": "/home/thnam/proviso-work/v2/b3-sympy__sympy/trees/v26",
+  "files": [
+   ".dc-engine/import_funcs.json",
+   ".dc-engine/importstate_base.json",
+   ".dc-engine/record_times.json"
+  ],
+  "stat": " 3 files changed, 3 deletions(-)",
+  "same_parents": true,
+  "parents": [
+   "a3475b3f9ac662cd425157dd3bdb93ad7111c090"
+  ],
+  "other_files": [],
+  "verdict": "passes",
+  "why": "differ only in tool cache files (.dc-engine/), same parents"
+ },
+ {
+  "repo": "sympy__sympy",
+  "instance": "sympy__sympy-22714",
+  "row_base": "c9d21e55a0b47128c0ad4b904667fec9197c608f",
+  "map_base": "27ec2a833ae9cd62fe780f1b4e4a3423ae630b79",
+  "rows": [
+   "sympy__sympy-22714::lite/20241203_KortixAI-AgentPress-sonnet-20241022",
+   "sympy__sympy-22714::verified/20240620_sweagent_claude3.5sonnet",
+   "sympy__sympy-22714::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+   "sympy__sympy-22714::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20"
+  ],
+  "counted": 4,
+  "git_dir": "/home/thnam/proviso-work/v2/b3-sympy__sympy/trees/v26",
+  "files": [
+   ".dc-engine/import_funcs.json",
+   ".dc-engine/importstate_base.json",
+   ".dc-engine/record_times.json"
+  ],
+  "stat": " 3 files changed, 3 insertions(+)",
+  "same_parents": true,
+  "parents": [
+   "3ff4717b6aef6086e78f01cdfa06f64ae23aed7e"
+  ],
+  "other_files": [],
+  "verdict": "passes",
+  "why": "differ only in tool cache files (.dc-engine/), same parents"
+ },
+ {
+  "repo": "sympy__sympy",
+  "instance": "sympy__sympy-23534",
+  "row_base": "80e6812df7d7c878dd60ed7391fc0586a32c6ddf",
+  "map_base": "52f08bcd37bb81b56240ff3c3a1a031da3f0b30a",
+  "rows": [
+   "sympy__sympy-23534::test/20240728_sweagent_gpt4o",
+   "sympy__sympy-23534::verified/20240918_lingma-agent_lingma-swe-gpt-72b",
+   "sympy__sympy-23534::verified/20241023_emergent"
+  ],
+  "counted": 1,
+  "git_dir": "/home/thnam/proviso-work/v2/b3-sympy__sympy/trees/v26",
+  "files": [
+   ".dc-engine/file_names2.json",
+   ".dc-engine/lookup_patterns.json",
+   ".dc-engine/names_index3.json",
+   ".dc-engine/record_times.json"
+  ],
+  "stat": " 4 files changed, 4 deletions(-)",
+  "same_parents": true,
+  "parents": [
+   "832c24fec1046eaa544a4cab4c69e3af3e651759"
+  ],
+  "other_files": [],
+  "verdict": "passes",
+  "why": "differ only in tool cache files (.dc-engine/), same parents"
+ },
+ {
+  "repo": "sympy__sympy",
+  "instance": "sympy__sympy-24213",
+  "row_base": "fee54ea9137e75a824c2b9a52bf80ef553876f3b",
+  "map_base": "5041dd977edabee45e0b99508158c9c040d92924",
+  "rows": [
+   "sympy__sympy-24213::lite/20240728_sweagent_gpt4o",
+   "sympy__sympy-24213::verified/20240820_epam-ai-run-gpt-4o",
+   "sympy__sympy-24213::verified/20250527_amazon.nova-premier-v1.0"
+  ],
+  "counted": 3,
+  "git_dir": "/home/thnam/proviso-work/v2/b3-sympy__sympy/trees/v26",
+  "files": [
+   ".dc-engine/file_names2.json",
+   ".dc-engine/lookup_patterns.json",
+   ".dc-engine/names_index3.json"
+  ],
+  "stat": " 3 files changed, 3 deletions(-)",
+  "same_parents": true,
+  "parents": [
+   "e8c22f6eac7314be8d92590bfff92ced79ee03e2"
+  ],
+  "other_files": [],
+  "verdict": "passes",
+  "why": "differ only in tool cache files (.dc-engine/), same parents"
+ },
+ {
+  "repo": "sympy__sympy",
+  "instance": "sympy__sympy-24562",
+  "row_base": "b83a5013eeee6a499c7976afd50775bfb9e04bf0",
+  "map_base": "9cd0a085ce1c301fca6997442db2f898b9c3e960",
+  "rows": [
+   "sympy__sympy-24562::verified/20250806_SWE-Exp_DeepSeek-V3"
+  ],
+  "counted": 0,
+  "git_dir": "/home/thnam/proviso-work/v2/b3-sympy__sympy/trees/v26",
+  "files": [
+   ".dc-engine/record_times.json"
+  ],
+  "stat": " 1 file changed, 1 insertion(+)",
+  "same_parents": true,
+  "parents": [
+   "b1cb676cf92dd1a48365b731979833375b188bf2"
+  ],
+  "other_files": [],
+  "verdict": "passes",
+  "why": "differ only in tool cache files (.dc-engine/), same parents"
+ },
+ {
+  "repo": "sympy__sympy",
+  "instance": "sympy__sympy-24562",
+  "row_base": "e0f7741db9b2d5c0bfbd3b2e868325402bfcc63e",
+  "map_base": "9cd0a085ce1c301fca6997442db2f898b9c3e960",
+  "rows": [
+   "sympy__sympy-24562::verified/20241113_nebius-search-open-weight-models-11-24",
+   "sympy__sympy-24562::verified/20250110_blackboxai_agent_v1.1",
+   "sympy__sympy-24562::verified/20250807_mini-v1.7.0_gpt-5-nano"
+  ],
+  "counted": 2,
+  "git_dir": "/home/thnam/proviso-work/v2/b3-sympy__sympy/trees/v26",
+  "files": [
+   ".dc-engine/import_funcs.json",
+   ".dc-engine/importstate_base.json",
+   ".dc-engine/record_times.json"
+  ],
+  "stat": " 3 files changed, 1 insertion(+), 3 deletions(-)",
+  "same_parents": true,
+  "parents": [
+   "b1cb676cf92dd1a48365b731979833375b188bf2"
+  ],
+  "other_files": [],
+  "verdict": "passes",
+  "why": "differ only in tool cache files (.dc-engine/), same parents"
+ },
+ {
+  "repo": "sympy__sympy",
+  "instance": "sympy__sympy-24661",
+  "row_base": "c0c648f7bc317f4e3b6209960db39400c1f13d4e",
+  "map_base": "5faf290b7160a9930ef20b3c931bcce7eb5f28cb",
+  "rows": [
+   "sympy__sympy-24661::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+   "sympy__sympy-24661::verified/20250806_SWE-Exp_DeepSeek-V3"
+  ],
+  "counted": 1,
+  "git_dir": "/home/thnam/proviso-work/v2/b3-sympy__sympy/trees/v26",
+  "files": [
+   ".dc-engine/file_names2.json",
+   ".dc-engine/import_funcs.json",
+   ".dc-engine/importstate_base.json",
+   ".dc-engine/lookup_patterns.json",
+   ".dc-engine/names_index3.json",
+   ".dc-engine/record_times.json"
+  ],
+  "stat": " 6 files changed, 3 insertions(+), 3 deletions(-)",
+  "same_parents": true,
+  "parents": [
+   "a36caf5c74fe654cedc488e8a8a05fad388f8406"
+  ],
+  "other_files": [],
+  "verdict": "passes",
+  "why": "differ only in tool cache files (.dc-engine/), same parents"
+ }
+]

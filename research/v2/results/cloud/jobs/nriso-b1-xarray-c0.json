@@ -1,0 +1,12 @@
+{
+ "key": "nriso-b1-xarray-c0",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-22T05:13:44Z",
+ "end": "2026-12-22T06:23:47Z",
+ "hours": 1.17,
+ "peak_gib": 29.53,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-xarray.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/b1-xarray-c0.json NRISO_IDS=97fb90b2711c,f1738a0d276b,99a1ad2144cf,28a6b63a0c8b,293297d23abf,129d9af573e9,55dc766fbee1,0a4b378b70ab,e2842aa6c56d,edf47aa3e3ed,d85185bc8cf2,57b3c175452e,d6fae2e860f1, NRISO_TREE=nriso-c0 NRISO_ASIS=1 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.13 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/nrbench-venvs/xarray/bin/python -u cloud/envpass.py namerts_isolation.py b1 xarray",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

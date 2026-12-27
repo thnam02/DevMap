@@ -1,0 +1,804 @@
+{
+ "1b": {
+  "S touches import-time code": {
+   "changes": 328,
+   "proviso": {
+    "n": 328,
+    "median": 0.2041,
+    "mean": 0.403
+   },
+   "testmon": {
+    "n": 328,
+    "median": 0.4654,
+    "mean": 0.4845
+   },
+   "namerts": {
+    "n": 328,
+    "median": 0.5364,
+    "mean": 0.4773
+   },
+   "ekstap": {
+    "n": 328,
+    "median": 1.0,
+    "mean": 0.848
+   },
+   "traditional": {
+    "n": 328,
+    "median": 1.0,
+    "mean": 0.9459
+   },
+   "tdad": {
+    "n": 328,
+    "median": 0.0067,
+    "mean": 0.0361
+   }
+  },
+  "S touches import-time code, every change": {
+   "proviso": {
+    "n": 372,
+    "median": 0.2014,
+    "mean": 0.3915
+   },
+   "testmon": {
+    "n": 372,
+    "median": 0.3609,
+    "mean": 0.4637
+   },
+   "namerts": {
+    "n": 372,
+    "median": 0.5773,
+    "mean": 0.4852
+   },
+   "ekstap": {
+    "n": 372,
+    "median": 1.0,
+    "mean": 0.8633
+   },
+   "traditional": {
+    "n": 372,
+    "median": 1.0,
+    "mean": 0.947
+   },
+   "tdad": {
+    "n": 328,
+    "median": 0.0067,
+    "mean": 0.0361
+   }
+  },
+  "S does not": {
+   "changes": 209,
+   "proviso": {
+    "n": 209,
+    "median": 0.0969,
+    "mean": 0.2634
+   },
+   "testmon": {
+    "n": 209,
+    "median": 0.0626,
+    "mean": 0.2987
+   },
+   "namerts": {
+    "n": 209,
+    "median": 0.1677,
+    "mean": 0.384
+   },
+   "ekstap": {
+    "n": 209,
+    "median": 1.0,
+    "mean": 0.7909
+   },
+   "traditional": {
+    "n": 209,
+    "median": 0.2729,
+    "mean": 0.4428
+   },
+   "tdad": {
+    "n": 209,
+    "median": 0.0021,
+    "mean": 0.0395
+   }
+  },
+  "S does not, every change": {
+   "proviso": {
+    "n": 236,
+    "median": 0.0967,
+    "mean": 0.2575
+   },
+   "testmon": {
+    "n": 236,
+    "median": 0.0615,
+    "mean": 0.2867
+   },
+   "namerts": {
+    "n": 235,
+    "median": 0.2126,
+    "mean": 0.3929
+   },
+   "ekstap": {
+    "n": 236,
+    "median": 1.0,
+    "mean": 0.8064
+   },
+   "traditional": {
+    "n": 236,
+    "median": 0.2588,
+    "mean": 0.4454
+   },
+   "tdad": {
+    "n": 210,
+    "median": 0.0022,
+    "mean": 0.0422
+   }
+  },
+  "F touches import-time code": {
+   "changes": 328,
+   "proviso": {
+    "n": 328,
+    "median": 0.2665,
+    "mean": 0.4344
+   },
+   "testmon": {
+    "n": 328,
+    "median": 0.5053,
+    "mean": 0.4984
+   },
+   "namerts": {
+    "n": 328,
+    "median": 0.5401,
+    "mean": 0.4846
+   },
+   "ekstap": {
+    "n": 328,
+    "median": 1.0,
+    "mean": 0.8482
+   },
+   "traditional": {
+    "n": 328,
+    "median": 1.0,
+    "mean": 0.9461
+   },
+   "tdad": {
+    "n": 328,
+    "median": 0.0186,
+    "mean": 0.0774
+   }
+  },
+  "F touches import-time code, every change": {
+   "proviso": {
+    "n": 372,
+    "median": 0.2396,
+    "mean": 0.4195
+   },
+   "testmon": {
+    "n": 372,
+    "median": 0.4301,
+    "mean": 0.4762
+   },
+   "namerts": {
+    "n": 372,
+    "median": 0.5827,
+    "mean": 0.4916
+   },
+   "ekstap": {
+    "n": 372,
+    "median": 1.0,
+    "mean": 0.8635
+   },
+   "traditional": {
+    "n": 372,
+    "median": 1.0,
+    "mean": 0.9472
+   },
+   "tdad": {
+    "n": 328,
+    "median": 0.0186,
+    "mean": 0.0774
+   }
+  },
+  "F does not": {
+   "changes": 209,
+   "proviso": {
+    "n": 209,
+    "median": 0.1443,
+    "mean": 0.316
+   },
+   "testmon": {
+    "n": 209,
+    "median": 0.1319,
+    "mean": 0.354
+   },
+   "namerts": {
+    "n": 209,
+    "median": 0.25,
+    "mean": 0.409
+   },
+   "ekstap": {
+    "n": 209,
+    "median": 1.0,
+    "mean": 0.8526
+   },
+   "traditional": {
+    "n": 209,
+    "median": 0.3047,
+    "mean": 0.4732
+   },
+   "tdad": {
+    "n": 209,
+    "median": 0.0174,
+    "mean": 0.0808
+   }
+  },
+  "F does not, every change": {
+   "proviso": {
+    "n": 236,
+    "median": 0.144,
+    "mean": 0.3051
+   },
+   "testmon": {
+    "n": 236,
+    "median": 0.1303,
+    "mean": 0.3364
+   },
+   "namerts": {
+    "n": 235,
+    "median": 0.2772,
+    "mean": 0.4154
+   },
+   "ekstap": {
+    "n": 236,
+    "median": 1.0,
+    "mean": 0.8695
+   },
+   "traditional": {
+    "n": 236,
+    "median": 0.2991,
+    "mean": 0.4732
+   },
+   "tdad": {
+    "n": 210,
+    "median": 0.0176,
+    "mean": 0.0833
+   }
+  }
+ },
+ "4": {
+  "recordings": [
+   {
+    "block": "B20261219T124727Z",
+    "version": "v2.5.1",
+    "at": "2026-12-19T13:18:08Z",
+    "rc": 0,
+    "process_s": 1430.714,
+    "result": {
+     "processes": 4,
+     "map_tests": 2798,
+     "record_s": 1430.537,
+     "record_mono_s": 1431.021
+    }
+   },
+   {
+    "block": "B20261219T124727Z",
+    "version": "testmon",
+    "at": "2026-12-19T13:22:10Z",
+    "rc": 0,
+    "process_s": 241.372,
+    "result": {
+     "recorded": true,
+     "record_s": 241.315,
+     "record_mono_s": 241.315
+    }
+   },
+   {
+    "block": "R20261220T081942Z",
+    "version": "v2.5.1",
+    "at": "2026-12-20T09:08:55Z",
+    "rc": 0,
+    "process_s": 1432.029,
+    "result": {
+     "processes": 4,
+     "map_tests": 2798,
+     "files": 83,
+     "file_seconds_sum": 5269.9,
+     "record_s": 1431.938,
+     "record_mono_s": 1495.744
+    }
+   },
+   {
+    "block": "R20261220T115631Z",
+    "version": "suite",
+    "at": "2026-12-20T12:03:18Z",
+    "rc": 0,
+    "process_s": 24.106,
+    "result": {
+     "tests": 832,
+     "failing": 159,
+     "test_time_sum_s": 16.5,
+     "record_s": 24.036,
+     "record_mono_s": 25.563,
+     "tmpdir": "/dev/shm/proviso-tmp-datasette"
+    }
+   },
+   {
+    "block": "R20261220T115631Z",
+    "version": "v2.5.1",
+    "at": "2026-12-20T12:04:08Z",
+    "rc": 0,
+    "process_s": 49.942,
+    "result": {
+     "processes": 4,
+     "map_tests": 2798,
+     "files": 83,
+     "file_seconds_sum": 170.3,
+     "record_s": 49.818,
+     "record_mono_s": 52.858,
+     "tmpdir": "/dev/shm/proviso-tmp-datasette"
+    }
+   },
+   {
+    "block": "R20261220T115631Z",
+    "version": "testmon",
+    "at": "2026-12-20T12:04:37Z",
+    "rc": 0,
+    "process_s": 29.256,
+    "result": {
+     "recorded": true,
+     "record_s": 29.198,
+     "record_mono_s": 30.704,
+     "tmpdir": "/dev/shm/proviso-tmp-datasette"
+    }
+   },
+   {
+    "block": "R20261220T191943Z",
+    "version": "suite",
+    "at": "2026-12-21T01:48:55Z",
+    "rc": 0,
+    "process_s": 73.979,
+    "result": {
+     "tests": 2798,
+     "failing": 2,
+     "test_time_sum_s": 60.1,
+     "record_s": 73.915,
+     "record_mono_s": 80.172,
+     "tmpdir": "/dev/shm/proviso-tmp-datasette",
+     "nofile": [
+      65536,
+      65536
+     ],
+     "pytest_rc": 1,
+     "pytest_out": "/home/thnam/proviso-work/v2/trackf/pytest-out/b1/datasette/suite-20261221T014855Z.txt"
+    }
+   },
+   {
+    "block": "R20261221T031333Z",
+    "version": "testmon",
+    "at": "2026-12-21T03:18:46Z",
+    "rc": 0,
+    "process_s": 31.21,
+    "result": {
+     "recorded": true,
+     "record_s": 31.142,
+     "record_mono_s": 33.106,
+     "tmpdir": "/dev/shm/proviso-tmp-datasette",
+     "nofile": [
+      65536,
+      65536
+     ],
+     "pytest_rc": 3,
+     "pytest_out": "/home/thnam/proviso-work/v2/trackf/pytest-out/b1/datasette/testmon-20261221T031846Z.txt"
+    }
+   },
+   {
+    "block": "R20261221T031333Z",
+    "version": "v2.5.1",
+    "at": "2026-12-21T03:19:36Z",
+    "rc": 0,
+    "process_s": 50.123,
+    "result": {
+     "processes": 4,
+     "map_tests": 2798,
+     "files": 83,
+     "file_seconds_sum": 171.8,
+     "record_s": 50.029,
+     "record_mono_s": 52.127,
+     "tmpdir": "/dev/shm/proviso-tmp-datasette",
+     "nofile": [
+      65536,
+      65536
+     ]
+    }
+   }
+  ],
+  "pytest_out": {
+   "suite R20261220T191943Z": {
+    "file": "/home/thnam/proviso-work/v2/trackf/pytest-out/b1/datasette/suite-20261221T014855Z.txt",
+    "summary": "b'..................................F.............................X....... [  2%]\\n.................................................ss..................... [  5%]\\n........................................................................ [  7%]\\n........................................................................ [ 10%]\\n...................................................XX................... [ 12%]\\n........................................................................ [ 15%]\\n........................................................................ [ 17%]\\n........................................................................ [ 20%]\\n.......................................x..............................uu [ 22%]\\nuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuu [ 22%]\\nuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuu.....uuuu [ 22%]\\nuuuuu................................................................... [ 25%]\\n...........................................................s............ [ 27%]\\n................................................X....................... [ 30%]\\n........................................................................ [ 32%]\\n........................................................................ [ 35%]\\n........................................................................ [ 37%]\\n........................................................................ [ 40%]\\n........................................................................ [ 42%]\\n........................sss............................................. [ 45%]\\n........................x................x..x........xx................. [ 47%]\\n.....................................XXX................................ [ 50%]\\n........................................................................ [ 53%]\\n........................................................................ [ 55%]\\n...............ssssssssssssssssssssssssssssssssssssssssssss............. [ 58%]\\n........................................................................ [ 60%]\\n........................................................................ [ 63%]\\n...ssss................................................................. [ 65%]\\n........F............................................................... [ 68%]\\n........................................................................ [ 70%]\\n.........................s.............................................. [ 73%]\\n............................................................XXXXXXXX.... [ 75%]\\n........................................................................ [ 78%]\\n........................................................................ [ 80%]\\n........................................................................ [ 83%]\\n........................................................................ [ 85%]\\n........................................................................ [ 88%]\\n........................................................................ [ 90%]\\n........................................................................ [ 93%]\\n........................................................................ [ 95%]\\n........................................................................ [ 98%]\\n............................................                             [100%]\\n=========================== short test summary info ============================\\nFAILED tests/test_allowed_many.py::test_allowed_many_more_than_sqlite_compound_select_limit\\nFAILED tests/test_pytest_autoclose_plugin.py::test_auto_close_of_instances_made_in_test_body\\n2 failed, 2775 passed, 55 skipped, 6 xfailed, 15 xpassed, 143 subtests passed in 76.74s (0:01:16)\\n'",
+    "last_progress": null,
+    "internalerror": false,
+    "error": null
+   },
+   "testmon R20261221T031333Z": {
+    "file": "/home/thnam/proviso-work/v2/trackf/pytest-out/b1/datasette/testmon-20261221T031846Z.txt",
+    "summary": "1 failed, 494 passed, 2 skipped, 3 xpassed, 1 warning in 30.25s",
+    "last_progress": ". [ 15%]",
+    "internalerror": true,
+    "error": "INTERNALERROR> FileNotFoundError: [Errno 2] No such file or directory"
+   }
+  },
+  "diag_testmon_db": {
+   "nofile1024": {
+    "test_executions": 2853,
+    "distinct": 2853,
+    "failed": 1
+   },
+   "nofile10240": {
+    "test_executions": 2853,
+    "distinct": 2853,
+    "failed": 1
+   }
+  },
+  "diag_plain_suite_summary": [
+   "2 failed, 2775 passed, 55 skipped, 6 xfailed, 15 xpassed, 143 subtests passed in 82.52s (0:01:22)"
+  ]
+ },
+ "6": {
+  "dask": {
+   "pairs": 50,
+   "namerts_project": true,
+   "dataset_file": "NameRTS/dataset/commit_pairs_dask.json",
+   "dataset_entries": 72,
+   "in_dataset_file": 50,
+   "published_file": "NameRTS/results/rq1/namerts/NameBDP_RTSTest_DAS.json",
+   "in_published": 50,
+   "in_ground_truth": 50,
+   "parent_equals_true_parent": 50
+  },
+  "datasette": {
+   "pairs": 52,
+   "namerts_project": false
+  },
+  "loguru": {
+   "pairs": 50,
+   "namerts_project": true,
+   "dataset_file": "NameRTS/dataset/commit_pairs_loguru.json",
+   "dataset_entries": 203,
+   "in_dataset_file": 50,
+   "published_file": "NameRTS/results/rq1/namerts/NameBDP_RTSTest_LOG.json",
+   "in_published": 50,
+   "in_ground_truth": 50,
+   "parent_equals_true_parent": 50
+  },
+  "pvlib": {
+   "pairs": 50,
+   "namerts_project": true,
+   "dataset_file": "NameRTS/dataset/commit_pairs_pvlib.json",
+   "dataset_entries": 99,
+   "in_dataset_file": 50,
+   "published_file": "NameRTS/results/rq1/namerts/NameBDP_RTSTest_PVL.json",
+   "in_published": 50,
+   "in_ground_truth": 50,
+   "parent_equals_true_parent": 50
+  },
+  "pygments": {
+   "pairs": 52,
+   "namerts_project": false
+  },
+  "pylint": {
+   "pairs": 50,
+   "namerts_project": true,
+   "dataset_file": "NameRTS/dataset/commit_pairs_pylint.json",
+   "dataset_entries": 150,
+   "in_dataset_file": 50,
+   "published_file": "NameRTS/results/rq1/namerts/NameBDP_RTSTest_PYL.json",
+   "in_published": 50,
+   "in_ground_truth": 50,
+   "parent_equals_true_parent": 50
+  },
+  "seaborn": {
+   "pairs": 50,
+   "namerts_project": true,
+   "dataset_file": "NameRTS/dataset/commit_pairs_seaborn.json",
+   "dataset_entries": 95,
+   "in_dataset_file": 50,
+   "published_file": "NameRTS/results/rq1/namerts/NameBDP_RTSTest_SE.json",
+   "in_published": 50,
+   "in_ground_truth": 50,
+   "parent_equals_true_parent": 50
+  },
+  "sphinx": {
+   "pairs": 50,
+   "namerts_project": true,
+   "dataset_file": "NameRTS/dataset/commit_pairs_sphinx.json",
+   "dataset_entries": 80,
+   "in_dataset_file": 50,
+   "published_file": "NameRTS/results/rq1/namerts/NameBDP_RTSTest_SPH.json",
+   "in_published": 50,
+   "in_ground_truth": 50,
+   "parent_equals_true_parent": 50
+  },
+  "sqlalchemy": {
+   "pairs": 52,
+   "namerts_project": false
+  },
+  "sqlglot": {
+   "pairs": 52,
+   "namerts_project": false
+  },
+  "sympy": {
+   "pairs": 50,
+   "namerts_project": true,
+   "dataset_file": "NameRTS/dataset/commit_pairs_sympy.json",
+   "dataset_entries": 88,
+   "in_dataset_file": 50,
+   "published_file": "NameRTS/results/rq1/namerts/NameBDP_RTSTest_SY.json",
+   "in_published": 50,
+   "in_ground_truth": 50,
+   "parent_equals_true_parent": 50
+  },
+  "xarray": {
+   "pairs": 50,
+   "namerts_project": true,
+   "dataset_file": "NameRTS/dataset/commit_pairs_xarray.json",
+   "dataset_entries": 90,
+   "in_dataset_file": 50,
+   "published_file": "NameRTS/results/rq1/namerts/NameBDP_RTSTest_XA.json",
+   "in_published": 50,
+   "in_ground_truth": 50,
+   "parent_equals_true_parent": 50
+  },
+  "_projects_all_pairs_published": [
+   "dask",
+   "loguru",
+   "pvlib",
+   "pylint",
+   "seaborn",
+   "sphinx",
+   "sympy",
+   "xarray"
+  ]
+ },
+ "7": {
+  "a": {
+   "b3_cases": 322,
+   "valuerts_all": {
+    "n": 322,
+    "median": 0.2873,
+    "mean": 0.4554
+   },
+   "valuerts_where_testmon_has_share": {
+    "n": 289,
+    "median": 0.242,
+    "mean": 0.3991
+   },
+   "testmon_where_both": {
+    "n": 289,
+    "median": 0.2492,
+    "mean": 0.372
+   }
+  },
+  "b": {
+   "b1_pairs": 608,
+   "b1_pair_scenarios_S_F": 1216,
+   "affected_table_n": 1166,
+   "not_computable": 50,
+   "noref_reasons_valuerts": {
+    "the tool's entry was scored without one": 48,
+    "the pair's new map is missing": 2
+   }
+  },
+  "c": {
+   "namerts_final_b1b": {
+    "cases": 184,
+    "breaking": 175,
+    "ran": 167,
+    "ran_breaking": 159,
+    "ran_breaking_complete": 147,
+    "ran_not_breaking": 8,
+    "valuerts_value": 184
+   },
+   "namerts_paired_b1b_a1_final": {
+    "label": "A1 B1b ValueRTS vs NameRTS (final)",
+    "n": 167,
+    "clusters": 167,
+    "both_complete": 155,
+    "valuerts_only": 12,
+    "other_only": 0,
+    "neither": 0,
+    "valuerts_complete": 167,
+    "other_complete": 155,
+    "valuerts_wilson": [
+     0.9775,
+     1.0
+    ],
+    "other_wilson": [
+     0.8786,
+     0.9584
+    ],
+    "diff": 0.0719,
+    "diff_ci": [
+     0.0359,
+     0.1138
+    ],
+    "p": 0.00048828125,
+    "few_clusters": false
+   }
+  }
+ },
+ "8": {
+  "a": {
+   "rerun_output": false,
+   "rows_with_testmon_rescored": 0,
+   "superseded_lines_with_testmon_rescored": 0,
+   "rows": {
+    "pydata__xarray-6744::verified/20241001_nfactorial": {
+     "testmon_rescored": null,
+     "selected": 26,
+     "universe": 11666,
+     "error": null
+    },
+    "pydata__xarray-6744::verified/20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022": {
+     "testmon_rescored": null,
+     "selected": 11666,
+     "universe": 11666,
+     "error": null
+    },
+    "pydata__xarray-6744::verified/20241002_lingma-agent_lingma-swe-gpt-7b": {
+     "testmon_rescored": null,
+     "selected": 11666,
+     "universe": 11666,
+     "error": null
+    },
+    "pydata__xarray-6744::verified/20251201_mini-v1.17.1_glm-4.6": {
+     "testmon_rescored": null,
+     "selected": 11666,
+     "universe": 11666,
+     "error": null
+    },
+    "pydata__xarray-6744::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct": {
+     "testmon_rescored": null,
+     "selected": 11666,
+     "universe": 11666,
+     "error": null
+    },
+    "sphinx-doc__sphinx-9602::test/20241103_OpenHands-CodeAct-2.1-sonnet-20241022": {
+     "testmon_rescored": null,
+     "selected": 287,
+     "universe": 1650,
+     "error": null
+    },
+    "sphinx-doc__sphinx-9602::verified/20251124_mini-v1.16.0_claude-opus-4-5-20251101": {
+     "testmon_rescored": null,
+     "selected": 219,
+     "universe": 1650,
+     "error": null
+    },
+    "sphinx-doc__sphinx-9602::test/20250227_sweagent-claude-3-7-20250219": {
+     "testmon_rescored": null,
+     "selected": 274,
+     "universe": 1650,
+     "error": null
+    },
+    "sphinx-doc__sphinx-9602::verified/20240918_lingma-agent_lingma-swe-gpt-72b": {
+     "testmon_rescored": null,
+     "selected": 703,
+     "universe": 1650,
+     "error": null
+    },
+    "sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro": {
+     "testmon_rescored": null,
+     "selected": null,
+     "universe": 1650,
+     "error": "RuntimeError('testmon selection: no collection output: , in <module>\\n    from sphinx.util import logging\\n  File \"/home"
+    },
+    "sphinx-doc__sphinx-10757::test/20240620_sweagent_claude3.5sonnet": {
+     "testmon_rescored": null,
+     "selected": null,
+     "universe": 1801,
+     "error": "RuntimeError('testmon selection: no collection output: /w0/sphinx/transforms/raw_link_collector.py\", line 4, in <module>"
+    }
+   },
+   "b3tm_log_tail": [
+    "         ^^^^^^^^^^",
+    "AttributeError: 'NoneType' object has no attribute 'step'",
+    "2026-12-20T07:24:00Z b3tm: run exited 1; nothing applied (log /home/thnam/proviso-logs/b3tm.log)"
+   ]
+  },
+  "b": {
+   "B1 S": {
+    "cases": 608,
+    "breaking": 116,
+    "with_result": 538,
+    "breaking_with_result": 99,
+    "complete": 17,
+    "no_result": 70,
+    "share": {
+     "n": 538,
+     "median": 0.0054,
+     "mean": 0.0385
+    },
+    "no_result_why": {
+     "sympy: did not complete: TDAD's test linking ran out of memory (over 23 GB)": 50,
+     "sphinx: OSError(28, 'No space left on device')": 20
+    },
+    "every_case_has_tdad": false
+   },
+   "B1 F": {
+    "cases": 608,
+    "breaking": 18,
+    "with_result": 538,
+    "breaking_with_result": 11,
+    "complete": 3,
+    "no_result": 70,
+    "share": {
+     "n": 538,
+     "median": 0.0185,
+     "mean": 0.0797
+    },
+    "no_result_why": {
+     "sympy: did not complete: TDAD's test linking ran out of memory (over 23 GB)": 50,
+     "sphinx: OSError(28, 'No space left on device')": 20
+    },
+    "every_case_has_tdad": false
+   },
+   "B1b R": {
+    "cases": 184,
+    "breaking": 175,
+    "with_result": 159,
+    "breaking_with_result": 150,
+    "complete": 50,
+    "no_result": 25,
+    "share": {
+     "n": 159,
+     "median": 0.0225,
+     "mean": 0.0452
+    },
+    "no_result_why": {
+     "sympy__sympy: did not complete: TDAD's test linking ran out of memory (over 23 GB)": 25
+    },
+    "every_case_has_tdad": false
+   },
+   "B3 A": {
+    "cases": 322,
+    "breaking": 322,
+    "with_result": 199,
+    "breaking_with_result": 199,
+    "complete": 42,
+    "no_result": 123,
+    "share": {
+     "n": 199,
+     "median": 0.0278,
+     "mean": 0.0539
+    },
+    "no_result_why": {
+     "sympy__sympy: did not complete: TDAD's test linking ran out of memory (over 23 GB)": 123
+    },
+    "every_case_has_tdad": false
+   },
+   "held-out S": {
+    "cases": 300,
+    "breaking": 17,
+    "with_result": 300,
+    "breaking_with_result": 17,
+    "complete": 2,
+    "share": {
+     "n": 300,
+     "median": 0.0008,
+     "mean": 0.0245
+    },
+    "no_result_why": {},
+    "every_case_has_tdad": true
+   },
+   "held-out F": {
+    "cases": 300,
+    "breaking": 0,
+    "with_result": 300,
+    "share": {
+     "n": 300,
+     "median": 0.0014,
+     "mean": 0.047
+    },
+    "no_result_why": {},
+    "every_case_has_tdad": true
+   }
+  }
+ }
+}

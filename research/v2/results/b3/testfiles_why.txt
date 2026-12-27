@@ -1,0 +1,15 @@
+== sympy__sympy-21596::verified/20250117_wandb_programmer_o1_crosscheck5
+  changed (stored A.changed): [('M', 'sympy/sets/fancysets.py'), ('M', 'sympy/sets/handlers/intersection.py'), ('M', 'test_is_subset_reals_bug.py')]
+  test_files' record: funcs 9 (files: ['sympy/testing/quality_unicode.py', 'sympy/testing/tests/test_code_quality.py'] ) files read 1492 dirs listed 168 fixture records ['<import>@sympy/testing/tests/test_code_quality.py', '<session>', '<setup/teardown>@sympy/testing/tests/test_code_quality.py', 'sympy::check_disabled@sympy/testing/tests/test_code_quality.py[0]', 'sympy::file_clear_cache@sympy/testing/tests/test_code_quality.py[0]']
+  changed .py files read by test_files: ['sympy/sets/fancysets.py', 'sympy/sets/handlers/intersection.py']
+  _data_readers(code=True): selects test_files True | notes ['sympy/sets/fancysets.py: 2 test(s) read it', 'sympy/sets/handlers/intersection.py: 2 test(s) read it']
+  readers of the changed file(s): 2 tests: ['sympy/core/tests/test_args.py::test_all_classes_are_tested', 'sympy/testing/tests/test_code_quality.py::test_files']
+  ValueRTS selection stored (A_selections.json) has it: True
+== sympy__sympy-24562::verified/20250110_blackboxai_agent_v1.1
+  changed (stored A.changed): [('M', '.gitignore'), ('M', 'sympy/core/numbers.py')]
+  test_files' record: funcs 12 (files: ['sympy/testing/quality_unicode.py', 'sympy/testing/tests/test_code_quality.py'] ) files read 1489 dirs listed 163 fixture records ['<import>@sympy/testing/tests/test_code_quality.py', '<session>', '<setup/teardown>@sympy/testing/tests/test_code_quality.py', 'sympy::check_disabled@sympy/testing/tests/test_code_quality.py[0]', 'sympy::file_clear_cache@sympy/testing/tests/test_code_quality.py[0]']
+  changed .py files read by test_files: ['sympy/core/numbers.py']
+  _data_readers(code=True): selects test_files True | notes ['sympy/core/numbers.py: 2 test(s) read it']
+  readers of the changed file(s): 2 tests: ['sympy/core/tests/test_args.py::test_all_classes_are_tested', 'sympy/testing/tests/test_code_quality.py::test_files']
+  ValueRTS selection stored (A_selections.json) has it: True
+all 26 test_files cases: selected by the code-read rule 26 | its files record holds a changed .py file 26

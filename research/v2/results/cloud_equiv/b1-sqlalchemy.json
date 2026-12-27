@@ -1,0 +1,51 @@
+{
+ "bench": "b1",
+ "project": "sqlalchemy",
+ "machine": "cloud",
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "python": "/home/thnam/proviso-work/v2/nrbench-venvs/sqlalchemy/bin/python",
+ "offline_namespace": false,
+ "tmpdir": null,
+ "pairs": [
+  {
+   "id": "049ed1db162ac36e35a40ce887d2cdbc27a962e0",
+   "parent": "e8d9f495b637fa46de0fe324def2238a26617d43",
+   "tests_pc": 27648,
+   "tests_cloud": 27648,
+   "failing_pc": 70,
+   "failing_cloud": 69,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [
+    [
+     "test/engine/test_reconnect.py::RecycleTest_sqlite+pysqlite_3_54_1::test_basic",
+     false,
+     true
+    ]
+   ],
+   "pass_fail_differs_n": 1,
+   "cloud_suite_s": 3578.3,
+   "note": "time not for any timing table (machine cloud)"
+  },
+  {
+   "id": "0649a731b14f30f694640d184d55f1470f194a95",
+   "parent": "36e47d3a281869defb7c31f4ea0c9309e2f4494c",
+   "tests_pc": 27562,
+   "tests_cloud": 27562,
+   "failing_pc": 68,
+   "failing_cloud": 68,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 3348.0,
+   "note": "time not for any timing table (machine cloud)"
+  }
+ ],
+ "at": "2026-12-20T17:39:44Z",
+ "equal": false
+}

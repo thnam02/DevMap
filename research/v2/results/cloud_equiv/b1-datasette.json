@@ -1,0 +1,45 @@
+{
+ "bench": "b1",
+ "project": "datasette",
+ "machine": "cloud",
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "python": "/home/thnam/proviso-work/venv-pcpy-datasette/bin/python",
+ "offline_namespace": false,
+ "tmpdir": "/dev/shm/proviso-tmp-datasette",
+ "pairs": [
+  {
+   "id": "05ca128c028627c2c43261832377b14ed2b23898",
+   "parent": "8614bb7779924d41148a676ea8f71ac77f3e72fc",
+   "tests_pc": 2798,
+   "tests_cloud": 2798,
+   "failing_pc": 2,
+   "failing_cloud": 2,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 224.3,
+   "note": "time not for any timing table (machine cloud)"
+  },
+  {
+   "id": "0c317785806df88cc27ad59c0d083c8e3df816f8",
+   "parent": "b0407867cc433e75bb6931f5999dceb306aa97c3",
+   "tests_pc": 2547,
+   "tests_cloud": 2547,
+   "failing_pc": 2,
+   "failing_cloud": 2,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 161.4,
+   "note": "time not for any timing table (machine cloud)"
+  }
+ ],
+ "at": "2026-12-20T17:29:47Z",
+ "equal": true
+}

@@ -24,8 +24,10 @@ import sqlite3
 import json
 import os
 import random
+import re
 import shutil
 import statistics as st
+st_mean = st.mean
 import subprocess
 import sys
 import time
@@ -37,6 +39,10 @@ sys.path.insert(0, HERE)   # rts.py (selectors), mutants.py (planted bugs), name
 from dc_engine import impact as I  # noqa: E402
 from dc_engine import importstate as IS  # noqa: E402
 from dc_engine import record as REC  # noqa: E402
+
+# a results row counts as current only for the maps' format AND the Proviso version that computed it: a selection-only
+# change (v2 -> v2.2) keeps the maps (IS.FORMAT) but must recompute every row
+ROW_FORMAT = f"{IS.FORMAT}/{I.VERSION}"
 import mutants as M  # noqa: E402
 import rts as SEL  # noqa: E402
 
@@ -127,6 +133,11 @@ def env(tree, extra=(), **kw):
     e = {"PATH": os.path.dirname(PY) + os.pathsep + os.environ.get("PATH", "/usr/bin:/bin"),
          "HOME": os.environ.get("HOME", "/tmp"), "PYTHONDONTWRITEBYTECODE": "1", "PROVISO_PY": PY,
          "PYTHONPATH": os.pathsep.join(paths)}
+    for k in ("PROVISO_OFF", "PROVISO_MODE"):   # ablation switches reach the recorder (covplugin)
+        if os.environ.get(k):
+            e[k] = os.environ[k]
+    if os.environ.get("TMPDIR"):   # where test runs put temporary files (e.g. tmpfs, when fsync is slow), if set
+        e["TMPDIR"] = os.environ["TMPDIR"]
     e.update(kw)
     return e
 
@@ -146,6 +157,19 @@ def jdump(x, p):
 
 # ---------------------------------------------------------------------------------------------------- trees and runs
 
+def within(sel, universe):
+    """(2026-11-30) A ValueRTS-family selection (ValueRTS, its variants, its traditional mode) cut to the evaluation
+    universe with whole-file entries kept: an entry without "::" is a test file the tool runs whole (e.g. one whose
+    collection reads a changed file: new cases have no id yet) and stands for every universe test of that file. The
+    plain `set(sel) & universe` dropped such entries (results/b1/MISS_DIAGNOSIS_B1.md, pylint b0c50ba7bc)."""
+    u = universe if isinstance(universe, (set, frozenset)) else set(universe)
+    out = set(sel) & u
+    whole = {s for s in sel if "::" not in s}
+    if whole:
+        out |= {n for n in u if n.split("::", 1)[0] in whole}
+    return out
+
+
 def src_repo():
     d = os.path.join(WORK, "src")
     if not os.path.isdir(os.path.join(d, ".git")):
@@ -153,11 +177,60 @@ def src_repo():
     return d
 
 
+def unconvertible_files(tree, commit):
+    """Files of `commit` with a working-tree-encoding attribute that git cannot apply: git keeps the stored bytes as
+    UTF-8 and converts them on checkout, so a file whose stored bytes are not valid UTF-8 is written unchanged
+    (`failed to encode ... from UTF-8 to ...`) and `git status`, which converts the file back to compare it, can then
+    show it as modified."""
+    if "working-tree-encoding" not in git(tree, "show", f"{commit}:.gitattributes"):
+        return []
+    paths = git(tree, "ls-tree", "-r", "--name-only", "-z", commit).split("\0")
+    r = subprocess.run(["git", "-C", tree, "check-attr", f"--source={commit}", "-z", "--stdin", "working-tree-encoding"],
+                       input="\0".join(p for p in paths if p) + "\0", capture_output=True, text=True)
+    f = r.stdout.split("\0")
+    out = []
+    for path, _, val in zip(f[0::3], f[1::3], f[2::3]):
+        if path and val not in ("unspecified", "unset", "set", ""):
+            blob = subprocess.run(["git", "-C", tree, "cat-file", "blob", f"{commit}:{path}"], capture_output=True).stdout
+            try:
+                blob.decode("utf-8")
+            except UnicodeDecodeError:
+                out.append(path)
+    return out
+
+
+def plain_checkout(tree, commit):
+    """(2026-11-28) Before checking out `commit` in a harness tree: no working-tree-encoding for the files git cannot
+    convert (unconvertible_files), set in the tree's own .git/info/attributes (rewritten for each commit; the project's
+    files unchanged). sphinx gives two test data files `working-tree-encoding=latin-1` whose stored bytes already are
+    latin-1; git writes them unchanged and, depending on its cached file state, `git status` then shows them as
+    modified, a data change in every pair. Off for those two, they are written as before (byte for byte as stored) and
+    compared as stored; every other file, e.g. sphinx's windows-1251 test file (valid UTF-8 when stored), is still
+    converted as the project asks."""
+    p = os.path.join(tree, ".git", "info", "attributes")
+    try:   # the project's own attributes only (check-attr also reads this file: lines from a previous commit hide them)
+        cur = open(p).read()
+        os.remove(p)
+    except OSError:
+        cur = None
+    bad = unconvertible_files(tree, commit)
+    def pattern(path):   # the one path, anchored at the top (leading /), glob characters escaped, quoted if it has spaces
+        s = "/" + re.sub(r"([\\*?\[])", r"\\\1", path)
+        return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"' if re.search(r'[\s"]', s) else s
+    want = "".join(f"{pattern(b)} -working-tree-encoding\n" for b in bad)
+    if want or cur:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w") as fh:
+            fh.write(want)
+    return bad
+
+
 def make_tree(name, commit):
     d = os.path.join(WORK, "trees", name)
     if not os.path.isdir(os.path.join(d, ".git")):
         os.makedirs(os.path.dirname(d), exist_ok=True)
         subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", src_repo(), d], check=True)
+    plain_checkout(d, commit)
     git(d, "checkout", "-q", "-f", commit, check=True)
     git(d, "clean", "-fdqx", "-e", ".dc-engine", "-e", ".tdad")
     return d
@@ -189,13 +262,52 @@ def _limit_memory():
 def run_tests(tree, out, targets=None, timeout=int(os.environ.get("PROVISO_TEST_TIMEOUT", "900"))):
     e = env(tree, [PLUG])
     e["OUTCOMES_OUT"] = out
-    if os.path.exists(out):
-        os.remove(out)
-    # a hang raises TimeoutExpired: the caller leaves that change out (its ground truth is unknown), as before
-    subprocess.run([PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "outcomes", *PYTEST, *CFG["pytest_args"],
-                    *(targets or CFG["targets"])], cwd=tree, env=e, capture_output=True, timeout=timeout,
-                   preexec_fn=_limit_memory if mem_limit_gb() > 0 else None)
-    return jload(out, {})
+    # (user, 2026-12-17) audit Part 2: pytest's own set-up, call and teardown durations per test, beside the outcomes
+    # (plug/phases.py observes only), when the runner asks for them; without PROVISO_PHASES=1 the run is unchanged
+    phases = ["-p", "phases"] if os.environ.get("PROVISO_PHASES") == "1" else []
+    if phases:
+        e["PHASES_OUT"] = out + ".phases"
+    LAST_NO_OUTCOMES[0] = None
+    LAST_RETRY[0] = None
+    attempts = []
+    # (2026-12-03, user) a run that ends with no outcomes is retried once; both attempts are logged with their last 50
+    # lines (<out>.no-outcomes.txt and <work>/no_outcomes.jsonl). A hang raises TimeoutExpired: the caller leaves that
+    # change out (its ground truth is unknown), as before (no retry).
+    for k in (1, 2):
+        if os.path.exists(out):
+            os.remove(out)
+        t0 = time.time()
+        r = subprocess.run([PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "outcomes", *phases, *PYTEST, *CFG["pytest_args"],
+                            *(targets or CFG["targets"])], cwd=tree, env=e, capture_output=True, timeout=timeout,
+                           preexec_fn=_limit_memory if mem_limit_gb() > 0 else None)
+        LAST_PYTEST[0] = {"what": "run_tests", "rc": r.returncode, "stdout": r.stdout, "stderr": r.stderr}
+        got = jload(out, {})
+        if got:
+            break
+        text = (r.stdout or b"").decode(errors="replace") + (r.stderr or b"").decode(errors="replace")
+        attempts.append({"attempt": k, "rc": r.returncode, "secs": round(time.time() - t0, 1),
+                         "tail": text.splitlines()[-50:]})
+    if attempts:
+        try:
+            with open(out + ".no-outcomes.txt", "w") as fh:
+                for a in attempts:
+                    fh.write(f"attempt {a['attempt']}: exit {a['rc']} after {a['secs']} s\n" + "\n".join(a["tail"]) + "\n")
+                fh.write(f"retry gave {len(got)} outcomes\n" if got else "retry gave no outcomes either\n")
+            with open(os.path.join(BASE_WORK, "no_outcomes.jsonl"), "a") as fh:
+                fh.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "out": out,
+                                     "retry_outcomes": len(got), "attempts": attempts}) + "\n")
+        except OSError:
+            pass
+        if got:
+            LAST_RETRY[0] = {"first": attempts[0], "retry_outcomes": len(got)}
+        else:
+            LAST_NO_OUTCOMES[0] = {"rc": attempts[-1]["rc"], "tail": attempts[-1]["tail"], "attempts": attempts}
+    return got
+
+
+LAST_PYTEST = [None]   # (user, 2026-12-21) the last pytest run of run_tests / testmon: {"what", "rc", "stdout", "stderr"}
+LAST_NO_OUTCOMES = [None]   # the last run_tests that gave no outcomes: {"rc", "tail"} (its last 50 lines), "attempts"
+LAST_RETRY = [None]   # (2026-12-03) the last run_tests whose first attempt gave no outcomes and whose retry did
 
 
 def failing(outcomes):
@@ -227,15 +339,39 @@ def baseline(tree=None, out=None):
     return jload(out)
 
 
+LAST_STALLS = [0]
+
+
 def covmap(tree=None, out=None, workers=None):
     out = out or os.path.join(WORK, "covmap.json")
+    LAST_STALLS[0] = 0
     if not jload(out):
         tree = tree or make_tree("base", CFG["commit"])
         reset(tree)
         t = time.time()
         e = env(tree, [PLUG])
-        REC.record(tree, CFG["pkg"], out, PY, CFG["targets"], workers or WORKERS, CFG["before_test"],
-                   ["-p", "no:randomly", *CFG["pytest_args"]], e)
+        # (2026-12-01) recwatch: a recording that stalls is killed by the watchdog; retried once here, and a second
+        # stall raises recwatch.RecorderStalled (the lane marks the pair "recorder stalled"). LAST_STALLS[0]: how many
+        # attempts of this map stalled (its timing is then not used for overhead).
+        import recwatch as RW
+        while True:
+            reg = RW.begin(out, LAST_STALLS[0] + 1)
+            try:
+                REC.record(tree, CFG["pkg"], out, PY, CFG["targets"], workers or WORKERS, CFG["before_test"],
+                           ["-p", "no:randomly", *CFG["pytest_args"]], e)
+            finally:
+                verdict = RW.end(reg)
+            if not verdict:
+                break
+            LAST_STALLS[0] += 1
+            if os.path.exists(out):
+                os.remove(out)
+            log(f"recording stalled ({verdict.get('stall_id')}; in flight: {verdict.get('test_files_in_flight')}), "
+                f"attempt {LAST_STALLS[0]}")
+            if LAST_STALLS[0] >= 2:
+                raise RW.RecorderStalled(f"recorder stalled twice ({verdict.get('stall_id')}; in flight: "
+                                         f"{', '.join(verdict.get('test_files_in_flight') or [])[:300]})")
+            reset(tree)
         m = jload(out, {})
         n_tests = sum(1 for k in m if not k.startswith("__"))
         if not n_tests:   # never keep an empty map: a re-run would reuse it
@@ -248,14 +384,17 @@ def covmap(tree=None, out=None, workers=None):
 
 
 def _noext_test_files(tree):
-    """Files without an extension under the test targets (see testmon_ignore_noext)."""
+    """Test files testmon runs without, their tests counted as always selected: files without an extension under the
+    test targets (see testmon_ignore_noext) and, where set, the test files in testmon_ignore_files (user, 2026-12-24:
+    a test there makes testmon's recording stop; TOOL_ADJUSTMENTS.md)."""
+    extra = [f for f in CFG.get("testmon_ignore_files", ()) if os.path.exists(os.path.join(tree, f))]
     if not CFG.get("testmon_ignore_noext"):
-        return []
-    out = []
+        return sorted(extra)
+    out = list(extra)
     for t in CFG["targets"]:
         for d, _, fs in os.walk(os.path.join(tree, t)):
             out += [os.path.relpath(os.path.join(d, f), tree) for f in fs if "." not in f]
-    return sorted(out)
+    return sorted(set(out))
 
 
 def _testmon_args(tree):
@@ -274,6 +413,36 @@ def _testmon_ok(db):
         return False
 
 
+def oom_kills(since):
+    """(2026-12-06, user) The kernel's kills for memory of processes in this process's own cgroup (its systemd unit)
+    since `since` (epoch s): [{"t", "task", "pid", "memcg"}]. Read from the kernel log (journalctl -k); [] when there is
+    none or the log cannot be read. A tool run in which one of these falls is recorded as "did not run (killed for
+    memory)", never scored."""
+    try:
+        cg = open("/proc/self/cgroup").read().strip().splitlines()[-1].split("::", 1)[-1].strip()
+        out = subprocess.run(["journalctl", "-k", "-o", "short-unix", "--no-pager", "--since", f"@{int(since) - 1}"],
+                             capture_output=True, text=True, timeout=120).stdout
+    except Exception:  # noqa: BLE001
+        return []
+    kills = []
+    for line in out.splitlines():
+        if "oom-kill:" not in line:
+            continue
+        m = re.search(r"task_memcg=([^,\s]+)", line)
+        # the kernel names the cgroup from the host's root (WSL: /wsl-user/distro-N/...); a process sees it from the
+        # distro's root, so the kernel's path ends with ours (or a sub-cgroup of ours)
+        if not m or cg in ("", "/") or not (m.group(1).endswith(cg) or (cg.rstrip("/") + "/") in m.group(1)):
+            continue
+        task, pid = re.search(r"task=([^,]+)", line), re.search(r"\bpid=(\d+)", line)
+        try:
+            t = float(line.split()[0])
+        except ValueError:
+            t = None
+        kills.append({"t": t, "task": task.group(1) if task else "?", "pid": int(pid.group(1)) if pid else None,
+                      "memcg": m.group(1)})
+    return kills
+
+
 def testmon(tree=None, db=None):
     """The testmon database of a tree (recorded once); None if testmon records nothing there (its two selectors,
     testmon and file_coverage, are then left out for this tree and the reason is in WORK/testmon.log)."""
@@ -285,12 +454,40 @@ def testmon(tree=None, db=None):
         tree = tree or make_tree("base", CFG["commit"])
         reset(tree)
         t = time.time()
+        # (user, 2026-12-24; TOOL_ADJUSTMENTS.md) PROVISO_TESTMON_CWDGUARD=1: testmon's recording runs with
+        # plug/cwdguard.py, which puts the process back in the tree when a test has removed or changed the working
+        # directory (testmon 2.2.0 otherwise crashes at a batch close and keeps a partial database). Opt-in, so that
+        # runs already under way keep their settings; the re-recordings and reruns of 24 Dec set it.
+        guard = os.environ.get("PROVISO_TESTMON_CWDGUARD") == "1"
+        gout = os.path.join(WORK, f"cwdguard-{os.path.basename(db)}-{time.strftime('%Y%m%dT%H%M%S')}.json")
         r = subprocess.run([PY, "-m", "pytest", "--testmon", "-p", "no:randomly", "--tb=no", "-q",
+                            *(["-p", "cwdguard"] if guard else []),
                             "--continue-on-collection-errors", *_testmon_args(tree), *CFG["pytest_args"],
                             *CFG["targets"]], cwd=tree,
-                           env=env(tree, [PLUG]), capture_output=True, text=True, timeout=7200)
+                           env=env(tree, [PLUG], **({"CWDGUARD_OUT": gout} if guard else {})),
+                           capture_output=True, text=True, timeout=7200)
+        LAST_PYTEST[0] = {"what": "testmon", "rc": r.returncode, "stdout": r.stdout, "stderr": r.stderr,
+                          "cwdguard": guard, "cwdguard_out": gout if guard else None}
         shutil.rmtree(os.path.join(tree, ".pytest_cache"), ignore_errors=True)
         made = os.path.join(tree, ".testmondata")
+        if r.returncode < 0:   # (2026-12-06, user) recording killed by a signal: its database is cut short, never used
+            kills = oom_kills(t)
+            why = (f"did not run (killed for memory): its recording pytest got signal {-r.returncode}; the kernel "
+                   f"killed {len(kills)} process(es) in this unit's memory limit during it" if kills else
+                   f"did not run: its recording pytest was killed by signal {-r.returncode} (no kill for memory in "
+                   "the kernel log)")
+            for x in (made, made + "-wal", made + "-shm"):
+                if os.path.exists(x):
+                    os.remove(x)
+            # (2026-12-20) the whole stderr too: its last 3,000 characters held only the list of extension modules of
+            # the crash report, not the thread stacks (xarray's Track F recording, signal 11)
+            full = os.path.join(WORK, f"testmon.killed-{time.strftime('%Y%m%dT%H%M%S')}.stderr.txt")
+            with open(full, "w") as fh:
+                fh.write(r.stderr)
+            with open(os.path.join(WORK, "testmon.log"), "a") as fh:
+                fh.write(f"== {tree} {time.strftime('%F %T')}: testmon {why} (whole stderr: {full})\n"
+                         f"{r.stdout[-3000:]}\n{r.stderr[-3000:]}\n")
+            raise RuntimeError("testmon " + why)
         if not (os.path.exists(made) and _testmon_ok(made)):
             if os.path.exists(made):
                 os.remove(made)
@@ -304,21 +501,76 @@ def testmon(tree=None, db=None):
     return db
 
 
+TESTMON_PKG_CODE = ("import sys\nfrom testmon.common import get_system_packages, drop_patch_version\n"
+                    "print(drop_patch_version(get_system_packages()))\n"
+                    "print(f'{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}')")
+
+
+def testmon_package_check(tree, db, py=None):
+    """(user, 2026-12-17) Before a testmon selection: the package list testmon will compute in this environment (its own
+    get_system_packages and drop_patch_version, run as the selection runs: same interpreter, same PYTHONPATH) against
+    the database's environment (the latest 'default' row, the one testmon compares with). testmon re-selects every
+    test when they differ (db.fetch_or_create_environment), so a selection made then is not valid."""
+    r = subprocess.run([py or PY, "-c", TESTMON_PKG_CODE], cwd=tree, env=env(tree, [PLUG]),
+                       capture_output=True, text=True, timeout=600)
+    lines = r.stdout.splitlines()
+    if r.returncode or len(lines) < 2:
+        return {"result": "not checked", "why": (r.stderr or r.stdout)[-400:]}
+    now, pyv = lines[-2], lines[-1]
+    try:
+        c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        row = c.execute("select system_packages, python_version from environment where environment_name = 'default' "
+                        "order by id desc").fetchone()
+        c.close()
+    except sqlite3.Error as e:
+        return {"result": "not checked", "why": repr(e)[:400]}
+    if row is None:
+        return {"result": "not checked", "why": "no 'default' environment in the database"}
+    a, b = set(now.split(", ")) - {""}, set((row[0] or "").split(", ")) - {""}
+    out = {"result": "same" if a == b and pyv == row[1] else "differs", "packages": len(a)}
+    if out["result"] == "differs":
+        out.update(in_env_not_db=sorted(a - b), in_db_not_env=sorted(b - a), python=[row[1], pyv])
+    return out
+
+
+TESTMON_LAST = {"collect_errors": None, "status": None, "package_check": None}   # (2026-12-03, user) the last selection run's collection errors
+# (node ids); (2026-12-05, user) and testmon's own status for that run (message, select, collect)
+
+
 def testmon_select(tree, db):
     """pytest-testmon's own selection: the tests left after its deselection (plugin plug/collected.py writes them; no
-    parsing of console output, whose verbosity a project's addopts can change)."""
+    parsing of console output, whose verbosity a project's addopts can change). The run's collection errors (files
+    testmon collected that failed to import or collect) go to TESTMON_LAST (2026-12-03: the visible scoring rule)."""
     shutil.copy(db, os.path.join(tree, ".testmondata"))
     out = os.path.join(WORK, f"collected_{os.path.basename(tree)}.json")
-    if os.path.exists(out):
-        os.remove(out)
+    err = out[:-5] + ".errors.json"
+    stf = out[:-5] + ".testmon.json"
+    TESTMON_LAST["collect_errors"] = None
+    TESTMON_LAST["status"] = None
+    # (user, 2026-12-17) the database's package list against this environment's, before selecting: a mismatch makes
+    # the selection not valid (testmon would re-select everything), so none is made
+    chk = TESTMON_LAST["package_check"] = testmon_package_check(tree, db)
+    if chk["result"] == "differs":
+        raise RuntimeError(f"testmon not valid: package list differs from its database: {json.dumps(chk)[:1500]}")
+    for f in (out, err, stf):
+        if os.path.exists(f):
+            os.remove(f)
     r = subprocess.run([PY, "-m", "pytest", "--co", "--testmon", "-q", "-p", "no:randomly", "-p", "collected",
                         "--continue-on-collection-errors", *_testmon_args(tree), *CFG["pytest_args"],
                         *CFG["targets"]], cwd=tree,
-                       env=env(tree, [PLUG], COLLECTED_OUT=out), capture_output=True, text=True, timeout=3600)
+                       env=env(tree, [PLUG], COLLECTED_OUT=out, COLLECTED_ERRORS_OUT=err, COLLECTED_TESTMON_OUT=stf),
+                       capture_output=True,
+                       text=True, timeout=3600)
     os.remove(os.path.join(tree, ".testmondata"))
     shutil.rmtree(os.path.join(tree, ".pytest_cache"), ignore_errors=True)
     if "deactivated" in next((l for l in r.stdout.splitlines() if l.startswith("testmon:")), ""):
         raise RuntimeError("testmon selection deactivated")
+    TESTMON_LAST["collect_errors"] = jload(err)
+    TESTMON_LAST["status"] = jload(stf)
+    if isinstance(TESTMON_LAST["status"], dict):   # the check's result goes into the row with testmon's status
+        TESTMON_LAST["status"]["package_check"] = chk
+    else:
+        TESTMON_LAST["status"] = {"testmon_status": TESTMON_LAST["status"], "package_check": chk}
     sel = jload(out)
     if sel is None:
         raise RuntimeError("testmon selection: no collection output: " + (r.stdout + r.stderr)[-400:])
@@ -767,13 +1019,16 @@ def _confirmed(rows, stage):
 # ---------------------------------------------------------------------------------------------------- repair
 
 def _proviso_row(tree, cov, universe, truth, plain):
-    """Proviso's row exactly as score_all computes it (warm caches, then timed)."""
+    """Proviso's row as score_all computes it (warm caches, then timed), except that a failing test missing from the
+    map's universe counts as missed here (score_all drops such tests, created by the change, from the truth). With
+    the map the row was first scored on the two agree (checked: every re-scored v1 row equals its original); with a
+    re-recorded map, a test the new recording lost is not selectable and counts as missed, as it would be in use."""
     tot = sum(plain.get(n, 0) for n in universe) or 1e-9
     I.selection(tree, cov, PY)
     t = time.time()
     psel, why = I.selection(tree, cov, PY)
     sel_s = time.time() - t
-    s = universe if psel is None else set(psel) & universe
+    s = universe if psel is None else within(psel, universe)
     return {"selected": len(s), "time_share": round(sum(plain.get(n, 0) for n in s) / tot, 4),
             "missed": SEL.missed(truth, s), "selection_s": round(sel_s, 2), "reason": why.get("reason")}
 
@@ -782,7 +1037,7 @@ def reproviso_worker(i, n):
     """Recompute Proviso's rows (planted and real) with the current dc_engine; rows go to reproviso.w*.jsonl as
     {"id": "<stage>:<change id>", "proviso": row}. Other selectors do not use the import-time snapshot."""
     # a row counts as done only if it was computed with the current snapshot format (a later fix re-scores again)
-    done = {k for k, r in merged("reproviso").items() if r.get("format") == IS.FORMAT}
+    done = {k for k, r in merged("reproviso").items() if r.get("format") == ROW_FORMAT}
     tr, base = merged("truth"), baseline()
     jobs = [("select", r["id"]) for r in merged("select").values()] + [("realeval", r["id"]) for r in merged("realeval").values()]
     jobs = [j for j in jobs if f"{j[0]}:{j[1]}" not in done][i::n]
@@ -802,23 +1057,339 @@ def reproviso_worker(i, n):
                 tree = make_tree(f"w{i}", r["commit"] + "^")
                 b0 = jload(os.path.join(d, "base_outcomes.json")) or {}
                 cov = jload(os.path.join(d, "covmap.json")) or {}
+                if not cov and b0 and os.environ.get("PROVISO_RERECORD") == "1":
+                    cov = covmap(tree, os.path.join(d, "covmap.json"), max(1, WORKERS // NR_WORKERS))
                 if not cov or not b0:
                     raise RuntimeError("no coverage map or baseline recorded for this commit")
                 reset(tree)
                 apply_commit_src(tree, r)
                 row = _proviso_row(tree, cov, universe_of(cov, failing(b0)), r["failing"],
                                    {k: t for k, (ok, t) in b0.items()})
-            append("reproviso", i, {"id": f"{stage}:{cid}", "proviso": row, "format": IS.FORMAT})
+            append("reproviso", i, {"id": f"{stage}:{cid}", "proviso": row, "format": ROW_FORMAT})
         except Exception as e:  # noqa: BLE001
             print(stage, cid, "ERROR", repr(e)[:300], flush=True)
         finally:
             reset(tree)
 
 
+def require_importable():
+    """Stop unless the package imports with this interpreter at the base commit. Proviso's import-time snapshot
+    imports it with PY: without the repository's dependencies both snapshots fail alike, no change is seen, and
+    every class or module edit selects nothing (a samemaps run under the system python3 did exactly that)."""
+    tree = make_tree("w0", CFG["commit"])
+    path = os.pathsep.join([tree] + [os.path.join(tree, p) for p in CFG.get("pythonpath", [])])
+    mod = os.path.basename(CFG["pkg"].rstrip("/"))   # "lib/sqlalchemy" -> sqlalchemy
+    r = subprocess.run([PY, "-c", f"import {mod}"], cwd=tree, capture_output=True, text=True,
+                       env={**os.environ, "PYTHONPATH": path})
+    if r.returncode:
+        sys.exit(f"{mod} does not import with {PY} (activate the evaluation venv):\n{r.stderr[-800:]}")
+
+
+def samemaps_worker(i, n):
+    """The current Proviso's selection on the v1 dependency maps (covmap.v1.json), to compare selection logic alone
+    with v1's on identical maps: re-recording mixes logic changes with run-to-run differences in what the recorder
+    captures (caches, test order). Rows go to samemaps.w*.jsonl."""
+    done = {k for k, r in merged("samemaps").items() if r.get("format") == ROW_FORMAT}
+    tr, base = merged("truth"), baseline()
+    jobs = [("select", r["id"]) for r in merged("select").values()] + [("realeval", r["id"]) for r in merged("realeval").values()]
+    jobs = [j for j in jobs if f"{j[0]}:{j[1]}" not in done][i::n]
+    cov0 = jload(os.path.join(WORK, "covmap.v1.json")) or {}
+    plain0 = {k: t for k, (ok, t) in base.items()}
+    uni0 = universe_of(cov0, failing(base))
+    bug_by_id = {b["id"]: b for b in bugs()}
+    real = {r["id"]: r for r in merged("mine").values()}
+    tree = make_tree(f"w{i}", CFG["commit"])
+    for stage, cid in jobs:
+        try:
+            if stage == "select":
+                if not cov0:
+                    raise RuntimeError("no covmap.v1.json")
+                tree = make_tree(f"w{i}", CFG["commit"])
+                apply_bug(tree, bug_by_id[cid])
+                row = _proviso_row(tree, cov0, uni0, truth_failing(tr[cid], uni0), plain0)
+            else:
+                r, d = real[cid], os.path.join(WORK, "real", cid)
+                tree = make_tree(f"w{i}", r["commit"] + "^")
+                b0 = jload(os.path.join(d, "base_outcomes.json")) or {}
+                cov = jload(os.path.join(d, "covmap.v1.json")) or {}
+                if not cov or not b0:
+                    raise RuntimeError("no v1 coverage map or baseline for this commit")
+                reset(tree)
+                apply_commit_src(tree, r)
+                row = _proviso_row(tree, cov, universe_of(cov, failing(b0)), r["failing"],
+                                   {k: t for k, (ok, t) in b0.items()})
+            append("samemaps", i, {"id": f"{stage}:{cid}", "proviso": row, "format": ROW_FORMAT})
+        except Exception as e:  # noqa: BLE001
+            print(stage, cid, "ERROR", repr(e)[:300], flush=True)
+        finally:
+            reset(tree)
+
+
+def ablation_name():
+    """'off-docs-hints', 'traditional', ... from PROVISO_OFF / PROVISO_MODE; '' when no switch is set."""
+    parts = sorted(x.strip() for x in os.environ.get("PROVISO_OFF", "").split(",") if x.strip())
+    name = ("off-" + "-".join(parts)) if parts else ""
+    if os.environ.get("PROVISO_MODE"):
+        name = (name + "-" if name else "") + os.environ["PROVISO_MODE"]
+    return name
+
+
+def ablate_worker(i, n):
+    """Proviso's selection with the ablation switches in the environment, on the maps the last gate recorded (selection
+    switches only: recorder switches would need new recordings). Rows go to ablate-<name>.w*.jsonl."""
+    name = ablation_name()
+    stage = f"ablate-{name}"
+    done = {k for k, r in merged(stage).items() if r.get("format") == ROW_FORMAT}
+    tr, base = merged("truth"), baseline()
+    jobs = [("select", r["id"]) for r in merged("select").values()] + [("realeval", r["id"]) for r in merged("realeval").values()]
+    jobs = [j for j in jobs if f"{j[0]}:{j[1]}" not in done][i::n]
+    cov0, plain0 = covmap(), {k: t for k, (ok, t) in base.items()}
+    uni0 = universe_of(cov0, failing(base))
+    bug_by_id = {b["id"]: b for b in bugs()}
+    real = {r["id"]: r for r in merged("mine").values()}
+    tree = make_tree(f"w{i}", CFG["commit"])
+    for st, cid in jobs:
+        try:
+            if st == "select":
+                tree = make_tree(f"w{i}", CFG["commit"])
+                apply_bug(tree, bug_by_id[cid])
+                row = _proviso_row(tree, cov0, uni0, truth_failing(tr[cid], uni0), plain0)
+            else:
+                r, d = real[cid], os.path.join(WORK, "real", cid)
+                tree = make_tree(f"w{i}", r["commit"] + "^")
+                b0 = jload(os.path.join(d, "base_outcomes.json")) or {}
+                cov = jload(os.path.join(d, "covmap.json")) or {}
+                if not cov or not b0:
+                    raise RuntimeError("no coverage map or baseline recorded for this commit")
+                reset(tree)
+                apply_commit_src(tree, r)
+                row = _proviso_row(tree, cov, universe_of(cov, failing(b0)), r["failing"],
+                                   {k: t for k, (ok, t) in b0.items()})
+            append(stage, i, {"id": f"{st}:{cid}", "proviso": row, "format": ROW_FORMAT, "variant": name})
+        except Exception as e:  # noqa: BLE001
+            print(st, cid, "ERROR", repr(e)[:300], flush=True)
+        finally:
+            reset(tree)
+
+
+# ---------------------------------------------------------------------------------------------------- classic safety
+
+CLASSIC_SELECTORS = [s for s in os.environ.get("CLASSIC_SELECTORS", "proviso,testmon,namerts,tdad").split(",") if s]
+
+
+def _traditional_selection(tree, cov):
+    """Every test that executes changed code (PROVISO_MODE=traditional: code that runs at import counts as executed by
+    every test); None = the whole suite. Set only for this call, so the other selections run normally."""
+    old = os.environ.get("PROVISO_MODE")
+    os.environ["PROVISO_MODE"] = "traditional"
+    try:
+        I.selection(tree, cov, PY)              # warm, as _proviso_row does
+        return I.selection(tree, cov, PY)
+    finally:
+        if old is None:
+            os.environ.pop("PROVISO_MODE", None)
+        else:
+            os.environ["PROVISO_MODE"] = old
+
+
+def _classic_row(tree, cov, universe, db, nr_cache, nr_tree, tdad_tree, files):
+    """The classic safety measure: which tests that run changed code each selector skips. Two reference sets, both from
+    Proviso's per-test recording: 'exec' = every test that executes changed code, import-time code counting as executed
+    by every test (Ekstazi's rule for static initialisers; Proviso's 'traditional' variant), and 'func' = the tests
+    that ran a modified function (NameRTS's SafeR reference). Counts per test and per test file (a file is covered if
+    any of its tests is selected, as NameRTS's metric counts files)."""
+    ch = SEL.Change(tree, [CFG["pkg"]])
+    tsel, twhy = _traditional_selection(tree, cov)
+    ref = {"exec": set(universe) if tsel is None else within(tsel, universe)}
+    if not ch.new_files:
+        funcs, _ = ch.units()
+        ref["func"] = {n for n in universe if I.test_funcs(cov, n) & funcs}
+    sets = {}
+    if "proviso" in CLASSIC_SELECTORS:
+        I.selection(tree, cov, PY)
+        p, _ = I.selection(tree, cov, PY)
+        sets["proviso"] = set(universe) if p is None else within(p, universe)
+    always = {n for n in universe if n.split("::", 1)[0] in set(_noext_test_files(tree))}
+    if "testmon" in CLASSIC_SELECTORS and db:
+        try:
+            sets["testmon"] = (set(testmon_select(tree, db)) & universe) | always
+        except Exception as e:  # noqa: BLE001
+            sets["testmon"] = repr(e)[:200]
+    if "namerts" in CLASSIC_SELECTORS and nr_cache:
+        try:
+            reset(nr_tree)
+            diff = subprocess.run(["git", "diff", "HEAD"], cwd=tree, capture_output=True).stdout
+            if diff:
+                subprocess.run(["git", "apply", "--whitespace=nowarn"], cwd=nr_tree, input=diff, check=True)
+            nf = set(namerts("select", nr_tree, nr_cache))
+            sets["namerts"] = {n for n in universe if n.split("::", 1)[0] in nf}
+        except Exception as e:  # noqa: BLE001
+            sets["namerts"] = repr(e)[:200]
+        finally:
+            reset(nr_tree)
+    if "tdad" in CLASSIC_SELECTORS and tdad_tree and REPO not in TDAD_SKIP:
+        import tdad_select as T
+        sets["tdad"] = T.expand(T.select(tdad_tree, files, 50), universe)
+    fof = lambda ns: {n.split("::", 1)[0] for n in ns}
+    row = {"universe": len(universe), "ref": {k: len(v) for k, v in ref.items()},
+           "ref_files": {k: len(fof(v)) for k, v in ref.items()}, "exec_reason": twhy.get("reason"),
+           "exec_all": len(ref["exec"]) == len(universe), "selectors": {}}
+    for name, s in sets.items():
+        if isinstance(s, str):
+            row["selectors"][name] = {"error": s}
+            continue
+        r = {"selected": len(s)}
+        for k, v in ref.items():
+            skipped = v - s
+            r[f"skipped_{k}"] = len(skipped)
+            r[f"skipped_{k}_files"] = len(fof(v) - fof(s))
+            r[f"skipped_{k}_sample"] = sorted(skipped)[:5]
+        row["selectors"][name] = r
+    return row
+
+
+def classic_worker(i, n):
+    """Rows {"id": "<stage>:<change id>", ...} in classic.w*.jsonl for every scored planted bug and real commit, on
+    the same maps, testmon databases and NameRTS caches the main benchmark used (nothing is re-recorded)."""
+    done = set(merged("classic"))
+    base = baseline()
+    jobs = [("select", r["id"]) for r in merged("select").values()] + [("realeval", r["id"]) for r in real_set()
+                                                                        if r["id"] in merged("realeval")]
+    jobs = [j for j in jobs if f"{j[0]}:{j[1]}" not in done][i::n]
+    cov0 = covmap()
+    uni0 = universe_of(cov0, failing(base))
+    # the base testmon database as classic() left it (workers never record: two workers would share the base tree)
+    db0 = os.path.join(WORK, "testmondata.base")
+    db0 = db0 if os.path.isfile(db0) and _testmon_ok(db0) else None
+    nr0 = os.path.join(WORK, "nr-cache") if os.path.isfile(os.path.join(WORK, "nr-cache", "nbdp_cache.json")) else None
+    bug_by_id = {b["id"]: b for b in bugs()}
+    real = {r["id"]: r for r in merged("mine").values()}
+    use_tdad = "tdad" in CLASSIC_SELECTORS and REPO not in TDAD_SKIP
+    if use_tdad:
+        import tdad_select as T
+    tdad0 = None
+    for st_, cid in jobs:
+        tree = nr_tree = None
+        try:
+            if st_ == "select":
+                b = bug_by_id[cid]
+                if use_tdad and tdad0 is None:
+                    tdad0 = make_tree(f"tdad-w{i}", CFG["commit"])
+                    T.index(tdad0)
+                tree = make_tree(f"w{i}", CFG["commit"])
+                nr_tree = make_tree(f"nr-w{i}", CFG["commit"]) if nr0 else None
+                apply_bug(tree, b)
+                row = _classic_row(tree, cov0, uni0, db0, nr0, nr_tree, tdad0, [b["file"]])
+            else:
+                r, d = real[cid], os.path.join(WORK, "real", cid)
+                parent = r["commit"] + "^"
+                b0 = jload(os.path.join(d, "base_outcomes.json")) or {}
+                cov = jload(os.path.join(d, "covmap.json")) or {}
+                if not cov or not b0:
+                    raise RuntimeError("no coverage map or baseline recorded for this commit")
+                db = os.path.join(d, "testmondata") if os.path.isfile(os.path.join(d, "testmondata")) else None
+                nrc = os.path.join(d, "nr-cache") if os.path.isfile(os.path.join(d, "nr-cache", "nbdp_cache.json")) else None
+                tdt = None
+                if use_tdad:
+                    tdt = make_tree(f"tdad-real-w{i}", parent)
+                    shutil.rmtree(os.path.join(tdt, ".tdad"), ignore_errors=True)
+                    T.index(tdt)
+                    tdad0 = None   # the planted-bug tree must be re-indexed at the base commit if needed again
+                tree = make_tree(f"w{i}", parent)
+                nr_tree = make_tree(f"nr-w{i}", parent) if nrc else None
+                reset(tree)
+                apply_commit_src(tree, r)
+                row = _classic_row(tree, cov, universe_of(cov, failing(b0)), db, nrc, nr_tree, tdt, r["src"])
+            append("classic", i, {"id": f"{st_}:{cid}", **row, "format": ROW_FORMAT})
+        except Exception as e:  # noqa: BLE001
+            print(st_, cid, "ERROR", repr(e)[:300], flush=True)
+        finally:
+            if tree:
+                reset(tree)
+
+
+def classic():
+    """Classic safety measure on the main benchmark -> results/<repo>/classic.w*.jsonl (summary: classic_report.py)."""
+    require_importable()
+    baseline(), covmap(), testmon()   # shared base files, once, before the workers read them
+    jobs = list(merged("select").values()) + [r for r in real_set() if r["id"] in merged("realeval")]
+    parallel("classic", jobs, NR_WORKERS)
+
+
+def ablate():
+    """Run ablate_worker for the switches in the environment and compare with the current Proviso rows (same maps):
+    breaking changes with a missed failure, new misses, and the time share. -> results/<repo>/ablate-<name>.md"""
+    name = ablation_name()
+    if not name:
+        sys.exit("set PROVISO_OFF (e.g. docs,hints) or PROVISO_MODE=traditional")
+    require_importable()
+    jobs = list(merged("select").values()) + list(merged("realeval").values())
+    parallel("ablate", jobs)
+    new = {k: r for k, r in merged(f"ablate-{name}").items() if r.get("format") == ROW_FORMAT}
+    lines = [f"# {REPO}: Proviso {I.VERSION} with {name} vs Proviso {I.VERSION} (maps format {IS.FORMAT}), same dependency maps", "",
+             "| change set | changes | Proviso misses | ablated misses | new misses | Proviso time share | ablated time share |",
+             "|---|---|---|---|---|---|---|"]
+    for st in ("select", "realeval"):
+        rows = [r for r in merged(st).values() if f"{st}:{r['id']}" in new]
+        brk = [r for r in rows if r["truth"]]
+        a = lambda r: new[f"{st}:{r['id']}"]["proviso"]
+        pm = [r for r in brk if r["selectors"]["proviso"]["missed"]]
+        am = [r for r in brk if a(r)["missed"]]
+        nm = [r for r in brk if set(a(r)["missed"]) - set(r["selectors"]["proviso"]["missed"])]
+        mean = lambda xs: 100 * st_mean(xs) if xs else 0
+        lines.append(f"| {'planted' if st == 'select' else 'real'} | {len(rows)} | {len(pm)} | {len(am)} | {len(nm)} | "
+                     f"{mean([r['selectors']['proviso']['time_share'] for r in rows]):.1f}% | "
+                     f"{mean([a(r)['time_share'] for r in rows]):.1f}% |")
+    open(os.path.join(RES, f"ablate-{name}.md"), "w").write("\n".join(lines) + "\n")
+    log("ablate:", name, "; ".join(l for l in lines[4:]))
+
+
+def samemaps():
+    """Run samemaps_worker, then compare with v1 on the same maps: changes where the current logic misses a failing
+    test that v1 caught, and the time share either way. Written to results/<repo>/samemaps.md."""
+    jobs = list(merged("select").values()) + list(merged("realeval").values())
+    require_importable()
+    parallel("samemaps", jobs)
+    new = {r["id"]: r for r in merged("samemaps").values() if r.get("format") == ROW_FORMAT}
+    lines = [f"# {REPO}: Proviso {I.VERSION} (maps format {IS.FORMAT}) vs v1, both on the v1 dependency maps", "",
+             "| change set | changes | v1 misses | current misses | new misses (v1 caught) | v1 time share | current time share |",
+             "|---|---|---|---|---|---|---|"]
+    for stage in ("select", "realeval"):
+        rows = [r for r in merged(stage).values() if f"{stage}:{r['id']}" in new and "proviso_v1" in r["selectors"]]
+        brk = [r for r in rows if r["truth"]]
+        v1m = [r for r in brk if r["selectors"]["proviso_v1"]["missed"]]
+        curm = [r for r in brk if new[f"{stage}:{r['id']}"]["proviso"]["missed"]]
+        newm = [r for r in brk if new[f"{stage}:{r['id']}"]["proviso"]["missed"] and
+                set(new[f"{stage}:{r['id']}"]["proviso"]["missed"]) - set(r["selectors"]["proviso_v1"]["missed"])]
+        ts = lambda k, rs: 100 * st.mean(rs) if rs else 0
+        lines.append(f"| {'planted' if stage == 'select' else 'real'} | {len(rows)} | {len(v1m)} | {len(curm)} | "
+                     f"{len(newm)} | {ts(0, [r['selectors']['proviso_v1']['time_share'] for r in rows]):.1f}% | "
+                     f"{ts(0, [new[f'{stage}:' + r['id']]['proviso']['time_share'] for r in rows]):.1f}% |")
+        for r in newm:
+            extra = sorted(set(new[f"{stage}:{r['id']}"]["proviso"]["missed"]) - set(r["selectors"]["proviso_v1"]["missed"]))
+            lines.append(f"|  new miss: {r['id']} | | | | {len(extra)} tests, e.g. {extra[0]} | | |")
+    open(os.path.join(RES, "samemaps.md"), "w").write("\n".join(lines) + "\n")
+    log("samemaps:", "; ".join(l for l in lines[4:] if not l.startswith("|  new")))
+
+
 def reproviso():
     """Re-score Proviso with the current dc_engine (after the latest import-time snapshot fix). The previous rows
     are kept as "proviso_v10" for the comparison the paper discloses; the report shows the current "proviso"."""
     jobs = list(merged("select").values()) + list(merged("realeval").values())
+    if os.environ.get("PROVISO_RERECORD") == "1":
+        # re-record the dependency maps with the current recorder (v2 changed what it records: subprocesses), once
+        # per snapshot format; the old maps are kept as covmap.v1.json
+        marker = os.path.join(WORK, f"rerecord.format{IS.FORMAT}")
+        if not os.path.exists(marker):
+            for p in [os.path.join(WORK, "covmap.json"), *glob.glob(os.path.join(WORK, "real", "*", "covmap.json"))]:
+                if os.path.exists(p):
+                    if os.path.exists(p[:-5] + ".v1.json"):
+                        os.remove(p)   # the v1 map is already kept; never overwrite it
+                    else:
+                        os.replace(p, p[:-5] + ".v1.json")
+            open(marker, "w").write(time.strftime("%F %T"))
+            log("reproviso: dependency maps moved aside for re-recording (covmap.v1.json)")
+        covmap()   # the planted bugs' base map, once, before the workers share it
     parallel("reproviso", jobs)
     new = {}   # rows of the current snapshot format win over older ones, whichever worker file they are in
     for p in glob.glob(os.path.join(RES, "reproviso.w*.jsonl")):
@@ -827,7 +1398,7 @@ def reproviso():
                 r = json.loads(line)
             except ValueError:
                 continue
-            if r["id"] not in new or r.get("format") == IS.FORMAT:
+            if r["id"] not in new or r.get("format") == ROW_FORMAT:
                 new[r["id"]] = r
     changed = 0
     for stage in ("select", "realeval"):
@@ -840,6 +1411,12 @@ def reproviso():
                 sel = row["selectors"]
                 if "proviso_v10" not in sel and "proviso" in sel:
                     sel["proviso_v10"] = sel["proviso"]
+                # the v1 result (snapshot format 13, the version evaluated before v2) is kept next to the current one
+                if "proviso_v1" not in sel and "proviso" in sel and IS.FORMAT > 13:
+                    sel["proviso_v1"] = sel["proviso"]
+                # the frozen v2 result is kept too when a later version re-scores (v2.2: same maps, new rules)
+                if I.VERSION != "2" and "proviso_v2" not in sel and "proviso" in sel:
+                    sel["proviso_v2"] = sel["proviso"]
                 changed += sel.get("proviso", {}).get("selected") != nr["proviso"]["selected"]
                 sel["proviso"] = nr["proviso"]
             jdump_lines(rows, p)
@@ -989,7 +1566,8 @@ def report():
         brk = [r for r in rows if r["truth"]]
         order = SELECTORS + ["namerts", "tdad", "tdad_nocap"]
         for r in rows:
-            r["selectors"].pop("proviso_v10", None)   # kept in the data for the before/after comparison
+            r["selectors"].pop("proviso_v10", None)
+            r["selectors"].pop("proviso_v1", None)   # kept in the data for the before/after comparison
         names = sorted({k for r in rows for k in r["selectors"]}, key=lambda k: order.index(k) if k in order else 99)
         nfl = sum(r.get("flaky_dropped", 0) for r in rows)
         nnew = sum(r.get("new_tests_excluded", 0) for r in rows)
@@ -1027,6 +1605,9 @@ def report():
         lines += [f"TDAD: {TDAD_SKIP[REPO]}", ""]
     if CFG.get("file_coverage_na"):
         lines += [f"file_coverage: not reported here: {CFG['file_coverage_na']}", ""]
+    if CFG.get("testmon_ignore_files"):
+        lines += [f"testmon: run without {', '.join(CFG['testmon_ignore_files'])} (a test there stops testmon's "
+                  "recording); their tests count as always selected by testmon and file_coverage", ""]
     if CFG.get("testmon_ignore_noext"):
         lines += ["testmon: run without the test files that have no extension (pytest-testmon crashes on them); their "
                   "tests count as always selected by testmon and file_coverage", ""]
@@ -1039,9 +1620,10 @@ STAGES = {"prepare": prepare, "baseline": baseline, "covmap": covmap, "testmon":
           "select": lambda: (baseline(), covmap(), testmon(), nrinit(), drop_crash_rows(),
                              parallel("select", bugs(), NR_WORKERS)),
           "mine": lambda: parallel("mine", commits()), "realeval": lambda: parallel("realeval", real_set(), NR_WORKERS),
-          "deflake": deflake, "report": report, "retestmon": retestmon, "tdad": tdad, "rescore": lambda: rescore(), "reproviso": reproviso}
+          "deflake": deflake, "report": report, "retestmon": retestmon, "tdad": tdad, "rescore": lambda: rescore(), "reproviso": reproviso, "classic": classic,
+          "samemaps": samemaps, "ablate": ablate}
 WORKER = {"truth": truth_worker, "select": select_worker, "mine": mine_worker, "realeval": realeval_worker,
-          "reproviso": reproviso_worker,
+          "reproviso": reproviso_worker, "classic": classic_worker, "samemaps": samemaps_worker, "ablate": ablate_worker,
           "deflake": deflake_worker}
 
 if __name__ == "__main__":
@@ -1055,6 +1637,7 @@ if __name__ == "__main__":
     if sys.argv[2] == "worker":
         WORKER[sys.argv[3]](int(sys.argv[4]), int(sys.argv[5]))
     else:
-        for s in ([k for k in STAGES if k not in ("retestmon", "tdad", "rescore", "reproviso")] if sys.argv[2] == "all" else sys.argv[2:]):
+        for s in ([k for k in STAGES if k not in ("retestmon", "tdad", "rescore", "reproviso", "samemaps", "ablate", "classic")]
+                  if sys.argv[2] == "all" else sys.argv[2:]):
             log("==", s)
             STAGES[s]()

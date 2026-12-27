@@ -1,0 +1,82 @@
+{
+ "pylint proviso": {
+  "before": {
+   "entries": 100,
+   "mean": 41.829,
+   "median": 32.525,
+   "selected": 622.6,
+   "full": 10,
+   "visible_miss": 0,
+   "miss": 0
+  },
+  "after": {
+   "entries": 100,
+   "mean": 41.349,
+   "median": 31.945,
+   "selected": 614.85,
+   "full": 10,
+   "visible_miss": 0,
+   "miss": 0
+  }
+ },
+ "pylint traditional": {
+  "before": {
+   "entries": 100,
+   "mean": 66.364,
+   "median": 100.0,
+   "selected": 1243.77,
+   "full": 54,
+   "visible_miss": 0,
+   "miss": 0
+  },
+  "after": {
+   "entries": 100,
+   "mean": 66.054,
+   "median": 100.0,
+   "selected": 1239.28,
+   "full": 54,
+   "visible_miss": 0,
+   "miss": 0
+  }
+ },
+ "all B1 proviso": {
+  "before": {
+   "entries": 1216,
+   "mean": 35.767,
+   "median": 18.225,
+   "selected": 2239.87,
+   "full": 131,
+   "visible_miss": 3,
+   "miss": 3
+  },
+  "after": {
+   "entries": 1216,
+   "mean": 35.728,
+   "median": 18.225,
+   "selected": 2239.23,
+   "full": 131,
+   "visible_miss": 3,
+   "miss": 3
+  }
+ },
+ "all B1 traditional": {
+  "before": {
+   "entries": 1216,
+   "mean": 74.688,
+   "median": 100.0,
+   "selected": 5720.33,
+   "full": 852,
+   "visible_miss": 0,
+   "miss": 0
+  },
+  "after": {
+   "entries": 1216,
+   "mean": 74.662,
+   "median": 100.0,
+   "selected": 5719.96,
+   "full": 852,
+   "visible_miss": 0,
+   "miss": 0
+  }
+ }
+}

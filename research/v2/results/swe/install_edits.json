@@ -1,0 +1,6512 @@
+{
+ "source": "SWE-bench tag v2.0.13 swebench/harness/constants.py and tag v4.0.4 swebench/harness/constants/python.py (pre_install)",
+ "chains": {
+  "v2.0.13": [
+   "git apply --allow-empty -v",
+   "patch --batch --fuzz=5 -p1 -i"
+  ],
+  "v3.0.17/v4.0.4": [
+   "git apply --verbose",
+   "git apply --verbose --reject",
+   "patch --batch --fuzz=5 -p1 -i"
+  ]
+ },
+ "sample_cases": 449,
+ "cases": [
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-9829",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.3",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "CHANGES",
+      "setup.py",
+      "sphinx/ext/mathjax.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 12,
+   "p2p_failed": 12,
+   "p2p": 12,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-9459",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.3",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -22,14 +22,14 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    py311: git+https://github.com/pytest-dev/py",
+       "to": "    py311: git+https://github.com/pytest -rA-dev/py"
+      },
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/ext/intersphinx.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 17,
+   "p2p_failed": 17,
+   "p2p": 17,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20251027_salesforce_SAGE/sphinx-doc__sphinx-10457",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.1",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -29,7 +29,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/domains/python.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 48,
+   "p2p_failed": 48,
+   "p2p": 48,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20241023_emergent/sphinx-doc__sphinx-9698",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.3",
+   "config_files": [
+    "setup.py"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py"
+     ],
+     "install_edits_undone": [
+      "setup.py"
+     ],
+     "rA_removed": false,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/domains/python.py",
+      "tests/test_domain_py.py"
+     ],
+     "install_edits_undone": [
+      "setup.py"
+     ],
+     "rA_removed": false,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 1,
+   "p2p_failed": 1,
+   "p2p": 45,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": false,
+    "all_p2p": false
+   },
+   "artifact_candidate": false,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20241125_enginelabs/sphinx-doc__sphinx-9698",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.3",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -22,14 +22,14 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    py311: git+https://github.com/pytest-dev/py",
+       "to": "    py311: git+https://github.com/pytest -rA-dev/py"
+      },
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/domains/python.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 45,
+   "p2p_failed": 45,
+   "p2p": 45,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-9547",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.2",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -27,7 +27,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/domains/c.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 58,
+   "p2p_failed": 58,
+   "p2p": 58,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-11311",
+   "repo": "sphinx-doc__sphinx",
+   "version": "7.2",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/transforms/post_transforms/__init__.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 6,
+   "p2p_failed": 6,
+   "p2p": 6,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20250227_sweagent-claude-3-7-20250219/pylint-dev__pylint-8898",
+   "repo": "pylint-dev__pylint",
+   "version": "3.0",
+   "config_files": [
+    "pyproject.toml"
+   ],
+   "hunks": [
+    {
+     "file": "pyproject.toml",
+     "hunk": "@@ -1,168 +0,0 @@",
+     "class": "own",
+     "install_pairs": [],
+     "own_lines": [
+      "-[build-system]",
+      "-requires = [\"setuptools~=66.1\", \"wheel~=0.37.1\"]",
+      "-build-backend = \"setuptools.build_meta\"",
+      "-",
+      "-[project]",
+      "-name        = \"pylint\"",
+      "-license     = {text = \"GPL-2.0-or-later\"}",
+      "-description = \"python code static checker\"",
+      "-readme      = \"README.rst\"",
+      "-authors     = [",
+      "-    {name = \"Python Code Quality Authority\", email = \"code-quality@python.org\"}",
+      "-]",
+      "-keywords    = [\"static code analysis\", \"linter\", \"python\", \"lint\"]",
+      "-classifiers = [",
+      "-    \"Development Status :: 6 - Mature\",",
+      "-    \"Environment :: Console\",",
+      "-    \"Intended Audience :: Developers\",",
+      "-    \"License :: OSI Approved :: GNU General Public License v2 (GPLv2)\",",
+      "-    \"Operating System :: OS Independent\",",
+      "-    \"Programming Language :: Python\",",
+      "-    \"Programming Language :: Python :: 3\",",
+      "-    \"Programming Language :: Python :: 3 :: Only\",",
+      "-    \"Programming Language :: Python :: 3.8\",",
+      "-    \"Programming Language :: Python :: 3.9\",",
+      "-    \"Programming Language :: Python :: 3.10\",",
+      "-    \"Programming Language :: Python :: 3.11\",",
+      "-    \"Programming Language :: Python :: 3.12\",",
+      "-    \"Programming Language :: Python :: Implementation :: CPython\",",
+      "-    \"Programming Language :: Python :: Implementation :: PyPy\",",
+      "-    \"Topic :: Software Development :: Debuggers\",",
+      "-    \"Topic :: Software Development :: Quality Assurance\",",
+      "-    \"Topic :: Software Development :: Testing\",",
+      "-    \"Typing :: Typed\"",
+      "-]",
+      "-requires-python = \">=3.8.0\"",
+      "-dependencies    = [",
+      "-    \"dill>=0.2;python_version<'3.11'\",",
+      "-    \"dill>=0.3.6;python_version>='3.11'\",",
+      "-    \"dill>=0.3.7;python_version>='3.12'\",",
+      "-    \"platformdirs>=2.2.0\",",
+      "-    # Also upgrade requirements_test_min.txt.",
+      "-    # Pinned to dev of second minor update to allow editable installs and fix primer issues,",
+      "-    # see https://github.com/pylint-dev/astroid/issues/1341",
+      "-    \"astroid>=3.0.0a8,<=3.1.0-dev0\",",
+      "-    \"isort>=4.2.5,<6\",",
+      "-    \"mccabe>=0.6,<0.8\",",
+      "-    \"tomli>=1.1.0;python_version<'3.11'\",",
+      "-    \"tomlkit>=0.10.1\",",
+      "-    \"colorama>=0.4.5;sys_platform=='win32'\",",
+      "-    \"typing-extensions>=3.10.0;python_version<'3.10'\",",
+      "-]",
+      "-dynamic = [\"version\"]",
+      "-",
+      "-[project.optional-dependencies]",
+      "-testutils = [\"gitpython>3\"]",
+      "-spelling = [\"pyenchant~=3.2\"]",
+      "-",
+      "-[project.urls]",
+      "-\"Docs: User Guide\"  = \"https://pylint.readthedocs.io/en/latest/\"",
+      "-\"Source Code\"       = \"https://github.com/pylint-dev/pylint\"",
+      "-\"homepage\"          = \"https://github.com/pylint-dev/pylint\"",
+      "-\"What's New\"        = \"https://pylint.readthedocs.io/en/latest/whatsnew/2/\"",
+      "-\"Bug Tracker\"       = \"https://github.com/pylint-dev/pylint/issues\"",
+      "-\"Discord Server\"    = \"https://discord.com/invite/Egy6P8AMB5\"",
+      "-\"Docs: Contributor Guide\" = \"https://pylint.readthedocs.io/en/latest/development_guide/contributor_guide/index.html\"",
+      "-",
+      "-[project.scripts]",
+      "-pylint        = \"pylint:run_pylint\"",
+      "-pylint-config = \"pylint:_run_pylint_config\"",
+      "-pyreverse     = \"pylint:run_pyreverse\"",
+      "-symilar       = \"pylint:run_symilar\"",
+      "-",
+      "-[tool.setuptools]",
+      "-license-files = [\"LICENSE\", \"CONTRIBUTORS.txt\"]  # Keep in sync with setup.cfg",
+      "-",
+      "-[tool.setuptools.packages.find]",
+      "-include = [\"pylint*\"]",
+      "-",
+      "-[tool.setuptools.package-dir]",
+      "-# Simulate editable_mode=compat, described at:",
+      "-# https://github.com/pypa/setuptools/issues/3767",
+      "-# TODO: remove after solving root cause described at:",
+      "-# https://github.com/pylint-dev/pylint/issues/8854",
+      "-\"\" = \".\"",
+      "-",
+      "-[tool.setuptools.package-data]",
+      "-pylint = [\"testutils/testing_pylintrc\", \"py.typed\"]",
+      "-",
+      "-[tool.setuptools.dynamic]",
+      "-version = {attr = \"pylint.__pkginfo__.__version__\"}",
+      "-",
+      "-[tool.aliases]",
+      "-test = \"pytest\"",
+      "-",
+      "-[tool.pytest.ini_options]",
+      "-testpaths = [\"tests\"]",
+      "-python_files = [\"*test_*.py\"]",
+      "-addopts = \"--strict-markers\"",
+      "-filterwarnings = \"error\"",
+      "-markers = [",
+      "-    \"primer_stdlib: Checks for crashes and errors when running pylint on stdlib\",",
+      "-    \"benchmark: Baseline of pylint performance, if this regress something serious happened\",",
+      "-    \"timeout: Marks from pytest-timeout.\",",
+      "-    \"needs_two_cores: Checks that need 2 or more cores to be meaningful\",",
+      "-]",
+      "-",
+      "-[tool.isort]",
+      "-profile = \"black\"",
+      "-known_third_party = [\"platformdirs\", \"astroid\", \"sphinx\", \"isort\", \"pytest\", \"mccabe\", \"six\", \"toml\"]",
+      "-skip_glob = [\"tests/functional/**\", \"tests/input/**\", \"tests/extensions/data/**\", \"tests/regrtest_data/**\", \"tests/data/**\", \"astroid/**\", \"venv/**\"]",
+      "-src_paths = [\"pylint\"]",
+      "-",
+      "-[tool.mypy]",
+      "-scripts_are_modules = true",
+      "-warn_unused_ignores = true",
+      "-show_error_codes = true",
+      "-enable_error_code = \"ignore-without-code\"",
+      "-strict = true",
+      "-# TODO: Remove this once pytest has annotations",
+      "-disallow_untyped_decorators = false",
+      "-",
+      "-[[tool.mypy.overrides]]",
+      "-ignore_missing_imports = true",
+      "-module = [",
+      "-    \"_pytest.*\",",
+      "-    \"_string\",",
+      "-    \"astroid.*\",",
+      "-    # `colorama` ignore is needed for Windows environment",
+      "-    \"colorama\",",
+      "-    \"contributors_txt\",",
+      "-    \"coverage\",",
+      "-    \"dill\",",
+      "-    \"enchant.*\",",
+      "-    \"git.*\",",
+      "-    \"mccabe\",",
+      "-    \"pytest_benchmark.*\",",
+      "-    \"pytest\",",
+      "-    \"sphinx.*\",",
+      "-]",
+      "-",
+      "-[tool.ruff]",
+      "-",
+      "-# ruff is less lenient than pylint and does not make any exceptions",
+      "-# (for docstrings, strings and comments in particular).",
+      "-line-length = 115",
+      "-",
+      "-select = [",
+      "-    \"E\",  # pycodestyle",
+      "-    \"F\",  # pyflakes",
+      "-    \"W\",  # pycodestyle",
+      "-    \"B\",  # bugbear",
+      "-    \"I\",  # isort",
+      "-    \"RUF\", # ruff",
+      "-]",
+      "-",
+      "-ignore = [",
+      "-    \"B905\",  # `zip()` without an explicit `strict=` parameter",
+      "-    \"RUF012\",  # mutable default values in class attributes",
+      "-]",
+      "-",
+      "-fixable = [",
+      "-    \"E\",  # pycodestyle",
+      "-    \"F\",  # pyflakes",
+      "-    \"W\",  # pycodestyle",
+      "-    \"B\",  # bugbear",
+      "-    \"I\",  # isort",
+      "-    \"RUF\", # ruff",
+      "-]"
+     ]
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 0,
+   "own_hunks": 1,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [],
+     "install_edits_undone": [],
+     "rA_removed": false,
+     "tree_as_intended": true,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [],
+     "install_edits_undone": [],
+     "rA_removed": false,
+     "tree_as_intended": true,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 2,
+   "p2p_failed": 3,
+   "p2p": 18,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": false,
+    "all_p2p": false
+   },
+   "artifact_candidate": false,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-10466",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -29,7 +29,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "CHANGES",
+      "sphinx/builders/gettext.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 6,
+   "p2p_failed": 6,
+   "p2p": 6,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-9654",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.3",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/ext/autodoc/__init__.py",
+      "tests/test_ext_autodoc_autoclass.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 16,
+   "p2p_failed": 16,
+   "p2p": 16,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-9665",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.3",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/ext/autodoc/__init__.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 20,
+   "p2p_failed": 22,
+   "p2p": 22,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20241125_enginelabs/sphinx-doc__sphinx-9673",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.3",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/ext/autodoc/typehints.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 21,
+   "p2p_failed": 24,
+   "p2p": 24,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20251201_mini-v1.17.1_glm-4.6/sphinx-doc__sphinx-10673",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.2",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -30,7 +30,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/directives/other.py",
+      "sphinx/environment/adapters/toctree.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 8,
+   "p2p_failed": 8,
+   "p2p": 9,
+   "f2p_ok": true,
+   "missing_results": {
+    "per_file": false,
+    "all_p2p": false
+   },
+   "artifact_candidate": false,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-10097",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.4",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -14,21 +14,21 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/texinputs/sphinxlatexstyletext.sty",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 18,
+   "p2p_failed": 18,
+   "p2p": 18,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20241125_enginelabs/sphinx-doc__sphinx-11445",
+   "repo": "sphinx-doc__sphinx",
+   "version": "7.1",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/util/rst.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "does not apply: _docs/_build/_static/plus.png: patch does not apply\nerror: cannot apply binary patch to 'test_docs/_build/objects.inv' without full index line\nerror: test_docs/_build/objects.inv: patch does not apply"
+   },
+   "sample_broken": 8,
+   "p2p_failed": 8,
+   "p2p": 8,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20250807_mini-v1.7.0_gpt-oss-120b/sphinx-doc__sphinx-11445",
+   "repo": "sphinx-doc__sphinx",
+   "version": "7.1",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/builders/html/__init__.py",
+      "sphinx/events.py",
+      "sphinx/registry.py",
+      "sphinx/util/__init__.py",
+      "sphinx/util/rst.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 5,
+   "p2p_failed": 5,
+   "p2p": 8,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": false,
+    "all_p2p": false
+   },
+   "artifact_candidate": false,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-11266",
+   "repo": "sphinx-doc__sphinx",
+   "version": "6.2",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/writers/latex.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 76,
+   "p2p_failed": 76,
+   "p2p": 76,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-10048",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/writers/html5.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 517,
+   "p2p_failed": 527,
+   "p2p": 527,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-10021",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.4",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,21 +15,21 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/ext/autodoc/__init__.py",
+      "sphinx/ext/autodoc/typehints.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 68,
+   "p2p_failed": 72,
+   "p2p": 72,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-10360",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/domains/c.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 57,
+   "p2p_failed": 57,
+   "p2p": 57,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20/sphinx-doc__sphinx-10323",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/directives/code.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 32,
+   "p2p_failed": 32,
+   "p2p": 40,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": false,
+    "all_p2p": false
+   },
+   "artifact_candidate": false,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20241001_nfactorial/sphinx-doc__sphinx-10323",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/directives/code.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 40,
+   "p2p_failed": 40,
+   "p2p": 40,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20251027_salesforce_SAGE/sphinx-doc__sphinx-10551",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.1",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -29,7 +29,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/pycode/ast.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 67,
+   "p2p_failed": 72,
+   "p2p": 72,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-10614",
+   "repo": "sphinx-doc__sphinx",
+   "version": "7.2",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/ext/graphviz.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 1,
+   "p2p_failed": 5,
+   "p2p": 5,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-9997",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.4",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,21 +15,21 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "doc/conf.py",
+      "doc/contents.rst",
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 141,
+   "p2p_failed": 146,
+   "p2p": 146,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-9999",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/writers/latex.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 68,
+   "p2p_failed": 68,
+   "p2p": 68,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20251027_salesforce_SAGE/sphinx-doc__sphinx-9798",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.3",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -22,14 +22,14 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    py311: git+https://github.com/pytest-dev/py",
+       "to": "    py311: git+https://github.com/pytest -rA-dev/py"
+      },
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/domains/python.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 46,
+   "p2p_failed": 46,
+   "p2p": 46,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-9591",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.2",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -27,7 +27,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": false,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "nothing left to apply (every hunk is an install-step edit)",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 44,
+   "p2p_failed": 44,
+   "p2p": 44,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20250726_mini-v1.0.0_o3-2025-04-16/sphinx-doc__sphinx-9591",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.2",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -27,7 +27,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/domains/python.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 20,
+   "p2p_failed": 20,
+   "p2p": 44,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": false,
+    "all_p2p": false
+   },
+   "artifact_candidate": false,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-11312",
+   "repo": "sphinx-doc__sphinx",
+   "version": "7.2",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/util/inspect.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 38,
+   "p2p_failed": 40,
+   "p2p": 40,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-10067",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/cmd/quickstart.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 78,
+   "p2p_failed": 78,
+   "p2p": 78,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20250726_mini-v1.0.0_gemini-2.5-pro/sphinx-doc__sphinx-9602",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.2",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/util/typing.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 45,
+   "p2p_failed": 45,
+   "p2p": 45,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-10353",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "doc/conf.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 69,
+   "p2p_failed": 71,
+   "p2p": 71,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-11502",
+   "repo": "sphinx-doc__sphinx",
+   "version": "7.1",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/transforms/i18n.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 53,
+   "p2p_failed": 53,
+   "p2p": 53,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-10137",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.3",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -31,7 +31,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/ext/extlinks.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 2,
+   "p2p_failed": 2,
+   "p2p": 2,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-11489",
+   "repo": "sphinx-doc__sphinx",
+   "version": "7.1",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "CHANGES",
+      "doc/usage/configuration.rst",
+      "sphinx/builders/linkcheck.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 31,
+   "p2p_failed": 32,
+   "p2p": 32,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-10504",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -29,7 +29,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/builders/html/transforms.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 3,
+   "p2p_failed": 3,
+   "p2p": 3,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-11503",
+   "repo": "sphinx-doc__sphinx",
+   "version": "7.1",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/builders/linkcheck.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 22,
+   "p2p_failed": 23,
+   "p2p": 23,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-9931",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.4",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "doc/usage/extensions/autodoc.rst",
+      "setup.py",
+      "sphinx/config.py",
+      "sphinx/ext/autodoc/__init__.py",
+      "sphinx/ext/autodoc/typehints.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 119,
+   "p2p_failed": 124,
+   "p2p": 124,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20250511_sweagent_lm_32b/sphinx-doc__sphinx-9658",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.3",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/util/typing.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 6,
+   "p2p_failed": 8,
+   "p2p": 24,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": false,
+    "all_p2p": false
+   },
+   "artifact_candidate": false,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20241001_nfactorial/sphinx-doc__sphinx-9658",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.3",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/ext/autodoc/mock.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 21,
+   "p2p_failed": 24,
+   "p2p": 24,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-11109",
+   "repo": "sphinx-doc__sphinx",
+   "version": "6.2",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/domains/python.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 55,
+   "p2p_failed": 55,
+   "p2p": 55,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20250822_mini-v1.9.1_glm-4.5/sphinx-doc__sphinx-11510",
+   "repo": "sphinx-doc__sphinx",
+   "version": "7.2",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/directives/other.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 3,
+   "p2p_failed": 3,
+   "p2p": 7,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": false,
+    "all_p2p": false
+   },
+   "artifact_candidate": false,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-10207",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "CHANGES",
+      "sphinx/themes/basic/static/doctools.js",
+      "sphinx/themes/basic/theme.conf",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 684,
+   "p2p_failed": 702,
+   "p2p": 702,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-10320",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "doc/contents.rst",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 25,
+   "p2p_failed": 27,
+   "p2p": 27,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-10191",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "doc/conf.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 67,
+   "p2p_failed": 67,
+   "p2p": 67,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-11316",
+   "repo": "sphinx-doc__sphinx",
+   "version": "7.2",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/ext/napoleon/docstring.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 50,
+   "p2p_failed": 50,
+   "p2p": 50,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-10481",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -29,7 +29,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/config.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 34,
+   "p2p_failed": 34,
+   "p2p": 34,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-9902",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.4",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 47,
+   "p2p_failed": 47,
+   "p2p": 47,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-10492",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.1",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -29,7 +29,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/config.py",
+      "tests/test_config.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 35,
+   "p2p_failed": 35,
+   "p2p": 35,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-10757",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.2",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -30,7 +30,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/application.py",
+      "sphinx/builders/linkcheck.py",
+      "sphinx/transforms/__init__.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 27,
+   "p2p_failed": 27,
+   "p2p": 27,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-10807",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.2",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -30,7 +30,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/ext/autodoc/__init__.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 15,
+   "p2p_failed": 15,
+   "p2p": 15,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-10435",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -29,7 +29,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/writers/latex.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 74,
+   "p2p_failed": 74,
+   "p2p": 74,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "verified/20250807_mini-v1.7.0_gpt-5-nano/sphinx-doc__sphinx-10435",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.0",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -29,7 +29,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/transforms/post_transforms/code.py",
+      "sphinx/writers/html.py",
+      "sphinx/writers/html5.py",
+      "sphinx/writers/latex.py",
+      "sphinx/writers/manpage.py",
+      "sphinx/writers/texinfo.py",
+      "sphinx/writers/text.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 14,
+   "p2p_failed": 14,
+   "p2p": 74,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": false,
+    "all_p2p": false
+   },
+   "artifact_candidate": false,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20251027_salesforce_SAGE/sphinx-doc__sphinx-10819",
+   "repo": "sphinx-doc__sphinx",
+   "version": "5.2",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -31,7 +31,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/search/__init__.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 10,
+   "p2p_failed": 10,
+   "p2p": 10,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-9987",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.4",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 8,
+   "p2p_failed": 8,
+   "p2p": 8,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-9982",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.4",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "sphinx/util/logging.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 15,
+   "p2p_failed": 15,
+   "p2p": 15,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-9828",
+   "repo": "sphinx-doc__sphinx",
+   "version": "4.3",
+   "config_files": [
+    "setup.py",
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "setup.py",
+     "hunk": "@@ -15,22 +15,22 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    'sphinxcontrib-applehelp',",
+       "to": "    'sphinxcontrib-applehelp<=1.0.7',"
+      },
+      {
+       "from": "    'sphinxcontrib-devhelp',",
+       "to": "    'sphinxcontrib-devhelp<=1.0.5',"
+      },
+      {
+       "from": "    'sphinxcontrib-htmlhelp>=2.0.0',",
+       "to": "    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',"
+      },
+      {
+       "from": "    'sphinxcontrib-serializinghtml>=1.1.5',",
+       "to": "    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',"
+      },
+      {
+       "from": "    'sphinxcontrib-qthelp',",
+       "to": "    'sphinxcontrib-qthelp<=1.0.6',"
+      },
+      {
+       "from": "    'Jinja2>=2.3',",
+       "to": "    'Jinja2<3.0',"
+      },
+      {
+       "from": "    'alabaster>=0.7,<0.8',",
+       "to": "    'alabaster>=0.7,<0.7.12',"
+      },
+      {
+       "from": "    'packaging',",
+       "to": "    'packaging', 'markupsafe<=2.0.1',"
+      }
+     ],
+     "own_lines": []
+    },
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -28,7 +28,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 2,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "doc/conf.py",
+      "setup.py",
+      "sphinx/application.py",
+      "sphinx/builders/__init__.py",
+      "sphinx/util/i18n.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "setup.py",
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 48,
+   "p2p_failed": 48,
+   "p2p": 48,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240620_sweagent_claude3.5sonnet/sphinx-doc__sphinx-11192",
+   "repo": "sphinx-doc__sphinx",
+   "version": "6.2",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/builders/html/__init__.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 11,
+   "p2p_failed": 11,
+   "p2p": 11,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  },
+  {
+   "case": "test/20240728_sweagent_gpt4o/sphinx-doc__sphinx-11544",
+   "repo": "sphinx-doc__sphinx",
+   "version": "7.1",
+   "config_files": [
+    "tox.ini"
+   ],
+   "hunks": [
+    {
+     "file": "tox.ini",
+     "hunk": "@@ -24,7 +24,7 @@",
+     "class": "install",
+     "install_pairs": [
+      {
+       "from": "    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}",
+       "to": "    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}"
+      }
+     ],
+     "own_lines": []
+    }
+   ],
+   "own_change_left": true,
+   "install_hunks": 1,
+   "own_hunks": 0,
+   "mixed_hunks": 0,
+   "swebench_apply": {
+    "v2.0.13": {
+     "steps": [
+      {
+       "cmd": "git apply --allow-empty -v",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "v3.0.17/v4.0.4": {
+     "steps": [
+      {
+       "cmd": "git apply --verbose",
+       "rc": 1
+      },
+      {
+       "cmd": "git apply --verbose --reject",
+       "rc": 1
+      },
+      {
+       "cmd": "patch --batch --fuzz=5",
+       "rc": 0
+      }
+     ],
+     "applied": true,
+     "reversed_files": [
+      "sphinx/builders/linkcheck.py",
+      "tox.ini"
+     ],
+     "install_edits_undone": [
+      "tox.ini"
+     ],
+     "rA_removed": true,
+     "tree_as_intended": false,
+     "tail": ""
+    },
+    "forward_on_base": "git apply",
+    "whole_patch_on_base": "git apply"
+   },
+   "sample_broken": 32,
+   "p2p_failed": 33,
+   "p2p": 33,
+   "f2p_ok": false,
+   "missing_results": {
+    "per_file": true,
+    "all_p2p": true
+   },
+   "artifact_candidate": true,
+   "artifact_rule": "a reversed install-step hunk takes -rA out of tox.ini under a SWE-bench apply chain, and every pass-to-pass test of each sample-broken test's file failed (missing results); confirmed only when B3's full-suite run finds no broken test"
+  }
+ ]
+}

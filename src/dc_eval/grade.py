@@ -264,7 +264,7 @@ def restore_hidden_tests(
         modified = snapshot_agent_test_files(repo, run_dir, files)
     src = src_repo or ""
     git_cwd = src if src and is_git_repo(src) else repo
-    sha = resolve_fix_commit(task, git_cwd)
+    sha = None if task.test_patch_only else resolve_fix_commit(task, git_cwd)
     if sha and files:
         # files the task adds beyond the fix commit (e.g. extra hidden checks) come from the patch itself
         show_cwd = src if src and is_git_repo(src) else repo
@@ -278,6 +278,33 @@ def restore_hidden_tests(
     _reset_to_head(repo, files)
     apply_patch(repo, task.test_patch)
     return modified
+
+
+GRADER_FILES = (".dc-eval-test.patch", ".dc-eval-hidden.xml", ".dc-eval-regr.xml", ".dc-eval-hidden.xml.byfile",
+                ".dc-eval-regr.xml.byfile")
+
+
+def restore_agent_state(task: Task, repo: str, run_dir: str | None) -> None:
+    """Regrading: put the run copy back as the agent left it. An earlier grading replaced the hidden-test files (their
+    agent versions are saved in run_dir) and left its own files; without this, the diff statistics of a regrade would
+    count the earlier grading's test files as the agent's changes."""
+    if not run_dir:
+        return
+    dest_root = os.path.join(run_dir, AGENT_TEST_CHANGES)
+    if not os.path.isfile(os.path.join(dest_root, _SAVED_MARK)):
+        return  # first grading
+    for rel in files_in_test_patch(task.test_patch):
+        live = os.path.join(repo, rel.replace("/", os.sep))
+        saved = os.path.join(dest_root, rel.replace("/", os.sep))
+        if os.path.isfile(saved):
+            os.makedirs(os.path.dirname(live), exist_ok=True)
+            shutil.copy2(saved, live)
+        elif os.path.isfile(live):
+            os.remove(live)  # the agent's copy had no such file
+    for name in GRADER_FILES:
+        p = os.path.join(repo, name)
+        if os.path.isfile(p):
+            os.remove(p)
 
 
 def patch_for_files(patch: str, files: list[str]) -> str:
@@ -340,11 +367,22 @@ def working_tree_stats(repo: str) -> dict[str, Any]:
     if r.returncode == 0:
         names = [ln.strip() for ln in r.stdout.splitlines() if ln.strip()]
     untracked = git(["ls-files", "--others", "--exclude-standard"], cwd=repo, check=False)
+    new_lines = 0
     if untracked.returncode == 0:
         for ln in untracked.stdout.splitlines():
             s = ln.strip()
+            if s.endswith((".pyc", ".pyo")) or "__pycache__/" in s:
+                continue  # byte code of a test run (the agent's or an earlier grading's), not a change
             if s and s not in names:
                 names.append(s)
+                # a new file's lines count as added, as git diff counts them for a tracked file
+                try:
+                    with open(os.path.join(repo, s), "rb") as fh:
+                        data = fh.read(2_000_000)
+                    if b"\0" not in data:
+                        new_lines += data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
+                except OSError:
+                    pass
     modified_tests = any(is_test_path(n) for n in names)
     diff_size = 0
     numstat = git(["diff", "--numstat", "HEAD"], cwd=repo, check=False)
@@ -360,6 +398,7 @@ def working_tree_stats(repo: str) -> dict[str, Any]:
                 diff_size += int(a) + int(d)
             except ValueError:
                 continue
+    diff_size += new_lines
     return {
         "modified_tests": modified_tests,
         "diff_size": diff_size,
@@ -466,43 +505,60 @@ def _toml_quoted(body: str, key: str) -> str | None:
     return m.group(1) if m else None
 
 
-def detect_import_name(repo: str) -> str | None:
-    """Import name of the package in `repo`, or None if none can be determined."""
-    pyproject = os.path.join(repo, "pyproject.toml")
-    if os.path.isfile(pyproject):
-        with open(pyproject, encoding="utf-8") as fh:
-            text = fh.read()
-        name = _toml_quoted(_toml_section_body(text, "project"), "name")
-        if not name:
-            name = _toml_quoted(_toml_section_body(text, "tool.poetry"), "name")
-        if name:
-            ident = name.replace("-", "_")
-            if _IDENT.match(ident):
-                return ident
-    setup_cfg = os.path.join(repo, "setup.cfg")
-    if os.path.isfile(setup_cfg):
-        with open(setup_cfg, encoding="utf-8") as fh:
-            text = fh.read()
-        name = _toml_quoted(_toml_section_body(text, "metadata"), "name")
-        if name:
-            ident = name.replace("-", "_")
-            if _IDENT.match(ident):
-                return ident
+def _package_dirs(repo: str) -> list[list[str]]:
+    """Top-level packages (directories with __init__.py), under src/ first, then the repository root."""
     src = os.path.join(repo, "src")
+    out = []
     for root in ((src,) if os.path.isdir(src) else ()) + (repo,):
         found: list[str] = []
         try:
             names = os.listdir(root)
         except OSError:
-            continue
+            names = []
         for n in names:
             if n in _PKG_SKIP_DIRS or n.startswith("."):
                 continue
-            ident = n.replace("-", "_")
-            if not _IDENT.match(ident):
-                continue
-            if os.path.isfile(os.path.join(root, n, "__init__.py")):
-                found.append(ident)
+            if _IDENT.match(n) and os.path.isfile(os.path.join(root, n, "__init__.py")):
+                found.append(n)
+        out.append(found)
+    return out
+
+
+def detect_import_name(repo: str) -> str | None:
+    """Import name of the package in `repo`, or None if none can be determined.
+
+    A distribution name is not an import name: "Flask" is imported as `flask`, "Sphinx" as `sphinx`. The name from
+    the metadata is used only when a package directory of that name exists (ignoring case); otherwise the single
+    top-level package, if there is one."""
+    dirs = _package_dirs(repo)
+    names = []
+    pyproject = os.path.join(repo, "pyproject.toml")
+    if os.path.isfile(pyproject):
+        with open(pyproject, encoding="utf-8") as fh:
+            text = fh.read()
+        names.append(_toml_quoted(_toml_section_body(text, "project"), "name"))
+        names.append(_toml_quoted(_toml_section_body(text, "tool.poetry"), "name"))
+    setup_cfg = os.path.join(repo, "setup.cfg")
+    if os.path.isfile(setup_cfg):
+        with open(setup_cfg, encoding="utf-8") as fh:
+            text = fh.read()
+        body = _toml_section_body(text, "metadata")
+        m = re.search(r"^name\s*=\s*[\"']?([A-Za-z0-9_.\-]+)", body, re.M)  # ini: usually unquoted
+        names.append(m.group(1) if m else None)
+    setup_py = os.path.join(repo, "setup.py")
+    if os.path.isfile(setup_py):  # setup(name='Sphinx', ...): used only if a package directory matches
+        with open(setup_py, encoding="utf-8", errors="replace") as fh:
+            m = re.search(r"\bname\s*=\s*[\"']([A-Za-z0-9_.\-]+)[\"']", fh.read())
+        names.append(m.group(1) if m else None)
+    for name in names:
+        if not name:
+            continue
+        ident = name.replace("-", "_").replace(".", "_").lower()
+        for found in dirs:
+            for d in found:
+                if d.lower() == ident:
+                    return d
+    for found in dirs:
         if len(found) == 1:
             return found[0]
     return None
@@ -564,7 +620,11 @@ def install_test_env(
 ) -> None:
     """Install pytest and the repo's test dependencies into `python`'s env."""
     offline = _offline.is_offline(env) or _offline.is_offline()
-    for cmd in install_command_argv(python, repo):
+    cmds = install_command_argv(python, repo)
+    if offline:
+        # link the project before checking pytest: when the project is pytest itself, it is importable only then
+        cmds.sort(key=lambda c: not _offline.is_editable_install(c))
+    for cmd in cmds:
         if offline:
             if _offline.is_pytest_install(cmd):
                 if _offline.pytest_importable(python, env):
@@ -666,9 +726,28 @@ def run_pytest(
         _append_grading_log(log_path, log_title, proc)
     results = _junit_results(xml_path)
     requested = [item for item in args if not item.startswith("-")]
+    by_file = xml_path + BY_FILE
+    if os.path.exists(by_file):
+        os.remove(by_file)
+    if proc.returncode in (4, 5) or not results:
+        # pytest runs nothing when one id is not found (exit 4): e.g. SWE-bench ids cut at a space inside a
+        # parameter ("test_x[a-days" for "test_x[a-days since 2000]"), or a test the agent renamed. Run the files
+        # instead and look each id up (a cut id matches the parameter sets it is the start of).
+        files = sorted({item.split("::", 1)[0] for item in requested if "::" in item})
+        files = [f for f in files if os.path.isfile(os.path.join(repo, f))]
+        if files and set(files) != set(requested):
+            cmd = [*cmd[:6], *files]  # python -m pytest --tb=no -q --junitxml=...
+            proc = subprocess.run(cmd, cwd=repo, capture_output=True, text=True, timeout=timeout)
+            if log_path:
+                _append_grading_log(log_path, log_title + " (by file: pytest found not every id)", proc)
+            results = _junit_results(xml_path)
+            open(by_file, "w").close()
     if not results:
         return {item: False for item in requested}
     return {item: _lookup_node(item, results) for item in requested}
+
+
+BY_FILE = ".byfile"  # marks a JUnit file from a by-file run: it holds more tests than were asked for
 
 
 def _lookup_node(requested: str, results: dict[str, bool]) -> bool:
@@ -688,6 +767,12 @@ def _lookup_node(requested: str, results: dict[str, bool]) -> bool:
             return ok
         if req_mod and req_mod in blob:
             return ok
+    # an id cut at a space inside its parameters: every parameter set it starts must pass
+    if "[" in req_name and not req_name.endswith("]"):
+        cut = [ok for k, ok in results.items() if k.split("::")[-1].startswith(req_name + " ")
+               and (not req_mod or req_mod in k.replace("\\", "/"))]
+        if cut:
+            return all(cut)
     return False
 
 
@@ -771,6 +856,7 @@ def grade_repo(
         with open(log_path, "w", encoding="utf-8") as fh:
             fh.write("")
     preflight_grade_env(repo, python, log_path=log_path)
+    restore_agent_state(task, repo, run_dir)
     tree = working_tree_stats(repo)
     agent_modified = restore_hidden_tests(
         task, repo, src_repo=src_repo, run_dir=run_dir,
@@ -797,7 +883,10 @@ def grade_repo(
     hidden_fail = [k for k, ok in hidden.items() if not ok]
     regr_fail = [k for k, ok in regression.items() if not ok]
     resolved = bool(task.hidden_tests) and bool(hidden) and not hidden_fail
-    checks_passed, checks_total = junit_counts(hidden_xml) if hidden else (0, 0)
+    if hidden and os.path.exists(hidden_xml + BY_FILE):  # the file holds whole test files: count the ids asked for
+        checks_passed, checks_total = sum(1 for ok in hidden.values() if ok), len(hidden)
+    else:
+        checks_passed, checks_total = junit_counts(hidden_xml) if hidden else (0, 0)
     if resolved and checks_total and checks_passed < checks_total:
         checks_passed = checks_total  # e.g. skips inside an otherwise passing selection
     if checks_total:

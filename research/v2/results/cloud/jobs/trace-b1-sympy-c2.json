@@ -1,0 +1,12 @@
+{
+ "key": "trace-b1-sympy-c2",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-20T16:16:41Z",
+ "end": "2026-12-20T17:24:16Z",
+ "hours": 1.13,
+ "peak_gib": 5.16,
+ "cmd": "/usr/bin/env TRACE10_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/trace10/b1-sympy-c2 TRACE10_IDS=13bb6ab638b2,1ae71856a825,1c03ff526461,44a481f368ef,4cb405cef58f,5604379da4a3,6b00a6475243,77dde9dddd5c,9173d613a048,97581bd18d82,a85059832a9e,bc241b0cfb6d,d10bf4a174b2,d854b099d01c,e44d917e3621,f08d10cd2d88, TRACE10_TREE=tr10c2 V26E_TEST_OUT=/home/thnam/proviso-work/v2/trace10/te-test-out-b1-sympy-c2 RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/trace10.py b1 sympy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

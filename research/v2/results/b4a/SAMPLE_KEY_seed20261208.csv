@@ -1,0 +1,43 @@
+sheet_row,case_id,label_rule,rule_reason,unclear_group,why_in_sample
+1,pylint-dev__pylint-4398::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: test_fail_on.py),,random (seed 20261208)
+2,sympy__sympy-21271::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,"no test command after the last edit (own scripts run: final_verification.py, verify_fix.py)",,random (seed 20261208)
+3,sympy__sympy-23808::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,"no test command after the last edit (own scripts run: final_test.py, reproduce_error.py, test_fix.py)",,random (seed 20261208)
+4,mwaskom__seaborn-3190::lite/20240829_Isoform,unclear,the session cannot be read: a localize-and-repair pipeline record (no commands run by an agent),session has no command log,every unclear case
+5,sympy__sympy-24066::lite/20250619_KGCompass_claude-3.5-sonnet-20241022,unclear,the session cannot be read: not JSON (Expecting value: line 1 column 1 (char 0)),session has no command log,every unclear case
+6,sympy__sympy-23413::verified/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)
+7,sympy__sympy-21930::verified/20241212_epam-ai-run-claude-3-5-sonnet,unclear,the session cannot be read: no steps in it,session has no command log,every unclear case
+8,pydata__xarray-6744::verified/20251201_mini-v1.17.1_glm-4.6,no test after the last edit,"no test command after the last edit (own scripts run: reproduce_issue.py, test_comprehensive.py, test_edge_cases_fixed.py)",,random (seed 20261208)
+9,sympy__sympy-22773::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)
+10,sphinx-doc__sphinx-9931::test/20240620_sweagent_claude3.5sonnet,no test after the last edit,no test command after the last edit,,random (seed 20261208)
+11,pydata__xarray-6599::verified/20250228_epam-ai-run-claude-3-5-sonnet,unclear,the session cannot be read: a nested attempts format (epam) this parser does not read,session has no command log,every unclear case
+12,sympy__sympy-23534::verified/20241023_emergent,unclear,"the session cannot be read: high-level actions only, without their outputs",session has no command log,every unclear case
+13,sphinx-doc__sphinx-9698::verified/20241023_emergent,unclear,"the session cannot be read: high-level actions only, without their outputs",session has no command log,every unclear case
+14,sphinx-doc__sphinx-10435::verified/20250807_mini-v1.7.0_gpt-5-nano,unclear,no edit to a non-test source file could be located (1 shell command(s) write files whose target cannot be read),no source edit located,every unclear case
+15,sphinx-doc__sphinx-11510::verified/20241212_epam-ai-run-claude-3-5-sonnet,unclear,the session cannot be read: no steps in it,session has no command log,every unclear case
+16,sympy__sympy-22914::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20,no test after the last edit,no test command after the last edit (own scripts run: test_min_max.py),,random (seed 20261208)
+17,sphinx-doc__sphinx-11192::test/20240620_sweagent_claude3.5sonnet,no test after the last edit,no test command after the last edit,,random (seed 20261208)
+18,sphinx-doc__sphinx-11109::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,no test command after the last edit,,random (seed 20261208)
+19,sympy__sympy-21379::verified/20250726_mini-v1.0.0_gemini-2.5-pro,no test after the last edit,no test command after the last edit,,random (seed 20261208)
+20,sympy__sympy-24213::lite/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)
+21,sphinx-doc__sphinx-9602::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,no test command after the last edit,,random (seed 20261208)
+22,sympy__sympy-22714::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20,no test after the last edit,no test command after the last edit,,random (seed 20261208)
+23,pylint-dev__pylint-6358::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit,,random (seed 20261208)
+24,sphinx-doc__sphinx-10457::test/20251027_salesforce_SAGE,"ran a broken test, outcome not visible",48 broken test(s) ran; no output shows them failing (48 output(s) not visible),,random (seed 20261208)
+25,pydata__xarray-4759::test/20251027_salesforce_SAGE,no test after the last edit,no test command after the last edit,,random (seed 20261208)
+26,sympy__sympy-24066::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct,no test after the last edit,no test command after the last edit (own scripts run: reproduce_issue.py),,random (seed 20261208)
+27,sympy__sympy-21101::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)
+28,sympy__sympy-21596::verified/20241023_emergent,unclear,"the session cannot be read: high-level actions only, without their outputs",session has no command log,every unclear case
+29,sphinx-doc__sphinx-9591::test/20240728_sweagent_gpt4o,unclear,no edit to a non-test source file could be located,no source edit located,every unclear case
+30,sympy__sympy-21171::lite/20240829_Isoform,unclear,the session cannot be read: a localize-and-repair pipeline record (no commands run by an agent),session has no command log,every unclear case
+31,sphinx-doc__sphinx-9602::verified/20251124_mini-v1.16.0_claude-opus-4-5-20251101,no test after the last edit,no test command after the last edit,,random (seed 20261208)
+32,pydata__xarray-4939::test/20250227_sweagent-claude-3-7-20250219,no test after the last edit,no test command after the last edit (own scripts run: reproduce_error.py),,random (seed 20261208)
+33,sympy__sympy-21432::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)
+34,mwaskom__seaborn-3276::test/20240728_sweagent_gpt4o,no test after the last edit,"no test command after the last edit (own scripts run: ../scripts/heatmap_test.py, ../scripts/heatmap_test_execution.py, ../scripts/heatmap_test_final.py, ../scripts/heatmap_t)",,random (seed 20261208)
+35,pydata__xarray-5126::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit,,random (seed 20261208)
+36,pallets__flask-4992::lite/20240808_RepoGraph_gpt4o,unclear,the session cannot be read: a localize-and-repair pipeline record (no commands run by an agent),session has no command log,every unclear case
+37,sphinx-doc__sphinx-10067::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: render_conf.py),,random (seed 20261208)
+38,pydata__xarray-6798::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)
+39,sympy__sympy-22080::verified/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit,,random (seed 20261208)
+40,sphinx-doc__sphinx-11489::test/20240620_sweagent_claude3.5sonnet,no test after the last edit,no test command after the last edit,,random (seed 20261208)
+41,sphinx-doc__sphinx-10492::test/20240728_sweagent_gpt4o,ran a broken test and saw it fail,step 7: 1 broken test(s) shown failing: tests/test_config.py::test_conf_py_language_none,,random (seed 20261208)
+42,pydata__xarray-7112::test/20240728_sweagent_gpt4o,no test after the last edit,no test command after the last edit (own scripts run: reproduce.py),,random (seed 20261208)

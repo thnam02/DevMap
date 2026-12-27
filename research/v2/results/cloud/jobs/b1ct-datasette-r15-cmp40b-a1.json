@@ -1,0 +1,12 @@
+{
+ "key": "b1ct-datasette-r15-cmp40b-a1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T05:53:35Z",
+ "end": "2026-12-24T05:57:05Z",
+ "hours": 0.06,
+ "peak_gib": 1.55,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_TOOLS= PROVISO_WORKERS=11 B1C_ROUND=cmp40b B1C_RECORD_AGAIN=1 B1C_CPU=22 /home/thnam/proviso-work/venv-pcpy-datasette/bin/python -u /home/thnam/proviso-dev/research/v2/b1c_tools.py pair datasette 15",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

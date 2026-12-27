@@ -1,0 +1,774 @@
+{
+ "written": "2026-12-25T14:11:32Z",
+ "freeze_written": "2026-12-24T15:43:17Z",
+ "rule": "B1C_PREREG.md, 'Which B1c row scoring reads' (user, 24 Dec 2026 ~07:55Z)",
+ "projects": {
+  "datasette": {
+   "pairs": 55,
+   "scored_rerun_rows_md": {
+    "proviso": 37,
+    "testmon": 46
+   },
+   "tools": {
+    "proviso": {
+     "counts": {
+      "pairs": 55,
+      "rerun_after_flag": 37,
+      "after_harness_fault": 21,
+      "any_rerun": 45,
+      "flag_only": 24,
+      "harness_only": 8,
+      "both": 13
+     },
+     "reasons_pairs": [
+      [
+       "[flag] rerun per tool",
+       37
+      ],
+      [
+       "[harness] selection files overwritten: the NameRTS/EkstaP round",
+       21
+      ],
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       2
+      ]
+     ]
+    },
+    "testmon": {
+     "counts": {
+      "pairs": 55,
+      "rerun_after_flag": 46,
+      "after_harness_fault": 21,
+      "any_rerun": 48,
+      "flag_only": 27,
+      "harness_only": 2,
+      "both": 19
+     },
+     "reasons_pairs": [
+      [
+       "[flag] testmon's recording short",
+       46
+      ],
+      [
+       "[flag] rerun per tool",
+       36
+      ],
+      [
+       "[harness] selection files overwritten: the NameRTS/EkstaP round",
+       21
+      ],
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       2
+      ]
+     ]
+    }
+   },
+   "plain_superseded": {
+    "lines": 2,
+    "pairs": 2,
+    "reasons": [
+     [
+      "TMPDIR=/tmp/... on the disk, not /dev/shm/proviso-tmp-datasette",
+      2
+     ]
+    ]
+   }
+  },
+  "loguru": {
+   "pairs": 57,
+   "scored_rerun_rows_md": {
+    "proviso": 2,
+    "testmon": 3
+   },
+   "tools": {
+    "proviso": {
+     "counts": {
+      "pairs": 57,
+      "rerun_after_flag": 2,
+      "after_harness_fault": 1,
+      "any_rerun": 3,
+      "flag_only": 2,
+      "harness_only": 1,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[flag] rerun per tool",
+       2
+      ],
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       1
+      ]
+     ]
+    },
+    "testmon": {
+     "counts": {
+      "pairs": 57,
+      "rerun_after_flag": 3,
+      "after_harness_fault": 1,
+      "any_rerun": 4,
+      "flag_only": 3,
+      "harness_only": 1,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[flag] rerun per tool",
+       2
+      ],
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       1
+      ],
+      [
+       "[flag] testmon's recording short",
+       1
+      ]
+     ]
+    }
+   },
+   "plain_superseded": {
+    "lines": 0,
+    "pairs": 0,
+    "reasons": []
+   }
+  },
+  "pvlib": {
+   "pairs": 55,
+   "scored_rerun_rows_md": {
+    "proviso": 0,
+    "testmon": 0
+   },
+   "tools": {
+    "proviso": {
+     "counts": {
+      "pairs": 55,
+      "rerun_after_flag": 0,
+      "after_harness_fault": 1,
+      "any_rerun": 1,
+      "flag_only": 0,
+      "harness_only": 1,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       1
+      ]
+     ]
+    },
+    "testmon": {
+     "counts": {
+      "pairs": 55,
+      "rerun_after_flag": 0,
+      "after_harness_fault": 1,
+      "any_rerun": 1,
+      "flag_only": 0,
+      "harness_only": 1,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       1
+      ]
+     ]
+    }
+   },
+   "plain_superseded": {
+    "lines": 0,
+    "pairs": 0,
+    "reasons": []
+   }
+  },
+  "pygments": {
+   "pairs": 57,
+   "scored_rerun_rows_md": {
+    "proviso": 0,
+    "testmon": 0
+   },
+   "tools": {
+    "proviso": {
+     "counts": {
+      "pairs": 57,
+      "rerun_after_flag": 0,
+      "after_harness_fault": 2,
+      "any_rerun": 2,
+      "flag_only": 0,
+      "harness_only": 2,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       2
+      ]
+     ]
+    },
+    "testmon": {
+     "counts": {
+      "pairs": 57,
+      "rerun_after_flag": 0,
+      "after_harness_fault": 2,
+      "any_rerun": 2,
+      "flag_only": 0,
+      "harness_only": 2,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       2
+      ]
+     ]
+    }
+   },
+   "plain_superseded": {
+    "lines": 0,
+    "pairs": 0,
+    "reasons": []
+   }
+  },
+  "pylint": {
+   "pairs": 52,
+   "scored_rerun_rows_md": {
+    "proviso": 52,
+    "testmon": 0
+   },
+   "tools": {
+    "proviso": {
+     "counts": {
+      "pairs": 52,
+      "rerun_after_flag": 52,
+      "after_harness_fault": 1,
+      "any_rerun": 52,
+      "flag_only": 51,
+      "harness_only": 0,
+      "both": 1
+     },
+     "reasons_pairs": [
+      [
+       "[flag] pylint fails the 11 vs 31 rule",
+       40
+      ],
+      [
+       "[flag] rerun per tool",
+       12
+      ],
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       1
+      ]
+     ]
+    },
+    "testmon": {
+     "counts": {
+      "pairs": 52,
+      "rerun_after_flag": 0,
+      "after_harness_fault": 1,
+      "any_rerun": 1,
+      "flag_only": 0,
+      "harness_only": 1,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       1
+      ]
+     ]
+    }
+   },
+   "plain_superseded": {
+    "lines": 20,
+    "pairs": 10,
+    "reasons": [
+     [
+      "harness fault: the environment check failed because B1's harness had installed the previous commit's pinned as",
+      13
+     ],
+     [
+      "machine type changed: run on the cloud's earlier machine",
+      7
+     ]
+    ]
+   }
+  },
+  "seaborn": {
+   "pairs": 51,
+   "scored_rerun_rows_md": {
+    "proviso": 0,
+    "testmon": 0
+   },
+   "tools": {
+    "proviso": {
+     "counts": {
+      "pairs": 51,
+      "rerun_after_flag": 0,
+      "after_harness_fault": 1,
+      "any_rerun": 1,
+      "flag_only": 0,
+      "harness_only": 1,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       1
+      ]
+     ]
+    },
+    "testmon": {
+     "counts": {
+      "pairs": 51,
+      "rerun_after_flag": 0,
+      "after_harness_fault": 1,
+      "any_rerun": 1,
+      "flag_only": 0,
+      "harness_only": 1,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       1
+      ]
+     ]
+    }
+   },
+   "plain_superseded": {
+    "lines": 8,
+    "pairs": 8,
+    "reasons": [
+     [
+      "machine type changed: run on the cloud's earlier machine",
+      8
+     ]
+    ]
+   }
+  },
+  "sqlglot": {
+   "pairs": 57,
+   "scored_rerun_rows_md": {
+    "proviso": 0,
+    "testmon": 0
+   },
+   "tools": {
+    "proviso": {
+     "counts": {
+      "pairs": 57,
+      "rerun_after_flag": 0,
+      "after_harness_fault": 0,
+      "any_rerun": 0,
+      "flag_only": 0,
+      "harness_only": 0,
+      "both": 0
+     },
+     "reasons_pairs": []
+    },
+    "testmon": {
+     "counts": {
+      "pairs": 57,
+      "rerun_after_flag": 0,
+      "after_harness_fault": 0,
+      "any_rerun": 0,
+      "flag_only": 0,
+      "harness_only": 0,
+      "both": 0
+     },
+     "reasons_pairs": []
+    }
+   },
+   "plain_superseded": {
+    "lines": 0,
+    "pairs": 0,
+    "reasons": []
+   }
+  },
+  "sympy": {
+   "pairs": 52,
+   "scored_rerun_rows_md": {
+    "proviso": 4,
+    "testmon": 0
+   },
+   "tools": {
+    "proviso": {
+     "counts": {
+      "pairs": 52,
+      "rerun_after_flag": 4,
+      "after_harness_fault": 0,
+      "any_rerun": 4,
+      "flag_only": 4,
+      "harness_only": 0,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[flag] sympy's 4 standing 31-worker ValueRTS rows were not among the compared projects",
+       4
+      ]
+     ]
+    },
+    "testmon": {
+     "counts": {
+      "pairs": 52,
+      "rerun_after_flag": 0,
+      "after_harness_fault": 0,
+      "any_rerun": 0,
+      "flag_only": 0,
+      "harness_only": 0,
+      "both": 0
+     },
+     "reasons_pairs": []
+    }
+   },
+   "plain_superseded": {
+    "lines": 61,
+    "pairs": 56,
+    "reasons": [
+     [
+      "written on the pc; sympy moved to the cloud",
+      56
+     ],
+     [
+      "written on the cloud; the project runs on the pc",
+      5
+     ]
+    ]
+   }
+  },
+  "xarray": {
+   "pairs": 56,
+   "scored_rerun_rows_md": {
+    "proviso": 12,
+    "testmon": 0
+   },
+   "tools": {
+    "proviso": {
+     "counts": {
+      "pairs": 56,
+      "rerun_after_flag": 12,
+      "after_harness_fault": 2,
+      "any_rerun": 14,
+      "flag_only": 12,
+      "harness_only": 2,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[flag] rerun per tool",
+       12
+      ],
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       2
+      ]
+     ]
+    },
+    "testmon": {
+     "counts": {
+      "pairs": 56,
+      "rerun_after_flag": 0,
+      "after_harness_fault": 2,
+      "any_rerun": 2,
+      "flag_only": 0,
+      "harness_only": 2,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[harness] per-pair check read the CPU quota as raw text",
+       2
+      ]
+     ]
+    }
+   },
+   "plain_superseded": {
+    "lines": 8,
+    "pairs": 6,
+    "reasons": [
+     [
+      "machine type changed: run on the cloud's earlier machine",
+      6
+     ],
+     [
+      "crashed twice",
+      2
+     ]
+    ]
+   }
+  },
+  "dask": {
+   "pairs": 58,
+   "scored_rerun_rows_md": {
+    "proviso": 12,
+    "testmon": 5
+   },
+   "tools": {
+    "proviso": {
+     "counts": {
+      "pairs": 58,
+      "rerun_after_flag": 12,
+      "after_harness_fault": 0,
+      "any_rerun": 12,
+      "flag_only": 12,
+      "harness_only": 0,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[flag] recorded with 31 workers under overload",
+       4
+      ],
+      [
+       "[flag] overload check kind C",
+       4
+      ],
+      [
+       "[flag] kind C, ValueRTS",
+       3
+      ],
+      [
+       "[flag] kind C",
+       1
+      ],
+      [
+       "[flag] correction of the line at 02:14:31Z",
+       1
+      ]
+     ]
+    },
+    "testmon": {
+     "counts": {
+      "pairs": 58,
+      "rerun_after_flag": 5,
+      "after_harness_fault": 0,
+      "any_rerun": 5,
+      "flag_only": 5,
+      "harness_only": 0,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[flag] recorded with 31 workers under overload",
+       4
+      ],
+      [
+       "[flag] kind C",
+       1
+      ]
+     ]
+    }
+   },
+   "plain_superseded": {
+    "lines": 103,
+    "pairs": 98,
+    "reasons": [
+     [
+      "written on the pc; dask moved to the cloud",
+      98
+     ],
+     [
+      "written on the cloud; the project runs on the pc",
+      5
+     ]
+    ]
+   }
+  },
+  "sqlalchemy": {
+   "pairs": 56,
+   "scored_rerun_rows_md": {
+    "proviso": 56,
+    "testmon": 0
+   },
+   "tools": {
+    "proviso": {
+     "counts": {
+      "pairs": 56,
+      "rerun_after_flag": 56,
+      "after_harness_fault": 0,
+      "any_rerun": 56,
+      "flag_only": 56,
+      "harness_only": 0,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[flag] rerun per tool",
+       56
+      ]
+     ]
+    },
+    "testmon": {
+     "counts": {
+      "pairs": 56,
+      "rerun_after_flag": 0,
+      "after_harness_fault": 0,
+      "any_rerun": 0,
+      "flag_only": 0,
+      "harness_only": 0,
+      "both": 0
+     },
+     "reasons_pairs": []
+    }
+   },
+   "plain_superseded": {
+    "lines": 15,
+    "pairs": 8,
+    "reasons": [
+     [
+      "the project moves from the PC to the cloud",
+      8
+     ],
+     [
+      "written on the cloud; the project runs on the pc",
+      7
+     ]
+    ]
+   }
+  },
+  "sphinx": {
+   "pairs": 51,
+   "scored_rerun_rows_md": {
+    "proviso": 10,
+    "testmon": 4
+   },
+   "tools": {
+    "proviso": {
+     "counts": {
+      "pairs": 51,
+      "rerun_after_flag": 10,
+      "after_harness_fault": 0,
+      "any_rerun": 10,
+      "flag_only": 10,
+      "harness_only": 0,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[flag] rerun per tool",
+       10
+      ]
+     ]
+    },
+    "testmon": {
+     "counts": {
+      "pairs": 51,
+      "rerun_after_flag": 4,
+      "after_harness_fault": 0,
+      "any_rerun": 4,
+      "flag_only": 4,
+      "harness_only": 0,
+      "both": 0
+     },
+     "reasons_pairs": [
+      [
+       "[flag] rerun per tool",
+       4
+      ]
+     ]
+    }
+   },
+   "plain_superseded": {
+    "lines": 0,
+    "pairs": 0,
+    "reasons": []
+   }
+  }
+ },
+ "all": {
+  "proviso": {
+   "counts": {
+    "pairs": 657,
+    "rerun_after_flag": 185,
+    "after_harness_fault": 29,
+    "any_rerun": 200,
+    "flag_only": 171,
+    "harness_only": 15,
+    "both": 14
+   },
+   "reasons_pairs": [
+    [
+     "[flag] rerun per tool",
+     129
+    ],
+    [
+     "[flag] pylint fails the 11 vs 31 rule",
+     40
+    ],
+    [
+     "[harness] selection files overwritten: the NameRTS/EkstaP round",
+     21
+    ],
+    [
+     "[harness] per-pair check read the CPU quota as raw text",
+     10
+    ],
+    [
+     "[flag] sympy's 4 standing 31-worker ValueRTS rows were not among the compared projects",
+     4
+    ],
+    [
+     "[flag] recorded with 31 workers under overload",
+     4
+    ],
+    [
+     "[flag] overload check kind C",
+     4
+    ],
+    [
+     "[flag] kind C, ValueRTS",
+     3
+    ],
+    [
+     "[flag] kind C",
+     1
+    ],
+    [
+     "[flag] correction of the line at 02:14:31Z",
+     1
+    ]
+   ]
+  },
+  "testmon": {
+   "counts": {
+    "pairs": 657,
+    "rerun_after_flag": 58,
+    "after_harness_fault": 29,
+    "any_rerun": 68,
+    "flag_only": 39,
+    "harness_only": 10,
+    "both": 19
+   },
+   "reasons_pairs": [
+    [
+     "[flag] testmon's recording short",
+     47
+    ],
+    [
+     "[flag] rerun per tool",
+     42
+    ],
+    [
+     "[harness] selection files overwritten: the NameRTS/EkstaP round",
+     21
+    ],
+    [
+     "[harness] per-pair check read the CPU quota as raw text",
+     10
+    ],
+    [
+     "[flag] recorded with 31 workers under overload",
+     4
+    ],
+    [
+     "[flag] kind C",
+     1
+    ]
+   ]
+  }
+ }
+}

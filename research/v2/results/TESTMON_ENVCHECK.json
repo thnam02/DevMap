@@ -1,0 +1,1384 @@
+{
+ "by_rows": {
+  "b1-redo:datasette": {
+   "rows": 52,
+   "testmon_ran": 52,
+   "all_selected": [
+    {
+     "id": "8e17729ff3cd",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "83a6ccb73a54c1cd",
+     "db_env": [
+      [
+       "default",
+       "GitPython 3.1, Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, aiofiles 25.1, annotated-types 0.7, anyio 4.16, asgiref 3.13, asyncinject 0.7, attrs 25.3, beautifulsoup4 4.15, cattrs 25.1, certifi 2025.7, cffi 2.1, charset-normalizer 3.4, click 8.5, click-default-group 1.2, cogapp 3.6, coverage 7.10, cryptography 50.0, detect-indent 1.0, docstring-to-markdown 0.17, duckdb 2.0, execnet 2.1, gitdb 4.0, greenlet 3.5, h11 0.16, httpcore 1.0, httpcore2 2.16, httpx 0.29, httpx2 2.16, hupper 1.12, hypothesis 6.170, idna 3.20, importlib_metadata 8.7, iniconfig 2.3, itsdangerous 2.2, jedi 0.19, jedi-language-server 0.41, lsprotocol 2023.0, mergedeep 1.3, mpmath 1.4, multipart-form-data-conformance 0.1a0, neo4j 6.4, networkx 3.5, numpy 2.3, opentelemetry-api 1.45, opentelemetry-sdk 1.45, opentelemetry-semantic-conventions 0.66b2, packaging 26.4, pandas 2.3, parso 0.8, pip 26.3, pluggy 1.7, pycparser 3.12, pydantic 2.11, pydantic-settings 2.16, pydantic_core 2.33, pygls 1.3, pytest 9.1, pytest-asyncio 1.5, pytest-timeout 2.4, python-dateutil 2.9.post0, python-dotenv 1.2, pytz 2025.2, requests 2.32, setuptools 84.2, six 1.17, smmap 5.0, sortedcontainers 2.4, soupsieve 4.1, sqlite-fts4 1.0, sqlite-utils 4.2, tabulate 0.10, tree-sitter 0.24, tree-sitter-python 0.23, trustme 1.2, truststore 0.10, typing-inspection 0.4, typing_extensions 4.16, tzdata 2025.2, urllib3 2.5, uvicorn 0.54, wcag-contrast-ratio 0.9, xxhash 3.5, zipp 3.23",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795845281.5706267
+    }
+   ]
+  },
+  "b1-redo:loguru": {
+   "rows": 50,
+   "testmon_ran": 50,
+   "all_selected": [
+    {
+     "id": "dcf42d962567",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795828703.0931768
+    },
+    {
+     "id": "a068c14ba6a5",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795833308.8252115
+    },
+    {
+     "id": "ab33cc010112",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795834884.675342
+    },
+    {
+     "id": "148da56181a1",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795835600.1508212
+    },
+    {
+     "id": "258326b74776",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795837352.5853407
+    },
+    {
+     "id": "e17479bd0701",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795837147.4544609
+    },
+    {
+     "id": "7748b6cde698",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795837879.9615262
+    },
+    {
+     "id": "f64b9e37ab23",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795837845.3355744
+    },
+    {
+     "id": "ab794fe877ae",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795839580.3463745
+    },
+    {
+     "id": "8854a12c8a61",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795838367.9274673
+    },
+    {
+     "id": "6219f2ffea51",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795840171.6030426
+    },
+    {
+     "id": "7608a014df0f",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795839033.1279023
+    }
+   ]
+  },
+  "b1-redo:pvlib": {
+   "rows": 50,
+   "testmon_ran": 50,
+   "all_selected": []
+  },
+  "b1-redo:pygments": {
+   "rows": 52,
+   "testmon_ran": 52,
+   "all_selected": []
+  },
+  "b1-redo:pylint": {
+   "rows": 50,
+   "testmon_ran": 50,
+   "all_selected": []
+  },
+  "b1-redo:seaborn": {
+   "rows": 50,
+   "testmon_ran": 50,
+   "all_selected": [
+    {
+     "id": "58cf6285d729",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "e500703d5bb7602e",
+     "db_env": [
+      [
+       "default",
+       "Pygments 2.21, annotated-types 0.8, contourpy 1.4, coverage 7.10, cycler 0.12, execnet 2.1, fonttools 4.69, formulaic 1.2, iniconfig 2.3, interface_meta 2.0, kiwisolver 1.5, matplotlib 3.10, narwhals 2.29, neo4j 6.4, networkx 3.7, numpy 2.3, packaging 26.4, pandas 2.3, patsy 1.0, pillow 13.0, pip 26.3, pluggy 1.7, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyparsing 3.3, pytest 8.4, python-dateutil 4.0, python-dotenv 1.2, pytz 2026.6, scipy 1.18, seaborn 0.14.dev0, setuptools 84.2, statsmodels 0.15, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, wheel 0.48, wrapt 2.6.dev1",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795886281.5816672
+    }
+   ]
+  },
+  "b1-redo:sqlglot": {
+   "rows": 52,
+   "testmon_ran": 52,
+   "all_selected": []
+  },
+  "b1:dask": {
+   "rows": 49,
+   "testmon_ran": 49,
+   "all_selected": [
+    {
+     "id": "913026f87bda",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "c5efda39da68c6f2",
+     "db_env": [
+      [
+       "default",
+       "Flask 3.1, HeapDict 1.0, ImageIO 2.38, Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SQLAlchemy 2.1, Werkzeug 3.1, aiobotocore 3.10, aiohappyeyeballs 2.7, aiohttp 3.14, aioitertools 0.13, aiosignal 1.4, annotated-types 0.8, asttokens 3.0, attrs 26.1, blinker 1.9, bokeh 3.10, boto3 1.43, botocore 1.43, cachey 0.2, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, click 8.5, cloudpickle 3.1, comm 0.2, coverage 7.10, cryptography 50.0, dask 2026.11.post31+g51a37d908, distlib 0.4, distributed 2026.11, execnet 2.1, executing 2.3, fastavro 1.13, filelock 4.3, frozenlist 1.8, fsspec 2026.9, graphviz 0.21, identify 2.6, idna 3.20, iniconfig 2.3, ipycytoscape 1.3, ipython 9.19, ipython_pygments_lexers 1.1, ipywidgets 8.1, itsdangerous 2.2, jedi 0.20, jmespath 1.1, jupyterlab_widgets 3.0, lazy-loader 0.6, llvmlite 0.50, locket 1.0, lz4 4.4, matplotlib-inline 0.2, moto 5.2, msgpack 1.2, multidict 7.2, narwhals 2.29, neo4j 6.4, networkx 3.7, nodeenv 1.12, numba 0.68, numpy 2.3, packaging 26.4, pandas 2.3, parso 0.8, partd 1.4, pexpect 4.9, pillow 13.0, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.7, prompt_toolkit 3.0, propcache 0.5, psutil 7.2, ptyprocess 0.7, pure_eval 0.2, pyarrow 26.0, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pytest 8.4, pytest-cov 7.1, pytest-mock 3.17, pytest-rerunfailures 16.7, pytest-timeout 2.4, pytest-xdist 3.8, python-dateutil 2.9.post0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, requests 2.34, responses 0.26, s3fs 2026.9, s3transfer 0.19, scikit-image 0.26, scipy 1.18, setuptools 84.2, six 1.17, sortedcontainers 2.4, sparse 0.19, spectate 1.0, stack-data 0.6, tblib 3.2, tifffile 2026.11, toolz 1.2, tornado 6.6, traitlets 5.16, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wcwidth 0.9, wheel 0.48, widgetsnbextension 4.0, wrapt 2.5, xarray 2026.9, xmltodict 1.0, xyzservices 2026.9, yarl 1.25, zict 3.0",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1796131224.733168
+    }
+   ]
+  },
+  "b1:datasette": {
+   "rows": 52,
+   "testmon_ran": 52,
+   "all_selected": [
+    {
+     "id": "8e17729ff3cd",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "83a6ccb73a54c1cd",
+     "db_env": [
+      [
+       "default",
+       "GitPython 3.1, Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, aiofiles 25.1, annotated-types 0.7, anyio 4.16, asgiref 3.13, asyncinject 0.7, attrs 25.3, beautifulsoup4 4.15, cattrs 25.1, certifi 2025.7, cffi 2.1, charset-normalizer 3.4, click 8.5, click-default-group 1.2, cogapp 3.6, coverage 7.10, cryptography 50.0, detect-indent 1.0, docstring-to-markdown 0.17, duckdb 2.0, execnet 2.1, gitdb 4.0, greenlet 3.5, h11 0.16, httpcore 1.0, httpcore2 2.16, httpx 0.29, httpx2 2.16, hupper 1.12, hypothesis 6.170, idna 3.20, importlib_metadata 8.7, iniconfig 2.3, itsdangerous 2.2, jedi 0.19, jedi-language-server 0.41, lsprotocol 2023.0, mergedeep 1.3, mpmath 1.4, multipart-form-data-conformance 0.1a0, neo4j 6.4, networkx 3.5, numpy 2.3, opentelemetry-api 1.45, opentelemetry-sdk 1.45, opentelemetry-semantic-conventions 0.66b2, packaging 26.4, pandas 2.3, parso 0.8, pip 26.3, pluggy 1.7, pycparser 3.12, pydantic 2.11, pydantic-settings 2.16, pydantic_core 2.33, pygls 1.3, pytest 9.1, pytest-asyncio 1.5, pytest-timeout 2.4, python-dateutil 2.9.post0, python-dotenv 1.2, pytz 2025.2, requests 2.32, setuptools 84.2, six 1.17, smmap 5.0, sortedcontainers 2.4, soupsieve 4.1, sqlite-fts4 1.0, sqlite-utils 4.2, tabulate 0.10, tree-sitter 0.24, tree-sitter-python 0.23, trustme 1.2, truststore 0.10, typing-inspection 0.4, typing_extensions 4.16, tzdata 2025.2, urllib3 2.5, uvicorn 0.54, wcag-contrast-ratio 0.9, xxhash 3.5, zipp 3.23",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795845281.5706267
+    }
+   ]
+  },
+  "b1:loguru": {
+   "rows": 50,
+   "testmon_ran": 50,
+   "all_selected": [
+    {
+     "id": "ab33cc010112",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795834884.675342
+    },
+    {
+     "id": "ab794fe877ae",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795839580.3463745
+    },
+    {
+     "id": "6219f2ffea51",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795840171.6030426
+    },
+    {
+     "id": "dcf42d962567",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795828703.0931768
+    },
+    {
+     "id": "a068c14ba6a5",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795833308.8252115
+    },
+    {
+     "id": "148da56181a1",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795835600.1508212
+    },
+    {
+     "id": "258326b74776",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795837352.5853407
+    },
+    {
+     "id": "7748b6cde698",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795837879.9615262
+    },
+    {
+     "id": "7608a014df0f",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795839033.1279023
+    },
+    {
+     "id": "e17479bd0701",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795837147.4544609
+    },
+    {
+     "id": "f64b9e37ab23",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795837845.3355744
+    },
+    {
+     "id": "8854a12c8a61",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "07ac6be4b356a695",
+     "db_env": [
+      [
+       "default",
+       "Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, SecretStorage 3.5, Sphinx 8.2, alabaster 1.0, annotated-types 0.8, ast_serialize 0.13, attrs 26.1, babel 2.19, build 1.6, cachetools 8.0, certifi 2026.11, cffi 2.1, cfgv 3.5, charset-normalizer 3.5, colorama 0.4, coverage 7.10, cryptography 50.0, decorator 5.3, distlib 0.4, docutils 0.21, execnet 2.1, filelock 4.3, freezegun 1.5, id 1.6, identify 2.6, idna 3.20, imagesize 2.0, iniconfig 2.3, jaraco.classes 3.4, jaraco.context 6.1, jaraco.functools 4.6, jeepney 0.9, jsonschema 4.26, jsonschema-specifications 2025.9, keyring 25.7, librt 0.17, loguru 0.8, markdown-it-py 3.0, mdit-py-plugins 0.7, mdurl 0.1, more-itertools 11.2, mypy 2.3, mypy_extensions 1.2, myst-parser 4.0, neo4j 6.4, networkx 3.7, nh3 0.3, nodeenv 1.12, packaging 26.4, pathspec 1.1, pip 26.3, platformdirs 4.14, pluggy 1.7, pre_commit 4.6, pycparser 3.12, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyproject-api 1.12, pyproject_hooks 1.3, pytest 8.4, pytest-cov 6.2, pytest-mypy-plugins 4.0, python-dateutil 4.0, python-discovery 1.9, python-dotenv 1.2, pytz 2026.6, readme_renderer 46.0, referencing 0.37, regex 2026.11, requests 2.34, requests-toolbelt 1.0, rfc3986 2.0, rich 15.0, roman-numerals 4.1, roman-numerals-py 4.1, rpds-py 2026.9, setuptools 84.2, snowballstemmer 3.1, sphinx_rtd_theme 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jquery 4.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, tomli_w 1.2, tomlkit 0.15, tox 4.64, twine 7.0, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, urllib3 2.8, virtualenv 21.15, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795838367.9274673
+    }
+   ]
+  },
+  "b1:pvlib": {
+   "rows": 50,
+   "testmon_ran": 50,
+   "all_selected": []
+  },
+  "b1:pygments": {
+   "rows": 52,
+   "testmon_ran": 52,
+   "all_selected": []
+  },
+  "b1:pylint": {
+   "rows": 50,
+   "testmon_ran": 50,
+   "all_selected": []
+  },
+  "b1:seaborn": {
+   "rows": 50,
+   "testmon_ran": 50,
+   "all_selected": [
+    {
+     "id": "58cf6285d729",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "e500703d5bb7602e",
+     "db_env": [
+      [
+       "default",
+       "Pygments 2.21, annotated-types 0.8, contourpy 1.4, coverage 7.10, cycler 0.12, execnet 2.1, fonttools 4.69, formulaic 1.2, iniconfig 2.3, interface_meta 2.0, kiwisolver 1.5, matplotlib 3.10, narwhals 2.29, neo4j 6.4, networkx 3.7, numpy 2.3, packaging 26.4, pandas 2.3, patsy 1.0, pillow 13.0, pip 26.3, pluggy 1.7, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pyparsing 3.3, pytest 8.4, python-dateutil 4.0, python-dotenv 1.2, pytz 2026.6, scipy 1.18, seaborn 0.14.dev0, setuptools 84.2, statsmodels 0.15, typing-inspection 0.4, typing_extensions 4.16, tzdata 2026.6, wheel 0.48, wrapt 2.6.dev1",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1795886281.5816672
+    }
+   ]
+  },
+  "b1:sphinx": {
+   "rows": 50,
+   "testmon_ran": 50,
+   "all_selected": [
+    {
+     "id": "8dd7a23feceb",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07322e6247b0029e",
+     "db_env": [
+      [
+       "default",
+       "Cython 3.3, Jinja2 3.1, MarkupSafe 3.0, Pygments 2.21, Sphinx 9.3, alabaster 1.0, annotated-types 0.8, babel 2.19, certifi 2026.11, charset-normalizer 3.5, coverage 7.10, defusedxml 0.7, docutils 0.23, execnet 2.1, idna 3.20, imagesize 2.0, iniconfig 2.3, neo4j 6.4, networkx 3.7, packaging 26.4, pip 26.3, pluggy 1.7, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pytest 8.4, python-dotenv 1.2, pytz 2026.6, requests 2.34, roman-numerals 4.1, setuptools 84.2, snowballstemmer 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, typing-inspection 0.4, typing_extensions 4.16, urllib3 2.8, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1796102312.8959386
+    },
+    {
+     "id": "fcc9ca037d53",
+     "scenarios": [
+      "F"
+     ],
+     "row_env_hash": "07322e6247b0029e",
+     "db_env": [
+      [
+       "default",
+       "Cython 3.3, Jinja2 3.1, MarkupSafe 3.0, Pygments 2.21, Sphinx 9.3, alabaster 1.0, annotated-types 0.8, babel 2.19, certifi 2026.11, charset-normalizer 3.5, coverage 7.10, defusedxml 0.7, docutils 0.23, execnet 2.1, idna 3.20, imagesize 2.0, iniconfig 2.3, neo4j 6.4, networkx 3.7, packaging 26.4, pip 26.3, pluggy 1.7, pydantic 2.14, pydantic-settings 2.16, pydantic_core 2.50, pytest 8.4, python-dotenv 1.2, pytz 2026.6, requests 2.34, roman-numerals 4.1, setuptools 84.2, snowballstemmer 3.1, sphinxcontrib-applehelp 2.0, sphinxcontrib-devhelp 2.0, sphinxcontrib-htmlhelp 2.1, sphinxcontrib-jsmath 2.0, sphinxcontrib-qthelp 2.0, sphinxcontrib-serializinghtml 2.0, typing-inspection 0.4, typing_extensions 4.16, urllib3 2.8, wheel 0.48",
+       "3.13.18"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1796112133.6415858
+    }
+   ]
+  },
+  "b1:sqlalchemy": {
+   "rows": 13,
+   "testmon_ran": 13,
+   "all_selected": [
+    {
+     "id": "c106d6c487b1",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "83a6ccb73a54c1cd",
+     "db_env": [
+      [
+       "default",
+       "GitPython 3.1, Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, aiofiles 25.1, annotated-types 0.7, anyio 4.16, asgiref 3.13, asyncinject 0.7, attrs 25.3, beautifulsoup4 4.15, cattrs 25.1, certifi 2025.7, cffi 2.1, charset-normalizer 3.4, click 8.5, click-default-group 1.2, cogapp 3.6, coverage 7.10, cryptography 50.0, detect-indent 1.0, docstring-to-markdown 0.17, duckdb 2.0, execnet 2.1, gitdb 4.0, greenlet 3.5, h11 0.16, httpcore 1.0, httpcore2 2.16, httpx 0.29, httpx2 2.16, hupper 1.12, hypothesis 6.170, idna 3.20, importlib_metadata 8.7, iniconfig 2.3, itsdangerous 2.2, jedi 0.19, jedi-language-server 0.41, lsprotocol 2023.0, mergedeep 1.3, mpmath 1.4, multipart-form-data-conformance 0.1a0, neo4j 6.4, networkx 3.5, numpy 2.3, opentelemetry-api 1.45, opentelemetry-sdk 1.45, opentelemetry-semantic-conventions 0.66b2, packaging 26.4, pandas 2.3, parso 0.8, pip 26.3, pluggy 1.7, pycparser 3.12, pydantic 2.11, pydantic-settings 2.16, pydantic_core 2.33, pygls 1.3, pytest 9.1, pytest-asyncio 1.5, pytest-timeout 2.4, python-dateutil 2.9.post0, python-dotenv 1.2, pytz 2025.2, requests 2.32, setuptools 84.2, six 1.17, smmap 5.0, sortedcontainers 2.4, soupsieve 4.1, sqlite-fts4 1.0, sqlite-utils 4.2, tabulate 0.10, tree-sitter 0.24, tree-sitter-python 0.23, trustme 1.2, truststore 0.10, typing-inspection 0.4, typing_extensions 4.16, tzdata 2025.2, urllib3 2.5, uvicorn 0.54, wcag-contrast-ratio 0.9, xxhash 3.5, zipp 3.23",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1796459302.5005517
+    },
+    {
+     "id": "ac3deaea1e2f",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "83a6ccb73a54c1cd",
+     "db_env": [
+      [
+       "default",
+       "GitPython 3.1, Jinja2 3.1, MarkupSafe 3.0, PyYAML 6.0, Pygments 2.21, aiofiles 25.1, annotated-types 0.7, anyio 4.16, asgiref 3.13, asyncinject 0.7, attrs 25.3, beautifulsoup4 4.15, cattrs 25.1, certifi 2025.7, cffi 2.1, charset-normalizer 3.4, click 8.5, click-default-group 1.2, cogapp 3.6, coverage 7.10, cryptography 50.0, detect-indent 1.0, docstring-to-markdown 0.17, duckdb 2.0, execnet 2.1, gitdb 4.0, greenlet 3.5, h11 0.16, httpcore 1.0, httpcore2 2.16, httpx 0.29, httpx2 2.16, hupper 1.12, hypothesis 6.170, idna 3.20, importlib_metadata 8.7, iniconfig 2.3, itsdangerous 2.2, jedi 0.19, jedi-language-server 0.41, lsprotocol 2023.0, mergedeep 1.3, mpmath 1.4, multipart-form-data-conformance 0.1a0, neo4j 6.4, networkx 3.5, numpy 2.3, opentelemetry-api 1.45, opentelemetry-sdk 1.45, opentelemetry-semantic-conventions 0.66b2, packaging 26.4, pandas 2.3, parso 0.8, pip 26.3, pluggy 1.7, pycparser 3.12, pydantic 2.11, pydantic-settings 2.16, pydantic_core 2.33, pygls 1.3, pytest 9.1, pytest-asyncio 1.5, pytest-timeout 2.4, python-dateutil 2.9.post0, python-dotenv 1.2, pytz 2025.2, requests 2.32, setuptools 84.2, six 1.17, smmap 5.0, sortedcontainers 2.4, soupsieve 4.1, sqlite-fts4 1.0, sqlite-utils 4.2, tabulate 0.10, tree-sitter 0.24, tree-sitter-python 0.23, trustme 1.2, truststore 0.10, typing-inspection 0.4, typing_extensions 4.16, tzdata 2025.2, urllib3 2.5, uvicorn 0.54, wcag-contrast-ratio 0.9, xxhash 3.5, zipp 3.23",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "same database environment as rows whose selection worked: no package change",
+     "db_mtime": 1796470796.8610947
+    }
+   ]
+  },
+  "b1:sqlglot": {
+   "rows": 52,
+   "testmon_ran": 52,
+   "all_selected": []
+  },
+  "b1:sympy": {
+   "rows": 50,
+   "testmon_ran": 50,
+   "all_selected": []
+  },
+  "b1:xarray": {
+   "rows": 16,
+   "testmon_ran": 16,
+   "all_selected": []
+  },
+  "b1b-redo:mwaskom__seaborn": {
+   "rows": 21,
+   "testmon_ran": 20,
+   "all_selected": []
+  },
+  "b1b-redo:pallets__flask": {
+   "rows": 10,
+   "testmon_ran": 10,
+   "all_selected": []
+  },
+  "b1b-redo:pydata__xarray": {
+   "rows": 107,
+   "testmon_ran": 107,
+   "all_selected": []
+  },
+  "b1b-redo:pylint-dev__pylint": {
+   "rows": 40,
+   "testmon_ran": 40,
+   "all_selected": [
+    {
+     "id": "pylint-dev__pylint-4175",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "c414f705c6417f86",
+     "db_env": [
+      [
+       "default",
+       "appdirs 1.4, astroid 2.8, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.10.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795863410.6775796
+    },
+    {
+     "id": "pylint-dev__pylint-4330",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "7917b836a4a59180",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.6, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, pluggy 1.3, pylint 2.8.dev1, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795890009.8304827
+    },
+    {
+     "id": "pylint-dev__pylint-4339",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "7917b836a4a59180",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.6, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, pluggy 1.3, pylint 2.8.dev1, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795885284.3363822
+    },
+    {
+     "id": "pylint-dev__pylint-4398",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "10afdc7e31bf5f20",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.6, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, pluggy 1.3, pylint 2.8.dev10+g18b912bb9, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795891459.9834733
+    },
+    {
+     "id": "pylint-dev__pylint-4492",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "f3da19af18809bf8",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.6, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, pluggy 1.3, pylint 2.8.dev55+gdbd0ff7b6, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795890405.819285
+    },
+    {
+     "id": "pylint-dev__pylint-4661",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "c414f705c6417f86",
+     "db_env": [
+      [
+       "default",
+       "appdirs 1.4, astroid 2.8, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.10.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795864749.9863465
+    },
+    {
+     "id": "pylint-dev__pylint-4669",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "693f8f9ba8239095",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.6, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, pluggy 1.3, pylint 2.9.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795855701.0072298
+    },
+    {
+     "id": "pylint-dev__pylint-4703",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "693f8f9ba8239095",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.6, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, pluggy 1.3, pylint 2.9.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795851479.8163512
+    },
+    {
+     "id": "pylint-dev__pylint-4812",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "c414f705c6417f86",
+     "db_env": [
+      [
+       "default",
+       "appdirs 1.4, astroid 2.8, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.10.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795865577.8864465
+    },
+    {
+     "id": "pylint-dev__pylint-4858",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "c414f705c6417f86",
+     "db_env": [
+      [
+       "default",
+       "appdirs 1.4, astroid 2.8, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.10.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795864222.031473
+    },
+    {
+     "id": "pylint-dev__pylint-4970",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "784826e9cf30d686",
+     "db_env": [
+      [
+       "default",
+       "appdirs 1.4, astroid 2.8, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.10.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795863855.5880446
+    },
+    {
+     "id": "pylint-dev__pylint-5136",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "12d4c41039bd3a1e",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.9, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.11.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795883775.1799123
+    },
+    {
+     "id": "pylint-dev__pylint-5175",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "12d4c41039bd3a1e",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.9, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.11.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795882799.7061548
+    },
+    {
+     "id": "pylint-dev__pylint-5201",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "12d4c41039bd3a1e",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.9, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.11.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795884103.2026381
+    },
+    {
+     "id": "pylint-dev__pylint-5231",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "12d4c41039bd3a1e",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.9, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.11.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795884460.4280684
+    }
+   ]
+  },
+  "b1b-redo:pytest-dev__pytest": {
+   "rows": 1,
+   "testmon_ran": 0,
+   "all_selected": []
+  },
+  "b1b-redo:sphinx-doc__sphinx": {
+   "rows": 85,
+   "testmon_ran": 85,
+   "all_selected": []
+  },
+  "b1b:mwaskom__seaborn": {
+   "rows": 21,
+   "testmon_ran": 20,
+   "all_selected": []
+  },
+  "b1b:pallets__flask": {
+   "rows": 10,
+   "testmon_ran": 10,
+   "all_selected": []
+  },
+  "b1b:pydata__xarray": {
+   "rows": 108,
+   "testmon_ran": 107,
+   "all_selected": []
+  },
+  "b1b:pylint-dev__pylint": {
+   "rows": 40,
+   "testmon_ran": 40,
+   "all_selected": [
+    {
+     "id": "pylint-dev__pylint-5175",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "12d4c41039bd3a1e",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.9, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.11.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795882799.7061548
+    },
+    {
+     "id": "pylint-dev__pylint-5136",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "12d4c41039bd3a1e",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.9, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.11.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795883775.1799123
+    },
+    {
+     "id": "pylint-dev__pylint-5201",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "12d4c41039bd3a1e",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.9, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.11.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795884103.2026381
+    },
+    {
+     "id": "pylint-dev__pylint-5231",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "12d4c41039bd3a1e",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.9, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.11.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795884460.4280684
+    },
+    {
+     "id": "pylint-dev__pylint-4339",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "7917b836a4a59180",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.6, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, pluggy 1.3, pylint 2.8.dev1, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795885284.3363822
+    },
+    {
+     "id": "pylint-dev__pylint-4330",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "7917b836a4a59180",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.6, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, pluggy 1.3, pylint 2.8.dev1, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795890009.8304827
+    },
+    {
+     "id": "pylint-dev__pylint-4492",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "f3da19af18809bf8",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.6, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, pluggy 1.3, pylint 2.8.dev55+gdbd0ff7b6, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795890405.819285
+    },
+    {
+     "id": "pylint-dev__pylint-4398",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "10afdc7e31bf5f20",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.6, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, pluggy 1.3, pylint 2.8.dev10+g18b912bb9, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795891459.9834733
+    },
+    {
+     "id": "pylint-dev__pylint-4703",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "693f8f9ba8239095",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.6, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, pluggy 1.3, pylint 2.9.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795851479.8163512
+    },
+    {
+     "id": "pylint-dev__pylint-4669",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "693f8f9ba8239095",
+     "db_env": [
+      [
+       "default",
+       "astroid 2.6, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, pluggy 1.3, pylint 2.9.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795855701.0072298
+    },
+    {
+     "id": "pylint-dev__pylint-4175",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "c414f705c6417f86",
+     "db_env": [
+      [
+       "default",
+       "appdirs 1.4, astroid 2.8, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.10.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795863410.6775796
+    },
+    {
+     "id": "pylint-dev__pylint-4970",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "784826e9cf30d686",
+     "db_env": [
+      [
+       "default",
+       "appdirs 1.4, astroid 2.8, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.10.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795863855.5880446
+    },
+    {
+     "id": "pylint-dev__pylint-4858",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "c414f705c6417f86",
+     "db_env": [
+      [
+       "default",
+       "appdirs 1.4, astroid 2.8, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.10.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795864222.031473
+    },
+    {
+     "id": "pylint-dev__pylint-4661",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "c414f705c6417f86",
+     "db_env": [
+      [
+       "default",
+       "appdirs 1.4, astroid 2.8, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.10.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795864749.9863465
+    },
+    {
+     "id": "pylint-dev__pylint-4812",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "c414f705c6417f86",
+     "db_env": [
+      [
+       "default",
+       "appdirs 1.4, astroid 2.8, coverage 7.17, execnet 2.1, iniconfig 2.0, isort 5.12, lazy-object-proxy 1.9, mccabe 0.6, packaging 23.2, platformdirs 4.0, pluggy 1.3, pylint 2.10.dev0, pytest 7.4, setuptools 68.2, toml 0.10, wrapt 1.16",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795865577.8864465
+    }
+   ]
+  },
+  "b1b:pytest-dev__pytest": {
+   "rows": 7,
+   "testmon_ran": 6,
+   "all_selected": [
+    {
+     "id": "pytest-dev__pytest-8428",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "876807dad7f72467",
+     "db_env": [
+      [
+       "default",
+       "Pygments 2.16, argcomplete 3.1, attrs 23.1, certifi 2023.7, charset-normalizer 3.3, coverage 7.17, elementpath 4.1, execnet 2.1, hypothesis 6.88, idna 3.4, iniconfig 2.0, mock 5.1, nose 1.3, packaging 23.2, pluggy 1.3, pytest 8.0.dev6+gea9b53366, requests 2.31, setuptools 68.2, sortedcontainers 2.4, urllib3 2.1, xmlschema 2.5",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795878531.8355272
+    },
+    {
+     "id": "pytest-dev__pytest-11160",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "e79ab20f53c8ecae",
+     "db_env": [
+      [
+       "default",
+       "Pygments 2.16, argcomplete 3.1, attrs 23.1, certifi 2023.7, charset-normalizer 3.3, coverage 7.17, elementpath 4.1, execnet 2.1, hypothesis 6.88, idna 3.4, iniconfig 2.0, mock 5.1, nose 1.3, packaging 23.2, pluggy 1.3, pytest 8.0.dev54+g86c63c6c9, requests 2.31, setuptools 68.2, sortedcontainers 2.4, urllib3 2.1, xmlschema 2.5",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795876424.9906201
+    },
+    {
+     "id": "pytest-dev__pytest-11143",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "7bb57099a26a4c1c",
+     "db_env": [
+      [
+       "default",
+       "Pygments 2.16, argcomplete 3.1, attrs 23.1, certifi 2023.7, charset-normalizer 3.3, coverage 7.17, elementpath 4.1, execnet 2.1, hypothesis 6.88, idna 3.4, iniconfig 2.0, mock 5.1, nose 1.3, packaging 23.2, pluggy 1.3, pytest 8.0.dev54+g4368d7b61, requests 2.31, setuptools 68.2, sortedcontainers 2.4, urllib3 2.1, xmlschema 2.5",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795878019.0390544
+    },
+    {
+     "id": "pytest-dev__pytest-11148",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "88342ff10834d1fa",
+     "db_env": [
+      [
+       "default",
+       "Pygments 2.16, argcomplete 3.1, attrs 23.1, certifi 2023.7, charset-normalizer 3.3, coverage 7.17, elementpath 4.1, execnet 2.1, hypothesis 6.88, idna 3.4, iniconfig 2.0, mock 5.1, nose 1.3, packaging 23.2, pluggy 1.3, pytest 8.0.dev47+g9bd491bca, requests 2.31, setuptools 68.2, sortedcontainers 2.4, urllib3 2.1, xmlschema 2.5",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795876921.1487756
+    },
+    {
+     "id": "pytest-dev__pytest-11217",
+     "scenarios": [
+      "R"
+     ],
+     "row_env_hash": "1f252dfead866a01",
+     "db_env": [
+      [
+       "default",
+       "Pygments 2.16, argcomplete 3.1, attrs 23.1, certifi 2023.7, charset-normalizer 3.3, coverage 7.17, elementpath 4.1, execnet 2.1, hypothesis 6.88, idna 3.4, iniconfig 2.0, mock 5.1, nose 1.3, packaging 23.2, pluggy 1.3, pytest 8.0.dev114+gdc34e8125, requests 2.31, setuptools 68.2, sortedcontainers 2.4, urllib3 2.1, xmlschema 2.5",
+       "3.12.16"
+      ]
+     ],
+     "verdict": "no other row with the same row environment selected less (cannot tell this way)",
+     "db_mtime": 1795879072.5587754
+    }
+   ]
+  },
+  "b1b:sphinx-doc__sphinx": {
+   "rows": 85,
+   "testmon_ran": 85,
+   "all_selected": []
+  },
+  "heldout-check:networkx": {
+   "rows": 3,
+   "testmon_ran": 3,
+   "all_selected": []
+  },
+  "heldout-check:packaging": {
+   "rows": 5,
+   "testmon_ran": 2,
+   "all_selected": [
+    {
+     "id": "56402fd89388",
+     "scenarios": [
+      "S",
+      "F"
+     ],
+     "row_env_hash": "dafe89ec35beaf16",
+     "db_env": null,
+     "verdict": "no stored database (cannot tell)",
+     "db_mtime": null
+    }
+   ]
+  },
+  "heldout:networkx": {
+   "rows": 15,
+   "testmon_ran": 15,
+   "all_selected": []
+  }
+ },
+ "b1b_versions": {
+  "mwaskom__seaborn": {
+   "rows": 21,
+   "verdicts": {
+    "no commit hash in the recorded version; all selected: False": 20,
+    "no database": 1
+   },
+   "mismatch": []
+  },
+  "pallets__flask": {
+   "rows": 10,
+   "verdicts": {
+    "no commit hash in the recorded version; all selected: False": 10
+   },
+   "mismatch": []
+  },
+  "pydata__xarray": {
+   "rows": 107,
+   "verdicts": {
+    "database recorded with F installed; all selected: False": 89,
+    "instance not installed (old build): environment not changed by the instance; all selected: False": 18
+   },
+   "mismatch": []
+  },
+  "pylint-dev__pylint": {
+   "rows": 40,
+   "verdicts": {
+    "no commit hash in the recorded version; all selected: True": 13,
+    "database recorded with F installed; all selected: False": 2,
+    "database recorded with F installed; all selected: True": 2,
+    "no commit hash in the recorded version; all selected: False": 23
+   },
+   "mismatch": []
+  },
+  "pytest-dev__pytest": {
+   "rows": 7,
+   "verdicts": {
+    "no database": 1,
+    "database recorded with F installed; all selected: False": 1,
+    "database recorded with another commit installed; all selected: True": 5
+   },
+   "mismatch": [
+    {
+     "id": "pytest-dev__pytest-8428",
+     "db_version": "8.0.dev6+gea9b53366",
+     "F": "4888491e8b2b",
+     "all_selected": true
+    },
+    {
+     "id": "pytest-dev__pytest-11160",
+     "db_version": "8.0.dev54+g86c63c6c9",
+     "F": "2e410a7e53fa",
+     "all_selected": true
+    },
+    {
+     "id": "pytest-dev__pytest-11143",
+     "db_version": "8.0.dev54+g4368d7b61",
+     "F": "eed8a44d2bd6",
+     "all_selected": true
+    },
+    {
+     "id": "pytest-dev__pytest-11148",
+     "db_version": "8.0.dev47+g9bd491bca",
+     "F": "b84ca34b1361",
+     "all_selected": true
+    },
+    {
+     "id": "pytest-dev__pytest-11217",
+     "db_version": "8.0.dev114+gdc34e8125",
+     "F": "3e112ec0c9f4",
+     "all_selected": true
+    }
+   ]
+  },
+  "sphinx-doc__sphinx": {
+   "rows": 85,
+   "verdicts": {
+    "no commit hash in the recorded version; all selected: False": 85
+   },
+   "mismatch": []
+  }
+ }
+}

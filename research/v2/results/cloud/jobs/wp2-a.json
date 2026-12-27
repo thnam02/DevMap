@@ -1,0 +1,12 @@
+{
+ "key": "wp2-a",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T19:09:52Z",
+ "end": "2026-12-21T19:46:24Z",
+ "hours": 0.61,
+ "peak_gib": 6.88,
+ "cmd": "/usr/bin/taskset -c 11,13,14,15,27,29,30,31 /usr/bin/env WP_ITEMS=/home/cloud_valuerts/proviso-dev/research/v2/results/warm_base2/items.json WP_OUT=/home/cloud_valuerts/proviso-dev/research/v2/results/cloud/warm_pairs2/a V261_SRC=/home/cloud_valuerts/wp-v261/src WARM_SRC=/home/cloud_valuerts/wp-warm/src /home/cloud_valuerts/proviso-work/venv-v26/bin/python -u warm_pairs2.py run sympy sqlalchemy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

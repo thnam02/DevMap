@@ -1,0 +1,12 @@
+{
+ "key": "wr2-b1b-pallets__flask",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-22T00:08:12Z",
+ "end": "2026-12-22T00:09:12Z",
+ "hours": 0.02,
+ "peak_gib": 0.18,
+ "cmd": "/usr/bin/taskset -c 12,13,14,15,28,29,30,31 /usr/bin/env WB_ROUND=2 WB_OUT=/home/cloud_valuerts/proviso-dev/research/v2/results/cloud/warm_base2/wr2-b1b-pallets__flask WB_TREE=wr2-b1b-pallets__flask WARM_SRC=/home/thnam/proviso-warm2/src WARM_SRC_COMMIT=fb7ac59b99a2 V26E_TEST_OUT=/home/thnam/proviso-work/v2/warm_base2/wr2-b1b-pallets__flask RESCORE_RESULTS=/home/cloud_valuerts/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/warm_replay.py b1b pallets__flask",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

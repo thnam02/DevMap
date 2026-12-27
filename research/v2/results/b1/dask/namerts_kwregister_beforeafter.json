@@ -1,0 +1,251 @@
+{
+ "setting": {
+  "NAMERTS_REGISTRY_KEYWORDS": "register"
+ },
+ "dask": {
+  "before": {
+   "scenarios": 98,
+   "breaking": 7,
+   "missed_visible": 0,
+   "missed_original": 0,
+   "time_share_mean": 0.5671,
+   "time_share_median": 0.6777,
+   "test_share_mean": 0.5719,
+   "whole_suite": 20
+  },
+  "after": {
+   "scenarios": 100,
+   "breaking": 8,
+   "missed_visible": 0,
+   "missed_original": 0,
+   "time_share_mean": 0.6247,
+   "time_share_median": 0.8378,
+   "test_share_mean": 0.6233,
+   "whole_suite": 22
+  }
+ },
+ "all_b1_projects": {
+  "before": {
+   "scenarios": 1212,
+   "breaking": 133,
+   "missed_visible": 27,
+   "missed_original": 27,
+   "time_share_mean": 0.4509,
+   "time_share_median": 0.3853,
+   "test_share_mean": 0.3842,
+   "whole_suite": 89
+  },
+  "after": {
+   "scenarios": 1214,
+   "breaking": 134,
+   "missed_visible": 27,
+   "missed_original": 27,
+   "time_share_mean": 0.4558,
+   "time_share_median": 0.397,
+   "test_share_mean": 0.3888,
+   "whole_suite": 91
+  }
+ },
+ "not_rerun": [
+  "c68e71d204b3 S: not in the rerun",
+  "c68e71d204b3 F: not in the rerun",
+  "bd14af0a9757 S: not in the rerun",
+  "bd14af0a9757 F: not in the rerun",
+  "46751674abfc S: not in the rerun",
+  "46751674abfc F: not in the rerun"
+ ],
+ "changed": [
+  {
+   "pair": "bb3302e8ddae",
+   "scenario": "S",
+   "breaking": true,
+   "before": 15990,
+   "after": 16027,
+   "universe": 17381,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "bb3302e8ddae",
+   "scenario": "F",
+   "breaking": false,
+   "before": 15990,
+   "after": 16027,
+   "universe": 17381,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "6b27fbaabe50",
+   "scenario": "S",
+   "breaking": false,
+   "before": 15989,
+   "after": 16026,
+   "universe": 17380,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "6b27fbaabe50",
+   "scenario": "F",
+   "breaking": false,
+   "before": 15989,
+   "after": 16026,
+   "universe": 17380,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "7073bd348ab1",
+   "scenario": "S",
+   "breaking": false,
+   "before": 0,
+   "after": 16939,
+   "universe": 17383,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "7073bd348ab1",
+   "scenario": "F",
+   "breaking": false,
+   "before": 132,
+   "after": 16939,
+   "universe": 17383,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "a10e2acf53ad",
+   "scenario": "S",
+   "breaking": false,
+   "before": 15989,
+   "after": 16026,
+   "universe": 17380,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "a10e2acf53ad",
+   "scenario": "F",
+   "breaking": false,
+   "before": 15989,
+   "after": 16026,
+   "universe": 17380,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "9606e8806110",
+   "scenario": "S",
+   "breaking": false,
+   "before": 11594,
+   "after": 10507,
+   "universe": 17386,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "9606e8806110",
+   "scenario": "F",
+   "breaking": false,
+   "before": 11594,
+   "after": 10562,
+   "universe": 17386,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "7751beb21807",
+   "scenario": "S",
+   "breaking": false,
+   "before": 451,
+   "after": 12122,
+   "universe": 17389,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "7751beb21807",
+   "scenario": "F",
+   "breaking": false,
+   "before": 5275,
+   "after": 12254,
+   "universe": 17389,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "f7a40bab22e6",
+   "scenario": "S",
+   "breaking": false,
+   "before": 12232,
+   "after": 12231,
+   "universe": 17390,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "f7a40bab22e6",
+   "scenario": "F",
+   "breaking": false,
+   "before": 12232,
+   "after": 12231,
+   "universe": 17390,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "9f2d9046a29c",
+   "scenario": "S",
+   "breaking": false,
+   "before": 0,
+   "after": 12105,
+   "universe": 17390,
+   "missed_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "pair": "9f2d9046a29c",
+   "scenario": "F",
+   "breaking": false,
+   "before": 247,
+   "after": 12105,
+   "universe": 17390,
+   "missed_visible": [
+    false,
+    false
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "key": "b1ct-seaborn-r18-more-a1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-23T16:18:34Z",
+ "end": "2026-12-23T16:19:20Z",
+ "hours": 0.01,
+ "peak_gib": 0.16,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud B1C_IMPACTED_CONFIGS=default,no-dep-files PROVISO_WORKERS=11 B1C_CPUS=20,21,22,23,28,29,30,31 /home/thnam/proviso-work/v2/nrbench-venvs/seaborn/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c_more.py pair seaborn 18",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

@@ -1,0 +1,45 @@
+{
+ "bench": "b1b",
+ "project": "pydata__xarray",
+ "machine": "cloud",
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "pairs": [
+  {
+   "id": "pydata__xarray-2905",
+   "parent": "7c4e2ac83f7b4306296ff9b7b51aaf016e5ad614",
+   "tests_pc": 10296,
+   "tests_cloud": 10296,
+   "failing_pc": 1148,
+   "failing_cloud": 1148,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 348.2,
+   "note": "time not for any timing table (machine cloud)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pydata__xarray__0.12/bin/python"
+  },
+  {
+   "id": "pydata__xarray-2922",
+   "parent": "65a5bff79479c4b56d6f733236fe544b7f4120a8",
+   "tests_pc": 6871,
+   "tests_cloud": 6871,
+   "failing_pc": 772,
+   "failing_cloud": 772,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 43.3,
+   "note": "time not for any timing table (machine cloud)",
+   "python": "/home/thnam/proviso-work/v2/swe/envs/pydata__xarray__0.12/bin/python"
+  }
+ ],
+ "covers": "the SWE environments B1b and B3 use",
+ "at": "2026-12-20T11:31:16Z",
+ "equal": true
+}

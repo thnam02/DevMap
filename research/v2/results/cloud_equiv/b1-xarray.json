@@ -1,0 +1,45 @@
+{
+ "bench": "b1",
+ "project": "xarray",
+ "machine": "cloud",
+ "host": "valuerts.us-central1-c.c.river-sunlight-508208-f1.internal",
+ "python": "/home/thnam/proviso-work/v2/nrbench-venvs/xarray/bin/python",
+ "offline_namespace": false,
+ "tmpdir": null,
+ "pairs": [
+  {
+   "id": "02e3ca2d0f6b6447d21c4fe20169d6c4dbd1fd36",
+   "parent": "30743945538ca2d276fc28eb221afa7bcb03978a",
+   "tests_pc": 21432,
+   "tests_cloud": 21432,
+   "failing_pc": 47,
+   "failing_cloud": 47,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 1551.6,
+   "note": "time not for any timing table (machine cloud)"
+  },
+  {
+   "id": "0a4b378b70abda1f8e4f13b668899d0a6653c26e",
+   "parent": "516ec07ef222a25d488339e43b6815db7aec3756",
+   "tests_pc": 21068,
+   "tests_cloud": 21068,
+   "failing_pc": 55,
+   "failing_cloud": 55,
+   "only_cloud": [],
+   "only_cloud_n": 0,
+   "only_pc": [],
+   "only_pc_n": 0,
+   "pass_fail_differs": [],
+   "pass_fail_differs_n": 0,
+   "cloud_suite_s": 1587.8,
+   "note": "time not for any timing table (machine cloud)"
+  }
+ ],
+ "at": "2026-12-20T16:14:33Z",
+ "equal": true
+}

@@ -1,0 +1,24 @@
+{
+ "at": "2026-12-22T18:18:21Z",
+ "projects": {
+  "sympy": {
+   "examined": 56,
+   "eligible": 56,
+   "core": 50,
+   "breaking": 15,
+   "extension_breaking": 2,
+   "done": true,
+   "stop": "15 breaking pairs reached at rank 55"
+  },
+  "dask": {
+   "examined": 98,
+   "eligible": 98,
+   "core": 50,
+   "breaking": 15,
+   "extension_breaking": 8,
+   "done": true,
+   "stop": "15 breaking pairs reached at rank 97"
+  }
+ },
+ "note": "plain runs only; no tool has run"
+}

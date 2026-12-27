@@ -1,0 +1,1397 @@
+{
+ "pool": "2",
+ "pairs": {
+  "B1b/sphinx-doc__sphinx-10021": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10021",
+   "version": "4.4",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 113.5,
+    "universe": 1726,
+    "R": {
+     "selected": 1394,
+     "files": 54,
+     "time_share": 0.7867,
+     "test_s": 53.1,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 276, in run_b1b\n    rec[\"as_is_check\"] = summary(b1b_one(B, P, r, meta[i], {}, \"nr-cache-isocheck\", excl))\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 11.3,
+   "at": "2026-12-20T11:50:16Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10048": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10048",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 90.3,
+    "universe": 1719,
+    "R": {
+     "selected": 1053,
+     "files": 36,
+     "time_share": 0.8001,
+     "test_s": 51.88,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 11.0,
+   "at": "2026-12-20T11:50:27Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10067": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10067",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 98.6,
+    "universe": 1720,
+    "R": {
+     "selected": 1517,
+     "files": 82,
+     "time_share": 0.8742,
+     "test_s": 50.89,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 10.4,
+   "at": "2026-12-20T11:50:37Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10097": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10097",
+   "version": "4.4",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 109.7,
+    "universe": 1730,
+    "R": {
+     "selected": 704,
+     "files": 9,
+     "time_share": 0.3811,
+     "test_s": 25.77,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 11.5,
+   "at": "2026-12-20T11:50:49Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10137": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10137",
+   "version": "5.3",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 109.7,
+    "universe": 1809,
+    "R": {
+     "selected": 651,
+     "files": 8,
+     "time_share": 0.3718,
+     "test_s": 25.87,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 13.6,
+   "at": "2026-12-20T11:51:02Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10191": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10191",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 98.1,
+    "universe": 1745,
+    "R": {
+     "selected": 728,
+     "files": 8,
+     "time_share": 0.4135,
+     "test_s": 28.39,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 12.1,
+   "at": "2026-12-20T11:51:14Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10207": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10207",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 94.3,
+    "universe": 1734,
+    "R": {
+     "selected": 1136,
+     "files": 37,
+     "time_share": 0.6262,
+     "test_s": 34.25,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 11.8,
+   "at": "2026-12-20T11:51:26Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10320": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10320",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 109.5,
+    "universe": 1740,
+    "R": {
+     "selected": 841,
+     "files": 20,
+     "time_share": 0.4908,
+     "test_s": 30.66,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 13.0,
+   "at": "2026-12-20T11:51:39Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10321": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10321",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 106.1,
+    "universe": 1740,
+    "R": {
+     "selected": 1349,
+     "files": 51,
+     "time_share": 0.7179,
+     "test_s": 36.69,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 11.6,
+   "at": "2026-12-20T11:51:51Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10323": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10323",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 99.5,
+    "universe": 1741,
+    "R": {
+     "selected": 742,
+     "files": 11,
+     "time_share": 0.4287,
+     "test_s": 23.93,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 12.8,
+   "at": "2026-12-20T11:52:04Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10325": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10325",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 111.4,
+    "universe": 1742,
+    "R": {
+     "selected": 835,
+     "files": 20,
+     "time_share": 0.4812,
+     "test_s": 31.41,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 11.6,
+   "at": "2026-12-20T11:52:15Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10353": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10353",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 95.1,
+    "universe": 1746,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ],
+     "missed_visible": [
+      "tests/test_util_inspect.py::test_TypeAliasForwardRef"
+     ]
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 13.7,
+   "at": "2026-12-20T11:52:29Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10360": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10360",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 98.3,
+    "universe": 1745,
+    "R": {
+     "selected": 840,
+     "files": 18,
+     "time_share": 0.5951,
+     "test_s": 38.14,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 11.8,
+   "at": "2026-12-20T11:52:41Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10427": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10427",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 88.2,
+    "universe": 1748,
+    "R": {
+     "selected": 1357,
+     "files": 51,
+     "time_share": 0.7458,
+     "test_s": 39.51,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 13.1,
+   "at": "2026-12-20T11:52:54Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10435": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10435",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 96.9,
+    "universe": 1749,
+    "R": {
+     "selected": 1065,
+     "files": 24,
+     "time_share": 0.6549,
+     "test_s": 37.14,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 12.2,
+   "at": "2026-12-20T11:53:06Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10449": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10449",
+   "version": "5.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 96.4,
+    "universe": 1748,
+    "R": {
+     "selected": 1357,
+     "files": 51,
+     "time_share": 0.7422,
+     "test_s": 44.13,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 14.2,
+   "at": "2026-12-20T11:53:20Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10451": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10451",
+   "version": "5.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 96.0,
+    "universe": 1750,
+    "R": {
+     "selected": 1359,
+     "files": 51,
+     "time_share": 0.7335,
+     "test_s": 47.04,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 11.8,
+   "at": "2026-12-20T11:53:32Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10457": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10457",
+   "version": "5.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 93.2,
+    "universe": 1748,
+    "R": {
+     "selected": 1032,
+     "files": 26,
+     "time_share": 0.7361,
+     "test_s": 53.1,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 10.8,
+   "at": "2026-12-20T11:53:43Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10466": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10466",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 94.1,
+    "universe": 1751,
+    "R": {
+     "selected": 58,
+     "files": 2,
+     "time_share": 0.0715,
+     "test_s": 3.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 11.3,
+   "at": "2026-12-20T11:53:54Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10481": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10481",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 94.1,
+    "universe": 1756,
+    "R": {
+     "selected": 1551,
+     "files": 82,
+     "time_share": 0.8909,
+     "test_s": 54.4,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 11.2,
+   "at": "2026-12-20T11:54:05Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10492": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10492",
+   "version": "5.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 168.8,
+    "universe": 1756,
+    "R": {
+     "selected": 1551,
+     "files": 82,
+     "time_share": 0.8217,
+     "test_s": 63.62,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 14.0,
+   "at": "2026-12-20T11:54:19Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10504": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10504",
+   "version": "5.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 124.7,
+    "universe": 1757,
+    "R": {
+     "selected": 980,
+     "files": 30,
+     "time_share": 0.6298,
+     "test_s": 35.06,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 12.0,
+   "at": "2026-12-20T11:54:31Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10551": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10551",
+   "version": "5.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 108.7,
+    "universe": 1759,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ],
+     "missed_visible": [
+      "tests/test_domain_py.py::test_pyfunction_with_binary_operators",
+      "tests/test_domain_py.py::test_pyfunction_with_unary_operators",
+      "tests/test_pycode_ast.py::test_unparse[+a-+a]",
+      "tests/test_pycode_ast.py::test_unparse[-1--1]",
+      "tests/test_pycode_ast.py::test_unparse[-a--a]",
+      "tests/test_pycode_ast.py::test_unparse[a**b-a**b]",
+      "tests/test_pycode_ast.py::test_unparse[~1-~1]"
+     ]
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 12.8,
+   "at": "2026-12-20T11:54:44Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10614": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10614",
+   "version": "7.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 163.0,
+    "universe": 1948,
+    "R": {
+     "selected": 1,
+     "files": 1,
+     "time_share": 0.0,
+     "test_s": 0.0,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 18.9,
+   "at": "2026-12-20T11:55:03Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10673": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10673",
+   "version": "5.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 121.9,
+    "universe": 1805,
+    "R": {
+     "selected": 1591,
+     "files": 82,
+     "time_share": 0.858,
+     "test_s": 54.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 13.8,
+   "at": "2026-12-20T11:55:17Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10757": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10757",
+   "version": "5.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 160.8,
+    "universe": 1802,
+    "R": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.0291,
+     "test_s": 2.7,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 13.5,
+   "at": "2026-12-20T11:55:30Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10807": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10807",
+   "version": "5.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 121.2,
+    "universe": 1806,
+    "R": {
+     "selected": 1592,
+     "files": 82,
+     "time_share": 0.8159,
+     "test_s": 69.03,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 12.5,
+   "at": "2026-12-20T11:55:43Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-10819": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-10819",
+   "version": "5.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 124.6,
+    "universe": 1806,
+    "R": {
+     "selected": 969,
+     "files": 28,
+     "time_share": 0.616,
+     "test_s": 45.63,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 13.2,
+   "at": "2026-12-20T11:55:56Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11109": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11109",
+   "version": "6.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 138.3,
+    "universe": 1821,
+    "R": {
+     "selected": 1609,
+     "files": 85,
+     "time_share": 0.9933,
+     "test_s": 71.79,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 14.1,
+   "at": "2026-12-20T11:56:10Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11192": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11192",
+   "version": "6.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 156.0,
+    "universe": 1820,
+    "R": {
+     "selected": 989,
+     "files": 29,
+     "time_share": 0.5982,
+     "test_s": 45.95,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 16.7,
+   "at": "2026-12-20T11:56:27Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11266": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11266",
+   "version": "6.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 136.0,
+    "universe": 1819,
+    "R": {
+     "selected": 83,
+     "files": 2,
+     "time_share": 0.1173,
+     "test_s": 7.53,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 14.8,
+   "at": "2026-12-20T11:56:42Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11311": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11311",
+   "version": "7.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 137.2,
+    "universe": 2025,
+    "R": {
+     "selected": 1782,
+     "files": 88,
+     "time_share": 0.9716,
+     "test_s": 62.42,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 15.3,
+   "at": "2026-12-20T11:56:57Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11312": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11312",
+   "version": "7.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 116.6,
+    "universe": 1887,
+    "R": {
+     "selected": 829,
+     "files": 18,
+     "time_share": 0.3382,
+     "test_s": 18.34,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 14.6,
+   "at": "2026-12-20T11:57:11Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11316": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11316",
+   "version": "7.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 127.5,
+    "universe": 1957,
+    "R": {
+     "selected": 68,
+     "files": 2,
+     "time_share": 0.001,
+     "test_s": 0.05,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 11.5,
+   "at": "2026-12-20T11:57:23Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11445": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11445",
+   "version": "7.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 152.3,
+    "universe": 1853,
+    "R": {
+     "selected": 1319,
+     "files": 41,
+     "time_share": 0.8709,
+     "test_s": 88.18,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 13.8,
+   "at": "2026-12-20T11:57:37Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11489": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11489",
+   "version": "7.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 194.7,
+    "universe": 1879,
+    "R": {
+     "selected": 1686,
+     "files": 86,
+     "time_share": 0.9903,
+     "test_s": 67.98,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 21.8,
+   "at": "2026-12-20T11:57:59Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11502": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11502",
+   "version": "7.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 172.1,
+    "universe": 1850,
+    "R": {
+     "selected": 53,
+     "files": 3,
+     "time_share": 0.0291,
+     "test_s": 2.5,
+     "missed": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ],
+     "missed_visible": [
+      "tests/test_intl.py::test_node_translated_attribute"
+     ]
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 27.1,
+   "at": "2026-12-20T11:58:26Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11503": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11503",
+   "version": "7.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 174.6,
+    "universe": 1854,
+    "R": {
+     "selected": 1131,
+     "files": 33,
+     "time_share": 0.8747,
+     "test_s": 80.03,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_defaults"
+     ]
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 30.5,
+   "at": "2026-12-20T11:58:56Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11510": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11510",
+   "version": "7.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 140.4,
+    "universe": 2010,
+    "R": {
+     "selected": 570,
+     "files": 5,
+     "time_share": 0.3244,
+     "test_s": 19.28,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 18.4,
+   "at": "2026-12-20T11:59:15Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11544": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11544",
+   "version": "7.1",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 155.1,
+    "universe": 1885,
+    "R": {
+     "selected": 10,
+     "files": 1,
+     "time_share": 0.0497,
+     "test_s": 3.75,
+     "missed": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ],
+     "missed_visible": [
+      "tests/test_build_linkcheck.py::test_check_link_response_only"
+     ]
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 17.5,
+   "at": "2026-12-20T11:59:32Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-11550": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-11550",
+   "version": "7.2",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 125.1,
+    "universe": 2026,
+    "R": {
+     "selected": 1578,
+     "files": 56,
+     "time_share": 0.8005,
+     "test_s": 50.79,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/conftest.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 19.1,
+   "at": "2026-12-20T11:59:51Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-7961": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-7961",
+   "version": "4.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1404,
+    "R": {
+     "selected": 1216,
+     "files": 71,
+     "time_share": 0.8928,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 21.1,
+   "at": "2026-12-20T12:00:12Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8284": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8284",
+   "version": "4.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1434,
+    "R": {
+     "selected": 1273,
+     "files": 72,
+     "time_share": 0.8122,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 22.9,
+   "at": "2026-12-20T12:00:35Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8509": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8509",
+   "version": "4.0",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [
+    "tests/test_util_inspect.py"
+   ],
+   "before": {
+    "init_s": null,
+    "universe": 1464,
+    "R": {
+     "selected": 1292,
+     "files": 75,
+     "time_share": 0.872,
+     "missed": [],
+     "missed_visible": []
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 19.3,
+   "at": "2026-12-20T12:00:54Z",
+   "machine": "cloud"
+  },
+  "B1b/sphinx-doc__sphinx-8593": {
+   "bench": "B1b",
+   "project": "sphinx-doc__sphinx",
+   "id": "sphinx-doc__sphinx-8593",
+   "version": "3.5",
+   "groups": [
+    "full rerun"
+   ],
+   "setting": {
+    "NAMERTS_WORKERS": "2"
+   },
+   "excluded_files": [],
+   "before": {
+    "init_s": 16.1,
+    "universe": 1436,
+    "R": {
+     "selected": 0,
+     "files": 0,
+     "time_share": 0.0,
+     "test_s": 0,
+     "missed": [
+      "tests/test_ext_autodoc_private_members.py::test_private_field",
+      "tests/test_ext_autodoc_private_members.py::test_private_members"
+     ],
+     "missed_visible": [
+      "tests/test_ext_autodoc_private_members.py::test_private_field",
+      "tests/test_ext_autodoc_private_members.py::test_private_members"
+     ],
+     "did_not_run": "tool did not run: its pytest run was interrupted at collection"
+    }
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 277, in run_b1b\n    rec[\"isolated\"] = summary(b1b_one(B, P, r, meta[i], {\"NAMERTS_WORKERS\": POOL}, \"nr-cache-iso\", excl))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/namerts_isolation.py\", line 216, in b1b_one\n    PL.nrinit(tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 603, in nrinit\n    namerts(\"init\", tree, cache)\n  File \"/home/cloud_valuerts/proviso-dev/research/v2/pipeline.py\", line 585, in namerts\n    raise RuntimeError(\"NameRTS init failed: \" + (r.stdout + r.stderr)[-600:])\nRuntimeError: NameRTS init failed: ^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/bytecode.py\", line 385, in parse_pyc\n    root_package_name = find_root_package(project_path, py_path)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/thnam/proviso-work/v2/NameRTS/src/utils.py\", line 429, in find_root_package\n    raise ValueError(f\"Absolute path {p} is not under project root {project_root}\")\nValueError: Absolute path /home/thnam/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso/setup.py is not under project root /home/cloud_valuerts/proviso-work/v2/b1b-sphinx-doc__sphinx/trees/nriso\n\n",
+   "oom_kills": 0,
+   "wall_s": 17.7,
+   "at": "2026-12-20T12:01:12Z",
+   "machine": "cloud"
+  }
+ }
+}

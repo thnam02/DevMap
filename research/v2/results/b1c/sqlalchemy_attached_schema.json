@@ -1,0 +1,1506 @@
+{
+ "definition": "A collected sqlalchemy test is in the set when the source that runs for it references the attached SQLite test schema: (A) an attribute or name test_schema / test_schema_2 (config.test_schema, testing.config.test_schema, ...), (S) a non-docstring string constant containing the word test_schema or test_schema_2, or (R) the requirement schemas / schema_reflection (decorator, combinations entry or __requires__). 'Source that runs for it' is the test function (decorators and body), the fixtures named in its arguments and the methods/functions it calls (self.X, cls.X, module-level names), transitively, and its class's set-up (class decorators, class-level assignments, define_tables/insert_data/setup_classes/setup_test and other set-up hooks, autouse fixtures), over its bases resolved by name; sqlalchemy.testing.suite classes collected in test/dialect/test_suite.py by star import. Excluded: classes or tests restricted by __only_on__ / only_on(...) to non-sqlite backends. Granularity file::Class::test_name: all parameter variants; class name with or without the generated suffix (_sqlite+pysqlite_..., class parametrization).",
+ "script": "research/v2/sqla_schema_tests.py",
+ "script_commit": "448881cdfeb102eb3a0b9356e395303700ea8374",
+ "commit": "5961e52cdf19343586cb795b5126e06752c5dd2f",
+ "commit_note": "parent of B1c sqlalchemy rank 31",
+ "pattern_syntax": "file::Class::test_name; Class matches the id's class with or without a generated suffix (_sqlite+pysqlite_..., class parametrization); test_name matches the id's name with its [params] removed (every variant). Use in_set(test_id, patterns) from sqla_schema_tests.py.",
+ "n_patterns": 168,
+ "patterns": [
+  "test/dialect/mssql/test_compiler.py::CompileTest::test_select_with_nolock_schema",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_col_targeting",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_col_targeting_union",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_column_names",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_crud",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_no_tables",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_reflect_system_table",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_reflect_user_table",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_schema_names",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_table_names_present",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_table_names_system",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_autoincrement_col",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_column_collation_reflection",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_comments_unicode",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_comments_unicode_full",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_dialect_initialize",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_columns",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_comments",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_comments_with_schema",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_default_schema_name",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_foreign_keys",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_foreign_keys_quoted_name",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_indexes",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_indexes_quoted_name",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_inter_schema_foreign_keys",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_check_constraints",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_columns",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_foreign_keys",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_indexes",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_pk_constraint",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_table_comment",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_unique_constraints",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_noncol_index",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_pk_constraint",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_pk_constraint_quoted_name",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_schema_names",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_schema_names_w_translate_map",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_table_names",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_table_options",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_table_columns",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_table_indexes",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_table_names",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_table_unique_constraints",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_view_columns",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_view_names",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_unique_constraints",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_unique_constraints_quoted_name",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_view_definition",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_view_definition_does_not_exist",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_view_names",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_has_schema",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_has_schema_w_translate_map",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_metadata",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_multi_get_table_options",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_multi_get_table_options_tables",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_not_existing_table",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_reflect_table_temp_table",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_schema_cache",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_unreflectable",
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_inline",
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_mixed",
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_no_constraint",
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_parenthesized_expressions",
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_standalone",
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_index_column_order",
+  "test/dialect/test_suite.py::ComputedReflectionTest::test_computed_col_default_not_set",
+  "test/dialect/test_suite.py::ComputedReflectionTest::test_get_column_returns_computed",
+  "test/dialect/test_suite.py::ComputedReflectionTest::test_get_column_returns_persisted",
+  "test/dialect/test_suite.py::ComputedReflectionTest::test_get_column_returns_persisted_with_schema",
+  "test/dialect/test_suite.py::FutureTableDDLTest::test_create_table_schema",
+  "test/dialect/test_suite.py::FutureWeCanSetDefaultSchemaWEventsTest::test_schema_change_on_connect",
+  "test/dialect/test_suite.py::FutureWeCanSetDefaultSchemaWEventsTest::test_schema_change_works_w_transactions",
+  "test/dialect/test_suite.py::FutureWeCanSetDefaultSchemaWEventsTest::test_wont_work_wo_insert",
+  "test/dialect/test_suite.py::HasIndexTest::test_has_index",
+  "test/dialect/test_suite.py::HasIndexTest::test_has_index_schema",
+  "test/dialect/test_suite.py::HasSequenceTest::test_get_sequence_names",
+  "test/dialect/test_suite.py::HasSequenceTest::test_get_sequence_names_no_sequence_schema",
+  "test/dialect/test_suite.py::HasSequenceTest::test_get_sequence_names_sequences_schema",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_cache",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_default_not_in_remote",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_neg",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_other_object",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_remote_not_in_default",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_schema",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_schemas_neg",
+  "test/dialect/test_suite.py::HasTableTest::test_has_multi_table",
+  "test/dialect/test_suite.py::HasTableTest::test_has_multi_table_schema",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_cache",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_nonexistent_schema",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_schema",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_temp_table",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_temp_view",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_view",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_view_schema",
+  "test/dialect/test_suite.py::IdentityReflectionTest::test_reflect_identity",
+  "test/dialect/test_suite.py::IdentityReflectionTest::test_reflect_identity_schema",
+  "test/dialect/test_suite.py::SameNamedSchemaTableTest::test_simple_join_both_tables",
+  "test/dialect/test_suite.py::SameNamedSchemaTableTest::test_simple_join_whereclause_only",
+  "test/dialect/test_suite.py::SameNamedSchemaTableTest::test_subquery",
+  "test/dialect/test_suite.py::SequenceTest::test_insert_lastrowid",
+  "test/dialect/test_suite.py::SequenceTest::test_insert_roundtrip",
+  "test/dialect/test_suite.py::SequenceTest::test_insert_roundtrip_no_implicit_returning",
+  "test/dialect/test_suite.py::SequenceTest::test_insert_roundtrip_translate",
+  "test/dialect/test_suite.py::SequenceTest::test_nextval_direct",
+  "test/dialect/test_suite.py::SequenceTest::test_nextval_direct_schema_translate",
+  "test/dialect/test_suite.py::SequenceTest::test_optional_seq",
+  "test/dialect/test_suite.py::TableDDLTest::test_create_table_schema",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_compound_select_smoke",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_create_drop_materialized_view",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_create_or_replace_view",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_create_table_as_if_not_exists",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_literal_inlining_inside_select",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_view_dependencies_with_metadata",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_with_bind_param_executes",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_with_labels",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_with_metadata",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_without_metadata",
+  "test/dialect/test_suite.py::WeCanSetDefaultSchemaWEventsTest::test_schema_change_on_connect",
+  "test/dialect/test_suite.py::WeCanSetDefaultSchemaWEventsTest::test_schema_change_works_w_transactions",
+  "test/dialect/test_suite.py::WeCanSetDefaultSchemaWEventsTest::test_wont_work_wo_insert",
+  "test/engine/test_execute.py::CompiledCacheTest::test_schema_translate_in_key",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_create_table",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_crud",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_ddl_hastable",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_option_on_execute",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_schema_translate_map_keys_change_name_added",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_schema_translate_map_keys_change_name_removed",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_schema_translate_map_keys_change_none_added",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_schema_translate_map_keys_change_none_removed",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_via_engine",
+  "test/engine/test_reflection.py::ComputedColumnTest::test_table_reflection",
+  "test/engine/test_reflection.py::ReflectionTest::test_reflect_fk_with_dotted_names",
+  "test/engine/test_reflection.py::SchemaTest::test_blank_schema_arg",
+  "test/engine/test_reflection.py::SchemaTest::test_explicit_default_schema",
+  "test/engine/test_reflection.py::SchemaTest::test_explicit_default_schema_metadata",
+  "test/engine/test_reflection.py::SchemaTest::test_has_schema",
+  "test/engine/test_reflection.py::SchemaTest::test_metadata_reflect_schema",
+  "test/engine/test_reflection.py::SchemaTest::test_reflect_all_schemas_default_overlap",
+  "test/engine/test_reflection.py::SchemaTest::test_schema_translation",
+  "test/ext/test_automap.py::MultipleSchemaTest::test_by_schema_collection",
+  "test/ext/test_automap.py::MultipleSchemaTest::test_cls_schema_name_conflict",
+  "test/ext/test_automap.py::MultipleSchemaTest::test_dupe_clsname_warning",
+  "test/ext/test_automap.py::MultipleSchemaTest::test_dupe_tablename_ok_w_explicit_classes",
+  "test/ext/test_automap.py::MultipleSchemaTest::test_named_not_in_classes",
+  "test/orm/test_session.py::SessionSchemaTranslateTest::test_schema_translate_map_flush",
+  "test/sql/test_insert_exec.py::IMVSentinelTest::test_sequence_schema_translate",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_adapt_result_columns",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_adapt_result_columns_from_cache",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_five",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_four",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_one",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_three",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_two",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_dupe_col_targeting",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_column_is_repeated_multiple_times",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_conflict_2",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_conflict_2_fix_w_uselabels",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_keys_precedent",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_labeled",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_names_precedent",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_single",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_single_labeled",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_wschema",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_targeting_no_label_at_all_one",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_targeting_no_label_at_all_text",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_targeting_no_label_at_all_two"
+ ],
+ "sources": {
+  "test/dialect/mssql/test_compiler.py::CompileTest::test_select_with_nolock_schema": [
+   "S test/dialect/mssql/test_compiler.py:103",
+   "S test/dialect/mssql/test_compiler.py:107"
+  ],
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_col_targeting": [
+   "S test/dialect/sqlite/test_dialect.py:537",
+   "S test/dialect/sqlite/test_dialect.py:545",
+   "S test/dialect/sqlite/test_dialect.py:631"
+  ],
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_col_targeting_union": [
+   "S test/dialect/sqlite/test_dialect.py:537",
+   "S test/dialect/sqlite/test_dialect.py:545",
+   "S test/dialect/sqlite/test_dialect.py:639"
+  ],
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_column_names": [
+   "S test/dialect/sqlite/test_dialect.py:537",
+   "S test/dialect/sqlite/test_dialect.py:545",
+   "S test/dialect/sqlite/test_dialect.py:560",
+   "S test/dialect/sqlite/test_dialect.py:570",
+   "S test/dialect/sqlite/test_dialect.py:576"
+  ],
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_crud": [
+   "S test/dialect/sqlite/test_dialect.py:537",
+   "S test/dialect/sqlite/test_dialect.py:545",
+   "S test/dialect/sqlite/test_dialect.py:621"
+  ],
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_no_tables": [
+   "S test/dialect/sqlite/test_dialect.py:537",
+   "S test/dialect/sqlite/test_dialect.py:545",
+   "S test/dialect/sqlite/test_dialect.py:549",
+   "S test/dialect/sqlite/test_dialect.py:553"
+  ],
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_reflect_system_table": [
+   "S test/dialect/sqlite/test_dialect.py:537",
+   "S test/dialect/sqlite/test_dialect.py:545",
+   "S test/dialect/sqlite/test_dialect.py:611"
+  ],
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_reflect_user_table": [
+   "S test/dialect/sqlite/test_dialect.py:537",
+   "S test/dialect/sqlite/test_dialect.py:545"
+  ],
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_schema_names": [
+   "S test/dialect/sqlite/test_dialect.py:537",
+   "S test/dialect/sqlite/test_dialect.py:545",
+   "S test/dialect/sqlite/test_dialect.py:596",
+   "S test/dialect/sqlite/test_dialect.py:603"
+  ],
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_table_names_present": [
+   "S test/dialect/sqlite/test_dialect.py:537",
+   "S test/dialect/sqlite/test_dialect.py:545",
+   "S test/dialect/sqlite/test_dialect.py:583"
+  ],
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_table_names_system": [
+   "S test/dialect/sqlite/test_dialect.py:537",
+   "S test/dialect/sqlite/test_dialect.py:545",
+   "S test/dialect/sqlite/test_dialect.py:590"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_autoincrement_col": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_column_collation_reflection": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_comments_unicode": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_comments_unicode_full": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_dialect_initialize": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1606",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_columns": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1736",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1725",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1730",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_comments": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_comments_with_schema": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1697",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1695",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_default_schema_name": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1612",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_foreign_keys": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1901",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1896",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_foreign_keys_quoted_name": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_indexes": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:2028",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:2023",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_indexes_quoted_name": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_inter_schema_foreign_keys": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1989",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1990",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1999",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:2005",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1985",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_check_constraints": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_columns": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_foreign_keys": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1261",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_indexes": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_pk_constraint": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_table_comment": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_unique_constraints": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_noncol_index": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_pk_constraint": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1837",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1832",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_pk_constraint_quoted_name": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_schema_names": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1553",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1549",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_schema_names_w_translate_map": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1569",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1574",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1562",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_table_names": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1627",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1623",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_table_options": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:2301",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:2297",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_table_columns": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_table_indexes": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_table_names": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_table_unique_constraints": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_view_columns": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_view_names": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_unique_constraints": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:2139",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:2127",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_unique_constraints_quoted_name": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_view_definition": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:2255",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:2251",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_view_definition_does_not_exist": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_view_names": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1666",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1661",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_has_schema": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1559",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1555",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_has_schema_w_translate_map": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1581",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:1586",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1576",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_metadata": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:2618",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_multi_get_table_options": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:2317",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:2313",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_multi_get_table_options_tables": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:943",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:953",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_not_existing_table": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_reflect_table_temp_table": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_schema_cache": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:1589",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_unreflectable": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:673",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:783",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:672"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_inline": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:2754"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_mixed": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:2754"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_no_constraint": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:2754"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_parenthesized_expressions": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:2754"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_standalone": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:2754"
+  ],
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_index_column_order": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:2754"
+  ],
+  "test/dialect/test_suite.py::ComputedReflectionTest::test_computed_col_default_not_set": [
+   "A lib/sqlalchemy/testing/fixtures/sql.py:286",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:279",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:297",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:313"
+  ],
+  "test/dialect/test_suite.py::ComputedReflectionTest::test_get_column_returns_computed": [
+   "A lib/sqlalchemy/testing/fixtures/sql.py:286",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:279",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:297",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:313"
+  ],
+  "test/dialect/test_suite.py::ComputedReflectionTest::test_get_column_returns_persisted": [
+   "A lib/sqlalchemy/testing/fixtures/sql.py:286",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:279",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:297",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:313"
+  ],
+  "test/dialect/test_suite.py::ComputedReflectionTest::test_get_column_returns_persisted_with_schema": [
+   "A lib/sqlalchemy/testing/fixtures/sql.py:286",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:3450",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:279",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:297",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:313",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:3445"
+  ],
+  "test/dialect/test_suite.py::FutureTableDDLTest::test_create_table_schema": [
+   "A lib/sqlalchemy/testing/suite/test_ddl.py:73",
+   "R lib/sqlalchemy/testing/suite/test_ddl.py:70"
+  ],
+  "test/dialect/test_suite.py::FutureWeCanSetDefaultSchemaWEventsTest::test_schema_change_on_connect": [
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:474",
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:479",
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:481"
+  ],
+  "test/dialect/test_suite.py::FutureWeCanSetDefaultSchemaWEventsTest::test_schema_change_works_w_transactions": [
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:489",
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:495",
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:499",
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:501"
+  ],
+  "test/dialect/test_suite.py::FutureWeCanSetDefaultSchemaWEventsTest::test_wont_work_wo_insert": [
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:459",
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:464"
+  ],
+  "test/dialect/test_suite.py::HasIndexTest::test_has_index": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:286",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:280"
+  ],
+  "test/dialect/test_suite.py::HasIndexTest::test_has_index_schema": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:286",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:332",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:333",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:335",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:338",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:280",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:328"
+  ],
+  "test/dialect/test_suite.py::HasSequenceTest::test_get_sequence_names": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:213",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:219",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:209"
+  ],
+  "test/dialect/test_suite.py::HasSequenceTest::test_get_sequence_names_no_sequence_schema": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:213",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:219",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:292",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:209",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:288"
+  ],
+  "test/dialect/test_suite.py::HasSequenceTest::test_get_sequence_names_sequences_schema": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:213",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:219",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:302",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:209",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:297"
+  ],
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:213",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:219",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:209"
+  ],
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_cache": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:213",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:219",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:209"
+  ],
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_default_not_in_remote": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:213",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:219",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:272",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:209",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:268"
+  ],
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_neg": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:213",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:219",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:209"
+  ],
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_other_object": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:213",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:219",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:209"
+  ],
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_remote_not_in_default": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:213",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:219",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:209",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:277"
+  ],
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_schema": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:213",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:219",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:251",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:209",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:247"
+  ],
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_schemas_neg": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:213",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:219",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:263",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:209",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:259"
+  ],
+  "test/dialect/test_suite.py::HasTableTest::test_has_multi_table": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:113",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:119",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:93",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:111",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:87"
+  ],
+  "test/dialect/test_suite.py::HasTableTest::test_has_multi_table_schema": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:113",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:119",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:213",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:217",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:218",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:219",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:93",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:111",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:205",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:87"
+  ],
+  "test/dialect/test_suite.py::HasTableTest::test_has_table": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:113",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:119",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:93",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:111",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:87"
+  ],
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_cache": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:113",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:119",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:93",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:111",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:87"
+  ],
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_nonexistent_schema": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:113",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:119",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:93",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:111",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:223",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:87"
+  ],
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_schema": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:113",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:119",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:191",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:196",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:201",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:93",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:111",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:186",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:87"
+  ],
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_temp_table": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:113",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:119",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:93",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:111",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:87"
+  ],
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_temp_view": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:113",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:119",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:93",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:111",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:87"
+  ],
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_view": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:113",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:119",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:93",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:111",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:87"
+  ],
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_view_schema": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:113",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:119",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:262",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:93",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:111",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:259",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:87"
+  ],
+  "test/dialect/test_suite.py::IdentityReflectionTest::test_reflect_identity": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:3513",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:3507"
+  ],
+  "test/dialect/test_suite.py::IdentityReflectionTest::test_reflect_identity_schema": [
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:3513",
+   "A lib/sqlalchemy/testing/suite/test_reflection.py:3593",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:3507",
+   "R lib/sqlalchemy/testing/suite/test_reflection.py:3589"
+  ],
+  "test/dialect/test_suite.py::SameNamedSchemaTableTest::test_simple_join_both_tables": [
+   "A lib/sqlalchemy/testing/suite/test_select.py:656",
+   "A lib/sqlalchemy/testing/suite/test_select.py:673",
+   "A lib/sqlalchemy/testing/suite/test_select.py:680",
+   "R lib/sqlalchemy/testing/suite/test_select.py:648"
+  ],
+  "test/dialect/test_suite.py::SameNamedSchemaTableTest::test_simple_join_whereclause_only": [
+   "A lib/sqlalchemy/testing/suite/test_select.py:656",
+   "A lib/sqlalchemy/testing/suite/test_select.py:673",
+   "A lib/sqlalchemy/testing/suite/test_select.py:696",
+   "R lib/sqlalchemy/testing/suite/test_select.py:648"
+  ],
+  "test/dialect/test_suite.py::SameNamedSchemaTableTest::test_subquery": [
+   "A lib/sqlalchemy/testing/suite/test_select.py:656",
+   "A lib/sqlalchemy/testing/suite/test_select.py:673",
+   "A lib/sqlalchemy/testing/suite/test_select.py:714",
+   "R lib/sqlalchemy/testing/suite/test_select.py:648"
+  ],
+  "test/dialect/test_suite.py::SequenceTest::test_insert_lastrowid": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:83",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:90",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:73"
+  ],
+  "test/dialect/test_suite.py::SequenceTest::test_insert_roundtrip": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:83",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:90",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:73"
+  ],
+  "test/dialect/test_suite.py::SequenceTest::test_insert_roundtrip_no_implicit_returning": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:83",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:90",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:73"
+  ],
+  "test/dialect/test_suite.py::SequenceTest::test_insert_roundtrip_translate": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:146",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:83",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:90",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:127",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:73"
+  ],
+  "test/dialect/test_suite.py::SequenceTest::test_nextval_direct": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:83",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:90",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:73"
+  ],
+  "test/dialect/test_suite.py::SequenceTest::test_nextval_direct_schema_translate": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:157",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:83",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:90",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:151",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:73"
+  ],
+  "test/dialect/test_suite.py::SequenceTest::test_optional_seq": [
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:83",
+   "A lib/sqlalchemy/testing/suite/test_sequence.py:90",
+   "R lib/sqlalchemy/testing/suite/test_sequence.py:73"
+  ],
+  "test/dialect/test_suite.py::TableDDLTest::test_create_table_schema": [
+   "A lib/sqlalchemy/testing/suite/test_ddl.py:73",
+   "R lib/sqlalchemy/testing/suite/test_ddl.py:70"
+  ],
+  "test/dialect/test_suite.py::TableViaSelectTest::test_compound_select_smoke": [
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:64",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:86",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:98",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:57",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:85"
+  ],
+  "test/dialect/test_suite.py::TableViaSelectTest::test_create_drop_materialized_view": [
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:64",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:86",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:98",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:57",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:85"
+  ],
+  "test/dialect/test_suite.py::TableViaSelectTest::test_create_or_replace_view": [
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:64",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:86",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:98",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:57",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:85"
+  ],
+  "test/dialect/test_suite.py::TableViaSelectTest::test_create_table_as_if_not_exists": [
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:64",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:86",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:98",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:57",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:85"
+  ],
+  "test/dialect/test_suite.py::TableViaSelectTest::test_literal_inlining_inside_select": [
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:64",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:86",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:98",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:57",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:85"
+  ],
+  "test/dialect/test_suite.py::TableViaSelectTest::test_view_dependencies_with_metadata": [
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:64",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:86",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:98",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:57",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:85"
+  ],
+  "test/dialect/test_suite.py::TableViaSelectTest::test_with_bind_param_executes": [
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:64",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:86",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:98",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:57",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:85"
+  ],
+  "test/dialect/test_suite.py::TableViaSelectTest::test_with_labels": [
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:64",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:86",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:98",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:57",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:85"
+  ],
+  "test/dialect/test_suite.py::TableViaSelectTest::test_with_metadata": [
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:64",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:86",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:98",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:57",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:85"
+  ],
+  "test/dialect/test_suite.py::TableViaSelectTest::test_without_metadata": [
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:140",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:145",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:155",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:172",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:64",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:86",
+   "A lib/sqlalchemy/testing/suite/test_table_via_select.py:98",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:120",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:123",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:57",
+   "R lib/sqlalchemy/testing/suite/test_table_via_select.py:85"
+  ],
+  "test/dialect/test_suite.py::WeCanSetDefaultSchemaWEventsTest::test_schema_change_on_connect": [
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:474",
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:479",
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:481"
+  ],
+  "test/dialect/test_suite.py::WeCanSetDefaultSchemaWEventsTest::test_schema_change_works_w_transactions": [
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:489",
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:495",
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:499",
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:501"
+  ],
+  "test/dialect/test_suite.py::WeCanSetDefaultSchemaWEventsTest::test_wont_work_wo_insert": [
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:459",
+   "A lib/sqlalchemy/testing/suite/test_dialect.py:464"
+  ],
+  "test/engine/test_execute.py::CompiledCacheTest::test_schema_translate_in_key": [
+   "A test/engine/test_execute.py:1087",
+   "A test/engine/test_execute.py:1103",
+   "R test/engine/test_execute.py:1084"
+  ],
+  "test/engine/test_execute.py::SchemaTranslateTest::test_create_table": [
+   "A test/engine/test_execute.py:1161",
+   "A test/engine/test_execute.py:1164",
+   "A test/engine/test_execute.py:1185",
+   "A test/engine/test_execute.py:1186",
+   "R test/engine/test_execute.py:1155"
+  ],
+  "test/engine/test_execute.py::SchemaTranslateTest::test_crud": [
+   "A test/engine/test_execute.py:1161",
+   "A test/engine/test_execute.py:1164",
+   "A test/engine/test_execute.py:1468",
+   "A test/engine/test_execute.py:1469",
+   "R test/engine/test_execute.py:1155"
+  ],
+  "test/engine/test_execute.py::SchemaTranslateTest::test_ddl_hastable": [
+   "A test/engine/test_execute.py:1161",
+   "A test/engine/test_execute.py:1164",
+   "A test/engine/test_execute.py:1217",
+   "A test/engine/test_execute.py:1218",
+   "A test/engine/test_execute.py:1231",
+   "A test/engine/test_execute.py:1232",
+   "A test/engine/test_execute.py:1242",
+   "A test/engine/test_execute.py:1243",
+   "R test/engine/test_execute.py:1155"
+  ],
+  "test/engine/test_execute.py::SchemaTranslateTest::test_option_on_execute": [
+   "A test/engine/test_execute.py:1161",
+   "A test/engine/test_execute.py:1164",
+   "A test/engine/test_execute.py:1251",
+   "A test/engine/test_execute.py:1252",
+   "R test/engine/test_execute.py:1155"
+  ],
+  "test/engine/test_execute.py::SchemaTranslateTest::test_schema_translate_map_keys_change_name_added": [
+   "A test/engine/test_execute.py:1173",
+   "A test/engine/test_execute.py:1344",
+   "A test/engine/test_execute.py:1361",
+   "R test/engine/test_execute.py:1155"
+  ],
+  "test/engine/test_execute.py::SchemaTranslateTest::test_schema_translate_map_keys_change_name_removed": [
+   "A test/engine/test_execute.py:1173",
+   "A test/engine/test_execute.py:1376",
+   "A test/engine/test_execute.py:1385",
+   "R test/engine/test_execute.py:1155"
+  ],
+  "test/engine/test_execute.py::SchemaTranslateTest::test_schema_translate_map_keys_change_none_added": [
+   "A test/engine/test_execute.py:1173",
+   "A test/engine/test_execute.py:1459",
+   "R test/engine/test_execute.py:1155"
+  ],
+  "test/engine/test_execute.py::SchemaTranslateTest::test_schema_translate_map_keys_change_none_removed": [
+   "A test/engine/test_execute.py:1173",
+   "A test/engine/test_execute.py:1415",
+   "R test/engine/test_execute.py:1155"
+  ],
+  "test/engine/test_execute.py::SchemaTranslateTest::test_via_engine": [
+   "A test/engine/test_execute.py:1161",
+   "A test/engine/test_execute.py:1164",
+   "A test/engine/test_execute.py:1528",
+   "A test/engine/test_execute.py:1529",
+   "R test/engine/test_execute.py:1155"
+  ],
+  "test/engine/test_reflection.py::ComputedColumnTest::test_table_reflection": [
+   "A lib/sqlalchemy/testing/fixtures/sql.py:286",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:279",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:297",
+   "R lib/sqlalchemy/testing/fixtures/sql.py:313"
+  ],
+  "test/engine/test_reflection.py::ReflectionTest::test_reflect_fk_with_dotted_names": [
+   "A test/engine/test_reflection.py:76"
+  ],
+  "test/engine/test_reflection.py::SchemaTest::test_blank_schema_arg": [
+   "A test/engine/test_reflection.py:1916",
+   "A test/engine/test_reflection.py:1927",
+   "A test/engine/test_reflection.py:1934",
+   "R test/engine/test_reflection.py:1907"
+  ],
+  "test/engine/test_reflection.py::SchemaTest::test_explicit_default_schema": [
+   "R test/engine/test_reflection.py:1938"
+  ],
+  "test/engine/test_reflection.py::SchemaTest::test_explicit_default_schema_metadata": [
+   "R test/engine/test_reflection.py:1988"
+  ],
+  "test/engine/test_reflection.py::SchemaTest::test_has_schema": [
+   "A test/engine/test_reflection.py:1898",
+   "R test/engine/test_reflection.py:1893"
+  ],
+  "test/engine/test_reflection.py::SchemaTest::test_metadata_reflect_schema": [
+   "A test/engine/test_reflection.py:2019",
+   "A test/engine/test_reflection.py:2021",
+   "A test/engine/test_reflection.py:2026",
+   "A test/engine/test_reflection.py:2027",
+   "A test/engine/test_reflection.py:2028",
+   "R test/engine/test_reflection.py:2017"
+  ],
+  "test/engine/test_reflection.py::SchemaTest::test_reflect_all_schemas_default_overlap": [
+   "A test/engine/test_reflection.py:2042",
+   "A test/engine/test_reflection.py:2047",
+   "A test/engine/test_reflection.py:2051",
+   "R test/engine/test_reflection.py:2032"
+  ],
+  "test/engine/test_reflection.py::SchemaTest::test_schema_translation": [
+   "A test/engine/test_reflection.py:1976",
+   "A test/engine/test_reflection.py:1981",
+   "R test/engine/test_reflection.py:1970"
+  ],
+  "test/ext/test_automap.py::MultipleSchemaTest::test_by_schema_collection": [
+   "A test/ext/test_automap.py:395",
+   "A test/ext/test_automap.py:408",
+   "A test/ext/test_automap.py:415",
+   "A test/ext/test_automap.py:429",
+   "A test/ext/test_automap.py:430",
+   "A test/ext/test_automap.py:431",
+   "A test/ext/test_automap.py:432",
+   "R test/ext/test_automap.py:375"
+  ],
+  "test/ext/test_automap.py::MultipleSchemaTest::test_cls_schema_name_conflict": [
+   "A test/ext/test_automap.py:395",
+   "A test/ext/test_automap.py:458",
+   "R test/ext/test_automap.py:375"
+  ],
+  "test/ext/test_automap.py::MultipleSchemaTest::test_dupe_clsname_warning": [
+   "A test/ext/test_automap.py:395",
+   "A test/ext/test_automap.py:478",
+   "A test/ext/test_automap.py:481",
+   "R test/ext/test_automap.py:375"
+  ],
+  "test/ext/test_automap.py::MultipleSchemaTest::test_dupe_tablename_ok_w_explicit_classes": [
+   "A test/ext/test_automap.py:395",
+   "A test/ext/test_automap.py:491",
+   "A test/ext/test_automap.py:497",
+   "R test/ext/test_automap.py:375"
+  ],
+  "test/ext/test_automap.py::MultipleSchemaTest::test_named_not_in_classes": [
+   "A test/ext/test_automap.py:395",
+   "A test/ext/test_automap.py:444",
+   "A test/ext/test_automap.py:449",
+   "R test/ext/test_automap.py:375"
+  ],
+  "test/orm/test_session.py::SessionSchemaTranslateTest::test_schema_translate_map_flush": [
+   "A test/orm/test_session.py:1776",
+   "A test/orm/test_session.py:1815",
+   "A test/orm/test_session.py:1825",
+   "A test/orm/test_session.py:1835",
+   "A test/orm/test_session.py:1843",
+   "A test/orm/test_session.py:1853",
+   "A test/orm/test_session.py:1861",
+   "R test/orm/test_session.py:1759"
+  ],
+  "test/sql/test_insert_exec.py::IMVSentinelTest::test_sequence_schema_translate": [
+   "A test/sql/test_insert_exec.py:1513",
+   "A test/sql/test_insert_exec.py:1518",
+   "A test/sql/test_insert_exec.py:1525",
+   "A test/sql/test_insert_exec.py:1535",
+   "A test/sql/test_insert_exec.py:1552"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_adapt_result_columns": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_adapt_result_columns_from_cache": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_five": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_four": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_one": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_three": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_two": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_dupe_col_targeting": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_column_is_repeated_multiple_times": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_conflict_2": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_conflict_2_fix_w_uselabels": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_keys_precedent": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_labeled": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_names_precedent": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_single": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_single_labeled": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_wschema": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "A test/sql/test_resultset.py:2397",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389",
+   "R test/sql/test_resultset.py:2395"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_targeting_no_label_at_all_one": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_targeting_no_label_at_all_text": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ],
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_targeting_no_label_at_all_two": [
+   "A test/sql/test_resultset.py:2362",
+   "A test/sql/test_resultset.py:2391",
+   "R test/sql/test_resultset.py:2356",
+   "R test/sql/test_resultset.py:2389"
+  ]
+ },
+ "union_commits": [
+  "5961e52cdf19343586cb795b5126e06752c5dd2f",
+  "69e49c9c07e434b479a250eaf15fa7f8136123a4",
+  "a4ceb755ab60ed8d6c2520167667a42bbb45fdad",
+  "2f6968cc126d4da2d2eabc5a51285472bb9bfc9e",
+  "6721d16d5ff2b35630b81b75e2d1ac4a35137cff",
+  "ca87553c6aa3661f3fc72ea20d93eac498c21a12",
+  "8301becbe64bb7dd87671c2c5285df9f0e22547f",
+  "cf951a246eab9d660ae00bd8226ec5ba0a9c3aea",
+  "3aa54b871e2e73f41e94e7ed9494322dff4d1bfc",
+  "c106d6c487b1bdc5c2284b27ffe51f7e04ba6335",
+  "092caa5d1b80812e791c812da72d4b3f8c2dea94",
+  "ac3deaea1e2fd9538896cc553a434dc16a600d07",
+  "2f1c80e3cde1d6aa4e32f36409a1f2039378c9e5",
+  "a38c6af9ca88a78c2cab42a15403e7cae694d6cf",
+  "91c835abb27b16ab4bb099ccec7e5c1dd5f577e1",
+  "7b95e267c867f9e35ee0aba7e637f373522b0e1d",
+  "4fbf72c07f5bebcabb02e35ee8b742a217ac649d",
+  "f26a7c27ed046a62205c7d16b67dd10bf3c1a57c",
+  "262c0f0ef49a46fbc4c58df167a858d58313032b",
+  "f46ead8007f8f814f0639b785c637b29afdaec79",
+  "d1e074bd960d2a048f3a668f3c0ddb640f95cc79",
+  "cc5822a8e57cb211fb42193d896155ddc5ba7ed5",
+  "744da52d0432c0877e3dbd3cc96278c1230114d9",
+  "900646931b7fd03845ebe4fc8be84f77a8580123",
+  "e75a4651657f1d12dd747cc8e6f93d2815ea8936",
+  "ffed1d70148e0432c52f84737fadb894db00cb8c",
+  "38e026209d8bef0e5c1f0cd1e6c7e13aa5cb4d6e",
+  "0950f18cd301b1d36687ee0339757f0fb32eb0c9",
+  "6dfabf42c6de59869951d20d71a5953dbd70835a",
+  "529fa3520bcc59ffc884ffe5bcb46d7a9961ebd5",
+  "ad395ad4998d612e4d61df9a9c9ab35be4304e61",
+  "b4e04dc28f8e3ee2ef8559cdc6451204fde73720",
+  "8b7ea70576088aa991f23ed31450fc3ce86748d5",
+  "b82b06649735d4f0a0b4dfefdf307be046ceaa50",
+  "ae11d43079207e159f3ba00f3c0e5188e2ccfe45",
+  "a9956b1ab72561c4642ff9dfdf9ae52f3eb5d307",
+  "3e4da2348053a45e5459e2660c493b22a4965e78",
+  "e6398ea7f263d851082ebd2edab7e76763602ce5",
+  "049ed1db162ac36e35a40ce887d2cdbc27a962e0",
+  "e8d9f495b637fa46de0fe324def2238a26617d43",
+  "714be2044151612bd5a8987b2bad73bc57737185",
+  "35d6f4a44537daf8053f6466c24f15c82c4fce72",
+  "6e52e0f409f778d85a2207139a0a0a87e47cfd67",
+  "98ad157d63345522db3c84aed5acabf1d875f5d3",
+  "36e47d3a281869defb7c31f4ea0c9309e2f4494c",
+  "beed5129329480632ace20c70d5f1bbef917ccc6",
+  "1c1e43c0e5224c39750d8294eb72f3a9d7c0026a",
+  "f981f2edcc291c7833f4974101b75f7cab297088",
+  "6f8998793074ffdafe2c867cbc05509056d32c17",
+  "bc8982869d887a47a535ba45d80eb9a6f4595530",
+  "3c689822e2273ff44d394221931db6e962304559",
+  "749086adb0cc5b966aa3854712f16e213b979310",
+  "65ea6bee82149495a57ea821e0934a9a5d0ded51"
+ ],
+ "union_commits_note": "rank-31 parent plus the parents of the 52 PC B1 sqlalchemy pairs (results/b1/sqlalchemy/rows.w0.jsonl)",
+ "per_commit_n_patterns": {
+  "5961e52cdf19343586cb795b5126e06752c5dd2f": 168,
+  "69e49c9c07e434b479a250eaf15fa7f8136123a4": 168,
+  "a4ceb755ab60ed8d6c2520167667a42bbb45fdad": 168,
+  "2f6968cc126d4da2d2eabc5a51285472bb9bfc9e": 168,
+  "6721d16d5ff2b35630b81b75e2d1ac4a35137cff": 168,
+  "ca87553c6aa3661f3fc72ea20d93eac498c21a12": 168,
+  "8301becbe64bb7dd87671c2c5285df9f0e22547f": 168,
+  "cf951a246eab9d660ae00bd8226ec5ba0a9c3aea": 168,
+  "3aa54b871e2e73f41e94e7ed9494322dff4d1bfc": 168,
+  "c106d6c487b1bdc5c2284b27ffe51f7e04ba6335": 168,
+  "092caa5d1b80812e791c812da72d4b3f8c2dea94": 168,
+  "ac3deaea1e2fd9538896cc553a434dc16a600d07": 168,
+  "2f1c80e3cde1d6aa4e32f36409a1f2039378c9e5": 168,
+  "a38c6af9ca88a78c2cab42a15403e7cae694d6cf": 168,
+  "91c835abb27b16ab4bb099ccec7e5c1dd5f577e1": 168,
+  "7b95e267c867f9e35ee0aba7e637f373522b0e1d": 168,
+  "4fbf72c07f5bebcabb02e35ee8b742a217ac649d": 168,
+  "f26a7c27ed046a62205c7d16b67dd10bf3c1a57c": 168,
+  "262c0f0ef49a46fbc4c58df167a858d58313032b": 168,
+  "f46ead8007f8f814f0639b785c637b29afdaec79": 168,
+  "d1e074bd960d2a048f3a668f3c0ddb640f95cc79": 168,
+  "cc5822a8e57cb211fb42193d896155ddc5ba7ed5": 168,
+  "744da52d0432c0877e3dbd3cc96278c1230114d9": 168,
+  "900646931b7fd03845ebe4fc8be84f77a8580123": 168,
+  "e75a4651657f1d12dd747cc8e6f93d2815ea8936": 168,
+  "ffed1d70148e0432c52f84737fadb894db00cb8c": 168,
+  "38e026209d8bef0e5c1f0cd1e6c7e13aa5cb4d6e": 168,
+  "0950f18cd301b1d36687ee0339757f0fb32eb0c9": 168,
+  "6dfabf42c6de59869951d20d71a5953dbd70835a": 168,
+  "529fa3520bcc59ffc884ffe5bcb46d7a9961ebd5": 168,
+  "ad395ad4998d612e4d61df9a9c9ab35be4304e61": 168,
+  "b4e04dc28f8e3ee2ef8559cdc6451204fde73720": 168,
+  "8b7ea70576088aa991f23ed31450fc3ce86748d5": 168,
+  "b82b06649735d4f0a0b4dfefdf307be046ceaa50": 168,
+  "ae11d43079207e159f3ba00f3c0e5188e2ccfe45": 168,
+  "a9956b1ab72561c4642ff9dfdf9ae52f3eb5d307": 168,
+  "3e4da2348053a45e5459e2660c493b22a4965e78": 168,
+  "e6398ea7f263d851082ebd2edab7e76763602ce5": 168,
+  "049ed1db162ac36e35a40ce887d2cdbc27a962e0": 168,
+  "e8d9f495b637fa46de0fe324def2238a26617d43": 168,
+  "714be2044151612bd5a8987b2bad73bc57737185": 168,
+  "35d6f4a44537daf8053f6466c24f15c82c4fce72": 168,
+  "6e52e0f409f778d85a2207139a0a0a87e47cfd67": 168,
+  "98ad157d63345522db3c84aed5acabf1d875f5d3": 168,
+  "36e47d3a281869defb7c31f4ea0c9309e2f4494c": 168,
+  "beed5129329480632ace20c70d5f1bbef917ccc6": 168,
+  "1c1e43c0e5224c39750d8294eb72f3a9d7c0026a": 168,
+  "f981f2edcc291c7833f4974101b75f7cab297088": 168,
+  "6f8998793074ffdafe2c867cbc05509056d32c17": 168,
+  "bc8982869d887a47a535ba45d80eb9a6f4595530": 168,
+  "3c689822e2273ff44d394221931db6e962304559": 168,
+  "749086adb0cc5b966aa3854712f16e213b979310": 168,
+  "65ea6bee82149495a57ea821e0934a9a5d0ded51": 168
+ },
+ "n_union_patterns": 168,
+ "union_patterns": [
+  "test/dialect/mssql/test_compiler.py::CompileTest::test_select_with_nolock_schema",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_col_targeting",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_col_targeting_union",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_column_names",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_crud",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_no_tables",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_reflect_system_table",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_reflect_user_table",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_schema_names",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_table_names_present",
+  "test/dialect/sqlite/test_dialect.py::AttachedDBTest::test_table_names_system",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_autoincrement_col",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_column_collation_reflection",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_comments_unicode",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_comments_unicode_full",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_dialect_initialize",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_columns",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_comments",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_comments_with_schema",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_default_schema_name",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_foreign_keys",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_foreign_keys_quoted_name",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_indexes",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_indexes_quoted_name",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_inter_schema_foreign_keys",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_check_constraints",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_columns",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_foreign_keys",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_indexes",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_pk_constraint",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_table_comment",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_multi_unique_constraints",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_noncol_index",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_pk_constraint",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_pk_constraint_quoted_name",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_schema_names",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_schema_names_w_translate_map",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_table_names",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_table_options",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_table_columns",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_table_indexes",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_table_names",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_table_unique_constraints",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_view_columns",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_temp_view_names",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_unique_constraints",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_unique_constraints_quoted_name",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_view_definition",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_view_definition_does_not_exist",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_get_view_names",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_has_schema",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_has_schema_w_translate_map",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_metadata",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_multi_get_table_options",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_multi_get_table_options_tables",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_not_existing_table",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_reflect_table_temp_table",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_schema_cache",
+  "test/dialect/test_suite.py::ComponentReflectionTest::test_unreflectable",
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_inline",
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_mixed",
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_no_constraint",
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_parenthesized_expressions",
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_check_constraint_standalone",
+  "test/dialect/test_suite.py::ComponentReflectionTestExtra::test_index_column_order",
+  "test/dialect/test_suite.py::ComputedReflectionTest::test_computed_col_default_not_set",
+  "test/dialect/test_suite.py::ComputedReflectionTest::test_get_column_returns_computed",
+  "test/dialect/test_suite.py::ComputedReflectionTest::test_get_column_returns_persisted",
+  "test/dialect/test_suite.py::ComputedReflectionTest::test_get_column_returns_persisted_with_schema",
+  "test/dialect/test_suite.py::FutureTableDDLTest::test_create_table_schema",
+  "test/dialect/test_suite.py::FutureWeCanSetDefaultSchemaWEventsTest::test_schema_change_on_connect",
+  "test/dialect/test_suite.py::FutureWeCanSetDefaultSchemaWEventsTest::test_schema_change_works_w_transactions",
+  "test/dialect/test_suite.py::FutureWeCanSetDefaultSchemaWEventsTest::test_wont_work_wo_insert",
+  "test/dialect/test_suite.py::HasIndexTest::test_has_index",
+  "test/dialect/test_suite.py::HasIndexTest::test_has_index_schema",
+  "test/dialect/test_suite.py::HasSequenceTest::test_get_sequence_names",
+  "test/dialect/test_suite.py::HasSequenceTest::test_get_sequence_names_no_sequence_schema",
+  "test/dialect/test_suite.py::HasSequenceTest::test_get_sequence_names_sequences_schema",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_cache",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_default_not_in_remote",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_neg",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_other_object",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_remote_not_in_default",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_schema",
+  "test/dialect/test_suite.py::HasSequenceTest::test_has_sequence_schemas_neg",
+  "test/dialect/test_suite.py::HasTableTest::test_has_multi_table",
+  "test/dialect/test_suite.py::HasTableTest::test_has_multi_table_schema",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_cache",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_nonexistent_schema",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_schema",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_temp_table",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_temp_view",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_view",
+  "test/dialect/test_suite.py::HasTableTest::test_has_table_view_schema",
+  "test/dialect/test_suite.py::IdentityReflectionTest::test_reflect_identity",
+  "test/dialect/test_suite.py::IdentityReflectionTest::test_reflect_identity_schema",
+  "test/dialect/test_suite.py::SameNamedSchemaTableTest::test_simple_join_both_tables",
+  "test/dialect/test_suite.py::SameNamedSchemaTableTest::test_simple_join_whereclause_only",
+  "test/dialect/test_suite.py::SameNamedSchemaTableTest::test_subquery",
+  "test/dialect/test_suite.py::SequenceTest::test_insert_lastrowid",
+  "test/dialect/test_suite.py::SequenceTest::test_insert_roundtrip",
+  "test/dialect/test_suite.py::SequenceTest::test_insert_roundtrip_no_implicit_returning",
+  "test/dialect/test_suite.py::SequenceTest::test_insert_roundtrip_translate",
+  "test/dialect/test_suite.py::SequenceTest::test_nextval_direct",
+  "test/dialect/test_suite.py::SequenceTest::test_nextval_direct_schema_translate",
+  "test/dialect/test_suite.py::SequenceTest::test_optional_seq",
+  "test/dialect/test_suite.py::TableDDLTest::test_create_table_schema",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_compound_select_smoke",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_create_drop_materialized_view",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_create_or_replace_view",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_create_table_as_if_not_exists",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_literal_inlining_inside_select",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_view_dependencies_with_metadata",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_with_bind_param_executes",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_with_labels",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_with_metadata",
+  "test/dialect/test_suite.py::TableViaSelectTest::test_without_metadata",
+  "test/dialect/test_suite.py::WeCanSetDefaultSchemaWEventsTest::test_schema_change_on_connect",
+  "test/dialect/test_suite.py::WeCanSetDefaultSchemaWEventsTest::test_schema_change_works_w_transactions",
+  "test/dialect/test_suite.py::WeCanSetDefaultSchemaWEventsTest::test_wont_work_wo_insert",
+  "test/engine/test_execute.py::CompiledCacheTest::test_schema_translate_in_key",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_create_table",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_crud",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_ddl_hastable",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_option_on_execute",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_schema_translate_map_keys_change_name_added",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_schema_translate_map_keys_change_name_removed",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_schema_translate_map_keys_change_none_added",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_schema_translate_map_keys_change_none_removed",
+  "test/engine/test_execute.py::SchemaTranslateTest::test_via_engine",
+  "test/engine/test_reflection.py::ComputedColumnTest::test_table_reflection",
+  "test/engine/test_reflection.py::ReflectionTest::test_reflect_fk_with_dotted_names",
+  "test/engine/test_reflection.py::SchemaTest::test_blank_schema_arg",
+  "test/engine/test_reflection.py::SchemaTest::test_explicit_default_schema",
+  "test/engine/test_reflection.py::SchemaTest::test_explicit_default_schema_metadata",
+  "test/engine/test_reflection.py::SchemaTest::test_has_schema",
+  "test/engine/test_reflection.py::SchemaTest::test_metadata_reflect_schema",
+  "test/engine/test_reflection.py::SchemaTest::test_reflect_all_schemas_default_overlap",
+  "test/engine/test_reflection.py::SchemaTest::test_schema_translation",
+  "test/ext/test_automap.py::MultipleSchemaTest::test_by_schema_collection",
+  "test/ext/test_automap.py::MultipleSchemaTest::test_cls_schema_name_conflict",
+  "test/ext/test_automap.py::MultipleSchemaTest::test_dupe_clsname_warning",
+  "test/ext/test_automap.py::MultipleSchemaTest::test_dupe_tablename_ok_w_explicit_classes",
+  "test/ext/test_automap.py::MultipleSchemaTest::test_named_not_in_classes",
+  "test/orm/test_session.py::SessionSchemaTranslateTest::test_schema_translate_map_flush",
+  "test/sql/test_insert_exec.py::IMVSentinelTest::test_sequence_schema_translate",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_adapt_result_columns",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_adapt_result_columns_from_cache",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_five",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_four",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_one",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_three",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_columnclause_schema_column_two",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_dupe_col_targeting",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_column_is_repeated_multiple_times",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_conflict_2",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_conflict_2_fix_w_uselabels",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_keys_precedent",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_labeled",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_composite_names_precedent",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_single",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_single_labeled",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_accessor_wschema",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_targeting_no_label_at_all_one",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_targeting_no_label_at_all_text",
+  "test/sql/test_resultset.py::KeyTargetingTest::test_keyed_targeting_no_label_at_all_two"
+ ],
+ "id_counts": {
+  "~/proviso-work/v2/sqlalchemy/b1/049ed1db162a/base_outcomes.json": {
+   "ids": 27648,
+   "matched_first": 980,
+   "matched_union": 980
+  }
+ }
+}

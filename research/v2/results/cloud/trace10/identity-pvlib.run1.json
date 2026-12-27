@@ -1,0 +1,56 @@
+{
+ "machine": "cloud",
+ "rows_pc": 6,
+ "rows_cloud": 6,
+ "compared": [
+  {
+   "id": "0b6e1690a6007313a56f2963c03a615d97a9627e",
+   "sc": "F",
+   "identical": false,
+   "fields_differ": [
+    "side"
+   ]
+  },
+  {
+   "id": "0b6e1690a6007313a56f2963c03a615d97a9627e",
+   "sc": "S",
+   "identical": false,
+   "fields_differ": [
+    "side"
+   ]
+  },
+  {
+   "id": "1428b6b33b6554a00d131237879235da0dab44da",
+   "sc": "F",
+   "identical": false,
+   "fields_differ": [
+    "side"
+   ]
+  },
+  {
+   "id": "1428b6b33b6554a00d131237879235da0dab44da",
+   "sc": "S",
+   "identical": false,
+   "fields_differ": [
+    "side"
+   ]
+  },
+  {
+   "id": "15d09111e2191c94216341674d44aaa0a4413f64",
+   "sc": "F",
+   "identical": false,
+   "fields_differ": [
+    "side"
+   ]
+  },
+  {
+   "id": "15d09111e2191c94216341674d44aaa0a4413f64",
+   "sc": "S",
+   "identical": false,
+   "fields_differ": [
+    "side"
+   ]
+  }
+ ],
+ "identical": false
+}

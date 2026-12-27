@@ -1,0 +1,119 @@
+{
+ "generated": "2026-12-24T05:11:58Z",
+ "flag": "testmon recording short",
+ "rule": "B1C_PREREG.md (user, 24 Dec ~05:10Z): kept as recorded, no file-ignore; tests/test_repr.py monkeypatches builtins.callable and pytest stops (INTERNALERROR) after test 1,361 with or without testmon, so the plain run is cut too; rank 43's tmcg rerun row stands; the 9 held reruns cancelled",
+ "counts": "recorded = plain-run tests with a testmon database entry (b1c_loadcheck.testmon_entries)",
+ "rows": [
+  {
+   "rank": 43,
+   "id": "9a13a38cf084ff97f6ef5b43ec2e82f42b7b8f54",
+   "row_start": "2026-12-22T16:48:52Z",
+   "round": "vt",
+   "plain_tests": 1360,
+   "recorded": 1249,
+   "missing": 111,
+   "short_pct": 8.16
+  },
+  {
+   "rank": 44,
+   "id": "d3c0abe9422e9f0ddea2df5766336f801bd36a92",
+   "row_start": "2026-12-22T16:57:29Z",
+   "round": "vt",
+   "plain_tests": 1360,
+   "recorded": 1249,
+   "missing": 111,
+   "short_pct": 8.16
+  },
+  {
+   "rank": 45,
+   "id": "21cc3a5f4beff25a25ecf74cf6c15bae767fd86e",
+   "row_start": "2026-12-22T17:06:02Z",
+   "round": "vt",
+   "plain_tests": 1358,
+   "recorded": 1249,
+   "missing": 109,
+   "short_pct": 8.03
+  },
+  {
+   "rank": 46,
+   "id": "4c9b7e08867604e2203744f424f641755c170b99",
+   "row_start": "2026-12-22T17:20:31Z",
+   "round": "vt",
+   "plain_tests": 1356,
+   "recorded": 1249,
+   "missing": 107,
+   "short_pct": 7.89
+  },
+  {
+   "rank": 47,
+   "id": "1d9d58c763fdc747eaf0689f53f5270eea32f3f4",
+   "row_start": "2026-12-22T17:26:36Z",
+   "round": "vt",
+   "plain_tests": 1354,
+   "recorded": 1249,
+   "missing": 105,
+   "short_pct": 7.75
+  },
+  {
+   "rank": 48,
+   "id": "0f0b698f91cfd9aadff10aa750bfc8abb4b6a18a",
+   "row_start": "2026-12-22T17:36:17Z",
+   "round": "vt",
+   "plain_tests": 1349,
+   "recorded": 1249,
+   "missing": 100,
+   "short_pct": 7.41
+  },
+  {
+   "rank": 49,
+   "id": "0e54edffdff09b5fb87edbca301ec6407bf868c0",
+   "row_start": "2026-12-22T17:47:24Z",
+   "round": "vt",
+   "plain_tests": 1345,
+   "recorded": 1249,
+   "missing": 96,
+   "short_pct": 7.14
+  },
+  {
+   "rank": 51,
+   "id": "9c9d137b12cadf2e7fe3f33bd9cabb7c0779aad5",
+   "row_start": "2026-12-22T17:53:58Z",
+   "round": "vt",
+   "plain_tests": 1330,
+   "recorded": 1249,
+   "missing": 81,
+   "short_pct": 6.09
+  },
+  {
+   "rank": 60,
+   "id": "d38ced7539b888e9e9db7495f49f4499b3ee77e1",
+   "row_start": "2026-12-22T18:02:02Z",
+   "round": "vt",
+   "plain_tests": 1325,
+   "recorded": 1249,
+   "missing": 76,
+   "short_pct": 5.74
+  },
+  {
+   "rank": 61,
+   "id": "4b0070a4f30cbf6d5e12e6274b242b62ea11c81b",
+   "row_start": "2026-12-22T18:20:43Z",
+   "round": "vt",
+   "plain_tests": 1329,
+   "recorded": 1250,
+   "missing": 79,
+   "short_pct": 5.94
+  },
+  {
+   "rank": 43,
+   "id": "9a13a38cf084ff97f6ef5b43ec2e82f42b7b8f54",
+   "row_start": "2026-12-24T03:21:03Z",
+   "round": "tmcg",
+   "rerun": true,
+   "plain_tests": 1360,
+   "recorded": 1249,
+   "missing": 111,
+   "short_pct": 8.16
+  }
+ ]
+}

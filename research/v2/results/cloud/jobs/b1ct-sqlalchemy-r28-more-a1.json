@@ -1,0 +1,12 @@
+{
+ "key": "b1ct-sqlalchemy-r28-more-a1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T14:49:41Z",
+ "end": "2026-12-24T14:56:26Z",
+ "hours": 0.11,
+ "peak_gib": 4.58,
+ "cmd": "/usr/bin/env B1C_MACHINE=cloud B1C_IMPACTED_CONFIGS=default,no-dep-files PROVISO_WORKERS=11 B1C_CPUS=3,19 /home/thnam/proviso-work/v2/nrbench-venvs/sqlalchemy/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c_more.py pair sqlalchemy 28",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

@@ -1,0 +1,12 @@
+{
+ "key": "nriso-heldout-s3transfer-c0",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T08:49:32Z",
+ "end": "2026-12-24T08:55:02Z",
+ "hours": 0.09,
+ "peak_gib": 2.72,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NRISO_FULL=1 NRISO_POOL=2 NRISO_MD=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-s3transfer.md NRISO_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/nriso/heldout-s3transfer-c0.json NRISO_IDS=3f46a178efdf,30b8295ba114,7b476f7a09cf,3aef34e5d238,127fc61600f3,dd5ba2a1e708,54cdf1dc47ca,5f876effa466,8fdaa347ce1f,0b00ce1cb23d,1cf8b4d478a4,c4d0f878c38c,f6e0cf3b5f47, NRISO_TREE=nriso-c0 NRISO_ASIS=1 /usr/bin/env NAMERTS_DEPS=/home/thnam/proviso-work/v2/nr-deps-3.12 NAMERTS_WORKERS=1 NAMERTS_HOME=/home/thnam/proviso-work/v2/NameRTS /home/thnam/proviso-work/v2/heldout/s3transfer/b1-venv/bin/python -u cloud/envpass.py namerts_isolation.py heldout s3transfer",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

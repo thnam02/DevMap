@@ -1,0 +1,1488 @@
+{
+ "fixed_date": "2026-12-01T00:00:00Z",
+ "top_pypi": {
+  "tag": "2026.10.1",
+  "published_at": "2026-10-01T12:45:12Z",
+  "url": "https://raw.githubusercontent.com/hugovk/top-pypi-packages/2026.10.1/top-pypi-packages.min.json"
+ },
+ "projects": [
+  {
+   "order": 1,
+   "package": "networkx",
+   "repository": "https://github.com/networkx/networkx",
+   "branch": "origin/main",
+   "pairs": [
+    {
+     "commit": "892de25b36a610a2b7664653138f30849f509e6d",
+     "parent": "e33fa19ae7d8fc1d7872a19543dbb5d1204a4a07"
+    },
+    {
+     "commit": "8452f83512c72302ed21ed21fcb3fac35972ef34",
+     "parent": "3739ec9b18de3cf217ccb7510fefec76b79578ef"
+    },
+    {
+     "commit": "2e0ae8ad957821e4ad545b50bc246aa89b7f5c0e",
+     "parent": "ada19dd8000ec550fd45cf72841c416319dc568d"
+    },
+    {
+     "commit": "6855cd586982cc2e4710b8eb87251ccf56674bf1",
+     "parent": "5f9d15fb7e40d00f75908760725fb0c7dc1f50d4"
+    },
+    {
+     "commit": "5f9d15fb7e40d00f75908760725fb0c7dc1f50d4",
+     "parent": "c32b376b53229f2b2a2d06029c25a852737efdc2"
+    },
+    {
+     "commit": "c32b376b53229f2b2a2d06029c25a852737efdc2",
+     "parent": "d42ee47c09901f074e73e45e2016edf40d1b154a"
+    },
+    {
+     "commit": "d42ee47c09901f074e73e45e2016edf40d1b154a",
+     "parent": "010548255cfef6ef00a8c5bc088d94ac4fac2429"
+    },
+    {
+     "commit": "010548255cfef6ef00a8c5bc088d94ac4fac2429",
+     "parent": "e59d71890e745effb3724dc4b5620b23f92e0ee3"
+    },
+    {
+     "commit": "e59d71890e745effb3724dc4b5620b23f92e0ee3",
+     "parent": "6561ca28db7d28fbe23f7c8acf8f3a47675f0d8d"
+    },
+    {
+     "commit": "6561ca28db7d28fbe23f7c8acf8f3a47675f0d8d",
+     "parent": "e178cad23be90570e92b45354e213fb810ba9bd0"
+    },
+    {
+     "commit": "9d866a5f447d9fe1c989b31f90c520dc2813ee26",
+     "parent": "a2c859eb56cbdeb89c66eb4e296f3d23a9a5be26"
+    },
+    {
+     "commit": "a2c859eb56cbdeb89c66eb4e296f3d23a9a5be26",
+     "parent": "971eee9bd4e075811bc82069936bcddbd97d1330"
+    },
+    {
+     "commit": "971eee9bd4e075811bc82069936bcddbd97d1330",
+     "parent": "abf2feda2252ee4e0d5a66964addf179225dfe76"
+    },
+    {
+     "commit": "abf2feda2252ee4e0d5a66964addf179225dfe76",
+     "parent": "6da4704cbf32ba6f50f6d9c46cc0a071e3a87985"
+    },
+    {
+     "commit": "92f497e2eb8192d1ce9205595f512294e4a9b696",
+     "parent": "c1ebe046ec672eca7cba4dc88d6e0145406d693a"
+    },
+    {
+     "commit": "c1ebe046ec672eca7cba4dc88d6e0145406d693a",
+     "parent": "9f6079c0120416599ea5d4018bbaba229ea2e456"
+    },
+    {
+     "commit": "9f6079c0120416599ea5d4018bbaba229ea2e456",
+     "parent": "4a72b69adcf22da900710cd39cf6212b9420db12"
+    },
+    {
+     "commit": "4a72b69adcf22da900710cd39cf6212b9420db12",
+     "parent": "bbc0dfcd35e26c2a224673d158c1628490e4394a"
+    },
+    {
+     "commit": "141985b49f66591f27c12111fff8469591c707ee",
+     "parent": "e925a69809a152c211da4a9023a049d7f0697a62"
+    },
+    {
+     "commit": "f1baf0318551bb74aa084802085ee5fcb1e60277",
+     "parent": "b69beb2c4f6e480aaca4b0de7b4883f2b9f1030b"
+    },
+    {
+     "commit": "b69beb2c4f6e480aaca4b0de7b4883f2b9f1030b",
+     "parent": "49ca2290b80c1389eb4d8d8e49dcba73f8fec016"
+    },
+    {
+     "commit": "49ca2290b80c1389eb4d8d8e49dcba73f8fec016",
+     "parent": "bd45cfe38f6e4eb3aac1aca073acad24285b87de"
+    },
+    {
+     "commit": "fee1ebc14f482add9bb9288bf6a5aabc2cf354b5",
+     "parent": "4106c33b2ad8582804241d4352d08f213b45c05d"
+    },
+    {
+     "commit": "4106c33b2ad8582804241d4352d08f213b45c05d",
+     "parent": "083e47255d7087340e97ec13d256e9241ec25e77"
+    },
+    {
+     "commit": "083e47255d7087340e97ec13d256e9241ec25e77",
+     "parent": "8977f1cfbae61ed7f33a33d19a40fd2c3f16c05c"
+    },
+    {
+     "commit": "4e74880b0da01977da79915167c64e5c2af38b47",
+     "parent": "c94928ed94899033126c9d47f797a1f698584b20"
+    },
+    {
+     "commit": "c94928ed94899033126c9d47f797a1f698584b20",
+     "parent": "9ec50e847776e430f7957475ac52cbdceb462bf7"
+    },
+    {
+     "commit": "9ec50e847776e430f7957475ac52cbdceb462bf7",
+     "parent": "eb92c282bdf9bc136ee5192016344af412453560"
+    },
+    {
+     "commit": "56c7b0d0b6141ec0ffa6a9ebb5494417120b7f50",
+     "parent": "9058e2f3029d1dd3b1952448049cb0d8302a06a8"
+    },
+    {
+     "commit": "9058e2f3029d1dd3b1952448049cb0d8302a06a8",
+     "parent": "31ab6fd7e1e149e887282b83a91752c486d071b6"
+    },
+    {
+     "commit": "31ab6fd7e1e149e887282b83a91752c486d071b6",
+     "parent": "675034adb14a790336121e4e0f9d8097b880ec41"
+    },
+    {
+     "commit": "675034adb14a790336121e4e0f9d8097b880ec41",
+     "parent": "caa3b60b526afe51f0120d22b91df10f10972352"
+    },
+    {
+     "commit": "caa3b60b526afe51f0120d22b91df10f10972352",
+     "parent": "0db8227000872d7a9f6ce84c54ba1e5e99429122"
+    },
+    {
+     "commit": "0db8227000872d7a9f6ce84c54ba1e5e99429122",
+     "parent": "5377a1bd531faef7e35af10df949c753404f7628"
+    },
+    {
+     "commit": "5377a1bd531faef7e35af10df949c753404f7628",
+     "parent": "9979772bb51fb52164e5dd67afd5e16fd6205dbd"
+    },
+    {
+     "commit": "68206456ba00ec15c9e557330f58e2d8052b21b6",
+     "parent": "301b9a9381c697534c37aab5c1d088d2c831c71d"
+    },
+    {
+     "commit": "301b9a9381c697534c37aab5c1d088d2c831c71d",
+     "parent": "cc8987fd8675a85c09a54b0a7cf2cd948d388000"
+    },
+    {
+     "commit": "8da1628bfaa979fbbc239fba99fa5bf74a0f6e53",
+     "parent": "6f39270c5765b258abeec42f479d69b89b744ecd"
+    },
+    {
+     "commit": "6f39270c5765b258abeec42f479d69b89b744ecd",
+     "parent": "8e0b38e1a11335f07db13a13a6a5955eecf33408"
+    },
+    {
+     "commit": "8e0b38e1a11335f07db13a13a6a5955eecf33408",
+     "parent": "c279073cc33dab38777e701370210d0a7a98849a"
+    },
+    {
+     "commit": "c279073cc33dab38777e701370210d0a7a98849a",
+     "parent": "0e3f58edd891bbef8f8013f147e8b679deba9970"
+    },
+    {
+     "commit": "0e3f58edd891bbef8f8013f147e8b679deba9970",
+     "parent": "73cb92bbaed12828848f2609340442119e7e0fe8"
+    },
+    {
+     "commit": "73cb92bbaed12828848f2609340442119e7e0fe8",
+     "parent": "a7d049b4992a1f7e9bd376ce7378d3825d0cfa0e"
+    },
+    {
+     "commit": "a7d049b4992a1f7e9bd376ce7378d3825d0cfa0e",
+     "parent": "3abb1a9c0b5d0aa07392b47e536f08d4d7172ffd"
+    },
+    {
+     "commit": "3abb1a9c0b5d0aa07392b47e536f08d4d7172ffd",
+     "parent": "39f3ffae934c3812b56e725f615e7dce97fd4250"
+    },
+    {
+     "commit": "39f3ffae934c3812b56e725f615e7dce97fd4250",
+     "parent": "39c1671bbc29e45a48ec824e4e202e47fa867294"
+    },
+    {
+     "commit": "39c1671bbc29e45a48ec824e4e202e47fa867294",
+     "parent": "853bb2c8caa3293378675f2c38683c3b34221314"
+    },
+    {
+     "commit": "853bb2c8caa3293378675f2c38683c3b34221314",
+     "parent": "e8981d030808af8f7345a50ba3f0f4e289faa2ea"
+    },
+    {
+     "commit": "e8981d030808af8f7345a50ba3f0f4e289faa2ea",
+     "parent": "d66d81f54f9d3b609bdbb29e4367acecadd6326c"
+    },
+    {
+     "commit": "d66d81f54f9d3b609bdbb29e4367acecadd6326c",
+     "parent": "0c0c31bc54c563bb31771ef6420454a697aed12c"
+    }
+   ],
+   "suite_secs": 77.0,
+   "tests": 9729,
+   "python": "3.12",
+   "test_deps": {
+    "rule": "test extras/groups/requirements",
+    "extras": [
+     "test"
+    ],
+    "groups": [],
+    "requirements": [
+     "requirements/test-extras.txt",
+     "requirements/test.txt"
+    ]
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/networkx/venv",
+    "contourpy==1.4.0",
+    "coverage==7.18.0",
+    "cycler==0.12.1",
+    "execnet==2.1.2",
+    "fonttools==4.69.1",
+    "iniconfig==2.3.1",
+    "jinja2==3.1.6",
+    "kiwisolver==1.5.1",
+    "markupsafe==3.0.4",
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pluggy==1.7.0",
+    "pygments==2.21.0",
+    "pyparsing==3.3.3",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "pytest-mpl==0.19.0",
+    "pytest-randomly==5.1.0",
+    "pytest-xdist==3.8.0",
+    "python-dateutil==4.0.0",
+    "tzdata==2026.6"
+   ]
+  },
+  {
+   "order": 2,
+   "package": "boto3",
+   "repository": "https://github.com/boto/boto3",
+   "branch": "origin/develop",
+   "pairs": [
+    {
+     "commit": "8367ea93808b83c4a3b7fcebfb6ede8e5c7ba691",
+     "parent": "1ed03968e75360fefc605171905b86b0e64f7549"
+    },
+    {
+     "commit": "1ed03968e75360fefc605171905b86b0e64f7549",
+     "parent": "c810942ef93dc922a52a890edfed35cf40151982"
+    },
+    {
+     "commit": "c810942ef93dc922a52a890edfed35cf40151982",
+     "parent": "52040c72bf136da5f133703f30ae57d9293c7fd1"
+    },
+    {
+     "commit": "52040c72bf136da5f133703f30ae57d9293c7fd1",
+     "parent": "90060c7df787e8ffb731f8349adb8d77c5c66c8d"
+    },
+    {
+     "commit": "a0eb97d2bd10fa51b7ec212609acb1c6160f6998",
+     "parent": "b0ef46593f8352036d9280e2383b42ac7bc7aad5"
+    },
+    {
+     "commit": "b0ef46593f8352036d9280e2383b42ac7bc7aad5",
+     "parent": "7c4ea12f1336b041053e86a1d3b002c78f0ed815"
+    },
+    {
+     "commit": "7c4ea12f1336b041053e86a1d3b002c78f0ed815",
+     "parent": "51cc771b0f0453c211bddd9cce6ef4da780ca131"
+    },
+    {
+     "commit": "51cc771b0f0453c211bddd9cce6ef4da780ca131",
+     "parent": "22ba32b4b053232f3263627a67ec56b7f2d38fe7"
+    },
+    {
+     "commit": "22ba32b4b053232f3263627a67ec56b7f2d38fe7",
+     "parent": "589452046d39783b6235e4beae37058c96cc9b9c"
+    },
+    {
+     "commit": "79109820731d82542af19c600f7f2cbfa9876b17",
+     "parent": "c5b893f63a704f55264067a7c2e58d8dfa746636"
+    },
+    {
+     "commit": "b227dd16318b4a8eb6a10370f4fd642bd6aa8a9d",
+     "parent": "6240ee14da114396e5134a801cf32c048076c445"
+    },
+    {
+     "commit": "af133c55518b2804d9299e5d7cde8cdc422fde73",
+     "parent": "3755d3acd73da0fc52c079965e271724e0f68044"
+    },
+    {
+     "commit": "3755d3acd73da0fc52c079965e271724e0f68044",
+     "parent": "f87bd415809edb1f1c010241e94a974010dae153"
+    },
+    {
+     "commit": "f87bd415809edb1f1c010241e94a974010dae153",
+     "parent": "5f71de5799f75541ad26071ee0f21450636782df"
+    },
+    {
+     "commit": "5f71de5799f75541ad26071ee0f21450636782df",
+     "parent": "9b4cfdaff5ce9eb3d76da5869506507bbaa1a103"
+    },
+    {
+     "commit": "9b4cfdaff5ce9eb3d76da5869506507bbaa1a103",
+     "parent": "e56de7bb5906009088518397a38988bbc3be3162"
+    },
+    {
+     "commit": "024beed3da4a8d86dd8d5b89eb18d7924da748ae",
+     "parent": "cad6fc24790294a409d84a0dc69be2209894f674"
+    },
+    {
+     "commit": "cad6fc24790294a409d84a0dc69be2209894f674",
+     "parent": "1dcbb0fb9132e3b017a12411181a79fff95d6960"
+    },
+    {
+     "commit": "ed37b7307d34ec755afb45f9db9a7b5eb6c1bb4d",
+     "parent": "6b6c175381a988c058ae6e36fdfeda7fac87520f"
+    },
+    {
+     "commit": "6b6c175381a988c058ae6e36fdfeda7fac87520f",
+     "parent": "6b03fe3f848c21c7f70bce0e47a1e3561518d47c"
+    },
+    {
+     "commit": "6b03fe3f848c21c7f70bce0e47a1e3561518d47c",
+     "parent": "fa83b4c2a1d763a88fac52a6600871f23f4af186"
+    },
+    {
+     "commit": "8497462b46b68dce45949279ca7cd10f884d1a9e",
+     "parent": "f0464ef1e875c0958bc734dd7d368306fa3e3f1a"
+    },
+    {
+     "commit": "f0464ef1e875c0958bc734dd7d368306fa3e3f1a",
+     "parent": "807ecf82324a46c9b75c9135c24205a4bd16bfab"
+    },
+    {
+     "commit": "807ecf82324a46c9b75c9135c24205a4bd16bfab",
+     "parent": "bb4b50f1658d6bd9c2ad673bebf7648086bce240"
+    },
+    {
+     "commit": "117bf30473f73a2398e54a01a466292e81ea6262",
+     "parent": "3fa3f507d591e95eb87f20f739ba916864d77ace"
+    },
+    {
+     "commit": "3fa3f507d591e95eb87f20f739ba916864d77ace",
+     "parent": "41e4d29823648423d424a301126d69f7c4b6d0c5"
+    },
+    {
+     "commit": "c0c0756bdd5154d1261479348fa06831189f1858",
+     "parent": "69e35c33ecdb461f226c479190ee8909b10a279c"
+    },
+    {
+     "commit": "ea1363487385e9c0788b08208a33f0c3e0c25951",
+     "parent": "cfa48089b7c2d51815e49c7aeac1398ce955d83f"
+    },
+    {
+     "commit": "fd4bd17d950135fdfe27e249d5f44481263ab248",
+     "parent": "ca7458bacab441f8b5f07ba30dae2c466312e383"
+    },
+    {
+     "commit": "ca7458bacab441f8b5f07ba30dae2c466312e383",
+     "parent": "3701f39273ca475587170a8caec92dc33e286068"
+    },
+    {
+     "commit": "899bd858c1116f2bacdf614b3af4ed0f7f5a0dee",
+     "parent": "3abaa49c8b7c533f62f42827a58a8c9c9f8a1029"
+    },
+    {
+     "commit": "3abaa49c8b7c533f62f42827a58a8c9c9f8a1029",
+     "parent": "f5581ba376ab8f3b077899ad7856810ed8a42a36"
+    },
+    {
+     "commit": "f5581ba376ab8f3b077899ad7856810ed8a42a36",
+     "parent": "3557491c6c13cc69596d5391f77b7febef579065"
+    },
+    {
+     "commit": "3557491c6c13cc69596d5391f77b7febef579065",
+     "parent": "9b19947c3cfcef75509aa9cf9c95447d8d732282"
+    },
+    {
+     "commit": "9b19947c3cfcef75509aa9cf9c95447d8d732282",
+     "parent": "76f85a723a20f562fc0d7eb1437d7b1865e01b7a"
+    },
+    {
+     "commit": "1a2fc5c27d8830186f75423e25293dc5a97694bc",
+     "parent": "97c94267beacd31360bdcde884cd294215bb3341"
+    },
+    {
+     "commit": "97c94267beacd31360bdcde884cd294215bb3341",
+     "parent": "65340debb6393c434f864f86245c46aad08ab3fe"
+    },
+    {
+     "commit": "65340debb6393c434f864f86245c46aad08ab3fe",
+     "parent": "c2a321bb8a8513706b906703fc9945e6de62e400"
+    },
+    {
+     "commit": "fac0859a5381737c27dd088886e99286031db120",
+     "parent": "82c6dbe501e56be2fb589a267471d7f76f1d92b1"
+    },
+    {
+     "commit": "82c6dbe501e56be2fb589a267471d7f76f1d92b1",
+     "parent": "f2605d9b8bcc9682c3f9540879b87429d4f33b21"
+    },
+    {
+     "commit": "f2605d9b8bcc9682c3f9540879b87429d4f33b21",
+     "parent": "378d6705ec7cf1ef1f790a55965fac498e8b2035"
+    },
+    {
+     "commit": "378d6705ec7cf1ef1f790a55965fac498e8b2035",
+     "parent": "76d6266fbb6307af0b548a08f8f39c35cb882082"
+    },
+    {
+     "commit": "76d6266fbb6307af0b548a08f8f39c35cb882082",
+     "parent": "931d5a2314056f6e3eefbe0d1ce2e3e19ee18c43"
+    },
+    {
+     "commit": "931d5a2314056f6e3eefbe0d1ce2e3e19ee18c43",
+     "parent": "50dcfb23f7007694067549bff55036292db1cdc1"
+    },
+    {
+     "commit": "9506482f327a433726a9498a3946c09e209ebfae",
+     "parent": "399bd00bf646ab04c63c00a20847975cb8920d30"
+    },
+    {
+     "commit": "399bd00bf646ab04c63c00a20847975cb8920d30",
+     "parent": "79f46cc4d5913c34004747906cf508e6d0bbea1f"
+    },
+    {
+     "commit": "79f46cc4d5913c34004747906cf508e6d0bbea1f",
+     "parent": "fba1e41a696d49d48c1fb0d8a844515869fe832c"
+    },
+    {
+     "commit": "fba1e41a696d49d48c1fb0d8a844515869fe832c",
+     "parent": "bc6248938c188c427b902be1362e85e0bce2be32"
+    },
+    {
+     "commit": "bc6248938c188c427b902be1362e85e0bce2be32",
+     "parent": "238d6ecf828482808e1a2135dba4dcb92284ed4f"
+    },
+    {
+     "commit": "238d6ecf828482808e1a2135dba4dcb92284ed4f",
+     "parent": "2d18ca8b7ba0a13858ac958962bac4946afe33b0"
+    }
+   ],
+   "suite_secs": 566.0,
+   "tests": 1627,
+   "python": "3.12",
+   "test_deps": {
+    "rule": "no test extra/group/requirements: dev extras/groups/requirements",
+    "extras": [],
+    "groups": [],
+    "requirements": [
+     "requirements-dev.txt"
+    ]
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/boto3/venv",
+    "atomicwrites==1.4.1",
+    "botocore==1.44.15",
+    "colorama==0.4.6",
+    "coverage==7.2.7",
+    "iniconfig==2.3.1",
+    "jmespath==1.1.0",
+    "packaging==24.1",
+    "pluggy==1.7.0",
+    "pygments==2.21.0",
+    "pytest==9.0.3",
+    "pytest-cov==5.0.0",
+    "python-dateutil==2.9.0.post0",
+    "s3transfer==0.19.3",
+    "setuptools==71.1.0",
+    "six==1.17.0",
+    "urllib3==2.8.0",
+    "wheel==0.46.3"
+   ]
+  },
+  {
+   "order": 3,
+   "package": "packaging",
+   "repository": "https://github.com/pypa/packaging",
+   "branch": "origin/main",
+   "pairs": [
+    {
+     "commit": "38b09627c236ace5fa663d59254d67374900e562",
+     "parent": "8fb1b46edad14e6fa2f0af581d65d7567f70e3b0"
+    },
+    {
+     "commit": "8fb1b46edad14e6fa2f0af581d65d7567f70e3b0",
+     "parent": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73"
+    },
+    {
+     "commit": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+     "parent": "20de131f397a24a2d1723ff90c17f2e5b33d2766"
+    },
+    {
+     "commit": "56402fd893884645375adffedd54a765779f4040",
+     "parent": "641a31f7efd76256de24c35a7dd4be53048acfb1"
+    },
+    {
+     "commit": "641a31f7efd76256de24c35a7dd4be53048acfb1",
+     "parent": "efc0071b27d206d1b41f5a490ddaa60ea1c4001f"
+    },
+    {
+     "commit": "efc0071b27d206d1b41f5a490ddaa60ea1c4001f",
+     "parent": "a6308d48ab469499d9cb617501876132255dc7be"
+    },
+    {
+     "commit": "a6308d48ab469499d9cb617501876132255dc7be",
+     "parent": "126bc239ab46477f18f2344f03300a0aa20867c1"
+    },
+    {
+     "commit": "126bc239ab46477f18f2344f03300a0aa20867c1",
+     "parent": "3be01d3d5bb6fa5a9f6d7bd391e09ff2f3c4f95a"
+    },
+    {
+     "commit": "b8ecefd3f425c09d0e843b9263314a5d51a3e276",
+     "parent": "dbddf5b01212e6aa431554f22320832bf3e48d2b"
+    },
+    {
+     "commit": "dbddf5b01212e6aa431554f22320832bf3e48d2b",
+     "parent": "98f4f0222baf952260dbf99bc2c7a0bba06caa1a"
+    },
+    {
+     "commit": "98f4f0222baf952260dbf99bc2c7a0bba06caa1a",
+     "parent": "1ea6d93143ce6c89509ecac967d2ca249bba2db9"
+    },
+    {
+     "commit": "1ea6d93143ce6c89509ecac967d2ca249bba2db9",
+     "parent": "cf2cdf099375f7e208168cd2d8880699aeef0583"
+    },
+    {
+     "commit": "cf2cdf099375f7e208168cd2d8880699aeef0583",
+     "parent": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6"
+    },
+    {
+     "commit": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+     "parent": "dec6213e562b69ffb680d5b9a82a899fafe4dc02"
+    },
+    {
+     "commit": "6a69a83d8d89c6a01d554a8ad1b420cbb45fb4bc",
+     "parent": "2a23b52ea95a064fb0183523d542486dfc2f86a7"
+    },
+    {
+     "commit": "2a23b52ea95a064fb0183523d542486dfc2f86a7",
+     "parent": "f1c57155f97329b1723b3c088dd664f9294f3d25"
+    },
+    {
+     "commit": "f1c57155f97329b1723b3c088dd664f9294f3d25",
+     "parent": "0efe21aa398df645c259ee31e54a8a4400b1fc6b"
+    },
+    {
+     "commit": "0efe21aa398df645c259ee31e54a8a4400b1fc6b",
+     "parent": "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db"
+    },
+    {
+     "commit": "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db",
+     "parent": "ecf963ad0dccf246d1e774c7ede599241e9205b0"
+    },
+    {
+     "commit": "ecf963ad0dccf246d1e774c7ede599241e9205b0",
+     "parent": "72f951fde68ca849f2ad5f2db819ba26fae7d76d"
+    },
+    {
+     "commit": "72f951fde68ca849f2ad5f2db819ba26fae7d76d",
+     "parent": "72475e5f85c951804ac3273f13e0541edb1ec512"
+    },
+    {
+     "commit": "72475e5f85c951804ac3273f13e0541edb1ec512",
+     "parent": "882c95dccf1228673a10d81ab4d4ed398d942ed4"
+    },
+    {
+     "commit": "882c95dccf1228673a10d81ab4d4ed398d942ed4",
+     "parent": "f4c6fa754a59f757492d13caab039dc7b0b006fb"
+    },
+    {
+     "commit": "f4c6fa754a59f757492d13caab039dc7b0b006fb",
+     "parent": "3a124d720dcad5d47183ff64503ac1335507fce2"
+    },
+    {
+     "commit": "3a124d720dcad5d47183ff64503ac1335507fce2",
+     "parent": "1a62128470d7489b8ad7c643d3a3e6ba02f90711"
+    },
+    {
+     "commit": "1a62128470d7489b8ad7c643d3a3e6ba02f90711",
+     "parent": "154b7c8759cf9e601a43a5fbea09406fae4a19e0"
+    },
+    {
+     "commit": "154b7c8759cf9e601a43a5fbea09406fae4a19e0",
+     "parent": "5a7d3386d2777180a381eb947f21293124ce8df5"
+    },
+    {
+     "commit": "5a7d3386d2777180a381eb947f21293124ce8df5",
+     "parent": "a00861f4cb12f5705a95e277862cdcd7387abfde"
+    },
+    {
+     "commit": "a00861f4cb12f5705a95e277862cdcd7387abfde",
+     "parent": "4d7875f85e64aa9d56fe69af5eb017e796659fd1"
+    },
+    {
+     "commit": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+     "parent": "7f97c257563e57a85627bb7e2d6b165ccee67fbf"
+    },
+    {
+     "commit": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+     "parent": "a48d678b3cf6a8bb26abc1a0d91830a25257f420"
+    },
+    {
+     "commit": "a48d678b3cf6a8bb26abc1a0d91830a25257f420",
+     "parent": "8b564133a5add5c6117d656329c202c000fa2d14"
+    },
+    {
+     "commit": "8b564133a5add5c6117d656329c202c000fa2d14",
+     "parent": "8efde605cc2666f4ab75e028b578b395ba288401"
+    },
+    {
+     "commit": "8efde605cc2666f4ab75e028b578b395ba288401",
+     "parent": "8e21512a575ff7cab33e15f77d5f67f278271f07"
+    },
+    {
+     "commit": "8e21512a575ff7cab33e15f77d5f67f278271f07",
+     "parent": "268e4549b500117d8af5d0a11c1b9a2e8a0d06bb"
+    },
+    {
+     "commit": "268e4549b500117d8af5d0a11c1b9a2e8a0d06bb",
+     "parent": "799d70f457e7e50323a372d5eb90e5473e90c33e"
+    },
+    {
+     "commit": "799d70f457e7e50323a372d5eb90e5473e90c33e",
+     "parent": "71de7cb379c8b08efb46f099a3b0447ef914a348"
+    },
+    {
+     "commit": "71de7cb379c8b08efb46f099a3b0447ef914a348",
+     "parent": "5fc2cf50f2dad5e6fef06be4927ee4cc1e94e313"
+    },
+    {
+     "commit": "5fc2cf50f2dad5e6fef06be4927ee4cc1e94e313",
+     "parent": "284ff8900e59115dc86f85ca4e9d87d95e7dbc75"
+    },
+    {
+     "commit": "284ff8900e59115dc86f85ca4e9d87d95e7dbc75",
+     "parent": "b32ed54d81d3986dc440d855d382e01d95309603"
+    },
+    {
+     "commit": "b32ed54d81d3986dc440d855d382e01d95309603",
+     "parent": "20d631af92bc027d4727b893f9e32d1c0fda0a6c"
+    },
+    {
+     "commit": "20d631af92bc027d4727b893f9e32d1c0fda0a6c",
+     "parent": "d53a4f888667b6301b3ceb083f25dfd3a330f5cb"
+    },
+    {
+     "commit": "d53a4f888667b6301b3ceb083f25dfd3a330f5cb",
+     "parent": "ba519f13051254c1a3e1636ea1e41703bb4abee4"
+    },
+    {
+     "commit": "ba8c80de88a2b961e9a54fc0e87d884cdb74726c",
+     "parent": "7d0611d420c80d4da99eb5c254e7c4acdbabbe30"
+    },
+    {
+     "commit": "7d0611d420c80d4da99eb5c254e7c4acdbabbe30",
+     "parent": "491af5d517cdf6d72c2cf754f6eafd247ab8f559"
+    },
+    {
+     "commit": "491af5d517cdf6d72c2cf754f6eafd247ab8f559",
+     "parent": "a03bde12d560b16b175c336c373040347773ce03"
+    },
+    {
+     "commit": "a03bde12d560b16b175c336c373040347773ce03",
+     "parent": "cd91074b050056e2013c08611370abb4138165e7"
+    },
+    {
+     "commit": "cd91074b050056e2013c08611370abb4138165e7",
+     "parent": "15d35165020680d21772aea2a552c00dab30ed11"
+    },
+    {
+     "commit": "15d35165020680d21772aea2a552c00dab30ed11",
+     "parent": "8c37b0476f9406aa4578b853bbbcf7af1967d703"
+    },
+    {
+     "commit": "8c37b0476f9406aa4578b853bbbcf7af1967d703",
+     "parent": "7f843b213ba9a19b6d2d45be5c1be2397443996b"
+    }
+   ],
+   "suite_secs": 40.9,
+   "tests": 64207,
+   "python": "3.12",
+   "test_deps": {
+    "rule": "test extras/groups/requirements",
+    "extras": [],
+    "groups": [
+     "test"
+    ],
+    "requirements": []
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/packaging/venv",
+    "coverage==7.18.0",
+    "hypothesis==6.170.27",
+    "iniconfig==2.3.1",
+    "pip==26.3",
+    "pluggy==1.7.0",
+    "pretend==1.0.9",
+    "pygments==2.21.0",
+    "pytest==9.2.0",
+    "sortedcontainers==2.4.0",
+    "tomli-w==1.2.0"
+   ]
+  },
+  {
+   "order": 4,
+   "package": "urllib3",
+   "repository": "https://github.com/urllib3/urllib3",
+   "branch": "origin/main",
+   "pairs": [
+    {
+     "commit": "d9f9b0ad5b99247e06aa9a50b7a5747aa5c2e35d",
+     "parent": "01f386e3fa31aa2cc5787c044a3dc2640e6fd660"
+    },
+    {
+     "commit": "6da1f82193a6665544381002914aa82563386191",
+     "parent": "6ddeb83d01964d2b043704fd73072c3de14ca251"
+    },
+    {
+     "commit": "6ddeb83d01964d2b043704fd73072c3de14ca251",
+     "parent": "a35bf900be46b7f29e66d80d20db02579570cf9a"
+    },
+    {
+     "commit": "a35bf900be46b7f29e66d80d20db02579570cf9a",
+     "parent": "fdbc9b7007b69458439df1d374839cd96308568a"
+    },
+    {
+     "commit": "fdbc9b7007b69458439df1d374839cd96308568a",
+     "parent": "c5347bbd39203d68d7b0e3ffb83ced3e3b4b9109"
+    },
+    {
+     "commit": "2aa7e9c35234a90a1ce09b84dc7b706a6d604674",
+     "parent": "5feb993421a48a508bc70c78e745337cc6415265"
+    },
+    {
+     "commit": "5feb993421a48a508bc70c78e745337cc6415265",
+     "parent": "96449eb1ac8cfca8fb9605b8bbff7a5fe0081dd2"
+    },
+    {
+     "commit": "96449eb1ac8cfca8fb9605b8bbff7a5fe0081dd2",
+     "parent": "8883fd900057ee65f553586389ecd70269f05e04"
+    },
+    {
+     "commit": "8883fd900057ee65f553586389ecd70269f05e04",
+     "parent": "d07367de9244fe44109aa2f04ae88240bece22b9"
+    },
+    {
+     "commit": "257a7dfa161cad030f5cba99b24fca7672af1881",
+     "parent": "5a2177893de299c9693b82ab11ec9e20169ba0bc"
+    },
+    {
+     "commit": "5a2177893de299c9693b82ab11ec9e20169ba0bc",
+     "parent": "c284372e2e11639b4554d50bf6d1a5b1750c0df0"
+    },
+    {
+     "commit": "c284372e2e11639b4554d50bf6d1a5b1750c0df0",
+     "parent": "ef8b211bc9cc688a7d68242fbfb583f545793293"
+    },
+    {
+     "commit": "ef8b211bc9cc688a7d68242fbfb583f545793293",
+     "parent": "01cd60b539f808a65e9c5aa93db1c48292432176"
+    },
+    {
+     "commit": "01cd60b539f808a65e9c5aa93db1c48292432176",
+     "parent": "e349d97f2bf234b95d5dd9e689d056a521dfc3b0"
+    },
+    {
+     "commit": "a37bc93b65d6bcf00d3dc43d966bab6bd130ecd8",
+     "parent": "e1d8025ee25a64fc3e74cc5a8ce0a1230d1fb60a"
+    },
+    {
+     "commit": "b066a98bb505d197b201a3caa76921ffef58d382",
+     "parent": "5ebe9bf9f691646dcabdb259ffabfc6108ded5e8"
+    },
+    {
+     "commit": "5ebe9bf9f691646dcabdb259ffabfc6108ded5e8",
+     "parent": "25edc55a15d88c8c83295d4dd0bdcbdf46fd4cf1"
+    },
+    {
+     "commit": "a164d79c8cf760f222daa2dc7f67d0e1ca7fb17c",
+     "parent": "089176c179a8173188bda92ab5eef796b12f57fc"
+    },
+    {
+     "commit": "089176c179a8173188bda92ab5eef796b12f57fc",
+     "parent": "3ce7096bf5c72e3081a9b176d49a064e9ef0cdcb"
+    },
+    {
+     "commit": "796d200d3070ead69ec3a5d848fecf52a2249b59",
+     "parent": "8a26020bc5a06282e8e5f030e22ce12f49bf3ccb"
+    },
+    {
+     "commit": "8a26020bc5a06282e8e5f030e22ce12f49bf3ccb",
+     "parent": "8b05e57c47f7f2d17eaea0b9ada1fc1b85255550"
+    },
+    {
+     "commit": "ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5",
+     "parent": "48113e7a5fa3b98a61467afa6bcbb0f9b7ca7207"
+    },
+    {
+     "commit": "48113e7a5fa3b98a61467afa6bcbb0f9b7ca7207",
+     "parent": "a0cab2d084bd49fe347aea118daf0a26acd2c93c"
+    },
+    {
+     "commit": "911bc94d227519483c82e516e2bf10860396afd5",
+     "parent": "12acc92da6170848ff8dc53b16778a35f86727c2"
+    },
+    {
+     "commit": "56b546f495d1bde32258d0d6fc2f4c534700732e",
+     "parent": "57a4c073260462a7b09f169314ffa42ad5af08fe"
+    },
+    {
+     "commit": "09217b75d51f3c74d089b587f1be813b6bdfc7d7",
+     "parent": "b1d30ab61fe0db8f11092805e8c5ac43e091064a"
+    },
+    {
+     "commit": "9101f581a8b3659af23b6ff335ae77200ca33533",
+     "parent": "cd770b059b543be29298ea5c52afb0b1b090f5ed"
+    },
+    {
+     "commit": "cd770b059b543be29298ea5c52afb0b1b090f5ed",
+     "parent": "ea2ad7b21a80da3632f80016526a18864586077f"
+    },
+    {
+     "commit": "ea2ad7b21a80da3632f80016526a18864586077f",
+     "parent": "0716e31534345dc1599ea95d903c79f276239bd8"
+    },
+    {
+     "commit": "0716e31534345dc1599ea95d903c79f276239bd8",
+     "parent": "43c68c8b43a9dcb44ed2cf4ec91384ca0d46b37d"
+    },
+    {
+     "commit": "308b279b3fb28e7bee952e152ec5baeb5bfd0817",
+     "parent": "53fa0731b27d4b71ab0755ea5b896422d005d706"
+    },
+    {
+     "commit": "c34a8bec6534661d5d225ccbbbe6ee604a7192b1",
+     "parent": "10794eabe13e9141e180d528e1e8d79b535c0ee8"
+    },
+    {
+     "commit": "10794eabe13e9141e180d528e1e8d79b535c0ee8",
+     "parent": "9a97e7b945c1d0286ffdbb5b876714b72aba0370"
+    },
+    {
+     "commit": "3f587c61a1a6c72c71c76193e5b863fb0c1180a1",
+     "parent": "9a209d21087de10b300b2530de023989a71a3f7e"
+    },
+    {
+     "commit": "9a209d21087de10b300b2530de023989a71a3f7e",
+     "parent": "adde463f32b7c52727211d10f45ae961650ffd4c"
+    },
+    {
+     "commit": "adde463f32b7c52727211d10f45ae961650ffd4c",
+     "parent": "a5d70ebfd6a30ceba0e9cc322089a6497dcd643e"
+    },
+    {
+     "commit": "278d98d7bf6cbafbccc924e7aa73dbbe06474dc2",
+     "parent": "7a802a49bb7880624b5fa0053dd7cc77b94966c2"
+    },
+    {
+     "commit": "7a802a49bb7880624b5fa0053dd7cc77b94966c2",
+     "parent": "26fceebd6b66ea06f37cec55486a0859dc65d937"
+    },
+    {
+     "commit": "7bf6c6c728a4c81a5ba710aff7cb15a58b054aa7",
+     "parent": "546f5d2419ee1331cc2a22cdf80e6bad46e92dbc"
+    },
+    {
+     "commit": "0cb21c7b2c267df927ef8c97f28fc14c8c349d21",
+     "parent": "c5d9a29182a37282032c4fe714fb28a1367658b2"
+    },
+    {
+     "commit": "52dfb19e055baacc4ebc432a2e6012b6d489e4b6",
+     "parent": "824d97bb1e36f8ac9d3445d9ca1726f0a48b4b78"
+    },
+    {
+     "commit": "ba8b97b0df7ce88111751350d4bd21a2174461d1",
+     "parent": "f5a5dae331c7014f8aed83159dd30710e74eb353"
+    },
+    {
+     "commit": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+     "parent": "bb77aad29820b66f4b3f59919c488bdcb374ee6a"
+    },
+    {
+     "commit": "bb77aad29820b66f4b3f59919c488bdcb374ee6a",
+     "parent": "627636551e0e0159996b0f28dd21a60372cc5b10"
+    },
+    {
+     "commit": "627636551e0e0159996b0f28dd21a60372cc5b10",
+     "parent": "6e42ff11a1ba5c1542f38c67ec17238d0b779552"
+    },
+    {
+     "commit": "07408cec79d1856d81bb42c74a904a24fdb9e465",
+     "parent": "e6cc4bf15798176c22bfcec7e4854cc42b6e25e2"
+    },
+    {
+     "commit": "e6cc4bf15798176c22bfcec7e4854cc42b6e25e2",
+     "parent": "6a8536b6e1b0cbe69ae801337c599951e527ae29"
+    },
+    {
+     "commit": "13fa1e033b37405b228599ee590af485dc3e38aa",
+     "parent": "470374abd485b6705dfea82689b1e29c345785f1"
+    },
+    {
+     "commit": "8f5c1b46387b4d86aa54c2c526e4930ae58200a7",
+     "parent": "4e5ce638723118dc41f218cd6715f91a9f321908"
+    },
+    {
+     "commit": "e18a0d1a159210a5b64354a435b6e5437c80e0d6",
+     "parent": "c420e267acb739917bee96e021ad9a2d27de8aae"
+    }
+   ],
+   "suite_secs": 55.7,
+   "tests": 3047,
+   "python": "3.12",
+   "test_deps": {
+    "rule": "test extras/groups/requirements",
+    "extras": [],
+    "groups": [
+     "test"
+    ],
+    "requirements": []
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/urllib3/venv",
+    "aiofiles==25.1.0",
+    "anyio==4.16.0",
+    "attrs==26.1.0",
+    "blinker==1.9.0",
+    "certifi==2026.11.20",
+    "cffi==2.1.1",
+    "click==8.5.1",
+    "cryptography==50.0.2",
+    "exceptiongroup==1.3.2",
+    "flask==3.1.3",
+    "h11==0.16.0",
+    "h2==4.4.1",
+    "hpack==4.2.0",
+    "httpcore==1.0.9",
+    "httpx==0.29.0",
+    "hypercorn @ git+https://github.com/urllib3/hypercorn@851cf5998398310f9e2912938924f753e9bed6b4",
+    "hyperframe==6.1.0",
+    "idna==3.20",
+    "iniconfig==2.3.1",
+    "itsdangerous==2.2.0",
+    "jinja2==3.1.6",
+    "markupsafe==3.0.4",
+    "outcome==1.3.0.post0",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "priority==2.0.0",
+    "pycparser==3.12",
+    "pygments==2.21.0",
+    "pysocks==1.7.1",
+    "pytest==9.2.0",
+    "pytest-socket==0.8.1",
+    "pytest-timeout==2.4.0",
+    "quart==0.22.0",
+    "quart-trio==0.12.0",
+    "sniffio==1.3.1",
+    "sortedcontainers==2.4.0",
+    "trio==0.35.0",
+    "trustme==1.2.1",
+    "typing-extensions==4.16.0",
+    "werkzeug==3.1.9",
+    "wsproto==1.3.2"
+   ]
+  },
+  {
+   "order": 5,
+   "package": "s3transfer",
+   "repository": "https://github.com/boto/s3transfer",
+   "branch": "origin/develop",
+   "pairs": [
+    {
+     "commit": "3f46a178efdf0db6821ee5ef749b174833c8ca1a",
+     "parent": "cddafab89e1d8d48e7ed0f00462f34793733b883"
+    },
+    {
+     "commit": "cddafab89e1d8d48e7ed0f00462f34793733b883",
+     "parent": "0ab921d7a0eb79c2a87d7a8b99d44c5066406c6b"
+    },
+    {
+     "commit": "077dddd830f7d4424c60369e9d5e4da4d6cab0a0",
+     "parent": "43e29784c05d5769bfac7bed3c2eed3d52da600a"
+    },
+    {
+     "commit": "43e29784c05d5769bfac7bed3c2eed3d52da600a",
+     "parent": "992085b116e10071564decf07853bd85ebf08cec"
+    },
+    {
+     "commit": "30b8295ba11409b7c7910aa1a39304f43b493c16",
+     "parent": "9be530df91b9f974665414b1c5cbeb661464c55e"
+    },
+    {
+     "commit": "9be530df91b9f974665414b1c5cbeb661464c55e",
+     "parent": "314b559c5589e3559549da70bedd6facad0a33b7"
+    },
+    {
+     "commit": "0adbd15052b7c6bd26a79a13da0f58f28ed491f0",
+     "parent": "7386d40e119da5b7af5d27a89fbbdd792cf6a579"
+    },
+    {
+     "commit": "7386d40e119da5b7af5d27a89fbbdd792cf6a579",
+     "parent": "8cba86bedcdaae656ac536a5cd398fcbdffcf74d"
+    },
+    {
+     "commit": "7b476f7a09cf8656937eea5017c00b6f66f33078",
+     "parent": "69136db4bb15741d8d7c7827368a350e3e882b5f"
+    },
+    {
+     "commit": "69136db4bb15741d8d7c7827368a350e3e882b5f",
+     "parent": "700d5b1110b761cc81d867b147ffad48c856a847"
+    },
+    {
+     "commit": "700d5b1110b761cc81d867b147ffad48c856a847",
+     "parent": "6a428faef393e35d279b7206ffc6d4230f3994fa"
+    },
+    {
+     "commit": "6a428faef393e35d279b7206ffc6d4230f3994fa",
+     "parent": "3aef34e5d2381dfdd3a0ab87ae435a6b8e95e37d"
+    },
+    {
+     "commit": "3aef34e5d2381dfdd3a0ab87ae435a6b8e95e37d",
+     "parent": "a3922513811c7fa2345f22c51bc60828cb27b7fc"
+    },
+    {
+     "commit": "e4aecdbd60fc513861f373412b8f5a12fabbaf69",
+     "parent": "6e147eb3ee8a1138124a2314d2a92d43a4ea14ff"
+    },
+    {
+     "commit": "6e147eb3ee8a1138124a2314d2a92d43a4ea14ff",
+     "parent": "bf4262882ba285aea84daee2adbbd1359c23eec6"
+    },
+    {
+     "commit": "9281a7c9a5a54728db0087bbe5860303de44cd0b",
+     "parent": "fb16ad371ffdb271f53efce7d9fd1ca66b69951e"
+    },
+    {
+     "commit": "127fc61600f30fa9c1e4c9bf5e7bb84fbb9b9c00",
+     "parent": "1c927ba2b694b1c59e5d974df01e26691ece0277"
+    },
+    {
+     "commit": "5c1cedc75ea972d6980f0a1505a8c536adf7df08",
+     "parent": "3d602128ee6392e7daaf84561d672533d47de5a4"
+    },
+    {
+     "commit": "3d602128ee6392e7daaf84561d672533d47de5a4",
+     "parent": "2d09805478b4efe0a10356aba46aae800e513b9b"
+    },
+    {
+     "commit": "2d09805478b4efe0a10356aba46aae800e513b9b",
+     "parent": "dd5ba2a1e708a484ad91148c403204224a226e60"
+    },
+    {
+     "commit": "dd5ba2a1e708a484ad91148c403204224a226e60",
+     "parent": "1461069ce3cd9bd57b45a027cd9505d93f5deb9d"
+    },
+    {
+     "commit": "5454d970c3eaa29ae44ae96bf3644c2b94d5ad39",
+     "parent": "5dbc94dea9284007461bb42bc301e0e48fe04f24"
+    },
+    {
+     "commit": "5dbc94dea9284007461bb42bc301e0e48fe04f24",
+     "parent": "44a8fb2909c5beb1b424231c83131f77b5a21285"
+    },
+    {
+     "commit": "c3bc3c0103dbd6257bcff165c57394cd4d5b870f",
+     "parent": "54cdf1dc47ca3184b88564a611b13502bf2ef077"
+    },
+    {
+     "commit": "54cdf1dc47ca3184b88564a611b13502bf2ef077",
+     "parent": "6234b47394b2365364c5a9a33209dfd9cb88e12c"
+    },
+    {
+     "commit": "6234b47394b2365364c5a9a33209dfd9cb88e12c",
+     "parent": "623a61490a8c27b9bc84dafa9019d8a0ab314cd4"
+    },
+    {
+     "commit": "a7e4a61585d6a8cc546237f5f954b7aa188d0bae",
+     "parent": "f4341ad2ce17f4253de60d4678b97aabfd9d2b81"
+    },
+    {
+     "commit": "f4341ad2ce17f4253de60d4678b97aabfd9d2b81",
+     "parent": "5f876effa4666e13d931cff9f403704ed603f000"
+    },
+    {
+     "commit": "5f876effa4666e13d931cff9f403704ed603f000",
+     "parent": "f030a390d1f314108890ec53932dcc28e6490b56"
+    },
+    {
+     "commit": "d637c121d52c6523a2842a188d8d73d83113fc5b",
+     "parent": "860ecf9fa9150009bd730c3a17abffb9c7dd9599"
+    },
+    {
+     "commit": "860ecf9fa9150009bd730c3a17abffb9c7dd9599",
+     "parent": "0bdf38af3b1f8b15b0ab2dd4895c3e403af44f2f"
+    },
+    {
+     "commit": "0bdf38af3b1f8b15b0ab2dd4895c3e403af44f2f",
+     "parent": "8fdaa347ce1ffd058375c104523c9e342024b691"
+    },
+    {
+     "commit": "8fdaa347ce1ffd058375c104523c9e342024b691",
+     "parent": "e6a2ac3ebd17380d9f94be00bb5021fac8e0b48b"
+    },
+    {
+     "commit": "e6a2ac3ebd17380d9f94be00bb5021fac8e0b48b",
+     "parent": "87f7c6a7a6d5ffe636e1391c2c6e4829f5f7aaff"
+    },
+    {
+     "commit": "87f7c6a7a6d5ffe636e1391c2c6e4829f5f7aaff",
+     "parent": "ed9afc51b68972f84d909be793ef1c5b45976395"
+    },
+    {
+     "commit": "e62ef2bf735b7b56fe1f96790c77f5696778311d",
+     "parent": "0b00ce1cb23d3ef733b6dbaab791aa0980358903"
+    },
+    {
+     "commit": "0b00ce1cb23d3ef733b6dbaab791aa0980358903",
+     "parent": "67f9820d43180cdc4b9f546f43930459cd270729"
+    },
+    {
+     "commit": "67f9820d43180cdc4b9f546f43930459cd270729",
+     "parent": "e4c1f404a22e80b251089ac8de49b02aa3af2734"
+    },
+    {
+     "commit": "e4c1f404a22e80b251089ac8de49b02aa3af2734",
+     "parent": "a2037b3e0821f4e5a40e1f0b414821c3f8d8ab9a"
+    },
+    {
+     "commit": "a2037b3e0821f4e5a40e1f0b414821c3f8d8ab9a",
+     "parent": "1cf8b4d478a4f6baf9eae1e68cbd00c72688beff"
+    },
+    {
+     "commit": "1cf8b4d478a4f6baf9eae1e68cbd00c72688beff",
+     "parent": "9b1b8e1dbc25eb0864f2e2eb2396342169768fb7"
+    },
+    {
+     "commit": "136b3c2b5e05420ca125491989ab583cb1e96f97",
+     "parent": "bc23c928b5d918ed002ea474243336670b3e0c68"
+    },
+    {
+     "commit": "bc23c928b5d918ed002ea474243336670b3e0c68",
+     "parent": "cb67175a34448e5d10458af4857f8282f313c167"
+    },
+    {
+     "commit": "cb67175a34448e5d10458af4857f8282f313c167",
+     "parent": "c4d0f878c38cf19bc0540a9b921b0a33f5724eb7"
+    },
+    {
+     "commit": "c4d0f878c38cf19bc0540a9b921b0a33f5724eb7",
+     "parent": "136d00a525418b819154698d60f06830dd908ca7"
+    },
+    {
+     "commit": "136d00a525418b819154698d60f06830dd908ca7",
+     "parent": "d03ee7d213a156e46a15fd1eddd751620550e83d"
+    },
+    {
+     "commit": "d03ee7d213a156e46a15fd1eddd751620550e83d",
+     "parent": "7b8a5cdb0bb4142d866ffbf86177d225d5823f9c"
+    },
+    {
+     "commit": "7b8a5cdb0bb4142d866ffbf86177d225d5823f9c",
+     "parent": "f250895265cd91f3191160df391f81cc32556b48"
+    },
+    {
+     "commit": "f6e0cf3b5f470d6822550958035cd9d609e488d2",
+     "parent": "0d7a87f8c103488dce93c2dfece51c802cf2a0cc"
+    },
+    {
+     "commit": "0d7a87f8c103488dce93c2dfece51c802cf2a0cc",
+     "parent": "da68b50bb5a6b0c342ad0d87f9b1f80ab81dffce"
+    }
+   ],
+   "suite_secs": 35.0,
+   "tests": 820,
+   "python": "3.12",
+   "test_deps": {
+    "rule": "no test extra/group/requirements: dev extras/groups/requirements",
+    "extras": [],
+    "groups": [],
+    "requirements": [
+     "requirements-dev.txt"
+    ]
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/s3transfer/venv",
+    "atomicwrites==1.4.1",
+    "botocore==1.44.15",
+    "colorama==0.4.6",
+    "coverage==7.2.7",
+    "iniconfig==2.3.1",
+    "jmespath==1.1.0",
+    "packaging==24.1",
+    "pluggy==1.7.0",
+    "psutil==7.2.2",
+    "pygments==2.21.0",
+    "pytest==9.0.3",
+    "pytest-cov==5.0.0",
+    "python-dateutil==2.9.0.post0",
+    "setuptools==80.10.2",
+    "six==1.17.0",
+    "tabulate==0.7.5",
+    "urllib3==2.8.0",
+    "wheel==0.46.3"
+   ]
+  },
+  {
+   "order": 6,
+   "package": "fsspec",
+   "repository": "https://github.com/fsspec/filesystem_spec",
+   "branch": "origin/master",
+   "pairs": [
+    {
+     "commit": "06f0a251c1c4b1fe57b609f73dafa10782eaca13",
+     "parent": "601d6221e20ea09e5b6824fbcb6178d3b09b7d4e"
+    },
+    {
+     "commit": "601d6221e20ea09e5b6824fbcb6178d3b09b7d4e",
+     "parent": "8d90f41a27382cdedcb462d2dd7bb5a6fbc4a2c6"
+    },
+    {
+     "commit": "8d90f41a27382cdedcb462d2dd7bb5a6fbc4a2c6",
+     "parent": "ffe25dae8e9b145e919932d2e691c5d2722a2923"
+    },
+    {
+     "commit": "ffe25dae8e9b145e919932d2e691c5d2722a2923",
+     "parent": "d2976be44438ce2652b796e911b0978ccb87e11b"
+    },
+    {
+     "commit": "d2976be44438ce2652b796e911b0978ccb87e11b",
+     "parent": "a2c1deed3c623e9d60fb871cb1d689f4f9cc579e"
+    },
+    {
+     "commit": "a2c1deed3c623e9d60fb871cb1d689f4f9cc579e",
+     "parent": "4c8972943323a2a7ba99f34782c73f6dceb17558"
+    },
+    {
+     "commit": "4c8972943323a2a7ba99f34782c73f6dceb17558",
+     "parent": "df7208decfbc8edae2a33ed017c9a337d58c9eb3"
+    },
+    {
+     "commit": "df7208decfbc8edae2a33ed017c9a337d58c9eb3",
+     "parent": "bf64bdf40ca7047f86ae146ac36e5765bf581bf1"
+    },
+    {
+     "commit": "9557b405b0fd2d02705eac68ae9cdc820af6790b",
+     "parent": "8e34330484bc7c16bc76a5411319277ca5e1ba74"
+    },
+    {
+     "commit": "8e34330484bc7c16bc76a5411319277ca5e1ba74",
+     "parent": "cf6f1e7dc3735e751c7614a6b21b85fb83c165dd"
+    },
+    {
+     "commit": "cf6f1e7dc3735e751c7614a6b21b85fb83c165dd",
+     "parent": "1b7b27461dd5fa77806c1ca7fe033f0a2d7356d7"
+    },
+    {
+     "commit": "1b7b27461dd5fa77806c1ca7fe033f0a2d7356d7",
+     "parent": "31b8ea8989374f2537f640bbc957400019efc983"
+    },
+    {
+     "commit": "31b8ea8989374f2537f640bbc957400019efc983",
+     "parent": "3909ada63ba86f1dbcf0c57f305fb3bfb1a597b1"
+    },
+    {
+     "commit": "3909ada63ba86f1dbcf0c57f305fb3bfb1a597b1",
+     "parent": "9b5f9f0d17716251941e2b925c8c9591d524b571"
+    },
+    {
+     "commit": "9b5f9f0d17716251941e2b925c8c9591d524b571",
+     "parent": "10e31677766185cf960f910e6d41ac1245734ee1"
+    },
+    {
+     "commit": "289287f8c0734e0e55ce7bfeb065db3211ae1e8f",
+     "parent": "1d1a786baccce802902ce2a5e4c2097eacd88159"
+    },
+    {
+     "commit": "1d1a786baccce802902ce2a5e4c2097eacd88159",
+     "parent": "53264a4ceda12596dd890c3638aa37174066c548"
+    },
+    {
+     "commit": "53264a4ceda12596dd890c3638aa37174066c548",
+     "parent": "51e838fe800f9f50c7914db316e8fea08f52b3cd"
+    },
+    {
+     "commit": "51e838fe800f9f50c7914db316e8fea08f52b3cd",
+     "parent": "baeaac93e2688cd7bb67b35b75df6d335a42a62b"
+    },
+    {
+     "commit": "baeaac93e2688cd7bb67b35b75df6d335a42a62b",
+     "parent": "b9af96a85447ac2e70aa4d3daa02df022ee405f0"
+    },
+    {
+     "commit": "b9af96a85447ac2e70aa4d3daa02df022ee405f0",
+     "parent": "a229362845d06ff67a4e8ca22c2db376b961d75a"
+    },
+    {
+     "commit": "a229362845d06ff67a4e8ca22c2db376b961d75a",
+     "parent": "9fa501a4e540f24ca00d39a633e68f20f3e4566a"
+    },
+    {
+     "commit": "9fa501a4e540f24ca00d39a633e68f20f3e4566a",
+     "parent": "94422ebb7b29e328743ad0df1133db40e1269b2e"
+    },
+    {
+     "commit": "94422ebb7b29e328743ad0df1133db40e1269b2e",
+     "parent": "14caf74fcd3cf4aaed41a403c6f2ebccb97ec7b9"
+    },
+    {
+     "commit": "14caf74fcd3cf4aaed41a403c6f2ebccb97ec7b9",
+     "parent": "f515dd9d716197f7951ba27cfc7766bb1ecb1a18"
+    },
+    {
+     "commit": "f515dd9d716197f7951ba27cfc7766bb1ecb1a18",
+     "parent": "6278e1e488e10e069ae0760692faef7bbef137e5"
+    },
+    {
+     "commit": "6278e1e488e10e069ae0760692faef7bbef137e5",
+     "parent": "ca4684ef5c6b26c2e3396b18f29337bc7c42b665"
+    },
+    {
+     "commit": "ca4684ef5c6b26c2e3396b18f29337bc7c42b665",
+     "parent": "02445cb18c0bf3c9343d5a31343ca9ac1f4e38e3"
+    },
+    {
+     "commit": "02445cb18c0bf3c9343d5a31343ca9ac1f4e38e3",
+     "parent": "a9b970f4fa04016bab11861d098c0aaa003199e3"
+    },
+    {
+     "commit": "a9b970f4fa04016bab11861d098c0aaa003199e3",
+     "parent": "e87faad3705edf436ab7012fd1595e02a303f223"
+    },
+    {
+     "commit": "e87faad3705edf436ab7012fd1595e02a303f223",
+     "parent": "60fdb395957901dd77c3119f766377cf70e65596"
+    },
+    {
+     "commit": "60fdb395957901dd77c3119f766377cf70e65596",
+     "parent": "3b81b1b542c70687ecc8b13c30a4c15d2e381e12"
+    },
+    {
+     "commit": "3b81b1b542c70687ecc8b13c30a4c15d2e381e12",
+     "parent": "3b32e8ff46d12594bc51af26d399aa35c518a907"
+    },
+    {
+     "commit": "3b32e8ff46d12594bc51af26d399aa35c518a907",
+     "parent": "ee067dc09bc7f94810ceca9a00ee5b63ba190cbc"
+    },
+    {
+     "commit": "ee067dc09bc7f94810ceca9a00ee5b63ba190cbc",
+     "parent": "995c16b687c163ea6436816fc77473290321fed6"
+    },
+    {
+     "commit": "995c16b687c163ea6436816fc77473290321fed6",
+     "parent": "f906a5012a75560378f5edc0a00947a1cb7f6f5f"
+    },
+    {
+     "commit": "f906a5012a75560378f5edc0a00947a1cb7f6f5f",
+     "parent": "2289743aeb5ba036cef08cb276ace57aa1592828"
+    },
+    {
+     "commit": "2289743aeb5ba036cef08cb276ace57aa1592828",
+     "parent": "0cb6da13ca4e330566ac8f18470649656db03c63"
+    },
+    {
+     "commit": "0cb6da13ca4e330566ac8f18470649656db03c63",
+     "parent": "594d254a033a1f6a87ecdfdd6fe44d6d24dc6e37"
+    },
+    {
+     "commit": "594d254a033a1f6a87ecdfdd6fe44d6d24dc6e37",
+     "parent": "290ce94cb1029ad96c446a678d328bdf7eadea7b"
+    },
+    {
+     "commit": "290ce94cb1029ad96c446a678d328bdf7eadea7b",
+     "parent": "e05e025bed01f76291836ee75a9d6215e9236ac0"
+    },
+    {
+     "commit": "e05e025bed01f76291836ee75a9d6215e9236ac0",
+     "parent": "5fa73770cba460db4a363139996b080eb1e2509e"
+    },
+    {
+     "commit": "5fa73770cba460db4a363139996b080eb1e2509e",
+     "parent": "4c2e6538eb04988a9444f151e0b7180c4d21872e"
+    },
+    {
+     "commit": "4c2e6538eb04988a9444f151e0b7180c4d21872e",
+     "parent": "70cec57e5231788a3cb5227cbb21e763b879300f"
+    },
+    {
+     "commit": "70cec57e5231788a3cb5227cbb21e763b879300f",
+     "parent": "ddbf75dcb2e5df6a988df7881496918f4d26c6fe"
+    },
+    {
+     "commit": "ddbf75dcb2e5df6a988df7881496918f4d26c6fe",
+     "parent": "c8638eb2dbaede548e052179822e4236cb20bf04"
+    },
+    {
+     "commit": "c8638eb2dbaede548e052179822e4236cb20bf04",
+     "parent": "1c509bf2678f21fdc6b3c0a4d118a2c6b8699e0f"
+    },
+    {
+     "commit": "1c509bf2678f21fdc6b3c0a4d118a2c6b8699e0f",
+     "parent": "35e0ed4f81d9e0f63d22e650548b31a7c4224d21"
+    },
+    {
+     "commit": "35e0ed4f81d9e0f63d22e650548b31a7c4224d21",
+     "parent": "12c823bc90e237b063b12d313c2c5b87dd4803ac"
+    },
+    {
+     "commit": "12c823bc90e237b063b12d313c2c5b87dd4803ac",
+     "parent": "b13312fc1f3634e2f3c5cd5dcaf812a11d03bdfe"
+    }
+   ],
+   "suite_secs": 67.2,
+   "tests": 3753,
+   "python": "3.12",
+   "test_deps": {
+    "rule": "test extras/groups/requirements",
+    "extras": [
+     "test"
+    ],
+    "groups": [],
+    "requirements": []
+   },
+   "pins": [
+    "Using Python 3.12.16 environment at: /home/thnam/proviso-work/v2/heldout/fsspec/venv",
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.14.5",
+    "aiosignal==1.4.0",
+    "attrs==26.1.0",
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "coverage==7.18.0",
+    "frozenlist==1.8.0",
+    "idna==3.20",
+    "iniconfig==2.3.1",
+    "multidict==7.2.1",
+    "numpy==2.5.5",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "propcache==0.5.4",
+    "py-cpuinfo2==10.1.1",
+    "pygments==2.21.0",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "pytest-benchmark==5.3.1",
+    "pytest-cov==7.1.0",
+    "pytest-mock==3.17.0",
+    "pytest-recording==0.15.0",
+    "pytest-rerunfailures==16.7",
+    "pyyaml==6.0.4",
+    "requests==2.34.2",
+    "requests-toolbelt==1.0.0",
+    "typing-extensions==4.16.0",
+    "urllib3==2.8.0",
+    "vcrpy==9.4.2",
+    "wrapt==2.5.2",
+    "yarl==1.25.1"
+   ]
+  }
+ ],
+ "stopped": null,
+ "status": "final, confirmed by the user on 2026-12-02: the list and the criteria do not change"
+}

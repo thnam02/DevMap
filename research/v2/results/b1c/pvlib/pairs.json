@@ -1,0 +1,1014 @@
+{
+ "project": "pvlib",
+ "start": "72ced3c8f2d349ab4f32279da9393f266d4af180",
+ "frozen_at": "2026-12-22T05:51:18Z",
+ "stop": "200 candidates examined (rank 199)",
+ "examined": 200,
+ "breaking": 12,
+ "pairs": [
+  {
+   "part": "core",
+   "rank": 0,
+   "parent": "afc90f67ddb66508c43cfe474acfaa3ab427eb0a",
+   "id": "72ced3c8f2d349ab4f32279da9393f266d4af180",
+   "breaking_S": true,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 1,
+   "parent": "1eafae0edb78a16b0ed8e531c85ca70498a76a20",
+   "id": "afc90f67ddb66508c43cfe474acfaa3ab427eb0a",
+   "breaking_S": true,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 2,
+   "parent": "171f10ca1c2a73ea41a06e4c6ecf4de1f53523e7",
+   "id": "5c86e8c100b520540a8e43e0fb0c947559d025ec",
+   "breaking_S": true,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 3,
+   "parent": "22364d85b2f0844624b9a8160ea38535b82d8360",
+   "id": "171f10ca1c2a73ea41a06e4c6ecf4de1f53523e7",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 4,
+   "parent": "6caa903b7bdb6db5b1c83523edbbfc2c8204002a",
+   "id": "22364d85b2f0844624b9a8160ea38535b82d8360",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 5,
+   "parent": "0507a3bdf0e4fa53cd777b73dca0ee37ad0565f4",
+   "id": "6caa903b7bdb6db5b1c83523edbbfc2c8204002a",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 6,
+   "parent": "2ca40aa377d0871905f3c12f7ab0de0d437e2e21",
+   "id": "1a2a2bef15773413e0eb3ad752e54fe802d5f5e2",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 7,
+   "parent": "6440adac8ee8af28c7b5bf083f9398b01bfa97c1",
+   "id": "2ca40aa377d0871905f3c12f7ab0de0d437e2e21",
+   "breaking_S": true,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 8,
+   "parent": "0604d9b5b2e9b803568de42f201d24fd13760d74",
+   "id": "446260940dd88214eb0ebba6116703a4410d7bf7",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 9,
+   "parent": "cb37129475ec7b80224d701302257a0cc4acc77a",
+   "id": "b50b56f6cc30f11c39935c736854f22d5810c44a",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 10,
+   "parent": "c12a477d52494afd685088d54b01e7b0343019f6",
+   "id": "cb37129475ec7b80224d701302257a0cc4acc77a",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 11,
+   "parent": "042af42d55881eb680126cfa7578714cba6e8598",
+   "id": "c12a477d52494afd685088d54b01e7b0343019f6",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 12,
+   "parent": "2eaea2c3bcdc6a81bfc21389f5b3a4906c14d193",
+   "id": "042af42d55881eb680126cfa7578714cba6e8598",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 13,
+   "parent": "f61eec6c3f7bcf7eb6abc212dbc0a4c1a5d77fbe",
+   "id": "2eaea2c3bcdc6a81bfc21389f5b3a4906c14d193",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 14,
+   "parent": "6af80da35a7c96059c534ee38be9123bcfc7f50f",
+   "id": "f8f60f482a2f534d39fa2715e20fdb54f5651fe9",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 15,
+   "parent": "6d886dc0fa8e0fa1d011e9332f609cee526c9bbd",
+   "id": "6af80da35a7c96059c534ee38be9123bcfc7f50f",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 16,
+   "parent": "a17da47db22dff9c17c0d937a0202279a716af8f",
+   "id": "6d886dc0fa8e0fa1d011e9332f609cee526c9bbd",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 17,
+   "parent": "9c87e5e8d3d2a5d98d65ebec0dc66e7d8a8713ee",
+   "id": "a17da47db22dff9c17c0d937a0202279a716af8f",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 18,
+   "parent": "cbd72f5125d30f22c848ab3fd547726b7f9a8f9f",
+   "id": "9c87e5e8d3d2a5d98d65ebec0dc66e7d8a8713ee",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 19,
+   "parent": "d6379ef681f99c54cfea698728d71493ae25f1d7",
+   "id": "f5002c7e7d94b8b11b1f5598afbffc1a3fc44e39",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 20,
+   "parent": "7abccdaada618a374091d9ab6ab4aaecdb3a6b5b",
+   "id": "d6379ef681f99c54cfea698728d71493ae25f1d7",
+   "breaking_S": true,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 21,
+   "parent": "a05e0c49457a34f1b71e68163013787b69722146",
+   "id": "00aabaa2ec32e4d204eebd13de1f63a7078283e2",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 22,
+   "parent": "5df830e4f8ee9030da1f86395e768e25dabeec4b",
+   "id": "633ea87e235980d77d916baf6ca71f4784d291a0",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 23,
+   "parent": "891778cc9ceb11e159991d08a6d6cb2d09661bdf",
+   "id": "5df830e4f8ee9030da1f86395e768e25dabeec4b",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 24,
+   "parent": "afdcdd4acc3fd00420a656b1c106d9a8bb85ad29",
+   "id": "891778cc9ceb11e159991d08a6d6cb2d09661bdf",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 25,
+   "parent": "a6995c377d65ce850c2d744ad42a2a79f6d511b3",
+   "id": "afdcdd4acc3fd00420a656b1c106d9a8bb85ad29",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 26,
+   "parent": "0781787b7efa381ce26d226dd35dddf6a2791502",
+   "id": "a6995c377d65ce850c2d744ad42a2a79f6d511b3",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 27,
+   "parent": "e77714ccff60fcee314b9d9c6e6fae0ecfcc6a42",
+   "id": "0781787b7efa381ce26d226dd35dddf6a2791502",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 28,
+   "parent": "38eb89e5a9ac3b61ca71834a3e92af7dd51e03f5",
+   "id": "943fcbe95230f14e79248a4f046d0a6cbcba6185",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 29,
+   "parent": "d9acdba33cef3895975b8ccc6be7128b1a43eb22",
+   "id": "b6ac5a18b5fcbd6e17b771ae2a67d47dc9c548f5",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 30,
+   "parent": "36d6f74a8da461966cb39a01fa0c45d5d0258e97",
+   "id": "d9acdba33cef3895975b8ccc6be7128b1a43eb22",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 31,
+   "parent": "29b1f86e515bdf6b0b2bf9fc0addafb10646f572",
+   "id": "876700419156c6fcc7c754270c013d1f2d3ba909",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 32,
+   "parent": "4cfda4a14366217ba9bb3b15d2531c61b7507e69",
+   "id": "29b1f86e515bdf6b0b2bf9fc0addafb10646f572",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 33,
+   "parent": "0f324abe45db44b58ea04068738fbace33bb37bf",
+   "id": "4cfda4a14366217ba9bb3b15d2531c61b7507e69",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 34,
+   "parent": "94c3fc5912bdc9f67655f5b71d17211ee2c85384",
+   "id": "5803ce3ccd9ac80d494e10354dac13ac069e8557",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 35,
+   "parent": "f4fa92e43e0ddbd8f4552e1d1d89d7d4ba0ec267",
+   "id": "94c3fc5912bdc9f67655f5b71d17211ee2c85384",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 36,
+   "parent": "d45790a0ab79c29b82466bd5d41bc9f78249a024",
+   "id": "ad89390044ce3acd09d69dacbfd35f0cc7d83e92",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 37,
+   "parent": "339e6aae28a11f39a2e18bbf110fc368e18b1e72",
+   "id": "d45790a0ab79c29b82466bd5d41bc9f78249a024",
+   "breaking_S": true,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 38,
+   "parent": "d8ea82b98dc20fa6bd4a9b871e3354c45ecc35a3",
+   "id": "e80355eba43d09dcb3cc3562af31b4c14ce0c5b3",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 39,
+   "parent": "d6baf97967054cbb4d2ce0f74f65d6fa6e27c2c5",
+   "id": "d8ea82b98dc20fa6bd4a9b871e3354c45ecc35a3",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 40,
+   "parent": "5d23f145efbe5b4ab44ceda5d29e16eecba288ff",
+   "id": "d6baf97967054cbb4d2ce0f74f65d6fa6e27c2c5",
+   "breaking_S": true,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 41,
+   "parent": "a14e95e07173fce14b9a2a7173eb6321bd78059b",
+   "id": "3837f549bd78f0682f2102e40204790d2717e25e",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 42,
+   "parent": "524fa553f3b956a2cf89aeea32548e2a65252f67",
+   "id": "a14e95e07173fce14b9a2a7173eb6321bd78059b",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 43,
+   "parent": "9dfcf45b1329e05084b3cfd7134f95c454ba88c4",
+   "id": "524fa553f3b956a2cf89aeea32548e2a65252f67",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 44,
+   "parent": "e59d2b816b2ca453ba1c882da346baeb74197d4e",
+   "id": "9dfcf45b1329e05084b3cfd7134f95c454ba88c4",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 45,
+   "parent": "a2abe3e2d12d5a17411ca408f545b0bdfba1db15",
+   "id": "e59d2b816b2ca453ba1c882da346baeb74197d4e",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 46,
+   "parent": "aaf42f68d8e9cb23569295a9c359f606bf07a2e5",
+   "id": "a2abe3e2d12d5a17411ca408f545b0bdfba1db15",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 47,
+   "parent": "a4c4c21b1865fd3c012b6349a5ad97f4011def99",
+   "id": "cbfa29237d9b303cb4c07caaa486403384aca6a7",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 48,
+   "parent": "e2b1d9b39692bfd38d8e377a412efce84e38ec4f",
+   "id": "a4c4c21b1865fd3c012b6349a5ad97f4011def99",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "core",
+   "rank": 49,
+   "parent": "b5e89be2dc7ec761fd1bf6eb21691fc10590c95b",
+   "id": "e2b1d9b39692bfd38d8e377a412efce84e38ec4f",
+   "breaking_S": false,
+   "merge": false
+  },
+  {
+   "part": "extension",
+   "rank": 56,
+   "parent": "0d09130cfc1554313327360101bfac8e65d4bf9d",
+   "id": "2e9c2c0b4f9c759f851f881d2810120793d31ea2",
+   "breaking_S": true,
+   "merge": false
+  },
+  {
+   "part": "extension",
+   "rank": 62,
+   "parent": "c6547b5e8120f592254bc48ac8e37baf4bf0e85f",
+   "id": "4b1ba1d8be6a32a93f8813a5e61f13237b3d864e",
+   "breaking_S": true,
+   "merge": false
+  },
+  {
+   "part": "extension",
+   "rank": 79,
+   "parent": "d53f97e984bfdd268aa92f8bf482ced0edda0110",
+   "id": "07d5c9f9ae285b83ff001ca3c6594eddc597bfc2",
+   "breaking_S": true,
+   "merge": false
+  },
+  {
+   "part": "extension",
+   "rank": 85,
+   "parent": "345b26ff9c839e682c4706d29b3da2d8970ae7c1",
+   "id": "ec6fd33ebd359278767e06de3f6a968c16bda588",
+   "breaking_S": true,
+   "merge": false
+  },
+  {
+   "part": "extension",
+   "rank": 87,
+   "parent": "8668a612f9bc07e1a510db0b1a50464bfe970f4c",
+   "id": "ad2e6ac4ae1be27cea2ab946047dd0f42d445a8f",
+   "breaking_S": true,
+   "merge": false
+  }
+ ],
+ "ineligible": [
+  {
+   "rank": 88,
+   "id": "8668a612f9bc07e1a510db0b1a50464bfe970f4c",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 89,
+   "id": "f7870478619848f0efc130512f67ccf7e2217c3f",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 90,
+   "id": "92c0e5bcfca717056971c27c556ff443d07d4e4c",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 91,
+   "id": "3c7b5dae782a00012b0855fef5519c52faefe400",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 92,
+   "id": "c4a2b4bdb99216dbf1bf1dd58c7156f25c0e7458",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 93,
+   "id": "e5fa03cc604413abd964e091fefc58ac14d63274",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 94,
+   "id": "923e025dd32a05ad7c9beaa442d2b83a7be53731",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 95,
+   "id": "33045d25a009c6c160ef60f42955dc4fb64286b7",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 96,
+   "id": "74e1fd167a7e3760718ccc1e4c5b7025977dddb2",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 97,
+   "id": "1e4d6f5fbe5a6165ddb85a271ea0d9d473be71cf",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 98,
+   "id": "e92ee94be24c2a74375d679f6bc420a5b3202bbd",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 99,
+   "id": "26acf8ae894fb54ad9ef6836757ef4406d4bffae",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 100,
+   "id": "8efe6c4ec1bc3ec24223ebc8d2b308ad6d7fbc1c",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 101,
+   "id": "859a7cee393125741ab143e340dfe712ea0c2a5f",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 102,
+   "id": "ffb86bb944412fa9f4341b04e66fec26f1777b20",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 103,
+   "id": "6bb149fa8c933ea32a060198864a12887dc5c538",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 104,
+   "id": "477c923b5a2ca5ee1f4a38303afecc45275d4a7a",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 105,
+   "id": "ac70b147aaae212492e369b16dcf2a2c33522e78",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 106,
+   "id": "da4110f1ba6d2e35aca43a2efd9f3c7ab37c7c4e",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 107,
+   "id": "8057393e6eaa57ca1ea60bc79205b94d00b33e42",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 108,
+   "id": "12ba8ee00dbe1cae3d4b4b4d8c0098f9144156e3",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 109,
+   "id": "ae848177c7cafae78e4a28a7f9871c29ac484f92",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 110,
+   "id": "f430a745528d5d645024bb6b4b6d82ee350043ad",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 111,
+   "id": "c18a00413fde8021055f8709bbc67ed9789bf9f8",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 112,
+   "id": "300aedc27f3a78ab9dc850880d1def92055bc079",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 113,
+   "id": "6ff02e5295a2c57f7225a4be54a34cbcd10cca91",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 114,
+   "id": "73cff15eae2336ffb0f402446f686c81f564bae2",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 115,
+   "id": "af8dde56f2b65a12ec42a78fb9bafd41a48738d3",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 116,
+   "id": "46851d91bb70e9b5521feb7ec119b057ec3d7f70",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 117,
+   "id": "6072e0982c3c0236f532ddfa48fbf461180d834e",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 118,
+   "id": "b4087417384d278bf3242feb15b05372781e0015",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 119,
+   "id": "fc8eebb4d374b309fe4779d9164aec9a1ba8850c",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 120,
+   "id": "ccfee19dc4b6f0d46c189ee8f15575ad99b6755d",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 121,
+   "id": "7608eda81d8302d66be6a686f85f9c3eb5cbe955",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 122,
+   "id": "cb4c1355712255c27ec5211a3cd9d93f12518613",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 123,
+   "id": "664f884351ca6b7e3ce4e112157782c5d67cf9d9",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 124,
+   "id": "eb7b34aa1131782e74119c91f7f1aadf3fdbe19f",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 125,
+   "id": "4237a674d6c5f461e00e8c6f972c47f516dd28f9",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 126,
+   "id": "5f7109b3e62b51d73f692f3798f943af014abe1a",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 127,
+   "id": "27a3a07ebc84b11014d3753e4923902adf9a38c0",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 128,
+   "id": "d2fbfb247979282ba1fba6794dec451c0b1e8d57",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 129,
+   "id": "29074f53f1af67577e4d429868417eba47b545ab",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 130,
+   "id": "f8b129418025b47ad669ba4802d03348a275e329",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 131,
+   "id": "0c66e09fd9cce305783ef22fd2fffe7aeeed2dbc",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 132,
+   "id": "d084baa197915bb4b2adfd4aa3d27a90ae23d706",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 133,
+   "id": "3e16ba999fe9c2e836db842129ba91c24502e5fe",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 134,
+   "id": "5c20c8c908de97e0e342420528530f3f01352318",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 135,
+   "id": "51910d1b838e2f8d0adccd2e1123c0602115a187",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 136,
+   "id": "e762e8a9b5594cb60d8a8571aae7a738cbaef0bb",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 137,
+   "id": "996361d56dce8d4f14b0a1f3484528b90eb50ace",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 138,
+   "id": "3aa2c4db5b704a5789b1f0a39870c5b14212bafb",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 139,
+   "id": "c0639926dab1de2926b35e62db3166736deb44a3",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 140,
+   "id": "6bf9e079518793df1cc421d7e333962dddd34bad",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 141,
+   "id": "4ac847fb53b26d47c84af214a67a11f29aac8543",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 142,
+   "id": "9be4487def08560510b7a131e888ec7eeef92ad7",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 143,
+   "id": "81e5593d35aae8637a313e2b9988f3a3bdb78035",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 144,
+   "id": "fa9dc9bb66557d08abed882a4a015809d16da219",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 145,
+   "id": "cfd6e78235e9eff55308f138d4dfe79317b72299",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 146,
+   "id": "cfd9fcc924686f0b9dbcc942c427568678deb2cd",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 147,
+   "id": "0bc5a53dedd8aa9e553c732a31003ce020bc2f54",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 148,
+   "id": "19467f3ffbf6386b42d7f44ad9637ee45cef24d6",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 149,
+   "id": "964dc435ca117d47c74da47345ace976b70a471f",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 150,
+   "id": "209376e288fe7c928fa2e0a1178ffa44612112f7",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 151,
+   "id": "14041cce0d2dab9640202df7ea5113ec9c0da330",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 152,
+   "id": "948d820ec7181b2ff375087f8a36388c555282b0",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 153,
+   "id": "bc0f0ff4e8580797af6672ff7c590caa1c78d6ed",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 154,
+   "id": "6606af7775ac18ee1334ff3b1ad5589fef1f4e04",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 155,
+   "id": "9d8ca5520dbf448a87ec2219d9b48a3dfb9f036f",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 156,
+   "id": "e643dc3f835c29b12b13d7375e33885dcb5d07c7",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 157,
+   "id": "81598e4fa8a9bd8fadaa7544136579c44885b3d1",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 158,
+   "id": "763dd0a7d0bc0f195315717bdf2a6d8b4c7169fc",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 159,
+   "id": "100bc179a6672d82ec766fb1bab4c8e25e8231ad",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 160,
+   "id": "0ec9181ccc17412f354203c8ed4b07922f538e1f",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 161,
+   "id": "40e9e978c170bdde4eeee1547729417665dbc34c",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 162,
+   "id": "ebf29a4591cfd92835d43e47e6f5c70127036f2d",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 163,
+   "id": "311781d2380997044da0e484dc90aa146a74ca44",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 164,
+   "id": "5f6aef6d7867daa4ae08e5c28ea20f64995c775f",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 165,
+   "id": "1c60a5de5f0e1326b1528e074fe8d2b3c4a720aa",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 166,
+   "id": "ad832cd20bc64e327e4354c47b8bbba1b960461d",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 167,
+   "id": "5596be380227cc71ef67fa066683f1edd22606b0",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 168,
+   "id": "75d800a37a2113350d628a44f78082ac41f90ef3",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 169,
+   "id": "5119b4281fa9de8a4dc97002b5c10a6d73c25a4f",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 170,
+   "id": "4101bb22cac036730ed6eb553d26a16fda0fb946",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 171,
+   "id": "909f86dc67eddc88154c9e7bff73fd9d6bfe2e4d",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 172,
+   "id": "26579bec7e65296223503b9e05da4af914af6777",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 173,
+   "id": "50e199815b3833e6646eaebcd5afe02a0865a9ae",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 174,
+   "id": "30c62e368529df01faa609d6b38456a7b0db9b53",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 175,
+   "id": "247d2f1ba7ce95428608f2cfa833249f68ff604d",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 176,
+   "id": "275e6718caf7486cb5b7dcf29acd59499ad51f7f",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 177,
+   "id": "3def7e3375002ee3a5492b7bc609d3fb63a8edb1",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 178,
+   "id": "4c24be0475a5fe4c736b0a401a174d295fe75945",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 179,
+   "id": "c1856ac5a7ed4e544ca4f6ae865a975c7b41538d",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 180,
+   "id": "ef8ad2fee9840a77d14b0dfd17fc489dd85c9b91",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 181,
+   "id": "f66cb913a5276177aed3d6caf84e41fb3206c741",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 182,
+   "id": "bbc863dc1d0889160d255c2d74bf24e2b98cf08d",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 183,
+   "id": "bee329bd926c308a3e07e9099999fa37634a2f88",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 184,
+   "id": "7bb30ad6e9d599d10510c7b37d95d56f14e846b4",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 185,
+   "id": "f041355e825717b4bf2c22eb180c7a342cc59835",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 186,
+   "id": "7e88d212c786d0ad334dce6fcafaf29339ff60ab",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 187,
+   "id": "faf27fee1fcbae3b7056bd02f9e98b7d6e5cb42d",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 188,
+   "id": "a19b528612fce724eba6faec9d4d1223e85dd462",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 189,
+   "id": "55e05776877416fb2bcc43eeee4119b8b0504942",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 190,
+   "id": "f5fc123bab461cbbcf354a007d983785ca7cb12b",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 191,
+   "id": "a49123bd659e12b05b7a6fe68dbc14ffd624f1b1",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 192,
+   "id": "5a7c541e43833253489b64a785335f8f16f04138",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 193,
+   "id": "f82fd685ee74b53381a87c08042f5165ff5f2c2e",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 194,
+   "id": "771eb46c8bffca2cd07529dbd5bf53779613d6f5",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 195,
+   "id": "a5f3ef43eb0f9e4b60d40b6b8cc546a2014d5536",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 196,
+   "id": "e6e5b043f5f59af1c5fde0f25cc1793d79caa78b",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 197,
+   "id": "4bdbfd64468091b0ed23d596ae316c451c9b7436",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 198,
+   "id": "e8da6a5bb699d07219aa847eda9e73ef1cc8d856",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  },
+  {
+   "rank": 199,
+   "id": "8e0b724f2514e53b60b3edba2db7c66be87867dd",
+   "why": "does not build here: the plain run at the parent gave no outcomes, twice (exit 4)"
+  }
+ ],
+ "extension_not_breaking": 33,
+ "run_past_stop_point": []
+}

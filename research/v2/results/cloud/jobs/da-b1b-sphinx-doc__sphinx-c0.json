@@ -1,0 +1,12 @@
+{
+ "key": "da-b1b-sphinx-doc__sphinx-c0",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T04:07:43Z",
+ "end": "2026-12-21T05:22:34Z",
+ "hours": 1.25,
+ "peak_gib": 2.22,
+ "cmd": "/usr/bin/env PROVISO_WORK=/home/thnam/proviso-work/v2-swecopy2 DA_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/design_audit/b1b-sphinx-doc__sphinx-c0 TRACE10_IDS= DA_TREE=dac0 V26E_TEST_OUT=/home/thnam/proviso-work/v2/design_audit/te-test-out-b1b-sphinx-doc__sphinx-c0 RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/design_audit.py b1b sphinx-doc__sphinx",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

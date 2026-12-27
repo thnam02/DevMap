@@ -1,0 +1,4 @@
+{
+ "record": "nriso-b1-dask.aside-requeued-0955-c2.json",
+ "note": "stopped by memguard's deadlock rule and requeued; the record's exit 0 / success is systemctl stop's (its cjob.sh started before the stop-marker check, so it could not record the stop; the unconsumed marker was set aside 11:57Z). Not a finished job."
+}

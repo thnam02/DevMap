@@ -1,0 +1,688 @@
+{
+ "tool": {
+  "version": "2.5.1",
+  "commit": "6de5486a11ba",
+  "tag": "proviso-v2.5.1",
+  "src_dirty": false
+ },
+ "b1b": {
+  "pylint-dev__pylint-4330": {
+   "universe": 1167,
+   "row_selected": 1167,
+   "with": {
+    "n": 1264,
+    "in_universe": 1158,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 27
+   },
+   "without": {
+    "n": 1107,
+    "in_universe": 1002,
+    "reason": null,
+    "keys_n": 25
+   }
+  },
+  "pylint-dev__pylint-4339": {
+   "universe": 1191,
+   "row_selected": 1191,
+   "with": {
+    "n": 1295,
+    "in_universe": 1182,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 3
+   },
+   "without": {
+    "n": 85,
+    "in_universe": 67,
+    "reason": null,
+    "keys_n": 1
+   }
+  },
+  "pylint-dev__pylint-4421": {
+   "universe": 1207,
+   "row_selected": 1207,
+   "with": {
+    "n": 1317,
+    "in_universe": 1198,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 5
+   },
+   "without": {
+    "n": 30,
+    "in_universe": 16,
+    "reason": null,
+    "keys_n": 3
+   }
+  },
+  "pylint-dev__pylint-4492": {
+   "universe": 1241,
+   "row_selected": 1241,
+   "with": {
+    "n": null,
+    "in_universe": 1241,
+    "reason": "your edited functions run in 90% of the test time",
+    "targets": [],
+    "keys_n": 0
+   },
+   "without": {
+    "n": null,
+    "in_universe": 1241,
+    "reason": "your edited functions run in 90% of the test time",
+    "keys_n": 0
+   }
+  },
+  "pylint-dev__pylint-4516": {
+   "universe": 1243,
+   "row_selected": 1243,
+   "with": {
+    "n": 1366,
+    "in_universe": 1234,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 6
+   },
+   "without": {
+    "n": 707,
+    "in_universe": 582,
+    "reason": null,
+    "keys_n": 4
+   }
+  },
+  "pylint-dev__pylint-4551": {
+   "universe": 1281,
+   "row_selected": 1281,
+   "with": {
+    "n": 1406,
+    "in_universe": 1272,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 9
+   },
+   "without": {
+    "n": 55,
+    "in_universe": 42,
+    "reason": null,
+    "keys_n": 7
+   }
+  },
+  "pylint-dev__pylint-4604": {
+   "universe": 1285,
+   "row_selected": 1285,
+   "with": {
+    "n": 1410,
+    "in_universe": 1276,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 4
+   },
+   "without": {
+    "n": 272,
+    "in_universe": 229,
+    "reason": null,
+    "keys_n": 2
+   }
+  },
+  "pylint-dev__pylint-4661": {
+   "universe": 1308,
+   "row_selected": 1308,
+   "with": {
+    "n": 1442,
+    "in_universe": 1299,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 5
+   },
+   "without": {
+    "n": 163,
+    "in_universe": 131,
+    "reason": null,
+    "keys_n": 3
+   }
+  },
+  "pylint-dev__pylint-4858": {
+   "universe": 1376,
+   "row_selected": 1376,
+   "with": {
+    "n": 1509,
+    "in_universe": 1367,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 3
+   },
+   "without": {
+    "n": 588,
+    "in_universe": 487,
+    "reason": null,
+    "keys_n": 1
+   }
+  },
+  "pylint-dev__pylint-5136": {
+   "universe": 1214,
+   "row_selected": 1214,
+   "with": {
+    "n": 1338,
+    "in_universe": 1210,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 38
+   },
+   "without": {
+    "n": 1338,
+    "in_universe": 1210,
+    "reason": null,
+    "keys_n": 36
+   }
+  },
+  "pylint-dev__pylint-5175": {
+   "universe": 1226,
+   "row_selected": 1226,
+   "with": {
+    "n": 1352,
+    "in_universe": 1220,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 5
+   },
+   "without": {
+    "n": 248,
+    "in_universe": 237,
+    "reason": null,
+    "keys_n": 3
+   }
+  },
+  "pylint-dev__pylint-5201": {
+   "universe": 1229,
+   "row_selected": 1229,
+   "with": {
+    "n": 1355,
+    "in_universe": 1223,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 12
+   },
+   "without": {
+    "n": 1155,
+    "in_universe": 1025,
+    "reason": null,
+    "keys_n": 10
+   }
+  },
+  "pylint-dev__pylint-5231": {
+   "universe": 1248,
+   "row_selected": 1248,
+   "with": {
+    "n": 1377,
+    "in_universe": 1246,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 6
+   },
+   "without": {
+    "n": 65,
+    "in_universe": 54,
+    "reason": null,
+    "keys_n": 4
+   }
+  },
+  "pylint-dev__pylint-5595": {
+   "universe": 1011,
+   "row_selected": 1011,
+   "with": {
+    "n": 1151,
+    "in_universe": 1009,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 2
+   },
+   "without": {
+    "n": 817,
+    "in_universe": 678,
+    "reason": null,
+    "keys_n": 0
+   }
+  },
+  "pylint-dev__pylint-5613": {
+   "universe": 1012,
+   "row_selected": 1012,
+   "with": {
+    "n": 1152,
+    "in_universe": 1010,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 4
+   },
+   "without": {
+    "n": 20,
+    "in_universe": 9,
+    "reason": null,
+    "keys_n": 2
+   }
+  },
+  "pylint-dev__pylint-5730": {
+   "universe": 1295,
+   "row_selected": 1295,
+   "with": {
+    "n": 1445,
+    "in_universe": 1293,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 2
+   },
+   "without": {
+    "n": 17,
+    "in_universe": 6,
+    "reason": null,
+    "keys_n": 0
+   }
+  },
+  "pylint-dev__pylint-5839": {
+   "universe": 1289,
+   "row_selected": 1289,
+   "with": {
+    "n": 1439,
+    "in_universe": 1287,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 28
+   },
+   "without": {
+    "n": 873,
+    "in_universe": 724,
+    "reason": null,
+    "keys_n": 26
+   }
+  },
+  "pylint-dev__pylint-5951": {
+   "universe": 1302,
+   "row_selected": 1302,
+   "with": {
+    "n": 1463,
+    "in_universe": 1300,
+    "reason": null,
+    "targets": [
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 8
+   },
+   "without": {
+    "n": 1136,
+    "in_universe": 975,
+    "reason": null,
+    "keys_n": 6
+   }
+  },
+  "pylint-dev__pylint-6059": {
+   "universe": 1333,
+   "row_selected": 1333,
+   "with": {
+    "n": 1496,
+    "in_universe": 1331,
+    "reason": null,
+    "targets": [
+     "pylint.config.environment_variable:PYLINTRC",
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 5
+   },
+   "without": {
+    "n": 906,
+    "in_universe": 743,
+    "reason": null,
+    "keys_n": 2
+   }
+  },
+  "pylint-dev__pylint-6196": {
+   "universe": 1379,
+   "row_selected": 1379,
+   "with": {
+    "n": 1545,
+    "in_universe": 1377,
+    "reason": null,
+    "targets": [
+     "pylint.config.environment_variable:PYLINTRC",
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 8
+   },
+   "without": {
+    "n": 841,
+    "in_universe": 716,
+    "reason": null,
+    "keys_n": 5
+   }
+  },
+  "pylint-dev__pylint-6357": {
+   "universe": 1383,
+   "row_selected": 1383,
+   "with": {
+    "n": 1549,
+    "in_universe": 1381,
+    "reason": null,
+    "targets": [
+     "pylint.config.environment_variable:PYLINTRC",
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 4
+   },
+   "without": {
+    "n": 775,
+    "in_universe": 652,
+    "reason": null,
+    "keys_n": 1
+   }
+  },
+  "pylint-dev__pylint-6358": {
+   "universe": 1383,
+   "row_selected": 1383,
+   "with": {
+    "n": 1549,
+    "in_universe": 1381,
+    "reason": null,
+    "targets": [
+     "pylint.config.environment_variable:PYLINTRC",
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 5
+   },
+   "without": {
+    "n": 899,
+    "in_universe": 734,
+    "reason": null,
+    "keys_n": 2
+   }
+  },
+  "pylint-dev__pylint-6528": {
+   "universe": 1418,
+   "row_selected": 1418,
+   "with": {
+    "n": 1590,
+    "in_universe": 1416,
+    "reason": null,
+    "targets": [
+     "pylint.config.environment_variable:PYLINTRC",
+     "pylint.config:PYLINTRC",
+     "pylint.lint.pylinter:MANAGER"
+    ],
+    "keys_n": 6
+   },
+   "without": {
+    "n": 903,
+    "in_universe": 732,
+    "reason": null,
+    "keys_n": 3
+   }
+  },
+  "pylint-dev__pylint-8898": {
+   "universe": 1842,
+   "row_selected": 1163,
+   "with": {
+    "n": 1176,
+    "in_universe": 1154,
+    "reason": null,
+    "targets": [],
+    "keys_n": 4
+   },
+   "without": {
+    "n": 1176,
+    "in_universe": 1154,
+    "reason": null,
+    "keys_n": 4
+   }
+  },
+  "pylint-dev__pylint-8929": {
+   "universe": 1849,
+   "row_selected": 1461,
+   "with": {
+    "n": 1472,
+    "in_universe": 1452,
+    "reason": null,
+    "targets": [],
+    "keys_n": 35
+   },
+   "without": {
+    "n": 1472,
+    "in_universe": 1452,
+    "reason": null,
+    "keys_n": 35
+   }
+  }
+ },
+ "b1": {
+  "1e0844804b87 S": {
+   "universe": 2016,
+   "map": "pylint/b1/1e0844804b87/valuerts-v2.5/covmap.json",
+   "row_selected": 1597,
+   "with": {
+    "n": 1601,
+    "in_universe": 1586,
+    "reason": null,
+    "targets": [],
+    "keys_n": 2
+   },
+   "without": {
+    "n": 1601,
+    "in_universe": 1586,
+    "reason": null,
+    "keys_n": 2
+   }
+  },
+  "1e0844804b87 F": {
+   "universe": 2016,
+   "map": "pylint/b1/1e0844804b87/valuerts-v2.5/covmap.json",
+   "row_selected": 1597,
+   "with": {
+    "n": 1601,
+    "in_universe": 1586,
+    "reason": null,
+    "targets": [],
+    "keys_n": 2
+   },
+   "without": {
+    "n": 1601,
+    "in_universe": 1586,
+    "reason": null,
+    "keys_n": 2
+   }
+  },
+  "f98805e130f5 S": {
+   "universe": 2022,
+   "map": "pylint/b1/f98805e130f5/valuerts-v2.5/covmap.json",
+   "row_selected": 1200,
+   "with": {
+    "n": 1204,
+    "in_universe": 1189,
+    "reason": null,
+    "targets": [],
+    "keys_n": 1
+   },
+   "without": {
+    "n": 1204,
+    "in_universe": 1189,
+    "reason": null,
+    "keys_n": 1
+   }
+  },
+  "f98805e130f5 F": {
+   "universe": 2022,
+   "map": "pylint/b1/f98805e130f5/valuerts-v2.5/covmap.json",
+   "row_selected": 1200,
+   "with": {
+    "n": 1204,
+    "in_universe": 1189,
+    "reason": null,
+    "targets": [],
+    "keys_n": 1
+   },
+   "without": {
+    "n": 1204,
+    "in_universe": 1189,
+    "reason": null,
+    "keys_n": 1
+   }
+  },
+  "85c8f50f7803 S": {
+   "universe": 2043,
+   "map": "pylint/b1/85c8f50f7803/valuerts-v2.5.1/covmap.json",
+   "row_selected": 1137,
+   "with": {
+    "n": 1143,
+    "in_universe": 1128,
+    "reason": null,
+    "targets": [],
+    "keys_n": 3
+   },
+   "without": {
+    "n": 1143,
+    "in_universe": 1128,
+    "reason": null,
+    "keys_n": 3
+   }
+  },
+  "85c8f50f7803 F": {
+   "universe": 2043,
+   "map": "pylint/b1/85c8f50f7803/valuerts-v2.5.1/covmap.json",
+   "row_selected": 1137,
+   "with": {
+    "n": 1143,
+    "in_universe": 1128,
+    "reason": null,
+    "targets": [],
+    "keys_n": 3
+   },
+   "without": {
+    "n": 1143,
+    "in_universe": 1128,
+    "reason": null,
+    "keys_n": 3
+   }
+  },
+  "ba26b715e1cf S": {
+   "universe": 2043,
+   "map": "pylint/b1/ba26b715e1cf/valuerts-v2.5.1/covmap.json",
+   "row_selected": 1222,
+   "with": {
+    "n": 1228,
+    "in_universe": 1213,
+    "reason": null,
+    "targets": [],
+    "keys_n": 4
+   },
+   "without": {
+    "n": 1228,
+    "in_universe": 1213,
+    "reason": null,
+    "keys_n": 4
+   }
+  },
+  "ba26b715e1cf F": {
+   "universe": 2043,
+   "map": "pylint/b1/ba26b715e1cf/valuerts-v2.5.1/covmap.json",
+   "row_selected": 1223,
+   "with": {
+    "n": 375,
+    "in_universe": 1214,
+    "reason": null,
+    "targets": [],
+    "keys_n": 4
+   },
+   "without": {
+    "n": 375,
+    "in_universe": 1214,
+    "reason": null,
+    "keys_n": 4
+   }
+  },
+  "9e72867c1ac4 S": {
+   "universe": 2043,
+   "map": "pylint/b1/9e72867c1ac4/valuerts-v2.5.1/covmap.json",
+   "row_selected": 1092,
+   "with": {
+    "n": 1098,
+    "in_universe": 1083,
+    "reason": null,
+    "targets": [],
+    "keys_n": 1
+   },
+   "without": {
+    "n": 1098,
+    "in_universe": 1083,
+    "reason": null,
+    "keys_n": 1
+   }
+  },
+  "9e72867c1ac4 F": {
+   "universe": 2043,
+   "map": "pylint/b1/9e72867c1ac4/valuerts-v2.5.1/covmap.json",
+   "row_selected": 1092,
+   "with": {
+    "n": 1100,
+    "in_universe": 1083,
+    "reason": null,
+    "targets": [],
+    "keys_n": 1
+   },
+   "without": {
+    "n": 1100,
+    "in_universe": 1083,
+    "reason": null,
+    "keys_n": 1
+   }
+  }
+ }
+}

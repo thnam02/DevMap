@@ -1,0 +1,12 @@
+{
+ "key": "wr2-b1-sqlalchemy-c0",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T22:18:05Z",
+ "end": "2026-12-21T22:51:07Z",
+ "hours": 0.55,
+ "peak_gib": 22.26,
+ "cmd": "/usr/bin/taskset -c 12,13,14,15,28,29,30,31 /usr/bin/env WB_ROUND=2 WB_OUT=/home/cloud_valuerts/proviso-dev/research/v2/results/cloud/warm_base2/wr2-b1-sqlalchemy-c0 WB_TREE=wr2-b1-sqlalchemy-c0 WARM_SRC=/home/thnam/proviso-warm2/src WARM_SRC_COMMIT=fb7ac59b99a2 V26E_TEST_OUT=/home/thnam/proviso-work/v2/warm_base2/wr2-b1-sqlalchemy-c0 RESCORE_RESULTS=/home/cloud_valuerts/proviso-dev/research/v2/results WB_IDS=10f4d1e2d706,69e49c9c07e4,a4ceb755ab60,cab7d900f624,6721d16d5ff2,ca87553c6aa3,8301becbe64b,cf951a246eab,93b3ac6aba15,c106d6c487b1,092caa5d1b80,ac3deaea1e2f,2f1c80e3cde1,a38c6af9ca88,91c835abb27b,7b95e267c867,ebce1a5165cd,f26a7c27ed04,fe060eb8c4d4,f46ead8007f8,d1e074bd960d,cc5822a8e57c,744da52d0432,8b3f58444cfc,3c5e31f76855,baff8f671c24 /home/thnam/proviso-work/venv-v26/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/warm_replay.py b1 sqlalchemy",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

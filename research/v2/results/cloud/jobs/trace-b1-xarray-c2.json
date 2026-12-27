@@ -1,0 +1,12 @@
+{
+ "key": "trace-b1-xarray-c2",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-20T17:19:17Z",
+ "end": "2026-12-20T17:39:04Z",
+ "hours": 0.33,
+ "peak_gib": 3.34,
+ "cmd": "/usr/bin/env TRACE10_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/trace10/b1-xarray-c2 TRACE10_IDS=0d81d7a2b450,24e83ac253d2,29b9f5a6e9c1,3679a5df71cc,4de728171e72,57b3c175452e,5d5bc5b25739,63b0742c4fc8,7ea28b17bce0,94a79577d7af,a8de733b0ab9,c1928469e177,d6fae2e860f1,e243e2bee8d8,edf47aa3e3ed,f95bd2d3bc55, TRACE10_TREE=tr10c2 V26E_TEST_OUT=/home/thnam/proviso-work/v2/trace10/te-test-out-b1-xarray-c2 RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/trace10.py b1 xarray",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

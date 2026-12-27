@@ -1,0 +1,407 @@
+{
+ "written": "2026-12-24T21:28:24Z",
+ "recordings_commit": "4a58fe3bf",
+ "items": 608,
+ "missing": [],
+ "check_equal_to_trackf_e2e_final_json": true,
+ "check": {
+  "dask": {
+   "valuerts_median_share": [
+    0.24966877714890973,
+    0.24966877714890973
+   ],
+   "testmon_median_share": [
+    0.21492411406159403,
+    0.21492411406159403
+   ]
+  },
+  "datasette": {
+   "valuerts_median_share": [
+    0.8740910795042691,
+    0.8740910795042691
+   ],
+   "testmon_median_share": [
+    0.4856844611175313,
+    0.4856844611175313
+   ]
+  },
+  "loguru": {
+   "valuerts_median_share": [
+    0.16123127128517784,
+    0.16123127128517784
+   ],
+   "testmon_median_share": [
+    0.8265977972756463,
+    0.8265977972756463
+   ]
+  },
+  "pvlib": {
+   "valuerts_median_share": [
+    0.032922901610550226,
+    0.032922901610550226
+   ],
+   "testmon_median_share": [
+    0.03943226315425593,
+    0.03943226315425593
+   ]
+  },
+  "pygments": {
+   "valuerts_median_share": [
+    0.25979257380227755,
+    0.25979257380227755
+   ],
+   "testmon_median_share": [
+    0.15583158823158821,
+    0.15583158823158821
+   ]
+  },
+  "pylint": {
+   "valuerts_median_share": [
+    0.192321783407849,
+    0.192321783407849
+   ],
+   "testmon_median_share": [
+    0.4063223366333665,
+    0.4063223366333665
+   ]
+  },
+  "seaborn": {
+   "valuerts_median_share": [
+    0.12540949808060836,
+    0.12540949808060836
+   ],
+   "testmon_median_share": [
+    0.27275376972799237,
+    0.27275376972799237
+   ]
+  },
+  "sphinx": {
+   "valuerts_median_share": [
+    0.2426819360179794,
+    0.2426819360179794
+   ],
+   "testmon_median_share": [
+    0.20811064649997751,
+    0.20811064649997751
+   ]
+  },
+  "sqlalchemy": {
+   "valuerts_median_share": [
+    0.04171063529422968,
+    0.04171063529422968
+   ],
+   "testmon_median_share": [
+    0.38771182940063387,
+    0.38771182940063387
+   ]
+  },
+  "sqlglot": {
+   "valuerts_median_share": [
+    0.7375960246466746,
+    0.7375960246466746
+   ],
+   "testmon_median_share": [
+    0.5079911472539831,
+    0.5079911472539831
+   ]
+  },
+  "sympy": {
+   "valuerts_median_share": [
+    0.06548724957318983,
+    0.06548724957318983
+   ],
+   "testmon_median_share": [
+    0.05565955889832541,
+    0.05565955889832541
+   ]
+  },
+  "xarray": {
+   "valuerts_median_share": [
+    0.19530112561581695,
+    0.19530112561581695
+   ],
+   "testmon_median_share": [
+    0.210921967518041,
+    0.210921967518041
+   ]
+  }
+ },
+ "projects": {
+  "dask": {
+   "items": 50,
+   "universe_s_median": 809.52,
+   "valuerts": {
+    "recording_s": 425.0,
+    "saving_median_s": 623.732,
+    "saving_mean_s": 472.13496,
+    "negative_items": 12,
+    "breakeven_median": 0.6813823885899714,
+    "breakeven_mean": 0.9001663422678974
+   },
+   "testmon": {
+    "recording_s": 1160.9,
+    "saving_median_s": 660.2265,
+    "saving_mean_s": 472.93522,
+    "negative_items": 5,
+    "breakeven_median": 1.758335965005949,
+    "breakeven_mean": 2.4546702188938267
+   }
+  },
+  "datasette": {
+   "items": 52,
+   "universe_s_median": 87.94,
+   "valuerts": {
+    "recording_s": 55.7,
+    "saving_median_s": 13.526500000000006,
+    "saving_mean_s": 35.839653846153844,
+    "negative_items": 16,
+    "breakeven_median": 4.117842753114256,
+    "breakeven_mean": 1.554144474695519
+   },
+   "testmon": {
+    "recording_s": 92.5,
+    "saving_median_s": 37.885000000000005,
+    "saving_mean_s": 45.58171153846154,
+    "negative_items": 1,
+    "breakeven_median": 2.441599577669262,
+    "breakeven_mean": 2.0293226576617056
+   }
+  },
+  "loguru": {
+   "items": 50,
+   "universe_s_median": 72.96000000000001,
+   "valuerts": {
+    "recording_s": 38.2,
+    "saving_median_s": 59.531000000000006,
+    "saving_mean_s": 44.51572,
+    "negative_items": 10,
+    "breakeven_median": 0.6416824847558414,
+    "breakeven_mean": 0.8581238268189305
+   },
+   "testmon": {
+    "recording_s": 80.0,
+    "saving_median_s": 12.881499999999999,
+    "saving_mean_s": 31.287860000000002,
+    "negative_items": 6,
+    "breakeven_median": 6.210456856732524,
+    "breakeven_mean": 2.556902261771818
+   }
+  },
+  "pvlib": {
+   "items": 50,
+   "universe_s_median": 49.900000000000006,
+   "valuerts": {
+    "recording_s": 40.7,
+    "saving_median_s": 45.82600000000001,
+    "saving_mean_s": 46.31856,
+    "negative_items": 2,
+    "breakeven_median": 0.8881421027364378,
+    "breakeven_mean": 0.8786974379168956
+   },
+   "testmon": {
+    "recording_s": 54.1,
+    "saving_median_s": 42.559,
+    "saving_mean_s": 41.1027,
+    "negative_items": 0,
+    "breakeven_median": 1.271176484409878,
+    "breakeven_mean": 1.3162152364686506
+   }
+  },
+  "pygments": {
+   "items": 52,
+   "universe_s_median": 13.780000000000001,
+   "valuerts": {
+    "recording_s": 137.4,
+    "saving_median_s": 9.209,
+    "saving_mean_s": 9.267807692307692,
+    "negative_items": 3,
+    "breakeven_median": 14.920186773808233,
+    "breakeven_mean": 14.82551263056984
+   },
+   "testmon": {
+    "recording_s": 49.4,
+    "saving_median_s": 11.15,
+    "saving_mean_s": 11.242211538461538,
+    "negative_items": 0,
+    "breakeven_median": 4.4304932735426,
+    "breakeven_mean": 4.394153217184547
+   }
+  },
+  "pylint": {
+   "items": 50,
+   "universe_s_median": 99.13499999999999,
+   "valuerts": {
+    "recording_s": 67.5,
+    "saving_median_s": 81.2535,
+    "saving_mean_s": 63.52998,
+    "negative_items": 6,
+    "breakeven_median": 0.8307334453285089,
+    "breakeven_mean": 1.0624904966127802
+   },
+   "testmon": {
+    "recording_s": 132.0,
+    "saving_median_s": 62.281000000000006,
+    "saving_mean_s": 62.59934,
+    "negative_items": 0,
+    "breakeven_median": 2.1194264703521135,
+    "breakeven_mean": 2.1086484298396755
+   }
+  },
+  "seaborn": {
+   "items": 50,
+   "universe_s_median": 262.195,
+   "valuerts": {
+    "recording_s": 93.7,
+    "saving_median_s": 222.147,
+    "saving_mean_s": 174.56056,
+    "negative_items": 3,
+    "breakeven_median": 0.4217927768549654,
+    "breakeven_mean": 0.5367764631369193
+   },
+   "testmon": {
+    "recording_s": 260.4,
+    "saving_median_s": 201.5755,
+    "saving_mean_s": 167.9847,
+    "negative_items": 0,
+    "breakeven_median": 1.2918236591252408,
+    "breakeven_mean": 1.5501411735711643
+   }
+  },
+  "sphinx": {
+   "items": 50,
+   "universe_s_median": 63.31,
+   "valuerts": {
+    "recording_s": 59.6,
+    "saving_median_s": 46.3185,
+    "saving_mean_s": 36.813159999999996,
+    "negative_items": 6,
+    "breakeven_median": 1.2867428781156558,
+    "breakeven_mean": 1.618986253828794
+   },
+   "testmon": {
+    "recording_s": 158.5,
+    "saving_median_s": 48.520500000000006,
+    "saving_mean_s": 39.92088,
+    "negative_items": 4,
+    "breakeven_median": 3.2666604837130695,
+    "breakeven_mean": 3.9703533589439917
+   }
+  },
+  "sqlalchemy": {
+   "items": 52,
+   "universe_s_median": 1132.1,
+   "valuerts": {
+    "recording_s": 209.8,
+    "saving_median_s": 952.2305,
+    "saving_mean_s": 833.5034230769231,
+    "negative_items": 10,
+    "breakeven_median": 0.22032480581119804,
+    "breakeven_mean": 0.25170862433355334
+   },
+   "testmon": {
+    "recording_s": 2229.1,
+    "saving_median_s": 663.3059999999999,
+    "saving_mean_s": 570.1703076923077,
+    "negative_items": 14,
+    "breakeven_median": 3.3605907379098037,
+    "breakeven_mean": 3.9095336427145786
+   }
+  },
+  "sqlglot": {
+   "items": 52,
+   "universe_s_median": 53.79,
+   "valuerts": {
+    "recording_s": 93.4,
+    "saving_median_s": 13.269999999999996,
+    "saving_mean_s": 22.90992307692308,
+    "negative_items": 14,
+    "breakeven_median": 7.038432554634516,
+    "breakeven_mean": 4.07683603678621
+   },
+   "testmon": {
+    "recording_s": 124.0,
+    "saving_median_s": 20.5615,
+    "saving_mean_s": 25.588173076923077,
+    "negative_items": 21,
+    "breakeven_median": 6.030688422537267,
+    "breakeven_mean": 4.845988794402462
+   }
+  },
+  "sympy": {
+   "items": 50,
+   "universe_s_median": 1075.9650000000001,
+   "valuerts": {
+    "recording_s": 840.8,
+    "saving_median_s": 934.082,
+    "saving_mean_s": 841.0500999999999,
+    "negative_items": 5,
+    "breakeven_median": 0.9001351059114724,
+    "breakeven_mean": 0.9997026336481025
+   },
+   "testmon": {
+    "recording_s": 2562.2,
+    "saving_median_s": 931.104,
+    "saving_mean_s": 871.50146,
+    "negative_items": 0,
+    "breakeven_median": 2.751787125820531,
+    "breakeven_mean": 2.9399836002569635
+   }
+  },
+  "xarray": {
+   "items": 50,
+   "universe_s_median": 385.48,
+   "valuerts": {
+    "recording_s": 333.7,
+    "saving_median_s": 324.00249999999994,
+    "saving_mean_s": 253.81844,
+    "negative_items": 10,
+    "breakeven_median": 1.0299303246116929,
+    "breakeven_mean": 1.3147192930505758
+   },
+   "testmon": {
+    "recording_s": 757.7,
+    "saving_median_s": 299.2335,
+    "saving_mean_s": 245.02192,
+    "negative_items": 5,
+    "breakeven_median": 2.532136274848906,
+    "breakeven_mean": 3.092376388202329
+   }
+  }
+ },
+ "summary": {
+  "valuerts": {
+   "breakeven_median": {
+    "median_over_projects": 0.8941386043239551,
+    "finite": 12,
+    "of": 12
+   },
+   "breakeven_mean": {
+    "median_over_projects": 1.0310965651304413,
+    "finite": 12,
+    "of": 12
+   },
+   "saving_median_s": {
+    "median_over_projects": 70.39225,
+    "finite": 12,
+    "of": 12
+   }
+  },
+  "testmon": {
+   "breakeven_median": {
+    "median_over_projects": 2.6419617003347184,
+    "finite": 12,
+    "of": 12
+   },
+   "breakeven_mean": {
+    "median_over_projects": 2.7484429310143907,
+    "finite": 12,
+    "of": 12
+   },
+   "saving_median_s": {
+    "median_over_projects": 55.40075,
+    "finite": 12,
+    "of": 12
+   }
+  }
+ }
+}

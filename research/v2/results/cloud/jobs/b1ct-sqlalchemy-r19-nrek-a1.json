@@ -1,0 +1,12 @@
+{
+ "key": "b1ct-sqlalchemy-r19-nrek-a1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-24T21:28:13Z",
+ "end": "2026-12-24T22:32:30Z",
+ "hours": 1.07,
+ "peak_gib": 7.26,
+ "cmd": "/usr/bin/env -u NAMERTS_DEPS B1C_MACHINE=cloud PROVISO_TEST_TIMEOUT=3600 B1C_TOOLS=namerts,ekstap B1_EKSTAP=1 B1C_ROUND=nrek PROVISO_WORK=/home/cloud_valuerts/proviso-work/v2 NAMERTS_HOME=/home/cloud_valuerts/proviso-work/v2/NameRTS NAMERTS_WORKERS=1 PROVISO_WORKERS=11 B1C_CPUS=3,19 /home/thnam/proviso-work/v2/nrbench-venvs/sqlalchemy/bin/python -u /home/cloud_valuerts/proviso-dev/research/v2/b1c_tools.py pair sqlalchemy 19",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}

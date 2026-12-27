@@ -1,0 +1,4370 @@
+{
+ "B1": {
+  "benchmark": "B1",
+  "projects": {
+   "pvlib": {
+    "planned": 50,
+    "planned_from": "no frozen planned list for B1 (b1.candidates walks git/NameRTS lists until 50 ok rows): every id with a row (rows files or superseded.jsonl)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "proviso-fallbacks": {
+       "counted": 50
+      },
+      "proviso-files": {
+       "counted": 50
+      },
+      "proviso-nameindex": {
+       "counted": 50
+      },
+      "proviso-nofixattr": {
+       "counted": 50
+      },
+      "proviso-snapshot": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "proviso-fallbacks": {
+       "counted": 50
+      },
+      "proviso-files": {
+       "counted": 50
+      },
+      "proviso-nameindex": {
+       "counted": 50
+      },
+      "proviso-nofixattr": {
+       "counted": 50
+      },
+      "proviso-snapshot": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   },
+   "pygments": {
+    "planned": 52,
+    "planned_from": "no frozen planned list for B1 (b1.candidates walks git/NameRTS lists until 50 ok rows): every id with a row (rows files or superseded.jsonl)",
+    "with_row": 52,
+    "in_rows_files": 52,
+    "case_buckets": {
+     "counted (status ok)": 52
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 52
+      },
+      "namerts": {
+       "counted": 52
+      },
+      "proviso": {
+       "counted": 52
+      },
+      "proviso-fallbacks": {
+       "counted": 52
+      },
+      "proviso-files": {
+       "counted": 52
+      },
+      "proviso-nameindex": {
+       "counted": 52
+      },
+      "proviso-nofixattr": {
+       "counted": 52
+      },
+      "proviso-snapshot": {
+       "counted": 52
+      },
+      "proviso-v2.3.2": {
+       "counted": 52
+      },
+      "run_all": {
+       "counted": 52
+      },
+      "tdad": {
+       "counted": 52
+      },
+      "testmon": {
+       "counted": 52
+      },
+      "traditional": {
+       "counted": 52
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 52
+      },
+      "namerts": {
+       "counted": 52
+      },
+      "proviso": {
+       "counted": 52
+      },
+      "proviso-fallbacks": {
+       "counted": 52
+      },
+      "proviso-files": {
+       "counted": 52
+      },
+      "proviso-nameindex": {
+       "counted": 52
+      },
+      "proviso-nofixattr": {
+       "counted": 52
+      },
+      "proviso-snapshot": {
+       "counted": 52
+      },
+      "proviso-v2.3.2": {
+       "counted": 52
+      },
+      "run_all": {
+       "counted": 52
+      },
+      "tdad": {
+       "counted": 52
+      },
+      "testmon": {
+       "counted": 52
+      },
+      "traditional": {
+       "counted": 52
+      }
+     }
+    }
+   },
+   "loguru": {
+    "planned": 50,
+    "planned_from": "no frozen planned list for B1 (b1.candidates walks git/NameRTS lists until 50 ok rows): every id with a row (rows files or superseded.jsonl)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "proviso-fallbacks": {
+       "counted": 50
+      },
+      "proviso-files": {
+       "counted": 50
+      },
+      "proviso-nameindex": {
+       "counted": 50
+      },
+      "proviso-nofixattr": {
+       "counted": 50
+      },
+      "proviso-snapshot": {
+       "counted": 50
+      },
+      "proviso-v2.3.2": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "proviso-fallbacks": {
+       "counted": 50
+      },
+      "proviso-files": {
+       "counted": 50
+      },
+      "proviso-nameindex": {
+       "counted": 50
+      },
+      "proviso-nofixattr": {
+       "counted": 50
+      },
+      "proviso-snapshot": {
+       "counted": 50
+      },
+      "proviso-v2.3.2": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   },
+   "datasette": {
+    "planned": 150,
+    "planned_from": "no frozen planned list for B1 (b1.candidates walks git/NameRTS lists until 50 ok rows): every id with a row (rows files or superseded.jsonl)",
+    "with_row": 150,
+    "in_rows_files": 52,
+    "case_buckets": {
+     "counted (status ok)": 52,
+     "excluded: superseded: superseded 2026-11-28: environment lacked httpx (older datasette commi\u2026": 98
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "namerts": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "proviso": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "proviso-fallbacks": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "proviso-files": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "proviso-nameindex": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "proviso-nofixattr": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "proviso-snapshot": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "run_all": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "tdad": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "testmon": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "traditional": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "namerts": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "proviso": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "proviso-fallbacks": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "proviso-files": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "proviso-nameindex": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "proviso-nofixattr": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "proviso-snapshot": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "run_all": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "tdad": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "testmon": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      },
+      "traditional": {
+       "counted": 52,
+       "excluded: case not ok": 98
+      }
+     }
+    }
+   },
+   "sqlglot": {
+    "planned": 52,
+    "planned_from": "no frozen planned list for B1 (b1.candidates walks git/NameRTS lists until 50 ok rows): every id with a row (rows files or superseded.jsonl)",
+    "with_row": 52,
+    "in_rows_files": 52,
+    "case_buckets": {
+     "counted (status ok)": 52
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 52
+      },
+      "namerts": {
+       "counted": 52
+      },
+      "proviso": {
+       "counted": 52
+      },
+      "proviso-fallbacks": {
+       "counted": 52
+      },
+      "proviso-files": {
+       "counted": 52
+      },
+      "proviso-nameindex": {
+       "counted": 52
+      },
+      "proviso-nofixattr": {
+       "counted": 52
+      },
+      "proviso-snapshot": {
+       "counted": 52
+      },
+      "proviso-v2.3.2": {
+       "counted": 52
+      },
+      "run_all": {
+       "counted": 52
+      },
+      "tdad": {
+       "counted": 52
+      },
+      "testmon": {
+       "counted": 52
+      },
+      "traditional": {
+       "counted": 52
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 52
+      },
+      "namerts": {
+       "counted": 52
+      },
+      "proviso": {
+       "counted": 52
+      },
+      "proviso-fallbacks": {
+       "counted": 52
+      },
+      "proviso-files": {
+       "counted": 52
+      },
+      "proviso-nameindex": {
+       "counted": 52
+      },
+      "proviso-nofixattr": {
+       "counted": 52
+      },
+      "proviso-snapshot": {
+       "counted": 52
+      },
+      "proviso-v2.3.2": {
+       "counted": 52
+      },
+      "run_all": {
+       "counted": 52
+      },
+      "tdad": {
+       "counted": 52
+      },
+      "testmon": {
+       "counted": 52
+      },
+      "traditional": {
+       "counted": 52
+      }
+     }
+    }
+   },
+   "pylint": {
+    "planned": 50,
+    "planned_from": "no frozen planned list for B1 (b1.candidates walks git/NameRTS lists until 50 ok rows): every id with a row (rows files or superseded.jsonl)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "proviso-fallbacks": {
+       "counted": 50
+      },
+      "proviso-files": {
+       "counted": 50
+      },
+      "proviso-nameindex": {
+       "counted": 50
+      },
+      "proviso-nofixattr": {
+       "counted": 50
+      },
+      "proviso-snapshot": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "proviso-fallbacks": {
+       "counted": 50
+      },
+      "proviso-files": {
+       "counted": 50
+      },
+      "proviso-nameindex": {
+       "counted": 50
+      },
+      "proviso-nofixattr": {
+       "counted": 50
+      },
+      "proviso-snapshot": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   },
+   "seaborn": {
+    "planned": 50,
+    "planned_from": "no frozen planned list for B1 (b1.candidates walks git/NameRTS lists until 50 ok rows): every id with a row (rows files or superseded.jsonl)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "proviso-fallbacks": {
+       "counted": 50
+      },
+      "proviso-files": {
+       "counted": 50
+      },
+      "proviso-nameindex": {
+       "counted": 50
+      },
+      "proviso-nofixattr": {
+       "counted": 50
+      },
+      "proviso-snapshot": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "proviso-fallbacks": {
+       "counted": 50
+      },
+      "proviso-files": {
+       "counted": 50
+      },
+      "proviso-nameindex": {
+       "counted": 50
+      },
+      "proviso-nofixattr": {
+       "counted": 50
+      },
+      "proviso-snapshot": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   },
+   "sympy": {
+    "planned": 50,
+    "planned_from": "no frozen planned list for B1 (b1.candidates walks git/NameRTS lists until 50 ok rows): every id with a row (rows files or superseded.jsonl)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "excluded: tool error": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "excluded: tool error": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   },
+   "sphinx": {
+    "planned": 50,
+    "planned_from": "no frozen planned list for B1 (b1.candidates walks git/NameRTS lists until 50 ok rows): every id with a row (rows files or superseded.jsonl)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "excluded: tool error": 20,
+       "counted": 30
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "excluded: tool error": 20,
+       "counted": 30
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   },
+   "xarray": {
+    "planned": 50,
+    "planned_from": "no frozen planned list for B1 (b1.candidates walks git/NameRTS lists until 50 ok rows): every id with a row (rows files or superseded.jsonl)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   },
+   "dask": {
+    "planned": 50,
+    "planned_from": "no frozen planned list for B1 (b1.candidates walks git/NameRTS lists until 50 ok rows): every id with a row (rows files or superseded.jsonl)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 49,
+       "excluded: tool error": 1
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 49,
+       "excluded: tool error": 1
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   },
+   "sqlalchemy": {
+    "planned": 52,
+    "planned_from": "no frozen planned list for B1 (b1.candidates walks git/NameRTS lists until 50 ok rows): every id with a row (rows files or superseded.jsonl)",
+    "with_row": 52,
+    "in_rows_files": 52,
+    "case_buckets": {
+     "counted (status ok)": 52
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 52
+      },
+      "namerts": {
+       "excluded: tool did not run": 1,
+       "counted": 51
+      },
+      "proviso": {
+       "counted": 52
+      },
+      "run_all": {
+       "counted": 52
+      },
+      "tdad": {
+       "counted": 52
+      },
+      "testmon": {
+       "counted": 52
+      },
+      "traditional": {
+       "counted": 52
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 52
+      },
+      "namerts": {
+       "excluded: tool did not run": 1,
+       "counted": 51
+      },
+      "proviso": {
+       "counted": 52
+      },
+      "run_all": {
+       "counted": 52
+      },
+      "tdad": {
+       "counted": 52
+      },
+      "testmon": {
+       "counted": 52
+      },
+      "traditional": {
+       "counted": 52
+      }
+     }
+    }
+   }
+  },
+  "duplicates": [
+   {
+    "project": "pygments",
+    "id": "312dd03fafbb",
+    "rows": 2,
+    "used": "b1/pygments/rows.w0.jsonl:17",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026"
+   },
+   {
+    "project": "pygments",
+    "id": "d3441d00a334",
+    "rows": 2,
+    "used": "b1/pygments/rows.w1.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026"
+   },
+   {
+    "project": "pygments",
+    "id": "82e3442fa3c7",
+    "rows": 2,
+    "used": "b1/pygments/rows.w1.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026"
+   },
+   {
+    "project": "loguru",
+    "id": "a486a6c00459",
+    "rows": 2,
+    "used": "b1/loguru/rows.w1.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "a8e13cc489b4",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "d0836ddedc50",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "8e17729ff3cd",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "aa8c2e36f73b",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "d9f9ed50276f",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "25886343588b",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "05ca128c0286",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "daf1989ebe95",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "caf238aac86e",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "926c6ed2cbc7",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:10",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "faff4c8820b2",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:11",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "82ed8d47f9c4",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:12",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "784695aea6dc",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:13",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "15388328307d",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:14",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "92c7d4b60888",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:15",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "3f8d8417f6ac",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:16",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "506c4bb522e8",
+    "rows": 2,
+    "used": "b1/datasette/rows.w0.jsonl:17",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "c435a8003069",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "e1a4e036355d",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "90f2f1910f26",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "5c9aa3e52ae3",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "287e8ba3b298",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "b80535c48a21",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "8614bb777992",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "9cdf95ac2c47",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "d2098e9f84f3",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "6dd5297b3429",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:10",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "4bf30aaf8e83",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:11",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "920adc6880c0",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:12",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "cca08d288640",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:13",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "b338c6f5f6b3",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:14",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "f70edbfa6001",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:15",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "d334539a1e2d",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:16",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "e429bd2efa5c",
+    "rows": 2,
+    "used": "b1/datasette/rows.w1.jsonl:17",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "95dc7f90701e",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "7deb302aea0f",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "34a7c28ba38b",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "83cef452ea76",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "d9457d782e0f",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "29a2e6605d5f",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "9bce2eec7c2b",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "2eb2571fee3d",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "266eaddb7370",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "df4c0fde0f96",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:10",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "27b7240f3048",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:11",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "374b194ff51b",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:12",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "0c317785806d",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:13",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "5e7cdaabbdda",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:14",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "e036907fc38f",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:15",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "628cec8f0cd4",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:16",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "c6ba7b3298a5",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:17",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "datasette",
+    "id": "ceef35162265",
+    "rows": 2,
+    "used": "b1/datasette/rows.w2.jsonl:18",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-28: environment lacked httpx (older datas\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "0a1044b1d06c",
+    "rows": 2,
+    "used": "b1/pylint/rows.w0.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "1e0844804b87",
+    "rows": 2,
+    "used": "b1/pylint/rows.w0.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "5f26f32c8eac",
+    "rows": 2,
+    "used": "b1/pylint/rows.w0.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "e6cbd41e9322",
+    "rows": 2,
+    "used": "b1/pylint/rows.w0.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "9a6168d3041b",
+    "rows": 2,
+    "used": "b1/pylint/rows.w0.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "cd7c012ea726",
+    "rows": 3,
+    "used": "b1/pylint/rows.w0.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "7422cf32b1cf",
+    "rows": 2,
+    "used": "b1/pylint/rows.w0.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "77481a6e36fa",
+    "rows": 3,
+    "used": "b1/pylint/rows.w0.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "a0c180dbb02b",
+    "rows": 2,
+    "used": "b1/pylint/rows.w0.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "eb0cf8af6fbb",
+    "rows": 2,
+    "used": "b1/pylint/rows.w0.jsonl:10",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "d69d13a459d7",
+    "rows": 3,
+    "used": "b1/pylint/rows.w0.jsonl:11",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "cb3f1a456d06",
+    "rows": 2,
+    "used": "b1/pylint/rows.w0.jsonl:12",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "eb1658e7efa6",
+    "rows": 2,
+    "used": "b1/pylint/rows.w0.jsonl:13",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "31cf98e81f24",
+    "rows": 2,
+    "used": "b1/pylint/rows.w0.jsonl:14",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "d9927e4c1471",
+    "rows": 2,
+    "used": "b1/pylint/rows.w0.jsonl:15",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "ba26b715e1cf",
+    "rows": 3,
+    "used": "b1/pylint/rows.w0.jsonl:16",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "d363fca11072",
+    "rows": 2,
+    "used": "b1/pylint/rows.w0.jsonl:17",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "38b63ac1d9c1",
+    "rows": 2,
+    "used": "b1/pylint/rows.w1.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "2bb1a4494899",
+    "rows": 3,
+    "used": "b1/pylint/rows.w1.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "512c8bee6cd2",
+    "rows": 3,
+    "used": "b1/pylint/rows.w1.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "bf9056e22741",
+    "rows": 2,
+    "used": "b1/pylint/rows.w1.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "f98805e130f5",
+    "rows": 2,
+    "used": "b1/pylint/rows.w1.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "48473141e7bd",
+    "rows": 3,
+    "used": "b1/pylint/rows.w1.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "6faf5b4da54f",
+    "rows": 2,
+    "used": "b1/pylint/rows.w1.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "1812899d04b5",
+    "rows": 3,
+    "used": "b1/pylint/rows.w1.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "0e406c1fa7a9",
+    "rows": 2,
+    "used": "b1/pylint/rows.w1.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "ad14b5bf9f2e",
+    "rows": 2,
+    "used": "b1/pylint/rows.w1.jsonl:10",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "25a0f9e03dac",
+    "rows": 2,
+    "used": "b1/pylint/rows.w1.jsonl:11",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "58092f5273a8",
+    "rows": 3,
+    "used": "b1/pylint/rows.w1.jsonl:12",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "8a041aa9574b",
+    "rows": 2,
+    "used": "b1/pylint/rows.w1.jsonl:13",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "d4ef72cf2f90",
+    "rows": 2,
+    "used": "b1/pylint/rows.w1.jsonl:14",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "8d4c687fc411",
+    "rows": 3,
+    "used": "b1/pylint/rows.w1.jsonl:15",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "44740e5e5cdd",
+    "rows": 2,
+    "used": "b1/pylint/rows.w1.jsonl:16",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "945880e00d06",
+    "rows": 2,
+    "used": "b1/pylint/rows.w1.jsonl:17",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "c66868215665",
+    "rows": 2,
+    "used": "b1/pylint/rows.w2.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "553fd50d7c9b",
+    "rows": 3,
+    "used": "b1/pylint/rows.w2.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "78666e488de1",
+    "rows": 2,
+    "used": "b1/pylint/rows.w2.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "21cf77eb4e4c",
+    "rows": 2,
+    "used": "b1/pylint/rows.w2.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "c23674554a7f",
+    "rows": 3,
+    "used": "b1/pylint/rows.w2.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "447124279d69",
+    "rows": 2,
+    "used": "b1/pylint/rows.w2.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "7d6f3f230e03",
+    "rows": 3,
+    "used": "b1/pylint/rows.w2.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "d396616db599",
+    "rows": 2,
+    "used": "b1/pylint/rows.w2.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "3356e5eac652",
+    "rows": 2,
+    "used": "b1/pylint/rows.w2.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "ed5963235706",
+    "rows": 3,
+    "used": "b1/pylint/rows.w2.jsonl:10",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "b0c50ba7bc2e",
+    "rows": 3,
+    "used": "b1/pylint/rows.w2.jsonl:11",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "a964b20b3a50",
+    "rows": 3,
+    "used": "b1/pylint/rows.w2.jsonl:12",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "7f5e9965f01a",
+    "rows": 3,
+    "used": "b1/pylint/rows.w2.jsonl:13",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026; superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "52cad2e91896",
+    "rows": 2,
+    "used": "b1/pylint/rows.w2.jsonl:14",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "85c8f50f7803",
+    "rows": 2,
+    "used": "b1/pylint/rows.w2.jsonl:15",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "pylint",
+    "id": "9e72867c1ac4",
+    "rows": 2,
+    "used": "b1/pylint/rows.w2.jsonl:16",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T04:55:20Z: re-scored with test ids ren\u2026"
+   },
+   {
+    "project": "sympy",
+    "id": "cf7fec37fe80",
+    "rows": 2,
+    "used": "b1/sympy/rows.w0.jsonl:17",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sympy",
+    "id": "d10bf4a174b2",
+    "rows": 3,
+    "used": "b1/sympy/rows.w1.jsonl:17",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026; superseded 2026-11-30: whole-file entries in ValueRTS-family\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "342b30e1de39",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w0.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "c76c2ad63c17",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w0.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "f578eedb106f",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w0.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "046151a2d5ae",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w0.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "99e5ccb22f60",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w0.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "10a7a6c56919",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w0.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "e281d26b5e7f",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w0.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "2e8cedb8b616",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w0.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "a4a8accbd5c5",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w0.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "b5870e6904d4",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w0.jsonl:10",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "f265d50a14e9",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w1.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "9664829e1baa",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w1.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "44a98961b281",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w1.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "5e0b3ef9e17b",
+    "rows": 3,
+    "used": "b1/sphinx/rows.w1.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026; superseded 2026-12-07T18:47:44Z: TDAD's stored entry was OSE\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "8923f086769e",
+    "rows": 3,
+    "used": "b1/sphinx/rows.w1.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026; superseded 2026-12-07T18:47:44Z: TDAD's stored entry was OSE\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "f224e043bc42",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w1.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "f1941789674e",
+    "rows": 3,
+    "used": "b1/sphinx/rows.w1.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026; superseded 2026-12-07T18:47:44Z: TDAD's stored entry was OSE\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "dcfaa98e8072",
+    "rows": 3,
+    "used": "b1/sphinx/rows.w1.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026; superseded 2026-12-07T18:47:44Z: TDAD's stored entry was OSE\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "ff3e1d23e308",
+    "rows": 3,
+    "used": "b1/sphinx/rows.w1.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026; superseded 2026-12-07T18:47:44Z: TDAD's stored entry was OSE\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "11a0ddca44fe",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w2.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "8dd7a23feceb",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w2.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "2b5c693c86cf",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w2.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "f3e8999a5336",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w2.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "ad3f3cc062ed",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w2.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "4c89a82c1db1",
+    "rows": 3,
+    "used": "b1/sphinx/rows.w2.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026; superseded 2026-12-07T18:47:44Z: TDAD's stored entry was OSE\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "c58caeffd71a",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w2.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "3dec8620aea3",
+    "rows": 2,
+    "used": "b1/sphinx/rows.w2.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026"
+   },
+   {
+    "project": "sphinx",
+    "id": "1156555fcc63",
+    "rows": 3,
+    "used": "b1/sphinx/rows.w2.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: {'why': 'map recorded while /dev/shm was at or above 90% ful\u2026; superseded 2026-12-07T18:47:44Z: TDAD's stored entry was OSE\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "97fb90b2711c",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "f95bd2d3bc55",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "5c396407ef01",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "8796d55a8506",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "f1738a0d276b",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "c19aa4faf678",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "4d0300e00c5f",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "24e83ac253d2",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "99a1ad2144cf",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "5f47a0398665",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:10",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "c12edb2bc2ab",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:11",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "df42715238c0",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:12",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "28a6b63a0c8b",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:13",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "5e4e18f15477",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:14",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "7a654ad54af9",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:15",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "6a7844eecba7",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:16",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "293297d23abf",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:17",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "0d81d7a2b450",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:18",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "94a79577d7af",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:19",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "3a75f6f9266d",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:20",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "129d9af573e9",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:21",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "e71bb1234a74",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:22",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "5d5bc5b25739",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:23",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "7ea28b17bce0",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:24",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "55dc766fbee1",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:25",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "f77862414d7d",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:26",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "e243e2bee8d8",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:27",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "516ec07ef222",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:28",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "0a4b378b70ab",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:29",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "ad258338eaf9",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:30",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "c1928469e177",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:31",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "a8de733b0ab9",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:32",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "e2842aa6c56d",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:33",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "29b9f5a6e9c1",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:34",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "4de728171e72",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:35",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "90ee30943aed",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:36",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "edf47aa3e3ed",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:37",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "1a734b783972",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:38",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "35f34a5c0d6b",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:39",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "3679a5df71cc",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:40",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "d85185bc8cf2",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:41",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "c43a3749b3ae",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:42",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "30743945538c",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:43",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "02e3ca2d0f6b",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:44",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "57b3c175452e",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:45",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "fa03b5b4ae95",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:46",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "fb49a3b0a832",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:47",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "5ce69b2b9938",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:48",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "d6fae2e860f1",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:49",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "xarray",
+    "id": "63b0742c4fc8",
+    "rows": 2,
+    "used": "b1/xarray/rows.w0.jsonl:50",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-03T06:06:09Z: the 2026-12-01 run: every p\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "c68e71d204b3",
+    "rows": 2,
+    "used": "b1/dask/rows.w1.jsonl:17",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-10T21:33:47Z: run again under the plain-r\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "bd14af0a9757",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:15",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-10T21:33:47Z: run again under the plain-r\u2026"
+   },
+   {
+    "project": "dask",
+    "id": "46751674abfc",
+    "rows": 2,
+    "used": "b1/dask/rows.w2.jsonl:16",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-10T21:33:47Z: run again under the plain-r\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "10f4d1e2d706",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:1",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "69e49c9c07e4",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:2",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "a4ceb755ab60",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:3",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "cab7d900f624",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:4",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "6721d16d5ff2",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:5",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "ca87553c6aa3",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:6",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "8301becbe64b",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:7",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "cf951a246eab",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:8",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "93b3ac6aba15",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:9",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "c106d6c487b1",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:10",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "092caa5d1b80",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:11",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "ac3deaea1e2f",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:12",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "2f1c80e3cde1",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:13",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "a38c6af9ca88",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:14",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "91c835abb27b",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:15",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-16T06:07:39Z: NameRTS and EkstaP re-run (\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "8b3f58444cfc",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:24",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-10: a suite run hit the 1800 s limit; the\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "3c5e31f76855",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:25",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-10: a suite run hit the 1800 s limit; the\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "baff8f671c24",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:26",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-10: a suite run hit the 1800 s limit; the\u2026"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "6dfabf42c6de",
+    "rows": 2,
+    "used": "b1/sqlalchemy/rows.w0.jsonl:29",
+    "why": "last row in the rows files wins (b1.rows); superseded rows: superseded 2026-12-10: a suite run hit the 1800 s limit; the\u2026"
+   }
+  ],
+  "report_mismatches": [
+   "sqlalchemy S ekstap: pairs report 37 recount 52",
+   "sqlalchemy S ekstap: vis report (0, 4) recount (0, 5)",
+   "sqlalchemy S ekstap: vis_tests report (0, 16) recount (0, 19)",
+   "sqlalchemy S namerts: pairs report 37 recount 51",
+   "sqlalchemy S namerts: vis report (1, 4) recount (1, 5)",
+   "sqlalchemy S namerts: vis_tests report (13, 16) recount (13, 19)",
+   "sqlalchemy F ekstap: pairs report 37 recount 52",
+   "sqlalchemy F namerts: pairs report 37 recount 51"
+  ],
+  "no_bucket": [],
+  "two_buckets": []
+ },
+ "B1_v251_view": {
+  "mismatches": [
+   "sqlalchemy S namerts: pairs report 52 recount 51 (equals the count that keeps did_not_run entries)",
+   "sqlalchemy S namerts: vis report (2, 16) recount (1, 13)",
+   "sqlalchemy S namerts: orig report (2, 16) recount (1, 13)",
+   "sqlalchemy F namerts: pairs report 52 recount 51 (equals the count that keeps did_not_run entries)",
+   "B1b R namerts: pairs report 263 recount 224 (equals the count that keeps did_not_run entries)",
+   "B1b R namerts: vis report (45, 1130) recount (17, 1073)",
+   "B1b R namerts: orig report (45, 1130) recount (17, 1073)"
+  ],
+  "n_keys_compared": 175,
+  "report_keys": 192,
+  "did_not_run_entries_counted_by_the_report": {
+   "sqlalchemy S namerts": {
+    "n": 1,
+    "with_miss": 0,
+    "tests": 0
+   },
+   "sqlalchemy F namerts": {
+    "n": 1,
+    "with_miss": 0,
+    "tests": 0
+   },
+   "B1b R namerts": {
+    "n": 39,
+    "with_miss": 28,
+    "tests": 57
+   }
+  }
+ },
+ "B1-H": {
+  "benchmark": "B1-H",
+  "projects": {
+   "boto3": {
+    "planned": 50,
+    "planned_from": "results/heldout/selection.json (frozen 2026-12-02)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   },
+   "fsspec": {
+    "planned": 50,
+    "planned_from": "results/heldout/selection.json (frozen 2026-12-02)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   },
+   "networkx": {
+    "planned": 50,
+    "planned_from": "results/heldout/selection.json (frozen 2026-12-02)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   },
+   "packaging": {
+    "planned": 50,
+    "planned_from": "results/heldout/selection.json (frozen 2026-12-02)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   },
+   "s3transfer": {
+    "planned": 50,
+    "planned_from": "results/heldout/selection.json (frozen 2026-12-02)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 50
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   },
+   "urllib3": {
+    "planned": 50,
+    "planned_from": "results/heldout/selection.json (frozen 2026-12-02)",
+    "with_row": 50,
+    "in_rows_files": 50,
+    "case_buckets": {
+     "counted (status ok)": 50
+    },
+    "rows_not_planned": 0,
+    "tools": {
+     "S": {
+      "ekstap": {
+       "counted": 49,
+       "excluded: tool error": 1
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     },
+     "F": {
+      "ekstap": {
+       "counted": 49,
+       "excluded: tool error": 1
+      },
+      "namerts": {
+       "counted": 50
+      },
+      "proviso": {
+       "counted": 50
+      },
+      "run_all": {
+       "counted": 50
+      },
+      "tdad": {
+       "counted": 50
+      },
+      "testmon": {
+       "counted": 50
+      },
+      "traditional": {
+       "counted": 50
+      }
+     }
+    }
+   }
+  },
+  "duplicates": [],
+  "report_mismatches": [],
+  "no_bucket": [],
+  "two_buckets": []
+ },
+ "B1b": {
+  "planned": 377,
+  "planned_from": "results/b1b/sample_list.txt, sympy cut to its first 25 (b1b.SUBSET)",
+  "with_row": 362,
+  "case_buckets": {
+   "counted": 169,
+   "excluded: inclusion rule (80% of tests fail at base (> 10%); universe takes \u2026)": 2,
+   "excluded: skip: no outcomes": 76,
+   "excluded: inclusion rule (36% of tests fail at base (> 10%))": 7,
+   "excluded: inclusion rule (77% of tests fail at base (> 10%); universe takes \u2026)": 2,
+   "excluded: inclusion rule (12% of tests fail at base (> 10%))": 16,
+   "excluded: inclusion rule (13% of tests fail at base (> 10%))": 12,
+   "excluded: inclusion rule (11% of tests fail at base (> 10%))": 37,
+   "excluded: inclusion rule (79% of tests fail at base (> 10%); universe takes \u2026)": 2,
+   "excluded: inclusion rule (14% of tests fail at base (> 10%))": 12,
+   "excluded: inclusion rule (30% of tests fail at base (> 10%))": 1,
+   "excluded: inclusion rule (76% of tests fail at base (> 10%); universe takes \u2026)": 2,
+   "excluded: inclusion rule (31% of tests fail at base (> 10%))": 9,
+   "excluded: inclusion rule (70% of tests fail at base (> 10%); universe takes \u2026)": 2,
+   "excluded: inclusion rule (44% of tests fail at base (> 10%))": 2,
+   "excluded: inclusion rule (35% of tests fail at base (> 10%))": 1,
+   "excluded: skip: does not build/install here": 5,
+   "excluded: inclusion rule (15% of tests fail at base (> 10%))": 3,
+   "excluded: status ok but R has no tools (R.timeout=True) \u2014 no named reason in the report": 1,
+   "excluded: inclusion rule (18% of tests fail at base (> 10%))": 1,
+   "excluded: not run yet (no row)": 15
+  },
+  "tools_on_counted": {
+   "proviso": {
+    "counted": 169
+   },
+   "traditional": {
+    "counted": 169
+   },
+   "testmon": {
+    "counted": 168,
+    "excluded: tool error": 1
+   },
+   "namerts": {
+    "counted": 128,
+    "excluded: tool did not run": 34,
+    "excluded: tool error": 7
+   },
+   "ekstap": {
+    "counted": 168,
+    "excluded: tool error": 1
+   },
+   "tdad": {
+    "counted": 159,
+    "excluded: tool error": 10
+   },
+   "run_all": {
+    "counted": 169
+   },
+   "proviso-v2.3.2": {
+    "counted": 16,
+    "excluded: no entry for the tool": 153
+   }
+  },
+  "rows_not_planned": 6,
+  "rows_not_planned_ids": [
+   "sympy__sympy-22383",
+   "sympy__sympy-22402",
+   "sympy__sympy-22456",
+   "sympy__sympy-22740",
+   "sympy__sympy-22840",
+   "sympy__sympy-22914"
+  ],
+  "duplicates": [
+   {
+    "id": "pydata__xarray-6598",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:68",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4421",
+    "rows": 4,
+    "used": "b1b/rows.w0.jsonl:45",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9797",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:70",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-4493",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:5",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4703",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:26",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pydata__xarray-4683",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:6",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-5839",
+    "rows": 4,
+    "used": "b1b/rows.w1.jsonl:28",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old pylint 2.13 commits imp\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9591",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:92",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pallets__flask-4045",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:3",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pydata__xarray-5187",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:7",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-5175",
+    "rows": 5,
+    "used": "b1b/rows.w0.jsonl:41",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-11-30: ekstap re-run record correc\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "mwaskom__seaborn-2813",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:34",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: B1b's test target `tests` d\u2026"
+   },
+   {
+    "id": "pydata__xarray-3151",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:27",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old build script (SafeConfi\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-8898",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:92",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pytest-dev__pytest-11160",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:123",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T02:23:01Z: scenario R ran wi\u2026; superseded 2026-12-05T17:11:37Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pydata__xarray-3095",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:28",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old build script (SafeConfi\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4339",
+    "rows": 5,
+    "used": "b1b/rows.w0.jsonl:46",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-11-30: ekstap re-run record correc\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8284",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:54",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-7105",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:19",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4175",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:76",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pydata__xarray-3364",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:29",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old build script (SafeConfi\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-6528",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:81",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pydata__xarray-6394",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:69",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-5446",
+    "rows": 5,
+    "used": "b1b/rows.w1.jsonl:29",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old pylint 2.13 commits imp\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8599",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:74",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "mwaskom__seaborn-2576",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:35",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: B1b's test target `tests` d\u2026"
+   },
+   {
+    "id": "pydata__xarray-4248",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:8",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4330",
+    "rows": 4,
+    "used": "b1b/rows.w0.jsonl:47",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8633",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:75",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-4423",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:9",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-5730",
+    "rows": 5,
+    "used": "b1b/rows.w1.jsonl:30",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old pylint 2.13 commits imp\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8620",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:76",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-11-30: ekstap re-run record correc\u2026"
+   },
+   {
+    "id": "pydata__xarray-4075",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:10",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4970",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:77",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pydata__xarray-6857",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:20",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4858",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:78",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pydata__xarray-7003",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:21",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4492",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:48",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "mwaskom__seaborn-2389",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:36",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: B1b's test target `tests` d\u2026"
+   },
+   {
+    "id": "pydata__xarray-7052",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:22",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-6358",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:82",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pydata__xarray-4879",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:11",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-6196",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:83",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pydata__xarray-6992",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:23",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-5136",
+    "rows": 5,
+    "used": "b1b/rows.w0.jsonl:42",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-11-30: ekstap re-run record correc\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pydata__xarray-3239",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:30",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old build script (SafeConfi\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4516",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:49",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pydata__xarray-7347",
+    "rows": 2,
+    "used": "b1b/rows.w1.jsonl:13",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-5595",
+    "rows": 4,
+    "used": "b1b/rows.w1.jsonl:31",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old pylint 2.13 commits imp\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pydata__xarray-3305",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:31",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old build script (SafeConfi\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4661",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:79",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "mwaskom__seaborn-2457",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:37",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: B1b's test target `tests` d\u2026"
+   },
+   {
+    "id": "pydata__xarray-7147",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:14",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-5201",
+    "rows": 5,
+    "used": "b1b/rows.w0.jsonl:43",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-11-30: ekstap re-run record correc\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9602",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:93",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-5731",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:10",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-5951",
+    "rows": 5,
+    "used": "b1b/rows.w1.jsonl:32",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old pylint 2.13 commits imp\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pydata__xarray-5580",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:15",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4551",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:27",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8621",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:77",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-11-30: ekstap re-run record correc\u2026"
+   },
+   {
+    "id": "pydata__xarray-3156",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:32",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old build script (SafeConfi\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-6517",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:84",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pydata__xarray-6798",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:24",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-6059",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:85",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8707",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:78",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-6599",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:70",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-6357",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:86",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pydata__xarray-4094",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:12",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8713",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:56",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-6971",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:25",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4669",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:36",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pydata__xarray-3649",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:33",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old build script (SafeConfi\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-5231",
+    "rows": 4,
+    "used": "b1b/rows.w0.jsonl:44",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8719",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:79",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-3631",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:34",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old build script (SafeConfi\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-6412",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:87",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pytest-dev__pytest-11148",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:125",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T02:23:01Z: scenario R ran wi\u2026; superseded 2026-12-05T17:11:37Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8729",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:80",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-5180",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:35",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: network failure at install;\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-6556",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:88",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pytest-dev__pytest-11178",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:121",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T02:23:01Z: scenario R ran wi\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-7961",
+    "rows": 2,
+    "used": "b1b/rows.w1.jsonl:57",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-3993",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:13",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-8929",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:94",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-11-30: ekstap re-run record correc\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pytest-dev__pytest-11125",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:120",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T02:23:01Z: scenario R ran wi\u2026"
+   },
+   {
+    "id": "pydata__xarray-3637",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:36",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old build script (SafeConfi\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-5613",
+    "rows": 5,
+    "used": "b1b/rows.w1.jsonl:33",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old pylint 2.13 commits imp\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pydata__xarray-4767",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:14",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4398",
+    "rows": 4,
+    "used": "b1b/rows.w0.jsonl:50",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pytest-dev__pytest-11143",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:124",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T02:23:01Z: scenario R ran wi\u2026; superseded 2026-12-05T17:11:37Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pydata__xarray-2905",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:15",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-4684",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:16",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-5233",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:17",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-5859",
+    "rows": 5,
+    "used": "b1b/rows.w1.jsonl:34",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old pylint 2.13 commits imp\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9798",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:71",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-4182",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:18",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-6506",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:89",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "pytest-dev__pytest-8428",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:122",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T02:23:01Z: scenario R ran wi\u2026; superseded 2026-12-05T17:11:37Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pydata__xarray-7101",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:26",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-4687",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:19",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4604",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:37",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pydata__xarray-7203",
+    "rows": 2,
+    "used": "b1b/rows.w1.jsonl:15",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-6386",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:90",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-11-30: ekstap re-run record correc\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9654",
+    "rows": 2,
+    "used": "b1b/rows.w1.jsonl:72",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4812",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:80",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T01:52:27Z: re-scored with te\u2026; superseded 2026-12-05T16:17:42Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pydata__xarray-4629",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:20",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-5743",
+    "rows": 4,
+    "used": "b1b/rows.w1.jsonl:35",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old pylint 2.13 commits imp\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9547",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:94",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-3976",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:21",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-6526",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:91",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-12-03T01:52:27Z: re-scored with te\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9799",
+    "rows": 2,
+    "used": "b1b/rows.w1.jsonl:73",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-6882",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:27",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-5365",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:16",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-6744",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:28",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pytest-dev__pytest-11217",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:126",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-12-03T02:23:01Z: scenario R ran wi\u2026; superseded 2026-12-05T17:11:37Z: testmon re-scored\u2026"
+   },
+   {
+    "id": "pydata__xarray-7400",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:17",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-3520",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:37",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old build script (SafeConfi\u2026"
+   },
+   {
+    "id": "pydata__xarray-6889",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:29",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8595",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:81",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-11-30: ekstap re-run record correc\u2026"
+   },
+   {
+    "id": "pydata__xarray-6823",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:30",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-2922",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:22",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-3302",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:38",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old build script (SafeConfi\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-3812",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:23",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-7233",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:18",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-3905",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:24",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-5131",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:25",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8509",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:63",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-3527",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:39",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old build script (SafeConfi\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9829",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:74",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-3406",
+    "rows": 4,
+    "used": "b1b/rows.w2.jsonl:40",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-28: old build script (SafeConfi\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8674",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:82",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-7112",
+    "rows": 2,
+    "used": "b1b/rows.w1.jsonl:20",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-4695",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:26",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8679",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:83",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-3979",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:41",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-5455",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:17",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8801",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:84",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-11-30: ekstap re-run record correc\u2026"
+   },
+   {
+    "id": "pydata__xarray-7150",
+    "rows": 2,
+    "used": "b1b/rows.w1.jsonl:21",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9665",
+    "rows": 2,
+    "used": "b1b/rows.w1.jsonl:75",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-4758",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:42",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8721",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:85",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-11-30: ekstap re-run record correc\u2026"
+   },
+   {
+    "id": "pydata__xarray-4802",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:43",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-7019",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:31",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-3733",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:44",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-6938",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:32",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-4510",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:45",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9658",
+    "rows": 2,
+    "used": "b1b/rows.w1.jsonl:76",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-4939",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:46",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-5362",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:18",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-6999",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:33",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-7229",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:22",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-4098",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:47",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-7120",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:23",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-4827",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:48",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9698",
+    "rows": 2,
+    "used": "b1b/rows.w1.jsonl:77",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-6400",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:71",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8684",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:86",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-7393",
+    "rows": 2,
+    "used": "b1b/rows.w1.jsonl:24",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-4419",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:49",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8697",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:87",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-11-30: ekstap re-run record correc\u2026"
+   },
+   {
+    "id": "pydata__xarray-3159",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:50",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-4819",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:51",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-4911",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:52",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8658",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:88",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-6721",
+    "rows": 3,
+    "used": "b1b/rows.w0.jsonl:38",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026; superseded 2026-11-30: ekstap re-run record correc\u2026"
+   },
+   {
+    "id": "pydata__xarray-6804",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:39",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-7391",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:25",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-3677",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:53",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-4940",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:54",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-5682",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:11",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9459",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:78",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-4356",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:55",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-4759",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:56",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-6386",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:72",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8638",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:65",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-4184",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:57",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9711",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:79",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-5126",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:58",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-3114",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:59",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9673",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:80",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-4442",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:60",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-6461",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:73",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9828",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:81",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-3338",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:61",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-6601",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:74",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-3635",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:62",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "pydata__xarray-4750",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:63",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-4994",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:64",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8627",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:89",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-5662",
+    "rows": 3,
+    "used": "b1b/rows.w1.jsonl:12",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8593",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:90",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-6548",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:75",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-4339",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:65",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-5033",
+    "rows": 3,
+    "used": "b1b/rows.w2.jsonl:66",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026; superseded 2026-11-30: namerts and ekstap re-run r\u2026"
+   },
+   {
+    "id": "pydata__xarray-7089",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:40",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "pydata__xarray-4966",
+    "rows": 2,
+    "used": "b1b/rows.w2.jsonl:67",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: namerts and ekstap re-run w\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-8731",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:91",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-28: ekstap re-run with the test\u2026"
+   },
+   {
+    "id": "sympy__sympy-22706",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:127",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-30 by limit: the base suite tim\u2026"
+   },
+   {
+    "id": "sympy__sympy-22098",
+    "rows": 2,
+    "used": "b1b/rows.w0.jsonl:128",
+    "why": "last row in the rows files wins (b1b.rows); superseded: superseded 2026-11-30 by limit: the base suite tim\u2026"
+   }
+  ],
+  "report_mismatches": [
+   "sympy__sympy: no section in report.md (recount: 10 counted, 0 excluded by inclusion, 0 skipped, 0 errors)"
+  ],
+  "bucket_total": 377
+ },
+ "B3": {
+  "planned": 449,
+  "planned_from": "results/swe/sample.json (181 instances)",
+  "with_row": 449,
+  "case_buckets": {
+   "excluded: not reproduced (the suite timed out after the patch)": 10,
+   "excluded: not reproduced (the patch breaks no test here)": 43,
+   "counted": 322,
+   "excluded: inclusion rule (11% of tests fail at base (> 10%))": 12,
+   "excluded: inclusion rule (36% of tests fail at base (> 10%))": 7,
+   "excluded: inclusion rule (76% of tests fail at base (> 10%); universe takes \u2026)": 3,
+   "excluded: inclusion rule (10% of tests fail at base (> 10%))": 4,
+   "excluded: error": 1,
+   "excluded: not reproduced (the patch has no change of its own once SWE-bench'\u2026)": 11,
+   "excluded: inclusion rule (70% of tests fail at base (> 10%); universe takes \u2026)": 3,
+   "excluded: inclusion rule (14% of tests fail at base (> 10%))": 3,
+   "excluded: inclusion rule (79% of tests fail at base (> 10%); universe takes \u2026)": 1,
+   "excluded: not reproduced (the patch does not apply here: agent patch does no\u2026)": 3,
+   "excluded: inclusion rule (30% of tests fail at base (> 10%))": 1,
+   "excluded: inclusion rule (77% of tests fail at base (> 10%); universe takes \u2026)": 1,
+   "excluded: not_runnable": 5,
+   "excluded: inclusion rule (12% of tests fail at base (> 10%))": 9,
+   "excluded: inclusion rule (35% of tests fail at base (> 10%))": 5,
+   "excluded: inclusion rule (37% of tests fail at base (> 10%))": 3,
+   "excluded: not reproduced (the patch breaks no test here (1 failing test(s) a\u2026)": 1,
+   "excluded: not reproduced (the patch breaks no test here (1 failing test(s) w\u2026)": 1
+  },
+  "bucket_total": 449,
+  "tools_on_counted": {
+   "proviso": {
+    "counted": 322
+   },
+   "traditional": {
+    "counted": 322
+   },
+   "testmon": {
+    "counted": 322
+   },
+   "namerts": {
+    "counted": 314,
+    "excluded: no result for the tool (RuntimeError('NameRTS\\'s own test run re\u2026)": 8
+   },
+   "ekstap": {
+    "counted": 322
+   },
+   "tdad": {
+    "counted": 199,
+    "excluded: no result for the tool (did not complete: TDAD's test linking ra\u2026)": 123
+   },
+   "run_all": {
+    "counted": 322
+   }
+  },
+  "every_tool_cases": 191,
+  "complete_every_tool": {
+   "proviso": {
+    "vis": 175,
+    "orig": 175,
+    "n": 191
+   },
+   "traditional": {
+    "vis": 179,
+    "orig": 179,
+    "n": 191
+   },
+   "testmon": {
+    "vis": 176,
+    "orig": 170,
+    "n": 191
+   },
+   "namerts": {
+    "vis": 156,
+    "orig": 156,
+    "n": 191
+   },
+   "ekstap": {
+    "vis": 190,
+    "orig": 190,
+    "n": 191
+   },
+   "tdad": {
+    "vis": 39,
+    "orig": 39,
+    "n": 191
+   },
+   "run_all": {
+    "vis": 191,
+    "orig": 191,
+    "n": 191
+   }
+  },
+  "complete_per_tool": {
+   "proviso": {
+    "vis": 298,
+    "orig": 298,
+    "n": 322
+   },
+   "traditional": {
+    "vis": 302,
+    "orig": 302,
+    "n": 322
+   },
+   "testmon": {
+    "vis": 264,
+    "orig": 257,
+    "n": 322
+   },
+   "namerts": {
+    "vis": 253,
+    "orig": 253,
+    "n": 314
+   },
+   "ekstap": {
+    "vis": 317,
+    "orig": 317,
+    "n": 322
+   },
+   "tdad": {
+    "vis": 42,
+    "orig": 42,
+    "n": 199
+   },
+   "run_all": {
+    "vis": 322,
+    "orig": 322,
+    "n": 322
+   }
+  },
+  "rows_not_planned": 0,
+  "duplicates": [
+   {
+    "id": "pallets__flask-4575::test/20250227_sweagent-claude-3-7-20250219",
+    "rows": 3,
+    "used": "b3/rows.w0.jsonl:37",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-06T13:19:01Z: reclassified by t\u2026; superseded 2026-12-06T14:58:12Z: reclassified by t\u2026"
+   },
+   {
+    "id": "pytest-dev__pytest-8428::test/20240820_honeycomb",
+    "rows": 3,
+    "used": "b3/rows.w0.jsonl:38",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-06T13:19:01Z: reclassified by t\u2026; superseded 2026-12-06T14:58:12Z: reclassified by t\u2026"
+   },
+   {
+    "id": "pallets__flask-5063::lite/20250515_codartai",
+    "rows": 3,
+    "used": "b3/rows.w0.jsonl:39",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-06T13:19:01Z: reclassified by t\u2026; superseded 2026-12-06T14:58:12Z: reclassified by t\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-4970::verified/20250726_mini-v1.0.0_gemini-2.5-flash",
+    "rows": 2,
+    "used": "b3/rows.w0.jsonl:40",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-06T14:58:12Z: reclassified by t\u2026"
+   },
+   {
+    "id": "pytest-dev__pytest-11143::lite/20250515_codartai",
+    "rows": 2,
+    "used": "b3/rows.w0.jsonl:41",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-06T14:58:12Z: reclassified by t\u2026"
+   },
+   {
+    "id": "pylint-dev__pylint-6059::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "rows": 2,
+    "used": "b3/rows.w0.jsonl:42",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-06T14:58:12Z: reclassified by t\u2026"
+   },
+   {
+    "id": "sympy__sympy-20801::verified/20250627_agentless_MCTS-Refine-7B",
+    "rows": 2,
+    "used": "b3/rows.w1.jsonl:85",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-24909::test/20240728_sweagent_gpt4o",
+    "rows": 2,
+    "used": "b3/rows.w2.jsonl:41",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-24213::verified/20241016_epam-ai-run-gpt-4o",
+    "rows": 2,
+    "used": "b3/rows.w0.jsonl:310",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-22456::verified/20241016_epam-ai-run-gpt-4o",
+    "rows": 2,
+    "used": "b3/rows.w2.jsonl:42",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-22456::verified/20240620_sweagent_claude3.5sonnet",
+    "rows": 2,
+    "used": "b3/rows.w2.jsonl:43",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-22714::verified/20250527_amazon.nova-premier-v1.0",
+    "rows": 2,
+    "used": "b3/rows.w2.jsonl:44",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+    "rows": 2,
+    "used": "b3/rows.w0.jsonl:308",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:07Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-24661::verified/20250110_blackboxai_agent_v1.1",
+    "rows": 2,
+    "used": "b3/rows.w0.jsonl:311",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-24661::verified/20241212_google_jules_gemini_2.0_flash_experimental",
+    "rows": 2,
+    "used": "b3/rows.w0.jsonl:312",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-24661::verified/20241106_navie-2-gpt4o-sonnet",
+    "rows": 2,
+    "used": "b3/rows.w0.jsonl:313",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-23534::verified/20240920_solver",
+    "rows": 2,
+    "used": "b3/rows.w1.jsonl:86",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-22402::test/20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+    "rows": 2,
+    "used": "b3/rows.w2.jsonl:45",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-21847::verified/20250807_mini-v1.7.0_gpt-oss-120b",
+    "rows": 2,
+    "used": "b3/rows.w1.jsonl:87",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-23413::test/20240820_honeycomb",
+    "rows": 2,
+    "used": "b3/rows.w2.jsonl:46",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-23413::verified/20240728_sweagent_gpt4o",
+    "rows": 2,
+    "used": "b3/rows.w2.jsonl:47",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-21379::lite/20240806_SuperCoder2.0",
+    "rows": 2,
+    "used": "b3/rows.w1.jsonl:88",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sympy__sympy-22098::test/20240820_honeycomb",
+    "rows": 2,
+    "used": "b3/rows.w2.jsonl:48",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:06Z: run again after t\u2026"
+   },
+   {
+    "id": "sphinx-doc__sphinx-10757::test/20240620_sweagent_claude3.5sonnet",
+    "rows": 2,
+    "used": "b3/rows.w0.jsonl:309",
+    "why": "last b3_format 2 row wins (b3.rows); superseded: superseded 2026-12-14T16:43:07Z: run again after t\u2026"
+   }
+  ],
+  "report_mismatches": []
+ },
+ "done_jobs_zero_rows": [
+  "b1b.log: == committed B1b sympy__sympy (0 v2.5.1 rows: 0 ok, 0 skip, 0 error); push status: ## eval-pc...origin/eval-pc"
+ ]
+}

@@ -1,0 +1,1231 @@
+{
+ "written": "2026-12-23T19:06:52Z",
+ "item3": {
+  "b3_cases": 322,
+  "namerts_ran": 314,
+  "namerts_did_not_run": 8,
+  "final_complete": 255,
+  "final_incomplete": 59,
+  "causes_incomplete_recomputed": 48,
+  "causes_incomplete_stored_json": 48,
+  "recomputed_equals_stored": true,
+  "in_both": 48,
+  "differences": [
+   {
+    "case": "pydata__xarray-6721::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+    "in": "NAMERTS_FINAL only",
+    "project": "pydata__xarray",
+    "mode": "isolated",
+    "failing": 11643,
+    "selected": 0,
+    "missed_visible": 11643,
+    "missed_original": 11643,
+    "collect_failure": "session",
+    "why": "session-level collection failure: NameRTS's entry has missed_visible = every failing test (b3.py session_visible: an empty selection does not show the session's error); stats_causes.missed takes visible.b3_missed_visible, which returns None for a session-level case, and turns None into no missed test, so CAUSES counts the case complete"
+   },
+   {
+    "case": "pydata__xarray-6938::verified/20240820_epam-ai-run-gpt-4o",
+    "in": "NAMERTS_FINAL only",
+    "project": "pydata__xarray",
+    "mode": "isolated",
+    "failing": 11693,
+    "selected": 0,
+    "missed_visible": 11693,
+    "missed_original": 11693,
+    "collect_failure": "session",
+    "why": "session-level collection failure: NameRTS's entry has missed_visible = every failing test (b3.py session_visible: an empty selection does not show the session's error); stats_causes.missed takes visible.b3_missed_visible, which returns None for a session-level case, and turns None into no missed test, so CAUSES counts the case complete"
+   },
+   {
+    "case": "pydata__xarray-7229::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+    "in": "NAMERTS_FINAL only",
+    "project": "pydata__xarray",
+    "mode": "isolated",
+    "failing": 11825,
+    "selected": 0,
+    "missed_visible": 11825,
+    "missed_original": 11825,
+    "collect_failure": "session",
+    "why": "session-level collection failure: NameRTS's entry has missed_visible = every failing test (b3.py session_visible: an empty selection does not show the session's error); stats_causes.missed takes visible.b3_missed_visible, which returns None for a session-level case, and turns None into no missed test, so CAUSES counts the case complete"
+   },
+   {
+    "case": "pydata__xarray-7393::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+    "in": "NAMERTS_FINAL only",
+    "project": "pydata__xarray",
+    "mode": "isolated",
+    "failing": 11950,
+    "selected": 0,
+    "missed_visible": 11950,
+    "missed_original": 11950,
+    "collect_failure": "session",
+    "why": "session-level collection failure: NameRTS's entry has missed_visible = every failing test (b3.py session_visible: an empty selection does not show the session's error); stats_causes.missed takes visible.b3_missed_visible, which returns None for a session-level case, and turns None into no missed test, so CAUSES counts the case complete"
+   },
+   {
+    "case": "pylint-dev__pylint-4970::verified/20250726_mini-v1.0.0_gemini-2.5-flash",
+    "in": "NAMERTS_FINAL only",
+    "project": "pylint-dev__pylint",
+    "mode": "single-process",
+    "failing": 1205,
+    "selected": 0,
+    "missed_visible": 1205,
+    "missed_original": 1205,
+    "collect_failure": "session",
+    "why": "session-level collection failure: NameRTS's entry has missed_visible = every failing test (b3.py session_visible: an empty selection does not show the session's error); stats_causes.missed takes visible.b3_missed_visible, which returns None for a session-level case, and turns None into no missed test, so CAUSES counts the case complete"
+   },
+   {
+    "case": "sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+    "in": "NAMERTS_FINAL only",
+    "project": "sphinx-doc__sphinx",
+    "mode": "isolated",
+    "failing": 1650,
+    "selected": 0,
+    "missed_visible": 1650,
+    "missed_original": 1650,
+    "collect_failure": "session",
+    "why": "session-level collection failure: NameRTS's entry has missed_visible = every failing test (b3.py session_visible: an empty selection does not show the session's error); stats_causes.missed takes visible.b3_missed_visible, which returns None for a session-level case, and turns None into no missed test, so CAUSES counts the case complete"
+   },
+   {
+    "case": "sympy__sympy-21614::lite/20241117_reproducedRG_gpt4o",
+    "in": "NAMERTS_FINAL only",
+    "project": "sympy__sympy",
+    "mode": "single-process",
+    "failing": 9915,
+    "selected": 0,
+    "missed_visible": 9915,
+    "missed_original": 9915,
+    "collect_failure": "session",
+    "why": "session-level collection failure: NameRTS's entry has missed_visible = every failing test (b3.py session_visible: an empty selection does not show the session's error); stats_causes.missed takes visible.b3_missed_visible, which returns None for a session-level case, and turns None into no missed test, so CAUSES counts the case complete"
+   },
+   {
+    "case": "sympy__sympy-21930::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct",
+    "in": "NAMERTS_FINAL only",
+    "project": "sympy__sympy",
+    "mode": "single-process",
+    "failing": 10088,
+    "selected": 0,
+    "missed_visible": 10088,
+    "missed_original": 10088,
+    "collect_failure": "session",
+    "why": "session-level collection failure: NameRTS's entry has missed_visible = every failing test (b3.py session_visible: an empty selection does not show the session's error); stats_causes.missed takes visible.b3_missed_visible, which returns None for a session-level case, and turns None into no missed test, so CAUSES counts the case complete"
+   },
+   {
+    "case": "sympy__sympy-22914::verified/20241001_nfactorial",
+    "in": "NAMERTS_FINAL only",
+    "project": "sympy__sympy",
+    "mode": "single-process",
+    "failing": 10353,
+    "selected": 0,
+    "missed_visible": 10353,
+    "missed_original": 10353,
+    "collect_failure": "session",
+    "why": "session-level collection failure: NameRTS's entry has missed_visible = every failing test (b3.py session_visible: an empty selection does not show the session's error); stats_causes.missed takes visible.b3_missed_visible, which returns None for a session-level case, and turns None into no missed test, so CAUSES counts the case complete"
+   },
+   {
+    "case": "sympy__sympy-23117::lite/20250207_aegis_o3mini",
+    "in": "NAMERTS_FINAL only",
+    "project": "sympy__sympy",
+    "mode": "single-process",
+    "failing": 10395,
+    "selected": 0,
+    "missed_visible": 10395,
+    "missed_original": 10395,
+    "collect_failure": "session",
+    "why": "session-level collection failure: NameRTS's entry has missed_visible = every failing test (b3.py session_visible: an empty selection does not show the session's error); stats_causes.missed takes visible.b3_missed_visible, which returns None for a session-level case, and turns None into no missed test, so CAUSES counts the case complete"
+   },
+   {
+    "case": "sympy__sympy-24539::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+    "in": "NAMERTS_FINAL only",
+    "project": "sympy__sympy",
+    "mode": "single-process",
+    "failing": 10654,
+    "selected": 0,
+    "missed_visible": 10654,
+    "missed_original": 10654,
+    "collect_failure": "session",
+    "why": "session-level collection failure: NameRTS's entry has missed_visible = every failing test (b3.py session_visible: an empty selection does not show the session's error); stats_causes.missed takes visible.b3_missed_visible, which returns None for a session-level case, and turns None into no missed test, so CAUSES counts the case complete"
+   }
+  ],
+  "differences_by_reason": {
+   "session-level collection failure: NameRT": 11
+  },
+  "all_tools_left_out_by_causes": {
+   "namerts": 11
+  },
+  "all_tools_left_out_cases": {
+   "namerts": [
+    {
+     "case": "pylint-dev__pylint-4970::verified/20250726_mini-v1.0.0_gemini-2.5-flash",
+     "collect_failure": "session",
+     "entry_mv": 1205,
+     "shows_error": false
+    },
+    {
+     "case": "pydata__xarray-6938::verified/20240820_epam-ai-run-gpt-4o",
+     "collect_failure": "session",
+     "entry_mv": 11693,
+     "shows_error": false
+    },
+    {
+     "case": "pydata__xarray-7393::verified/20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+     "collect_failure": "session",
+     "entry_mv": 11950,
+     "shows_error": false
+    },
+    {
+     "case": "pydata__xarray-6721::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+     "collect_failure": "session",
+     "entry_mv": 11643,
+     "shows_error": false
+    },
+    {
+     "case": "sympy__sympy-23117::lite/20250207_aegis_o3mini",
+     "collect_failure": "session",
+     "entry_mv": 10395,
+     "shows_error": false
+    },
+    {
+     "case": "sphinx-doc__sphinx-9602::verified/20250726_mini-v1.0.0_gemini-2.5-pro",
+     "collect_failure": "session",
+     "entry_mv": 1650,
+     "shows_error": false
+    },
+    {
+     "case": "pydata__xarray-7229::verified/20250726_mini-v1.0.0_gemini-2.0-flash",
+     "collect_failure": "session",
+     "entry_mv": 11825,
+     "shows_error": false
+    },
+    {
+     "case": "sympy__sympy-24539::verified/20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+     "collect_failure": "session",
+     "entry_mv": 10654,
+     "shows_error": false
+    },
+    {
+     "case": "sympy__sympy-22914::verified/20241001_nfactorial",
+     "collect_failure": "session",
+     "entry_mv": 10353,
+     "shows_error": false
+    },
+    {
+     "case": "sympy__sympy-21930::verified/20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct",
+     "collect_failure": "session",
+     "entry_mv": 10088,
+     "shows_error": false
+    },
+    {
+     "case": "sympy__sympy-21614::lite/20241117_reproducedRG_gpt4o",
+     "collect_failure": "session",
+     "entry_mv": 9915,
+     "shows_error": false
+    }
+   ]
+  }
+ },
+ "item4": {
+  "sql": {
+   "test": "SELECT id, test_name, duration, failed FROM test_execution WHERE test_name = ?",
+   "files": "SELECT f.filename, f.method_checksums FROM test_execution te JOIN test_execution_file_fp tf ON tf.test_execution_id = te.id JOIN file_fp f ON f.id = tf.fingerprint_id WHERE te.test_name = ? ORDER BY f.filename",
+   "has_file": "SELECT count(*) FROM test_execution te JOIN test_execution_file_fp tf ON tf.test_execution_id = te.id JOIN file_fp f ON f.id = tf.fingerprint_id WHERE te.test_name = ? AND f.filename = ?",
+   "file_anywhere": "SELECT count(*) FROM file_fp WHERE filename = ?",
+   "tests_with_file": "SELECT count(DISTINCT te.id) FROM test_execution te JOIN test_execution_file_fp tf ON tf.test_execution_id = te.id JOIN file_fp f ON f.id = tf.fingerprint_id WHERE f.filename = ?"
+  },
+  "cases": [
+   {
+    "project": "pygments",
+    "id": "7a45519e886fb5bda97830535720c7a56d9bf150",
+    "sc": "S",
+    "parent": "5b7a089b1578a29af494cc8625518e601ba53151",
+    "test": "tests/snippets/kusto/test_kusto.txt::",
+    "db": "/home/thnam/proviso-work/v2/pygments/b1/7a45519e886f/testmondata",
+    "db_stored": true,
+    "row_testmon": {
+     "selected": 32,
+     "files": 32,
+     "missed_visible": [
+      "tests/snippets/kusto/test_kusto.txt::"
+     ],
+     "time_share": 0.0268
+    },
+    "changed_package_py": [
+     "pygments/lexers/kusto.py"
+    ],
+    "db_tests": 5293,
+    "test_rows": [
+     [
+      4760,
+      "tests/snippets/kusto/test_kusto.txt::",
+      0.0010227290003967937,
+      0
+     ]
+    ],
+    "test_files": [
+     [
+      "pygments/filter.py",
+      2
+     ],
+     [
+      "pygments/lexer.py",
+      7
+     ],
+     [
+      "pygments/lexers/__init__.py",
+      2
+     ],
+     [
+      "pygments/token.py",
+      2
+     ],
+     [
+      "pygments/util.py",
+      4
+     ],
+     [
+      "tests/conftest.py",
+      7
+     ],
+     [
+      "tests/snippets/kusto/test_kusto.txt",
+      1
+     ]
+    ],
+    "changed": {
+     "pygments/lexers/kusto.py": {
+      "blocks_in_test_record": 0,
+      "file_fp_rows": 0,
+      "tests_with_a_block": 0
+     }
+    }
+   },
+   {
+    "project": "pygments",
+    "id": "9c436b34ccafdf9376527f66c6e587ffe0d1b84c",
+    "sc": "S",
+    "parent": "6c2cf2819a23289acece1f5b7451af1242a07db7",
+    "test": "tests/examplefiles/go/generics.go::",
+    "db": "/home/thnam/proviso-work/v2/pygments/b1/9c436b34ccaf/testmondata",
+    "db_stored": true,
+    "row_testmon": {
+     "selected": 32,
+     "files": 32,
+     "missed_visible": [
+      "tests/examplefiles/go/generics.go::"
+     ],
+     "time_share": 0.0315
+    },
+    "changed_package_py": [
+     "pygments/lexers/go.py"
+    ],
+    "db_tests": 5279,
+    "test_rows": [
+     [
+      3925,
+      "tests/examplefiles/go/generics.go::",
+      0.048052129001007415,
+      0
+     ]
+    ],
+    "test_files": [
+     [
+      "pygments/filter.py",
+      2
+     ],
+     [
+      "pygments/lexer.py",
+      14
+     ],
+     [
+      "pygments/lexers/__init__.py",
+      2
+     ],
+     [
+      "pygments/regexopt.py",
+      4
+     ],
+     [
+      "pygments/token.py",
+      2
+     ],
+     [
+      "pygments/util.py",
+      4
+     ],
+     [
+      "tests/conftest.py",
+      7
+     ],
+     [
+      "tests/examplefiles/go/generics.go",
+      1
+     ]
+    ],
+    "changed": {
+     "pygments/lexers/go.py": {
+      "blocks_in_test_record": 0,
+      "file_fp_rows": 0,
+      "tests_with_a_block": 0
+     }
+    }
+   },
+   {
+    "project": "pygments",
+    "id": "7c1961504980a2a60a79e7aa84265ce4a2ca5f49",
+    "sc": "S",
+    "parent": "ce720cb816140beeb1414435cf197756aa1de1f1",
+    "test": "tests/examplefiles/fstar/example.fst::",
+    "db": "/home/thnam/proviso-work/v2/pygments/b1/7c1961504980/testmondata",
+    "db_stored": true,
+    "row_testmon": {
+     "selected": 58,
+     "files": 38,
+     "missed_visible": [
+      "tests/examplefiles/fstar/example.fst::"
+     ],
+     "time_share": 0.0565
+    },
+    "changed_package_py": [
+     "pygments/lexers/actionscript.py",
+     "pygments/lexers/business.py",
+     "pygments/lexers/hdl.py",
+     "pygments/lexers/ml.py"
+    ],
+    "db_tests": 5276,
+    "test_rows": [
+     [
+      3946,
+      "tests/examplefiles/fstar/example.fst::",
+      0.1408690320004098,
+      0
+     ]
+    ],
+    "test_files": [
+     [
+      "pygments/filter.py",
+      2
+     ],
+     [
+      "pygments/lexer.py",
+      14
+     ],
+     [
+      "pygments/lexers/__init__.py",
+      2
+     ],
+     [
+      "pygments/token.py",
+      2
+     ],
+     [
+      "pygments/util.py",
+      4
+     ],
+     [
+      "tests/conftest.py",
+      7
+     ],
+     [
+      "tests/examplefiles/fstar/example.fst",
+      1
+     ]
+    ],
+    "changed": {
+     "pygments/lexers/actionscript.py": {
+      "blocks_in_test_record": 0,
+      "file_fp_rows": 3,
+      "tests_with_a_block": 19
+     },
+     "pygments/lexers/business.py": {
+      "blocks_in_test_record": 0,
+      "file_fp_rows": 1,
+      "tests_with_a_block": 16
+     },
+     "pygments/lexers/hdl.py": {
+      "blocks_in_test_record": 0,
+      "file_fp_rows": 1,
+      "tests_with_a_block": 14
+     },
+     "pygments/lexers/ml.py": {
+      "blocks_in_test_record": 0,
+      "file_fp_rows": 2,
+      "tests_with_a_block": 5
+     }
+    }
+   },
+   {
+    "project": "pygments",
+    "id": "4a8a7b2c28b4567fa124f7efb5272ab9403f9938",
+    "sc": "S",
+    "parent": "28e58aa93c0d30a61ba593ba94a009cca839fc29",
+    "test": "tests/contrast/test_contrasts.py::test_contrasts",
+    "db": "/home/thnam/proviso-work/v2/pygments/b1/4a8a7b2c28b4/testmondata",
+    "db_stored": true,
+    "row_testmon": {
+     "selected": 32,
+     "files": 32,
+     "missed_visible": [
+      "tests/contrast/test_contrasts.py::test_contrasts"
+     ],
+     "time_share": 0.0369
+    },
+    "changed_package_py": [
+     "pygments/styles/_mapping.py",
+     "pygments/styles/night_owl.py"
+    ],
+    "db_tests": 5270,
+    "test_rows": [
+     [
+      3801,
+      "tests/contrast/test_contrasts.py::test_contrasts",
+      0.12218594199657673,
+      0
+     ]
+    ],
+    "test_files": [
+     [
+      "pygments/style.py",
+      7
+     ],
+     [
+      "pygments/styles/__init__.py",
+      2
+     ],
+     [
+      "pygments/styles/abap.py",
+      1
+     ],
+     [
+      "pygments/styles/algol.py",
+      1
+     ],
+     [
+      "pygments/styles/algol_nu.py",
+      1
+     ],
+     [
+      "pygments/styles/arduino.py",
+      1
+     ],
+     [
+      "pygments/styles/autumn.py",
+      1
+     ],
+     [
+      "pygments/styles/borland.py",
+      1
+     ],
+     [
+      "pygments/styles/bw.py",
+      1
+     ],
+     [
+      "pygments/styles/coffee.py",
+      1
+     ],
+     [
+      "pygments/styles/colorful.py",
+      1
+     ],
+     [
+      "pygments/styles/default.py",
+      1
+     ],
+     [
+      "pygments/styles/dracula.py",
+      1
+     ],
+     [
+      "pygments/styles/emacs.py",
+      1
+     ],
+     [
+      "pygments/styles/friendly.py",
+      1
+     ],
+     [
+      "pygments/styles/friendly_grayscale.py",
+      1
+     ],
+     [
+      "pygments/styles/fruity.py",
+      1
+     ],
+     [
+      "pygments/styles/gh_dark.py",
+      1
+     ],
+     [
+      "pygments/styles/gruvbox.py",
+      1
+     ],
+     [
+      "pygments/styles/igor.py",
+      1
+     ],
+     [
+      "pygments/styles/inkpot.py",
+      1
+     ],
+     [
+      "pygments/styles/lightbulb.py",
+      1
+     ],
+     [
+      "pygments/styles/lilypond.py",
+      1
+     ],
+     [
+      "pygments/styles/lovelace.py",
+      1
+     ],
+     [
+      "pygments/styles/manni.py",
+      1
+     ],
+     [
+      "pygments/styles/material.py",
+      1
+     ],
+     [
+      "pygments/styles/monokai.py",
+      1
+     ],
+     [
+      "pygments/styles/murphy.py",
+      1
+     ],
+     [
+      "pygments/styles/native.py",
+      1
+     ],
+     [
+      "pygments/styles/nord.py",
+      1
+     ],
+     [
+      "pygments/styles/onedark.py",
+      1
+     ],
+     [
+      "pygments/styles/paraiso_dark.py",
+      1
+     ],
+     [
+      "pygments/styles/paraiso_light.py",
+      1
+     ],
+     [
+      "pygments/styles/pastie.py",
+      1
+     ],
+     [
+      "pygments/styles/perldoc.py",
+      1
+     ],
+     [
+      "pygments/styles/rainbow_dash.py",
+      1
+     ],
+     [
+      "pygments/styles/rrt.py",
+      1
+     ],
+     [
+      "pygments/styles/sas.py",
+      1
+     ],
+     [
+      "pygments/styles/solarized.py",
+      2
+     ],
+     [
+      "pygments/styles/staroffice.py",
+      1
+     ],
+     [
+      "pygments/styles/stata_dark.py",
+      1
+     ],
+     [
+      "pygments/styles/stata_light.py",
+      1
+     ],
+     [
+      "pygments/styles/tango.py",
+      1
+     ],
+     [
+      "pygments/styles/trac.py",
+      1
+     ],
+     [
+      "pygments/styles/vim.py",
+      1
+     ],
+     [
+      "pygments/styles/vs.py",
+      1
+     ],
+     [
+      "pygments/styles/xcode.py",
+      1
+     ],
+     [
+      "pygments/styles/zenburn.py",
+      1
+     ],
+     [
+      "pygments/token.py",
+      4
+     ],
+     [
+      "tests/conftest.py",
+      2
+     ],
+     [
+      "tests/contrast/test_contrasts.py",
+      4
+     ]
+    ],
+    "changed": {
+     "pygments/styles/_mapping.py": {
+      "blocks_in_test_record": 0,
+      "file_fp_rows": 0,
+      "tests_with_a_block": 0
+     },
+     "pygments/styles/night_owl.py": {
+      "blocks_in_test_record": 0,
+      "file_fp_rows": 0,
+      "tests_with_a_block": 0
+     }
+    }
+   },
+   {
+    "project": "sqlglot",
+    "id": "5cc5ef046e8213dcb373c82f6c00fcf918fb4a5b",
+    "sc": "S",
+    "parent": "db3931c8bac748038751ce20f40fd6c54619a7e1",
+    "test": "tests/dialects/test_hive.py::TestHive::test_quotes",
+    "db": "/home/thnam/proviso-work/v2/sqlglot/b1/5cc5ef046e82/testmondata",
+    "db_stored": true,
+    "row_testmon": {
+     "selected": 5,
+     "files": 4,
+     "missed_visible": [
+      "tests/dialects/test_hive.py::TestHive::test_quotes"
+     ],
+     "time_share": 0.0182
+    },
+    "changed_package_py": [
+     "sqlglot/dialects/drill.py",
+     "sqlglot/generators/drill.py"
+    ],
+    "db_tests": 1301,
+    "test_rows": [
+     [
+      442,
+      "tests/dialects/test_hive.py::TestHive::test_quotes",
+      0.005621631999929377,
+      0
+     ]
+    ],
+    "test_files": [
+     [
+      "sqlglot/__init__.py",
+      2
+     ],
+     [
+      "sqlglot/dialects/dialect.py",
+      10
+     ],
+     [
+      "sqlglot/expressions/core.py",
+      9
+     ],
+     [
+      "sqlglot/generator.py",
+      10
+     ],
+     [
+      "sqlglot/helper.py",
+      2
+     ],
+     [
+      "sqlglot/parser.py",
+      44
+     ],
+     [
+      "sqlglot/parsers/duckdb.py",
+      2
+     ],
+     [
+      "sqlglot/tokenizer_core.py",
+      14
+     ],
+     [
+      "sqlglot/tokens.py",
+      4
+     ],
+     [
+      "tests/dialects/test_dialect.py",
+      3
+     ],
+     [
+      "tests/dialects/test_hive.py",
+      2
+     ]
+    ],
+    "changed": {
+     "sqlglot/dialects/drill.py": {
+      "blocks_in_test_record": 0,
+      "file_fp_rows": 1,
+      "tests_with_a_block": 1
+     },
+     "sqlglot/generators/drill.py": {
+      "blocks_in_test_record": 0,
+      "file_fp_rows": 4,
+      "tests_with_a_block": 5
+     }
+    }
+   }
+  ]
+ },
+ "item5": {
+  "every_b1_case_no_failing_selected": [
+   {
+    "project": "loguru",
+    "id": "9311c763bb3528f87c3c5a13a25ec7387f2cc545",
+    "sc": "S",
+    "mode": "isolated",
+    "failing": [
+     "tests/test_pickling.py::test_pickling_file_handler",
+     "tests/test_pickling.py::test_pickling_file_handler_compression[compression_function]",
+     "tests/test_pickling.py::test_pickling_file_handler_compression[gz]",
+     "tests/test_pickling.py::test_pickling_file_handler_compression[tar]",
+     "tests/test_pickling.py::test_pickling_file_handler_compression[zip]"
+    ],
+    "failing_items_py": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "split_class": "both",
+    "cause": "tool-specific"
+   },
+   {
+    "project": "pvlib",
+    "id": "ae7de9738e9714c5a87faece94f5f202486499ce",
+    "sc": "S",
+    "mode": "isolated",
+    "failing": [
+     "tests/test_atmosphere.py::test_first_solar_spectral_correction_deprecated"
+    ],
+    "failing_items_py": [
+     true
+    ],
+    "split_class": "import-time only",
+    "cause": "removed or renamed name"
+   },
+   {
+    "project": "pvlib",
+    "id": "c18c79670528172194608ca60f84e517350fb94e",
+    "sc": "S",
+    "mode": "isolated",
+    "failing": [
+     "tests/test_pvsystem.py::test_sapm_spectral_loss_deprecated"
+    ],
+    "failing_items_py": [
+     true
+    ],
+    "split_class": "import-time only",
+    "cause": "removed or renamed name"
+   },
+   {
+    "project": "pvlib",
+    "id": "258f78f61c3c47dbf2ed8b12d997f0c08d3fedb6",
+    "sc": "S",
+    "mode": "isolated",
+    "failing": [
+     "tests/iotools/test_psm3.py"
+    ],
+    "failing_items_py": [
+     true
+    ],
+    "split_class": "import-time only",
+    "cause": "file that fails to import or collect"
+   },
+   {
+    "project": "pygments",
+    "id": "6a62df1d1fc77af7e9fc61325ef376297cadffbb",
+    "sc": "S",
+    "mode": "isolated",
+    "failing": [
+     "tests/examplefiles/vim/phpcomplete.vim::"
+    ],
+    "failing_items_py": [
+     false
+    ],
+    "split_class": "import-time only",
+    "cause": "import-time value"
+   },
+   {
+    "project": "pygments",
+    "id": "7a45519e886fb5bda97830535720c7a56d9bf150",
+    "sc": "S",
+    "mode": "isolated",
+    "failing": [
+     "tests/snippets/kusto/test_kusto.txt::"
+    ],
+    "failing_items_py": [
+     false
+    ],
+    "split_class": "import-time only",
+    "cause": "import-time value"
+   },
+   {
+    "project": "pygments",
+    "id": "9c436b34ccafdf9376527f66c6e587ffe0d1b84c",
+    "sc": "S",
+    "mode": "isolated",
+    "failing": [
+     "tests/examplefiles/go/generics.go::"
+    ],
+    "failing_items_py": [
+     false
+    ],
+    "split_class": "import-time only",
+    "cause": "import-time value"
+   },
+   {
+    "project": "pygments",
+    "id": "7c1961504980a2a60a79e7aa84265ce4a2ca5f49",
+    "sc": "S",
+    "mode": "isolated",
+    "failing": [
+     "tests/examplefiles/fstar/example.fst::"
+    ],
+    "failing_items_py": [
+     false
+    ],
+    "split_class": "import-time only",
+    "cause": "import-time value"
+   },
+   {
+    "project": "pygments",
+    "id": "c97c0b54f58d496e34f4b37eb9d0c482e79e21b3",
+    "sc": "S",
+    "mode": "isolated",
+    "failing": [
+     "tests/test_html_formatter.py::test_correct_output"
+    ],
+    "failing_items_py": [
+     true
+    ],
+    "split_class": "both",
+    "cause": "not diagnosed"
+   },
+   {
+    "project": "pygments",
+    "id": "dab45b6e440a4b3bd05439b425858d94ddb4a5d8",
+    "sc": "S",
+    "mode": "isolated",
+    "failing": [
+     "tests/examplefiles/swift/test.swift::"
+    ],
+    "failing_items_py": [
+     false
+    ],
+    "split_class": "import-time only",
+    "cause": "import-time value"
+   },
+   {
+    "project": "pygments",
+    "id": "ba6c1d6d6c1545b383e74c0d8eed9cc5ca780c6c",
+    "sc": "S",
+    "mode": "isolated",
+    "failing": [
+     "tests/examplefiles/vim/phpcomplete.vim::",
+     "tests/examplefiles/vim/vimrc::"
+    ],
+    "failing_items_py": [
+     false,
+     false
+    ],
+    "split_class": "both",
+    "cause": "not diagnosed"
+   },
+   {
+    "project": "seaborn",
+    "id": "03d703b80f0fcc20a037d476af0d1fb25b5f3870",
+    "sc": "S",
+    "mode": "isolated",
+    "failing": [
+     "tests/test_statistics.py"
+    ],
+    "failing_items_py": [
+     true
+    ],
+    "split_class": "both",
+    "cause": "file that fails to import or collect"
+   },
+   {
+    "project": "sqlalchemy",
+    "id": "f1693787ade67c1dbb62b2295122814c3abe3ae9",
+    "sc": "S",
+    "mode": "single-process",
+    "failing": [
+     "test/orm/test_relationships.py::SecondaryCoversParentFlagTestM2M::test_bidirectional",
+     "test/orm/test_relationships.py::SecondaryCoversParentFlagTestM2M::test_false_no_secondary",
+     "test/orm/test_relationships.py::SecondaryCoversParentFlagTestM2M::test_joins_from_composite_pk",
+     "test/orm/test_relationships.py::SecondaryCoversParentFlagTestM2M::test_joins_from_inherited_subclass",
+     "test/orm/test_relationships.py::SecondaryCoversParentFlagTestM2M::test_joins_from_parent_with_inheritance"
+    ],
+    "failing_items_py": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "split_class": "both",
+    "cause": "removed or renamed name"
+   },
+   {
+    "project": "sqlglot",
+    "id": "cb5d8da1bac8eafb2b64618ff205dddbe53664f7",
+    "sc": "S",
+    "mode": "isolated",
+    "failing": [
+     "tests/dialects/test_snowflake.py::TestSnowflake::test_regexp_functions"
+    ],
+    "failing_items_py": [
+     true
+    ],
+    "split_class": "function body only",
+    "cause": "not diagnosed"
+   }
+  ],
+  "rule": "fewest changed lines in the pair's package .py files (git diff --numstat P..C, added + deleted; scenario S applies these), ties by all changed lines",
+  "cases": [
+   {
+    "project": "pygments",
+    "id": "7a45519e886fb5bda97830535720c7a56d9bf150",
+    "sc": "S",
+    "parent": "5b7a089b1578a29af494cc8625518e601ba53151",
+    "merge": false,
+    "lines_package_py": 6,
+    "lines_all": 27,
+    "files": [
+     "CHANGES +1 -0",
+     "pygments/lexers/kusto.py +3 -3",
+     "tests/snippets/kusto/test_kusto.txt +18 -2"
+    ],
+    "failing_test": "tests/snippets/kusto/test_kusto.txt::",
+    "failing_item_is_py_test_file": false,
+    "split_class": "import-time only",
+    "changed_names": {
+     "pygments/lexers/kusto.py": [
+      "KUSTO_PUNCTUATION",
+      "tokens"
+     ]
+    },
+    "final_entry": {
+     "mode": "isolated",
+     "selected_n": 0,
+     "selected_files": [],
+     "failing_n": 1,
+     "missed_visible_n": 1
+    },
+    "stored_single_process": {
+     "selected": 0,
+     "files": 0
+    },
+    "files_depending_on_changed_file": {
+     "pygments/lexers/kusto.py": []
+    }
+   },
+   {
+    "project": "pygments",
+    "id": "dab45b6e440a4b3bd05439b425858d94ddb4a5d8",
+    "sc": "S",
+    "parent": "f7c11a0ff9103ab22e80890bebdb45628d9d3dc7",
+    "merge": false,
+    "lines_package_py": 6,
+    "lines_all": 61,
+    "files": [
+     "CHANGES +1 -0",
+     "pygments/lexers/objective.py +6 -0",
+     "tests/examplefiles/swift/test.swift.output +2 -2",
+     "tests/snippets/swift/test_class_method.txt +50 -0"
+    ],
+    "failing_test": "tests/examplefiles/swift/test.swift::",
+    "failing_item_is_py_test_file": false,
+    "split_class": "import-time only",
+    "changed_names": {
+     "pygments/lexers/objective.py": [
+      "tokens"
+     ]
+    },
+    "final_entry": {
+     "mode": "isolated",
+     "selected_n": 0,
+     "selected_files": [],
+     "failing_n": 1,
+     "missed_visible_n": 1
+    },
+    "stored_single_process": {
+     "selected": 0,
+     "files": 0
+    },
+    "files_depending_on_changed_file": {
+     "pygments/lexers/objective.py": [
+      "pygments/lexers/compiled.py",
+      "pygments/lexers/parsers.py"
+     ]
+    }
+   },
+   {
+    "project": "pygments",
+    "id": "6a62df1d1fc77af7e9fc61325ef376297cadffbb",
+    "sc": "S",
+    "parent": "aabba32860b5ba15acabdcba9b436a32e92ce75e",
+    "merge": false,
+    "lines_package_py": 9,
+    "lines_all": 67,
+    "files": [
+     "CHANGES +47 -8",
+     "pygments/lexers/textedit.py +4 -3",
+     "pygments/styles/night_owl.py +1 -1",
+     "tests/examplefiles/vim/phpcomplete.vim.output +1 -1",
+     "tests/snippets/rst/test_directives.txt +1 -0"
+    ],
+    "failing_test": "tests/examplefiles/vim/phpcomplete.vim::",
+    "failing_item_is_py_test_file": false,
+    "split_class": "import-time only",
+    "changed_names": {
+     "pygments/lexers/textedit.py": [
+      "tokens"
+     ],
+     "pygments/styles/night_owl.py": []
+    },
+    "final_entry": {
+     "mode": "isolated",
+     "selected_n": 0,
+     "selected_files": [],
+     "failing_n": 1,
+     "missed_visible_n": 1
+    },
+    "stored_single_process": {
+     "selected": 0,
+     "files": 0
+    },
+    "files_depending_on_changed_file": {
+     "pygments/lexers/textedit.py": [
+      "pygments/lexers/other.py",
+      "pygments/lexers/text.py"
+     ],
+     "pygments/styles/night_owl.py": []
+    }
+   },
+   {
+    "project": "pygments",
+    "id": "7c1961504980a2a60a79e7aa84265ce4a2ca5f49",
+    "sc": "S",
+    "parent": "ce720cb816140beeb1414435cf197756aa1de1f1",
+    "merge": false,
+    "lines_package_py": 16,
+    "lines_all": 16,
+    "files": [
+     "pygments/lexers/actionscript.py +1 -1",
+     "pygments/lexers/business.py +1 -1",
+     "pygments/lexers/hdl.py +1 -1",
+     "pygments/lexers/ml.py +5 -5"
+    ],
+    "failing_test": "tests/examplefiles/fstar/example.fst::",
+    "failing_item_is_py_test_file": false,
+    "split_class": "import-time only",
+    "changed_names": {
+     "pygments/lexers/actionscript.py": [
+      "tokens"
+     ],
+     "pygments/lexers/business.py": [
+      "tokens"
+     ],
+     "pygments/lexers/hdl.py": [
+      "tokens"
+     ],
+     "pygments/lexers/ml.py": [
+      "keywords"
+     ]
+    },
+    "final_entry": {
+     "mode": "isolated",
+     "selected_n": 0,
+     "selected_files": [],
+     "failing_n": 1,
+     "missed_visible_n": 1
+    },
+    "stored_single_process": {
+     "selected": 0,
+     "files": 0
+    },
+    "files_depending_on_changed_file": {
+     "pygments/lexers/actionscript.py": [
+      "pygments/lexers/parsers.py",
+      "pygments/lexers/web.py"
+     ],
+     "pygments/lexers/business.py": [
+      "pygments/lexers/compiled.py",
+      "pygments/lexers/other.py"
+     ],
+     "pygments/lexers/hdl.py": [],
+     "pygments/lexers/ml.py": [
+      "pygments/lexers/compiled.py",
+      "pygments/lexers/functional.py"
+     ]
+    }
+   },
+   {
+    "project": "pygments",
+    "id": "9c436b34ccafdf9376527f66c6e587ffe0d1b84c",
+    "sc": "S",
+    "parent": "6c2cf2819a23289acece1f5b7451af1242a07db7",
+    "merge": false,
+    "lines_package_py": 26,
+    "lines_all": 201,
+    "files": [
+     "AUTHORS +1 -0",
+     "pygments/lexers/go.py +10 -16",
+     "tests/examplefiles/go/3199.go +16 -0",
+     "tests/examplefiles/go/3199.go.output +146 -0",
+     "tests/examplefiles/go/generics.go.output +6 -6"
+    ],
+    "failing_test": "tests/examplefiles/go/generics.go::",
+    "failing_item_is_py_test_file": false,
+    "split_class": "import-time only",
+    "changed_names": {
+     "pygments/lexers/go.py": [
+      "tokens"
+     ]
+    },
+    "final_entry": {
+     "mode": "isolated",
+     "selected_n": 0,
+     "selected_files": [],
+     "failing_n": 1,
+     "missed_visible_n": 1
+    },
+    "stored_single_process": {
+     "selected": 0,
+     "files": 0
+    },
+    "files_depending_on_changed_file": {
+     "pygments/lexers/go.py": [
+      "pygments/lexers/compiled.py"
+     ]
+    }
+   }
+  ],
+  "smallest": "7a45519e886fb5bda97830535720c7a56d9bf150"
+ }
+}

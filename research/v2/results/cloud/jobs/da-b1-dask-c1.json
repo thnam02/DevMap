@@ -1,0 +1,12 @@
+{
+ "key": "da-b1-dask-c1",
+ "machine": "cloud",
+ "exit": 0,
+ "result": "success",
+ "start": "2026-12-21T03:53:39Z",
+ "end": "2026-12-21T04:53:44Z",
+ "hours": 1.0,
+ "peak_gib": 3.11,
+ "cmd": "/usr/bin/env DA_OUT=/home/thnam/proviso-dev/research/v2/results/cloud/design_audit/b1-dask-c1 TRACE10_IDS=0194ef495f50,035e05a330e7,14f5a90e5628,20d7d4d45e15,267272a71604,279448836b98,37f468772370,3a810721c0d6,46dcabb0eeae,5008e1f3b109,52c361ec8625,5e96d5f1b5bb,7073bd348ab1,7df5674fe31f,8f730a3a395e,9606e8806110,a10e2acf53ad,bb3302e8ddae,c2a73036ca68,c8ef947bd38e,d1bea3f3cafe,ef66102072b5,f30bb4990206,f704b959d251,fe4abb9bac7e, DA_TREE=dac1 V26E_TEST_OUT=/home/thnam/proviso-work/v2/design_audit/te-test-out-b1-dask-c1 RESCORE_RESULTS=/home/thnam/proviso-dev/research/v2/results /home/thnam/proviso-work/venv-v26/bin/python -u /home/thnam/proviso-dev/research/v2/design_audit.py b1 dask",
+ "note": "hours and peak are cloud figures: for the user's report only, not for any timing table"
+}
