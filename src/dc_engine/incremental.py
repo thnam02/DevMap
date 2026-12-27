@@ -223,7 +223,7 @@ def update(covmap: dict, root: str, pkg: str, out: str, selected: list[str] | No
         t1 = time.time()
         with tempfile.TemporaryDirectory(prefix="dc-incr-") as tmp:
             part = REC.record(root, pkg, os.path.join(tmp, "part.json"), python, sorted(set(redo) | set(per_file)),
-                              workers, before_test, extra_args, env, nodes=per_file)
+                              workers, before_test, extra_args, env, nodes=per_file, warm_base=False)
             # a requested test that left no record (pytest could not address it by id, or it is now skipped): its
             # file is recorded whole instead, so nothing is lost
             fallback = sorted(f for f, ns in per_file.items() if any(n not in part for n in ns))
@@ -232,7 +232,7 @@ def update(covmap: dict, root: str, pkg: str, out: str, selected: list[str] | No
                 parts[0] = {k: v for k, v in parts[0].items() if k.startswith("__") or _test_file(k) not in fallback}
                 part = {k: v for k, v in part.items() if k.startswith("__") or _test_file(k) not in fallback}
                 parts.append(REC.record(root, pkg, os.path.join(tmp, "fallback.json"), python, fallback, workers,
-                                        before_test, extra_args, env))
+                                        before_test, extra_args, env, warm_base=False))
             parts.insert(1, part)
         rec_seconds = time.time() - t1
     m = REC.merge(parts)

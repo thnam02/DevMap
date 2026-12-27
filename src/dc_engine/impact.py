@@ -70,10 +70,89 @@ def _git(root: str, *args: str) -> str:
 
 def _asset(root: str, name: str) -> Any:
     try:
+        if name == "covmap.json":
+            return load_map(os.path.join(root, STATE_DIR, name))
         with open(os.path.join(root, STATE_DIR, name), encoding="utf-8") as fh:
             return json.load(fh)
     except (OSError, ValueError):
         return None
+
+
+def load_map(path: str) -> Any:
+    """The coverage map at `path` (raises OSError / ValueError like json.load).
+    (v2.6, F6) With the switch on, the map is read one top-level entry at a time into a compact form that is equal to
+    json.load's result: every string, every integer and every [file, line] pair is one shared object, however many
+    records hold it. json.load builds a new string, integer and list for each of the millions of [file, line] entries
+    of a large map (sqlalchemy: about 3.5 GB from a 0.77 GB file). Nothing in selection changes a record in place."""
+    if not _fix("F6"):
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    try:
+        return _compact_entries(text)
+    except IndexError as e:   # the text ended inside the top-level object
+        raise ValueError(f"truncated map: {e}") from None
+
+
+def _compact_entries(text: str) -> Any:
+    dec = json.JSONDecoder()
+    ws = re.compile(r"[ \t\n\r]*")
+    strs: dict = {}
+    ints: dict = {}
+    pairs: dict = {}
+
+    def pair(f, line):
+        d = pairs.get(f)
+        if d is None:
+            d = pairs[f] = {}
+        p = d.get(line)
+        if p is None:
+            p = d[line] = [strs.setdefault(f, f), ints.setdefault(line, line)]
+        return p
+
+    def compact(v):
+        t = type(v)
+        if t is str:
+            return strs.setdefault(v, v)
+        if t is list:
+            if v and all(type(x) is list and len(x) == 2 and type(x[0]) is str and type(x[1]) is int for x in v):
+                return [pair(x[0], x[1]) for x in v]
+            return [compact(x) for x in v]
+        if t is dict:
+            return {strs.setdefault(k, k): compact(x) for k, x in v.items()}
+        if t is int:
+            return ints.setdefault(v, v)
+        return v
+
+    i = ws.match(text, 0).end()
+    if text[i] != "{":
+        return compact(json.loads(text))
+    out: dict = {}
+    i = ws.match(text, i + 1).end()
+    if text[i] == "}":
+        if text[ws.match(text, i + 1).end():]:
+            raise ValueError("extra data after the map")
+        return out
+    while True:
+        if text[i] != '"':
+            raise ValueError(f"expected a key at {i}")
+        k, i = dec.raw_decode(text, i)
+        i = ws.match(text, i).end()
+        if text[i] != ":":
+            raise ValueError(f"expected ':' at {i}")
+        v, i = dec.raw_decode(text, ws.match(text, i + 1).end())
+        out[strs.setdefault(k, k)] = compact(v)
+        i = ws.match(text, i).end()
+        if text[i] == ",":
+            i = ws.match(text, i + 1).end()
+            continue
+        if text[i] == "}":
+            break
+        raise ValueError(f"expected ',' or '}}' at {i}")
+    if text[ws.match(text, i + 1).end():]:
+        raise ValueError("extra data after the map")
+    return out
 
 
 def _units(path: str, src: str) -> tuple[list[tuple[str, int, int, bool]], list[tuple[int, int, str]]]:
@@ -311,7 +390,7 @@ def packages(covmap: dict) -> list[str]:
 
 # The Proviso version these selection rules belong to (evaluation rows record it; the dependency maps' format is
 # importstate.FORMAT, which a selection-only change leaves as it is).
-VERSION = "2.3"
+VERSION = "2.6.0"
 
 IMPORT_STATE_MAX_NAMES = 200
 EARLY_FULL_SHARE = 0.9  # run everything without a snapshot when edited functions reach this share of test time
@@ -439,7 +518,7 @@ def _file_names(path: str) -> set[str]:
     root = os.path.dirname(os.path.abspath(path))
     while root != os.path.dirname(root) and not os.path.exists(os.path.join(root, ".git")):
         root = os.path.dirname(root)
-    store = os.path.join(root, STATE_DIR, "file_names.json")
+    store = os.path.join(root, STATE_DIR, "file_names.json" if _off("testimports") else "file_names2.json")
     cache = _FILE_NAMES.get(store)
     if cache is None:
         try:
@@ -478,6 +557,7 @@ def _file_names_uncached(path: str) -> set[str]:
     except (OSError, SyntaxError, ValueError):
         return set()
     out: set[str] = set()
+    imports = not _off("testimports")
     for sub in ast.walk(tree):
         if isinstance(sub, ast.Name):
             out.add(sub.id)
@@ -485,7 +565,216 @@ def _file_names_uncached(path: str) -> set[str]:
             out.add(sub.attr)
         elif isinstance(sub, ast.Constant) and isinstance(sub.value, str) and sub.value.isidentifier():
             out.add(sub.value)
+        elif imports and isinstance(sub, ast.ImportFrom):
+            # (v2.5) a name a file imports is a name it reads, used afterwards or not: the import itself fails when
+            # the name is removed
+            out.update(a.name for a in sub.names if a.name != "*")
     return out
+
+
+def _helper_names(path: str) -> set[str]:
+    """(v2.5.1) The names an imported test-side file takes from outside itself: like _file_names, without the plain
+    names the file binds itself (a def, a class, an assignment, a parameter) and does not import. datasette's
+    tests/fixtures.py defines its own `cli` command; counted as a reader of the name, it made every test file that
+    imports it a reader of the package's `datasette.cli:cli`. Attribute names, imported names and identifier-like
+    strings are kept as they are."""
+    names = _file_names(path)
+    if _off("helpernames"):
+        return names
+    try:
+        tree = ast.parse(open(path, encoding="utf-8").read())
+    except (OSError, SyntaxError, ValueError):
+        return names
+    bound: set[str] = set()
+    kept: set[str] = set()
+    for sub in ast.walk(tree):
+        if isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            bound.add(sub.name)
+        elif isinstance(sub, ast.Name) and not isinstance(sub.ctx, ast.Load):
+            bound.add(sub.id)
+        elif isinstance(sub, ast.arg):
+            bound.add(sub.arg)
+        elif isinstance(sub, ast.ExceptHandler) and sub.name:
+            bound.add(sub.name)
+        elif isinstance(sub, ast.ImportFrom):
+            kept.update(a.name for a in sub.names)
+            kept.update(a.asname for a in sub.names if a.asname)
+        elif isinstance(sub, ast.Import):
+            kept.update((a.asname or a.name).split(".")[0] for a in sub.names)
+        elif isinstance(sub, ast.Attribute):
+            kept.add(sub.attr)
+        elif isinstance(sub, ast.Constant) and isinstance(sub.value, str):
+            kept.add(sub.value)
+        elif isinstance(sub, (ast.Global, ast.Nonlocal)):
+            kept.update(sub.names)
+    return {n for n in names if n not in bound or n in kept}
+
+
+DEFAULT_FIXES = ("F1", "F3", "F5", "F6")   # (v2.6.0) on unless PROVISO_FIX says otherwise; F2 is opt-in
+
+
+def _fixes_on() -> set:
+    """(v2.6.0) the fixes that are on. PROVISO_FIX unset: the default set, DEFAULT_FIXES. PROVISO_FIX set: its
+    comma-separated items read in order, starting from none on: "default" turns the default set on, "none" turns all
+    off, "Fn" turns fix n on, "-Fn" turns it off. So "" or "none" gives v2.5.1's selection, "default,F2" the default
+    set with order-in-file, "F1" F1 alone, "default,-F6" the default set without F6."""
+    value = os.environ.get("PROVISO_FIX")
+    if value is None:
+        return set(DEFAULT_FIXES)
+    on: set = set()
+    for item in value.split(","):
+        item = item.strip().upper()
+        if item == "DEFAULT":
+            on |= set(DEFAULT_FIXES)
+        elif item == "NONE":
+            on = set()
+        elif item.startswith("-"):
+            on.discard(item[1:].strip())
+        elif item:
+            on.add(item)
+    return on
+
+
+def _fix(name: str) -> bool:
+    """(v2.6) whether fix `name` (F1, F2, ...) is on (see _fixes_on)."""
+    return name in _fixes_on()
+
+
+def _own_binding(root: str, f: str, name: str) -> bool:
+    """(v2.6, F5) whether test-side file f binds `name` itself (a def, a class, an assignment at its top level) and
+    does not import it."""
+    try:
+        tree = ast.parse(_read(root, f))
+    except (SyntaxError, ValueError, OSError):
+        return False
+    own = imported = False
+    for n in tree.body:
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.name == name:
+            own = True
+        elif isinstance(n, (ast.Assign, ast.AnnAssign)):
+            ts = n.targets if isinstance(n, ast.Assign) else [n.target]
+            own |= any(isinstance(t, ast.Name) and t.id == name for t in ts)
+        elif isinstance(n, (ast.Import, ast.ImportFrom)):
+            imported |= any((a.asname or a.name).split(".")[0] == name or a.name == "*" for a in n.names)
+    return own and not imported
+
+
+def _import_is_foreign(root: str, f: str, level: int, mod: str, name: str, pkg_tops: set[str]) -> bool:
+    """(v2.6, F5) True only when `from <mod> import <name>` in test-side file f surely binds something other than the
+    package's value of that name: a module outside the package and outside the repository (a library), or a test-side
+    module that defines the name itself. Anything else (the package, a module of the repository that is neither, a
+    module that cannot be found) is unsure: False."""
+    parts = [x for x in mod.split(".") if x]
+    if level:
+        base = f.split("/")[:-1]
+        base = base[:len(base) - (level - 1)] if level > 1 else base
+        cands = ["/".join(base + parts)]
+    else:
+        if parts and parts[0] in pkg_tops:
+            return False
+        cands = ["/".join(parts)]
+    for c in cands:
+        for p in (c + ".py", c + "/__init__.py"):
+            if os.path.isfile(os.path.join(root, p)):
+                return _is_test_path(p) and _own_binding(root, p, name)
+    if level:
+        return False
+    # not a file of the repository: a library (or a package installed apart); the package's own modules are in pkg_tops
+    return bool(parts) and not os.path.isdir(os.path.join(root, parts[0]))
+
+
+def _foreign_names(root: str, f: str, pkg_tops: set[str]) -> set[str]:
+    """(v2.6, F5) Names test-side file f takes only from somewhere other than the package (_import_is_foreign): such a
+    name is not a read of the package's value of the same name (datasette: a `cli` that is not datasette.cli:cli). A
+    name the file also reaches another way (an attribute, a string, its own binding, a plain import), or any name in a
+    file with a star import, is kept: unsure."""
+    try:
+        tree = ast.parse(_read(root, f))
+    except (SyntaxError, ValueError, OSError):
+        return set()
+    imported: dict[str, bool] = {}
+    other: set[str] = set()
+    for sub in ast.walk(tree):
+        if isinstance(sub, ast.ImportFrom):
+            for a in sub.names:
+                if a.name == "*":
+                    return set()
+                fo = _import_is_foreign(root, f, sub.level, sub.module or "", a.name, pkg_tops)
+                for n in {a.name, a.asname or a.name}:
+                    imported[n] = imported.get(n, True) and fo
+        elif isinstance(sub, ast.Import):
+            other.update((a.asname or a.name).split(".")[0] for a in sub.names)
+        elif isinstance(sub, ast.Attribute):
+            other.add(sub.attr)
+        elif isinstance(sub, ast.Constant) and isinstance(sub.value, str):
+            other.add(sub.value)
+        elif isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            other.add(sub.name)
+        elif isinstance(sub, ast.Name) and not isinstance(sub.ctx, ast.Load):
+            other.add(sub.id)
+        elif isinstance(sub, ast.arg):
+            other.add(sub.arg)
+        elif isinstance(sub, (ast.Global, ast.Nonlocal)):
+            other.update(sub.names)
+    return {n for n, fo in imported.items() if fo and n not in other}
+
+
+def _test_side_imports(root: str, tfile: str) -> list[str]:
+    """(v2.5) Test-side files whose module-level code runs when `tfile` is collected, besides its own: the test
+    modules and test helpers it imports, theirs in turn (four levels), and the conftest.py and package __init__.py
+    files above it. A test file fails as a whole when one of them fails to import (xarray: test_missing.py imports
+    test_cftime_offsets.py, which imports a class the change removed), so what they name, it names."""
+    seen: list[str] = []
+
+    def resolve(mod: str, here: str) -> list[str]:
+        level = len(mod) - len(mod.lstrip("."))
+        parts = [x for x in mod.lstrip(".").split(".") if x]
+        if level:
+            base = here.split("/")[:-1]
+            base = base[:len(base) - (level - 1)] if level > 1 else base
+            cands = ["/".join(base + parts)]
+        else:
+            cands = ["/".join(parts), "/".join(here.split("/")[:-1] + parts)]
+        out = []
+        for c in cands:
+            for f in (c + ".py", c + "/__init__.py"):
+                if f not in out and _is_test_path(f) and os.path.isfile(os.path.join(root, f)):
+                    out.append(f)
+        return out
+
+    def visit(f: str, depth: int) -> None:
+        try:
+            tree = ast.parse(_read(root, f))
+        except (SyntaxError, ValueError):
+            return
+        found: list[str] = []
+        for sub in ast.walk(tree):
+            if isinstance(sub, ast.Import):
+                for a in sub.names:
+                    found += resolve(a.name, f)
+            elif isinstance(sub, ast.ImportFrom):
+                mod = "." * sub.level + (sub.module or "")
+                found += resolve(mod, f)
+                for a in sub.names:   # `from pkg.tests import test_other`, `from . import helpers`
+                    found += resolve(mod + ("" if mod.endswith(".") or not mod else ".") + a.name, f)
+        for g in found:
+            if g != tfile and g not in seen:
+                seen.append(g)
+                if depth < 4:
+                    visit(g, depth + 1)
+
+    visit(tfile, 1)
+    d = tfile.split("/")[:-1]
+    while d:
+        for f in ("/".join(d) + "/conftest.py", "/".join(d) + "/__init__.py"):
+            if f not in seen and os.path.isfile(os.path.join(root, f)) and _is_test_path(f):
+                seen.append(f)
+                visit(f, 2)
+        d = d[:-1]
+    if "conftest.py" not in seen and os.path.isfile(os.path.join(root, "conftest.py")):
+        seen.append("conftest.py")
+        visit("conftest.py", 2)
+    return seen
 
 
 def _new_top_level_defs(root: str, files: set[str]) -> set[str]:
@@ -628,11 +917,32 @@ def _import_state_effect(root: str, covmap: dict, python: str, changed_files: se
     files = _snapshot_files(covmap)
     base = importstate.base_snapshot(root, files, python, os.path.join(root, STATE_DIR, "importstate_base.json"),
                                      rev=_BASE)
-    cur = importstate.snapshot(root, files, python) if base is not None else None
+    cur = importstate.snapshot(root, files, python, tree_keys=None if _off("volatile") else
+                               sorted(base.get("patterns") or {})) if base is not None else None
     if base is None or cur is None:
         return None, set(), {"reason": "could not compare import-time state"}
     importstate.keep_clean_snapshot(root, files, python, cur, os.path.join(root, STATE_DIR, "importstate_cur.json"))
     d = importstate.diff(base, cur, _new_top_level_defs(root, changed_files))
+    # (v2.5) a run-varying value was judged unchanged by its stable parts only; if the statement that binds it was
+    # edited, the varying part may now be made differently, so it counts as changed
+    if d.get("covered"):
+        prefix1 = _layout_prefix(files)
+        top_changed: dict = {}
+        back = []
+        for k in d["covered"]:
+            mod, qual = k.split(":", 1)
+            f = next((c for c in changed_files if _module_of(c, prefix1) == mod), None)
+            if f is None:
+                continue
+            if f not in top_changed:
+                try:
+                    top_changed[f] = _changed_top_names(_git(root, "show", f"{_BASE}:{f}"), _read(root, f))[0]
+                except Exception:  # noqa: BLE001
+                    top_changed[f] = None
+            if top_changed[f] is None or qual.split(".", 1)[0] in top_changed[f]:
+                back.append(k)
+        d["changed"] = d["changed"] + back
+        d["covered"] = [k for k in d["covered"] if k not in set(back)]
     # values of a module the base did not have (a new source file): new, so no existing code reads them
     base_mods = {k.split(":", 1)[0] for k in base["state"]}
     d["changed"] = [k for k in d["changed"] if k.split(":", 1)[0] in base_mods]
@@ -657,7 +967,11 @@ def _import_state_effect(root: str, covmap: dict, python: str, changed_files: se
     gained = {c for c in (_key_class(k, prefix) for k in reachable) if c}
     gained |= {c for c in (_key_class(k.rsplit(".", 1)[0] + ".x", prefix) for k in rebased) if c}
     gained |= {c.replace("/__init__.py:", ".py:") for c in gained}
-    return names, gained, {"import_state_changed": d["changed"][:200], "import_state_n": len(d["changed"])}
+    info = {"import_state_changed": d["changed"][:200], "import_state_n": len(d["changed"]),
+            "import_state_covered": d.get("covered", [])[:200]}
+    if d.get("dunder_untracked"):
+        info["dunders_untracked"] = d["dunder_untracked"]   # (v2.6, F3) not compared: taken from an untracked file
+    return names, gained, info
 
 
 # (v2.2) the commit the change is measured from: the one the coverage map was recorded at (its "__base__" entry),
@@ -693,6 +1007,35 @@ def _measured_from(base: str):
         yield
     finally:
         _BASE = prev
+
+
+def warm_base(root: str, covmap: dict, python: str | None = None) -> dict | None:
+    """(perf/warm-base) Do, at recording time, the work on the base commit that the first selection after this recording
+    would do once and cache: the base snapshot (as _import_state_effect calls it), and (round 2) the import-only pass
+    (as _selection calls it) and the two per-base analyses, the computed-lookup patterns and the name index. Each is the
+    selection's own call (same root, files, interpreter, cache path and base revision, hence the same cache key); their
+    code is not changed. A step that fails leaves no cache and does not stop the others: the selection then does it as
+    before. Returns the base snapshot (None when it could not be taken)."""
+    from . import importstate
+    python = python or sys.executable
+    base, _ = map_base(root, covmap)
+    if base is None:
+        return None
+    files = _snapshot_files(covmap)
+    steps = (lambda: importstate.base_snapshot(root, files, python,
+                                               os.path.join(root, STATE_DIR, "importstate_base.json"), rev=_BASE),
+             lambda: importstate.import_funcs_of(root, files, python,
+                                                 os.path.join(root, STATE_DIR, "import_funcs.json"), rev=_BASE),
+             lambda: _computed_lookup_patterns(root, files),
+             lambda: _name_index(root, sorted(map_files(covmap))))
+    got = []
+    with _measured_from(base):
+        for step in steps:
+            try:
+                got.append(step())
+            except Exception:  # noqa: BLE001
+                got.append(None)
+    return got[0]
 
 
 def selection(root: str, covmap: dict, python: str | None = None) -> tuple[list[str] | None, dict]:
@@ -992,6 +1335,8 @@ def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list
     test_attrs_any: set[str] = set()  # the test code itself may read a changed value
     test_attrs_cls: dict[str, set[str]] = {}
     test_file_names: dict[str, set[str]] = {}
+    own_names: dict[str, set[str]] = {}   # (v2.5) of the test-side files a test file imports
+    pkg_tops: set[str] | None = None   # (v2.6, F5) the package's top-level module names, when first needed
     if read_names:
         idx = _name_index(root, sorted(map_files(covmap)))
         by_name: dict[str, set[tuple[str, int]]] = {}
@@ -1033,6 +1378,13 @@ def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list
         changed_src = {f for f in _changed_old_lines(diff) if not _is_test_path(f)}
         bindings = _import_bindings(root, changed_src)
         for key in read_names:
+            if key.endswith(".__doc__") and not _off("dyndoc"):
+                # (v2.5) a docstring computed at import changed: read by code that reads docstrings, and by test
+                # files that do (xarray: a test compares DataArray.sum.__doc__ with a literal)
+                for n in ("__doc__", "getdoc", "doctest"):
+                    readers_any |= set(by_name.get(n, set()))
+                    test_attrs_any.add(n)
+                continue
             cls = _key_class(key, prefix)
             attr = key.rsplit(":", 1)[1].rsplit(".", 1)[-1]
             if cls is None:
@@ -1068,10 +1420,45 @@ def _selection(root: str, covmap: dict, python: str | None = None) -> tuple[list
         if test_attrs_any or test_attrs_cls:
             tfile = node.split("::", 1)[0]
             if tfile not in test_file_names:
-                test_file_names[tfile] = _file_names(os.path.join(root, tfile))
+                names_all = set(_file_names(os.path.join(root, tfile)))
+                if _fix("F5"):   # (v2.6) a name taken from outside the package is not the package's
+                    if pkg_tops is None:
+                        pf = _layout_prefix(map_files(covmap))
+                        pkg_tops = {(_module_of(f, pf) or "").split(".")[0] for f in map_files(covmap)
+                                    if not _is_test_path(f)} - {""}
+                    names_all -= _foreign_names(root, tfile, pkg_tops)
+                if not _off("testimports"):
+                    for g in _test_side_imports(root, tfile):
+                        if g not in own_names:
+                            own_names[g] = _helper_names(os.path.join(root, g))
+                            if _fix("F5"):
+                                own_names[g] = own_names[g] - _foreign_names(root, g, pkg_tops)
+                        names_all |= own_names[g]
+                test_file_names[tfile] = names_all
             names_here = test_file_names[tfile]
-            if names_here & test_attrs_any or any(names_here & test_attrs_cls[c] for c in used & test_attrs_cls.keys()):
+            # (v2.5) a class attribute is read through the class: by tests that run the class's code (recorded),
+            # and by test code that names the class and the attribute without running any of it
+            # (`assert Settings.TIMEOUT == 5`), which the recorder cannot see
+            named = set() if _off("clsnames") else \
+                {c for c in test_attrs_cls if c.rsplit(":", 1)[-1].rsplit(".", 1)[-1] in names_here}
+            if names_here & test_attrs_any or any(names_here & test_attrs_cls[c]
+                                                  for c in (used & test_attrs_cls.keys()) | named):
                 sel.append(node)
+    if _fix("F2") and funcs:
+        # (v2.6, F2) order in file: a test can reuse a result an earlier test of its file computed (sympy's cache is
+        # cleared once per test file), so it no longer runs the changed function and its record does not show it. The
+        # recorder runs each test file in an interpreter of its own and the map keeps that run's order, so after the
+        # first test of a file whose record holds a changed function, the later tests of the file are selected too.
+        first: dict[str, int] = {}
+        order = list(dep.tests)
+        for i, node in enumerate(order):
+            f = node.split("::", 1)[0]
+            if f not in first and dep.reaches(node, funcs, "funcs"):
+                first[f] = i
+        have = set(sel)
+        later = [n for i, n in enumerate(order) if i > first.get(n.split("::", 1)[0], len(order)) and n not in have]
+        sel += later
+        why["order_in_file"] = {"files": len(first), "tests_added": len(later)}
     # tests the agent added or edited always run
     touched_tests = [l[3:].strip() for l in status.splitlines() if _is_test_path(l[3:].strip())]
     # test modules, and data files that are tests themselves (a test id in the map starts with the file)
